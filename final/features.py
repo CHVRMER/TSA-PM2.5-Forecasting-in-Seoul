@@ -268,13 +268,24 @@ def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allow
     return pd.DataFrame(f), sel_cols
 
 
+CACHE_INPUTS = ("panel.npz", "stations_master.parquet", "pairs_kr.parquet", "met_at_station.parquet", "terrain_station.parquet")
+
+
+def inputs_fingerprint(optimized=False):
+    """Short hash of the cached inputs (name, size, mtime; missing files count too) so a rebuilt input -
+    e.g. weather added later - never reuses feature tables made without it."""
+    files = [C.work(n) for n in CACHE_INPUTS] + ([C.RESULTS / "optimal_groups.parquet"] if optimized else [])
+    sig = [(f.name, f.stat().st_size, int(f.stat().st_mtime)) if f.exists() else (f.name, 0, 0) for f in files]
+    return hashlib.sha1(repr(sig).encode()).hexdigest()[:8]
+
+
 class FeatureStore:
     """Disk cache of target tables keyed by (target, method, k, excluded neighbours inside the 50 km pool)."""
 
     def __init__(self, method="nearest", k=C.K, allowed_fn=None, tag=None):
         self.method, self.k, self.allowed_fn = method, k, allowed_fn
         hz = "" if C.HORIZONS == (0, 3, 6, 12) else "_h" + "-".join(map(str, C.HORIZONS))
-        self.dir = C.work(f"features/{tag or method}_k{k}{hz}")
+        self.dir = C.work(f"features/{tag or method}_k{k}{hz}_{inputs_fingerprint(method == 'optimized')}")
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def get(self, tkey, exclude=()):

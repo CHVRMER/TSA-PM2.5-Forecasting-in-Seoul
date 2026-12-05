@@ -28,7 +28,7 @@ def test_dropout():
 def test_trend():
     f = preds(lambda d: 5.0 + pd.DatetimeIndex(d.time_kst).month.to_numpy(float))     # +1 per month everywhere
     r = H.trend(f, near={"S0"}, n_boot=100)
-    assert set(r.group) == {"near_changed", "other"} and np.allclose(r.slope_per_month, 1.0)
+    assert set(r.group) == {"near_network_change", "other"} and np.allclose(r.slope_per_month, 1.0)
 
 
 def test_decay():

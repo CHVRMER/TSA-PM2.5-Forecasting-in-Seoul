@@ -99,9 +99,9 @@ python -m final.alerts results/final/predictions/B__nearest_k8__fold__val__match
 | 항목 | 상태 |
 |---|---|
 | 데이터 패널, 이웃 관계표, 피처, 누수 검사 | 실제 자료로 확인 |
-| 전국 ASOS 시간 자료 | 확보(97곳, 2020-12 ~ 2024-12). 기상 피처 생성은 다음 단계 |
+| 전국 ASOS 시간 자료 | 확보(97곳, 2020-12 ~ 2024-12), 측정소 기상 피처 생성 완료 |
 | 모델 A·B | 빠른 실행으로 동작 확인 |
-| 모델 C·D | 코드 작성, 아직 검증 전 |
+| 모델 C·D | 실행은 됨. 학습할수록 처음 보는 위치의 오차가 커지는 일반화 문제를 진단 중([수정 목록](docs/fix-list.md) B1) |
 | 신뢰성·공간 일반화·경보·설명 모듈 | 코드와 자체 점검 완료, 실제 수치는 2023·2024 실행 후 |
 | 지도 서비스 | 설계와 구현 계획 완료, 구현 전 |
 
@@ -119,7 +119,7 @@ python -m final.alerts results/final/predictions/B__nearest_k8__fold__val__match
 | 자료 | 상태 | 비고 |
 |---|---|---|
 | 측정소 PM2.5(국내 573 + 중국 21) | 있음 | `work/final/panel.npz`, 2020-12-29 ~ 2025-01-01 12시 |
-| ASOS 기상(시간별) | 있음 | `asos_hourly_2021_2024.parquet`: 344만 행, 97개 지점, 2020-12 ~ 2024-12, 월별 원본 49개 |
+| ASOS 기상(시간별) | 있음, 가공 완료 | `asos_hourly_2021_2024.parquet`: 344만 행, 97개 지점, 2020-12 ~ 2024-12, 월별 원본 49개 |
 | ASOS 지점 좌표 | 있음 | `asos_stations.csv` (97곳) |
 | 예측 격자·측정소 쌍·가상 측정소 묶음 | 있음 | `grid.parquet`, `pairs_kr.parquet`, `groups_d*.parquet` |
 | 지형(DEM 표고) | 없음 | `data/dem` 비어 있음 |
@@ -127,8 +127,9 @@ python -m final.alerts results/final/predictions/B__nearest_k8__fold__val__match
 | 해안선 | 없음 | `data/coastline.csv` 없음 |
 | GDAS1 | 없음 | ASOS만 쓰기로 해서 받지 않음 |
 
-### 자료는 있지만 아직 처리하지 않은 것
+### 기상 가공
 
-- **기상 가공 파일이 없습니다.** `met_at_station.parquet`는 `python -m final.s03_met`을 실행해야 생깁니다. 이 파일이 있어야 모델이 기상 피처를 씁니다.
-- **`load_asos()`를 먼저 고쳐야 합니다.** 지금 코드는 CSV만 읽으므로, parquet을 읽도록 바꿔야 합니다([지도 계획 Task 1](docs/map-service/plan-phase1.md)).
-- **ASOS 강수량의 91%가 결측입니다.** 기상청 자료는 비가 오지 않은 시간을 빈칸으로 두는 것으로 보여, 가공할 때 0으로 채울 계획입니다. 이 해석은 추정이며 아직 확인하지 않았습니다.
+- `load_asos()`가 `asos_hourly_2021_2024.parquet`를 읽고, `python -m final.s03_met`으로 `met_at_station.parquet`를 만들었습니다(국내 측정소 × 3시간 기준 시각, 2026-12-06).
+- **강수량 결측(91%)은 "비 안 옴"으로 확인했습니다.** 2021년 7월 원본에서 결측(−9)을 0으로 보고 시간 강수량을 더하면 기상청 일 강수량과 일치합니다(2,835개 지점-일 중 100%, 비 온 976일 중 99.9%). 그래서 0으로 채웁니다.
+- 주변 ASOS가 모두 결측인 시각은 0이 아니라 결측(NaN)으로 둡니다.
+- ASOS 하나를 빼고 나머지로 보간해 맞혀 본 2023년 점검(`work/final/met_asos_loso.csv`): 기온 MAE 1.13 ℃, 습도 6.1 %p, 바람 u·v 약 1.0 m/s로, 모두 평년값보다 낫습니다. **현지기압만 평년값보다 나쁩니다**(7.1 vs 6.6 hPa). 현지기압은 고도에 따라 달라서 거리 보간이 맞지 않습니다. 해면기압으로 바꾸거나 DEM으로 고도를 보정해야 합니다.

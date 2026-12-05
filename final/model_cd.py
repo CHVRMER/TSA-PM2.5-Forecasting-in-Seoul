@@ -165,7 +165,7 @@ class Runner:
         net = (GCNGRU if self.kind == "C" else DCRNN)(tr["g"].shape[1]).to(self.dev)
         opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)
-        best, state, bad = np.inf, None, 0
+        best, state, bad, best_ep = np.inf, None, 0, 0
         for ep in range(epochs):
             net.train()
             perm = rng.permutation(len(tr["hour"]))
@@ -185,13 +185,13 @@ class Runner:
             self.net = net
             val = self.score(va) if va is not None else -ep
             if val < best - 1e-4:
-                best, bad, state = val, 0, {k: v.detach().clone() for k, v in net.state_dict().items()}
+                best, bad, best_ep, state = val, 0, ep, {k: v.detach().clone() for k, v in net.state_dict().items()}
             else:
                 bad += 1
                 if bad >= patience:
                     break
         net.load_state_dict(state)
-        self.net, self.epochs = net, ep + 1
+        self.net, self.epochs = net, best_ep + 1          # best epoch count: what phase "final" reuses
         return self
 
     @torch.no_grad()

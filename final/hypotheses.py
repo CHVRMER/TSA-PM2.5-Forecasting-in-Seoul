@@ -4,11 +4,11 @@
   decay     H2-2  per target: slope of station |SHAP| on distance, cold vs warm (Wilcoxon)    (importance_by_station)
   jaccard   H2-3  overlap of the kept cell sets between conditions                            (optimal_groups.parquet)
   geometry  A-3   station error predicted from network geometry vs nearest distance alone     (prediction files)
-  trend     B-2   2024 monthly MAE trend, stations near a relocated monitor vs the rest       (final [+ val] file)
+  trend     B-2   2024 monthly MAE trend, targets near an input that lost >20 pts of data vs rest (final [+ val])
   dropout   C-2   [MAE(C drop)/MAE(C loso)] / [MAE(B drop)/MAE(B loso)] with 7-day block CI   (4 prediction files)
 
 Usage: python -m final.hypotheses CMD FILE [FILE ...] [--model NAME]   -> RESULTS/hypotheses/<cmd>__<file>.csv
-  --model picks one model from files holding several (model A: idw_persist, kriging, sarima_idw)
+  --model picks one model from files holding several (model A: A_idw, A_persist, A_kriging, A_sarima_idw)
   dropout order: C_loso C_drop B_loso B_drop;  trend: FINAL [VAL];  geometry: files of one model, any scenarios
 """
 import argparse
@@ -25,12 +25,16 @@ from final.evaluate import truth
 from final.unmonitored import DIST_BINS, reliability
 
 NEAR_CHANGED_KM = 20.0
+COVERAGE_DROP = 0.2          # 2023 -> 2024 fall in an input station's data share that counts as a network change
 BLOCK = 7 * 86400 * 10 ** 9
 
 
 def one_model(p, model=None):
     if model is not None:
+        names = sorted(p.model.unique())
         p = p[p.model.eq(model)]
+        if p.empty:
+            raise ValueError(f"no model {model!r} in this file; it holds {names}")
     if "model" in p and p.model.nunique() > 1:
         raise ValueError(f"file holds several models {sorted(p.model.unique())}: pass --model")
     return p
@@ -141,15 +145,21 @@ def geometry_rows(files, h=0, model=None):
 
 
 # ------------------------------------------------------------------------------------------ B-2
-def near_changed():
-    """Target keys with a relocated (coord_changed) Korean monitor within NEAR_CHANGED_KM."""
+def near_changed(drop=COVERAGE_DROP, km=NEAR_CHANGED_KM):
+    """Targets within `km` of an input station whose 2024 data share fell by more than `drop` vs 2023 - the network
+    change the model actually feels (relocated monitors are not inputs at all, so they cannot be used here)."""
+    keys, pm = F.panel()
+    col = {k: i for i, k in enumerate(keys)}
     m = F.master()
-    ch = m[m.country.eq("KR") & m.coord_changed]
+    inp = m[m.country.eq("KR") & m.is_input]
+    yr = C.HOURS.year
+    cov = lambda y: np.isfinite(pm[yr == y][:, [col[k] for k in inp.station_key]]).mean(0)
+    lost = inp[(cov(2023) - cov(2024)) > drop]
     t = m[m.is_target]
-    if ch.empty:
+    if lost.empty:
         return set()
-    d = C.haversine(t.lon.to_numpy()[:, None], t.lat.to_numpy()[:, None], ch.lon.to_numpy()[None], ch.lat.to_numpy()[None])
-    return set(t.station_key[(d <= NEAR_CHANGED_KM).any(1)])
+    d = C.haversine(t.lon.to_numpy()[:, None], t.lat.to_numpy()[:, None], lost.lon.to_numpy()[None], lost.lat.to_numpy()[None])
+    return set(t.station_key[(d <= km).any(1)])
 
 
 def _station_month(p):
@@ -166,7 +176,7 @@ def trend(final, val=None, n_boot=1000, seed=C.SEED, near=None):
     with val, also MAE(final)/MAE(val) per group."""
     near = near_changed() if near is None else near
     sm = _station_month(final)
-    sm["group"] = np.where(sm.station_key.isin(near), "near_changed", "other")
+    sm["group"] = np.where(sm.station_key.isin(near), "near_network_change", "other")
     vm = None
     if val is not None:
         vm = _station_month(val).groupby(["h", "station_key"]).mae.mean()

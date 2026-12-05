@@ -6,7 +6,7 @@ Settings (E2 2x2, E3 ablation, E4 K, E5 optimised, E6 China):
   optimized_k{K}            neighbours restricted to the cells kept for the row's condition (needs s08 output)
   ablate_<group>            nearest_k8 without one feature group (data.GROUPS), e.g. ablate_china = Korea only
 Schemes: loso (one round per target) | fold (N_TARGET_FOLDS rounds). Phases: val (2023) | final (2024, once).
-Scenario: loso (only the target removed at evaluation) | sparse (its whole 25 km block removed).
+Scenario: loso | sparse | buffer<r> | matched - see data.eval_exclusion.
 
 Usage: python -m final.experiments --model B --setting nearest_k8 --scheme fold --phase val [--quick]
 """
@@ -22,7 +22,7 @@ from final import config as C
 from final import data as D
 from final import features as F
 
-COND_COLS = ["season", "wind_sector", "density_tier", "region_group", "coastal", "nearest_valid_km", "gdas_analysis"]
+COND_COLS = ["season", "wind_sector", "density_tier", "region_group", "coastal", "nearest_valid_km"]
 
 
 def parse(setting):
@@ -68,7 +68,7 @@ def run(model, setting, scheme, phase, scenario="loso", seeds=(11,), quick=False
             from final import model_a as A
             p = [A.idw_persist(ev, cfg["method"] == "full")]
             if cfg["method"] != "full":
-                sel = {k: store.selection(k, (k,) if scenario == "loso" else tuple(F.block_mates(k))) for k in held}
+                sel = {k: store.selection(k, D.eval_exclusion(k, scenario)) for k in held}
                 trs = tr_sub or F.train_targets(held)
                 correl = {s: A.fit_correlogram(trs, s) for s in ("cold", "warm")}
                 p.append(A.kriging(ev, sel, correl))
@@ -92,7 +92,7 @@ def run(model, setting, scheme, phase, scenario="loso", seeds=(11,), quick=False
             splits = D.PHASE[phase][0]
             trs = tr_sub or F.train_targets(held)
             tr = M.build_samples(store, trs, lambda k: held, splits)
-            evs = M.build_samples(store, held, (lambda k: (k,)) if scenario == "loso" else (lambda k: tuple(F.block_mates(k))),
+            evs = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
                                   (D.PHASE[phase][1],))
             p = []
             for s in seeds:
@@ -129,7 +129,7 @@ if __name__ == "__main__":
     ap.add_argument("--setting", required=True)
     ap.add_argument("--scheme", default="fold", choices=["loso", "fold"])
     ap.add_argument("--phase", default="val", choices=["val", "final"])
-    ap.add_argument("--scenario", default="loso", choices=["loso", "sparse"])
+    ap.add_argument("--scenario", default="loso", help="loso | sparse | buffer<r> | matched")
     ap.add_argument("--seeds", nargs="+", type=int, default=[11])
     ap.add_argument("--quick", action="store_true", help="1 round, 15 training stations, few iterations (smoke test)")
     a = ap.parse_args()

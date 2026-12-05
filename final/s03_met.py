@@ -1,4 +1,9 @@
-"""Step 4: weather at every station location and origin - GDAS1 (bilinear) + optional ASOS residual correction.
+"""Step 4: weather at every station location and origin.
+
+Default MET_MODE = "asos": national ASOS hourly observations interpolated to the location by IDW (power 2, the 5
+nearest sites within ASOS_RADIUS_KM, sites within 1 km of the location dropped so the target has no weather sensor;
+wind interpolated as u, v). Works for any coordinate, so grid points use the same function (met_at_points).
+GDAS1 modes ("gdas", "gdas+asos") stay available if ASOS alone turns out too coarse:
 
 GDAS1: NOAA ARL packed files (global 1 deg, 360 x 181, 3-hourly). Surface variable names in GDAS_VARS must be
 checked against the first file (`python -m final.s03_met --inventory`); precipitation accumulation length too.
@@ -21,7 +26,8 @@ from final import config as C
 
 GDAS_VARS = {"u10": "U10M", "v10": "V10M", "t2m": "T02M", "rh2m": "RH2M", "pblh": "PBLH", "psfc": "PRSS", "prcp": "TPP6"}
 GRID = dict(nx=360, ny=181, lon0=0.0, lat0=-90.0, d=1.0)      # GDAS1 lat-lon grid, point (1,1) at 0E 90S
-MET_MODE = "gdas"                                             # (val) "gdas" or "gdas+asos" after met_asos_loso.csv
+MET_MODE = "asos"                                             # "asos" | "gdas" | "gdas+asos"
+ASOS_RADIUS_KM, ASOS_K = 100.0, 5
 VARS = ("u10", "v10", "t2m", "rh2m", "pblh", "psfc", "prcp")
 
 
@@ -145,7 +151,7 @@ def derive(df, u="u10", v="v10", pre=""):
     return df
 
 
-def build(use_asos=True):
+def build_gdas(use_asos=True):
     m = pd.read_parquet(C.work("stations_master.parquet"))
     pts = m[m.country.eq("KR")].rename(columns={"station_key": "key"})[["key", "lon", "lat"]]
     g = gdas_at(pts)
@@ -181,6 +187,64 @@ def build(use_asos=True):
     return out
 
 
+_ASOS = {}
+
+
+def asos_at_origins():
+    """ASOS observations at the 3-hourly origins, pivoted per variable: {var: DataFrame[time x site]}, site xy."""
+    if not _ASOS:
+        meta, obs = load_asos()
+        obs = obs[obs.time_kst.isin(C.origins())]
+        xy = meta.assign(stn=meta.stn.astype(str)).set_index("stn")[["lon", "lat"]]
+        obs = obs.assign(stn=obs.stn.astype(str))
+        obs = obs[obs.stn.isin(xy.index)]
+        _ASOS["xy"] = xy.loc[sorted(obs.stn.unique())]
+        _ASOS["vars"] = {v: obs.pivot(index="time_kst", columns="stn", values=v).reindex(index=C.origins(),
+                                                                                         columns=_ASOS["xy"].index)
+                         for v in ("u10", "v10", "t2m", "rh2m", "psfc", "prcp")}
+    return _ASOS
+
+
+def met_at_points(points):
+    """points [key, lon, lat] -> long table [station_key, time_kst, met vars, derived, selector wind] from ASOS IDW."""
+    a = asos_at_origins()
+    W = idw_weights(points.lon, points.lat, a["xy"].lon, a["xy"].lat, exclude_km=1.0, radius=ASOS_RADIUS_KM, k=ASOS_K)
+    o = C.origins()
+    out = pd.DataFrame({"station_key": np.repeat(points.key.to_numpy(), len(o)), "time_kst": np.tile(o, len(points))})
+    for v, R in a["vars"].items():
+        out[v] = idw_apply(R.to_numpy(float), W).T.reshape(-1)
+    out.loc[np.repeat(W.sum(1) == 0, len(o)), list(a["vars"])] = np.nan          # no ASOS within the radius
+    out = derive(out)
+    out["sel_u"], out["sel_v"] = out.u10, out.v10
+    return derive(out, "sel_u", "sel_v", pre="sel_")
+
+
+def build():
+    if MET_MODE != "asos":
+        return build_gdas(MET_MODE == "gdas+asos")
+    m = pd.read_parquet(C.work("stations_master.parquet"))
+    pts = m[m.country.eq("KR")].rename(columns={"station_key": "key"})[["key", "lon", "lat"]]
+    out = met_at_points(pts)
+    out.to_parquet(C.work("met_at_station.parquet"), index=False)
+    a = asos_at_origins()
+    asos_loso_only(a).to_csv(C.work("met_asos_loso.csv"), index=False)
+    return out
+
+
+def asos_loso_only(a):
+    """2023 check of ASOS-only interpolation: hold out each ASOS site and estimate it from the others."""
+    W = idw_weights(a["xy"].lon, a["xy"].lat, a["xy"].lon, a["xy"].lat, exclude_km=0.001, radius=ASOS_RADIUS_KM, k=ASOS_K)
+    o = C.origins()
+    rows = []
+    for v, R in a["vars"].items():
+        R = R[o.year == 2023].to_numpy(float)
+        est = idw_apply(R, W)
+        ok = np.isfinite(R) & (W.sum(1) > 0)[None]
+        rows.append({"var": v, "mae_idw": np.abs(R - est)[ok].mean(), "mae_climatology": np.abs(R - np.nanmean(R, 0))[ok].mean(),
+                     "n": int(ok.sum())})
+    return pd.DataFrame(rows)
+
+
 def asos_loso(res, site_xy):
     """2023 check: MAE of GDAS1 alone vs GDAS1 + residual IDW at each held-out ASOS site."""
     r = res[pd.DatetimeIndex(res.time_kst).year == 2023]
@@ -197,10 +261,10 @@ def asos_loso(res, site_xy):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--inventory")
-    ap.add_argument("--no-asos", action="store_true")
+    ap.add_argument("--no-asos", action="store_true", help="GDAS1 modes only: skip the ASOS correction")
     a = ap.parse_args()
     if a.inventory:
         for _ in read_arl(a.inventory, inventory=True):
             pass
     else:
-        print(build(not a.no_asos).describe().T.to_string())
+        print(build().describe().T.to_string())

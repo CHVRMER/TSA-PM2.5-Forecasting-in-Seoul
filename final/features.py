@@ -21,6 +21,7 @@ from final import config as C
 _CACHE = {}
 warnings.filterwarnings("ignore", "Mean of empty slice")
 warnings.filterwarnings("ignore", "Degrees of freedom")
+warnings.filterwarnings("ignore", "All-NaN slice")
 
 
 # ------------------------------------------------------------------------------------------- loading
@@ -105,13 +106,45 @@ def select(valid0, dist, bear, method, k, wind_from=None, calm=None, allowed=Non
 
 
 # ------------------------------------------------------------------------------------------- features
+def point_candidates(lon, lat, exclude=frozenset()):
+    """Candidate neighbours of an arbitrary point: KR input stations within RADIUS_KM (same columns as pairs)."""
+    m = master()
+    inp = m[m.country.eq("KR") & m.is_input & ~m.station_key.isin(exclude)]
+    d = C.haversine(lon, lat, inp.lon.to_numpy(), inp.lat.to_numpy())
+    b = C.bearing(lon, lat, inp.lon.to_numpy(), inp.lat.to_numpy())
+    p = pd.DataFrame({"neighbor": inp.station_key.to_numpy(), "dist_km": d, "bearing_deg": b})
+    p = p[(p.dist_km <= C.RADIUS_KM) & (p.dist_km > 1e-3)].sort_values("dist_km")
+    p["dir8"] = (((p.bearing_deg + 22.5) % 360) // 45).astype(int)
+    p["dist_band"] = np.digitize(p.dist_km, C.DIST_BANDS[1:-1])
+    p["cell"] = p.dir8 * (len(C.DIST_BANDS) - 1) + p.dist_band
+    return p
+
+
+def point_static(lon, lat):
+    """density_tier / region_group for a location that is not a station (same rules as s01_data)."""
+    m = master()
+    kin = m[m.country.eq("KR") & m.is_input]
+    d = C.haversine(lon, lat, kin.lon.to_numpy(), kin.lat.to_numpy())
+    q = np.nanquantile(kin.n20, [1 / 3, 2 / 3])
+    n20 = (d <= 20).sum()
+    tier = "sparse" if n20 < q[0] else "normal" if n20 < q[1] else "dense"
+    return {"density_tier": tier, "region_group": kin.region_group.iat[int(np.argmin(d))], "coastal": pd.NA}
+
+
 def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=None):
-    """Feature table for one target over all 2021-2024 origins, plus the selection matrix (panel columns)."""
-    keys, pm = panel()
-    col = {kk: i for i, kk in enumerate(keys)}
+    """Feature table for one station target (labels included), plus the selection matrix (panel columns)."""
     m = master().set_index("station_key")
     p = pairs()
     p = p[p.target.eq(tkey) & ~p.neighbor.isin(exclude)]
+    st = {c_: m.loc[tkey, c_] for c_ in ("density_tier", "region_group", "coastal")}
+    return location_table(tkey, *m.loc[tkey, ["lon", "lat"]].to_numpy(float), p, st, method, k, allowed_fn, label=True)
+
+
+def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allowed_fn=None, label=False):
+    """Features of any location (station or grid point) over all origins; `p` = its candidate neighbours."""
+    keys, pm = panel()
+    col = {kk: i for i, kk in enumerate(keys)}
+    m = master().set_index("station_key")
     cidx = p.neighbor.map(col).to_numpy()
     dist, bear, cell = p.dist_km.to_numpy(), p.bearing_deg.to_numpy(), p.cell.to_numpy()
     o = C.origins()
@@ -148,10 +181,15 @@ def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=
     wind_from = calm = None
     if met is not None:
         mt = met[met.station_key.eq(tkey)].set_index("time_kst").reindex(o)
+        if mt.u10.isna().all():                                            # grid point: interpolate on the fly
+            from final.s03_met import met_at_points
+            mt = met_at_points(pd.DataFrame({"key": [tkey], "lon": [t_lon], "lat": [t_lat]})).set_index("time_kst").reindex(o)
         for c_ in ("u10", "v10", "t2m", "rh2m", "pblh", "psfc", "prcp", "ws", "westerly"):
-            f[c_] = mt[c_].to_numpy()
+            if c_ in mt:
+                f[c_] = mt[c_].to_numpy()
         for c_ in ("t2m", "psfc", "pblh"):
-            f[f"d3_{c_}"] = pd.Series(f[c_]).diff().to_numpy()                                   # previous origin is 3 h earlier
+            if c_ in mt and mt[c_].notna().any():
+                f[f"d3_{c_}"] = pd.Series(f[c_]).diff().to_numpy()                                   # previous origin is 3 h earlier
         f["calm"], f["wind_sector"] = mt.calm.to_numpy(), mt.wind_sector.to_numpy()
         wind_from, calm = mt.sel_wd.to_numpy(float), mt.sel_calm.to_numpy(bool)
 
@@ -182,7 +220,7 @@ def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=
 
     # China block: region means with transport lags + static distance / bearing
     cn = m[m.country.eq("CN")]
-    t_xy = m.loc[tkey, ["lon", "lat"]].to_numpy(float)
+    t_xy = np.array([t_lon, t_lat])
     for r in C.CN_REGIONS:
         ri = [col[s] for s in cn.index[cn.region_group.eq(r)]]
         for lag in C.CN_LAGS:
@@ -199,15 +237,14 @@ def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=
     f["hour_sin"], f["hour_cos"] = np.sin(2 * np.pi * o.hour / 24), np.cos(2 * np.pi * o.hour / 24)
     f["month"], f["weekend"] = o.month.to_numpy(), o.dayofweek.to_numpy() >= 5
     f["season"] = C.season_of(o.month.to_numpy())
-    f["gdas_analysis"] = np.isin(C.utc_hour(o), C.GDAS_ANALYSIS_UTC)
 
     # static target attributes
     terr = optional("terrain_station.parquet")
-    if terr is not None:
+    if terr is not None and tkey in set(terr.station_key):
         for c_, v in terr.set_index("station_key").loc[tkey].items():
             f[c_] = np.full(len(o), v)
     for c_ in ("density_tier", "region_group", "coastal"):
-        f[c_] = np.full(len(o), m.loc[tkey, c_], dtype=object)
+        f[c_] = np.full(len(o), static[c_], dtype=object)
     if "dz_m" in p:
         for j in range(C.N_CELLS):
             q = p[p.cell.eq(j)]
@@ -215,10 +252,9 @@ def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=
             f[f"cell{j:02d}_barrier"] = np.full(len(o), q.barrier_m.max() if len(q) else np.nan)
 
     # labels: the target's own values at t + h (never used as inputs); cross-year horizons dropped
-    tcol = col[tkey]
     yr = o.year.to_numpy()
     for h in C.HORIZONS:
-        y = pm[oi + h, tcol].astype(np.float64)
+        y = pm[oi + h, col[tkey]].astype(np.float64) if label else np.full(len(o), np.nan)
         f[f"y_h{h}"] = np.where(C.HOURS[oi + h].year == yr, y, np.nan)
     f["year"], f["split"] = yr, C.split_of(yr)
     return pd.DataFrame(f), sel_cols

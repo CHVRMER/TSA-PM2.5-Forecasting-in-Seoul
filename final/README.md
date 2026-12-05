@@ -11,8 +11,7 @@
 export TSA_DATA=/path/to/data_v5            # Dataset/, Model/ 이 있는 폴더
 python -m final.s01_data                    # ① PM2.5 패널 + 측정소 마스터(입력 후보·평가 대상 120곳·폴드)
 python -m final.s04_terrain                 # ⑤-3 지형(선택). 해안 정보가 있으면 평가 대상을 다시 층화 추출
-python -m final.s03_met --inventory FILE    # GDAS1 변수 이름·강수 누적 구간 확인
-python -m final.s03_met                     # ④ GDAS1 + ASOS 잔차 보정 → met_at_station.parquet
+python -m final.s03_met                     # ④ 전국 ASOS IDW 보간 → met_at_station.parquet (기본: MET_MODE="asos")
 python -m final.features --pairs            # ⑤ 50 km 이웃 관계표(32칸)
 python -m final.checks                      # ⑬ 누수 검사
 python -m final.s08_optimize                # ⑧ 조건별 최적 칸(2023까지만 사용)
@@ -28,7 +27,7 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 |---|---|---|
 | `config.py` | 공통 | 기간·기준 시각(GDAS1 3시간)·반경·칸·K·λ·약풍 기준·시드. `(val)` 표시는 2023년에서 확정할 값 |
 | `s01_data.py` | ①② | 국내 573곳 + 중국 600 km 이내 21곳(랴오닝 14, 산둥 5, 지린 2) 시간별 패널, 측정소 마스터, 평가 대상 층화 추출, 6폴드 |
-| `s03_met.py` | ④ | GDAS1 ARL 직접 해독, 측정소 좌표 쌍선형 보간, ASOS 잔차 IDW 보정(목표 1 km 이내 ASOS 제외), ASOS-LOSO 검증 |
+| `s03_met.py` | ④ | 기본: 전국 ASOS를 임의 좌표로 IDW 보간(가까운 5곳, 100 km 이내, 목표 1 km 이내 ASOS 제외, 바람은 u·v), ASOS-LOSO 검증. GDAS1 모드(ARL 해독 + 잔차 보정)는 필요할 때 `MET_MODE`로 전환 |
 | `s04_terrain.py` | ⑤-3 | DEM·WorldCover·해안선 → 표고·경사·기복·시가지/녹지 비율·해안 거리, 쌍별 지형 장벽 |
 | `features.py` | ⑤⑥⑦ | 이웃 관계표, 시점별 선택(Full / Nearest-K / Wind-K / Optimized-K), 피처 표, 캐시(FeatureStore) |
 | `data.py` | ⑨ | LOSO·폴드 회차, 학습·평가 표 조립, 피처 그룹(제거 실험용) |
@@ -39,6 +38,35 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | `experiments.py` | ⑪ | 모델 × 설정 × 회차 × 단계 실행, 공통 형식 예측 저장 |
 | `evaluate.py` | ⑪ | 측정소 동일 가중 MAE·RMSE·MBE·R², 조건별 분해, 7일 블록 부트스트랩 비교 |
 | `checks.py` | ⑬ | 목표 누수·미래값 누수·폴드 누수 검사 |
+| `unmonitored.py` | 미관측 지점 | 예측 격자, 검증 시나리오(버퍼·거리 맞춤), 분위수 LightGBM + conformal 예측구간, AOA, 신뢰성·공간 일반화 지표, 격자 추론 |
+
+## 미관측 지점 추정 (unmonitored-sites 브랜치)
+
+기존 측정소 LOSO는 "센서가 고장 난 지점"에 해당합니다. 한 번도 측정한 적 없는 지점은 가장 가까운 측정소가 더 멀고(5 km 격자 기준 중앙값 10.3 km, LOSO는 4.3 km), 도시 밖 조건으로 외삽하게 됩니다. 그래서 검증을 세 층으로 쌓습니다.
+
+| 시나리오 (`--scenario`) | 평가 때 숨기는 측정소 | 의미 |
+|---|---|---|
+| `loso` | 목표 하나 | 고장 난 센서 |
+| `buffer5` / `10` / `20` / `50` | 목표 반경 r km 안의 모든 입력 측정소 | 오차–거리 곡선 |
+| `matched` | 목표마다 반경을 뽑아, 남은 최근접 측정소 거리 분포가 예측 격자의 분포와 같아지게 함 (NNDM 방식) | 미관측 지점 대표 오차 |
+
+정확도 외 평가 지표는 두 축입니다.
+
+| 축 | 지표 | 함수 |
+|---|---|---|
+| 신뢰성 | 80% 예측구간 포함률(PICP), 구간 폭, 분위수별 pinball, CRPS(분위수 근사) | `reliability` |
+| 공간 일반화 | 최근접 측정소 거리 구간별 MAE 곡선과 기울기(µg/m³ per km), 버퍼 반경별 MAE / LOSO MAE, AOA 안 격자 비율 | `error_distance`, `degradation`, `aoa` |
+
+예측구간은 분위수 LightGBM(0.1·0.25·0.5·0.75·0.9)에 conformal 보정(CQR)을 더한 것입니다. 보정량은 2023년 `matched` 결과에서 최근접 측정소 거리 구간별로 정합니다.
+
+```bash
+python -m final.unmonitored grid --km 5
+python -m final.unmonitored intervals --setting nearest_k8 --scenario matched --phase val
+python -m final.unmonitored aoa --setting nearest_k8
+python -m final.unmonitored train-grid --setting nearest_k8      # 지도용: 모든 측정소로 학습, 점수 계산에는 쓰지 않음
+python -m final.unmonitored predict-grid --setting nearest_k8 --day 2024-01-15
+python -m final.unmonitored report
+```
 
 ## 핵심 규칙
 
@@ -56,4 +84,5 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | A (IDW·크리깅·공간 지속) | 폴드 1개 빠른 실행 확인. 2023년 h=0 MAE: IDW 3.98, 크리깅 3.89 |
 | B (LightGBM) | 폴드 1개 빠른 실행 확인(학습 측정소 15곳, 200회) |
 | C·D | 코드만 작성. 빠른 실행(40배치)에서 일부 지평이 발산해 아직 검증되지 않음 |
-| SARIMA+IDW, s08 최적화, 지형, 기상 | 아직 실행하지 않음. GDAS1·전국 ASOS·DEM·WorldCover가 아직 없음 |
+| SARIMA+IDW, s08 최적화, 지형, 기상 | 아직 실행하지 않음. 전국 ASOS·DEM·WorldCover가 아직 없음(기상은 ASOS부터 시작) |
+| 미관측 지점 모듈 | 격자 생성(5,019점), 시나리오별 제외, 격자 지점 피처, conformal 보정(합성 자료 PICP 0.80) 확인. 실제 학습·AOA·격자 추론은 아직 실행하지 않음 |

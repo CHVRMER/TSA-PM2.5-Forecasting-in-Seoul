@@ -22,7 +22,7 @@ GROUPS = {  # feature groups for ablation (E3); regex on column names
     "thermo": r"^(t2m|rh2m|prcp|d3_t2m)$",
     "terrain": r"^(elev|slope_deg|relief_\w+|urban_\w+|green_\w+|coast_km|cell\d\d_(dz|barrier))$",
     "density": r"^(n_valid_\d+km|nearest_valid_km|density_tier|n_selected|cell\d\d_n)$",
-    "time": r"^(doy\w*|hour_\w+|month|weekend|season|gdas_analysis)$",
+    "time": r"^(doy\w*|hour_\w+|month|weekend|season)$",
     "china": r"^CN_",
 }
 
@@ -43,12 +43,37 @@ def train_table(store, held_out, phase, train_subset=None):
     return df[df.split.isin(splits)]
 
 
+def eval_exclusion(k, scenario):
+    """Stations hidden at evaluation for target k.
+    loso      only k (a broken sensor; neighbours keep working)
+    sparse    k's whole 25 km block
+    buffer<r> every input station within r km of k (error-distance curve)
+    matched   a radius drawn so that k's nearest remaining station follows the distance distribution of the
+              prediction grid (grid.parquet) - an NNDM-style stand-in for a truly unmonitored location
+    """
+    if scenario == "loso":
+        return (k,)
+    if scenario == "sparse":
+        return tuple(F.block_mates(k))
+    m = F.master().set_index("station_key")
+    inp = m[m.country.eq("KR") & m.is_input]
+    d = pd.Series(C.haversine(*m.loc[k, ["lon", "lat"]].to_numpy(float), inp.lon.to_numpy(), inp.lat.to_numpy()), inp.index)
+    if scenario.startswith("buffer"):
+        r = float(scenario[6:])
+    elif scenario == "matched":
+        g = pd.read_parquet(C.work("grid.parquet")).nearest_km.to_numpy()
+        u = np.random.default_rng(C.SEED + int.from_bytes(k.encode(), "little") % 10 ** 6).random()
+        r = float(np.quantile(g, u))
+    else:
+        raise ValueError(scenario)
+    return tuple(set(d.index[d <= r]) | {k})
+
+
 def eval_table(store, targets, phase, scenario="loso"):
     _, split = PHASE[phase]
     parts = []
     for k in targets:
-        ex = (k,) if scenario == "loso" else tuple(F.block_mates(k))
-        f = store.get(k, exclude=ex)
+        f = store.get(k, exclude=eval_exclusion(k, scenario))
         parts.append(f[f.split.eq(split)].assign(scenario=scenario))
     return pd.concat(parts, ignore_index=True)
 

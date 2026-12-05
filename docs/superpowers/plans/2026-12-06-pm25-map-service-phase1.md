@@ -81,7 +81,7 @@ def test_load_asos_reads_parquet(tmp_path, monkeypatch):
     monkeypatch.setitem(C.RAW, "asos_meta", tmp_path / "asos_stations.csv")
     meta, obs = S.load_asos()
     assert list(meta.columns) == ["stn", "lon", "lat"] and meta.lon.iat[0] == 126.97
-    assert obs.u10.tolist() == [1.0, 2.0]
+    assert obs.u10.tolist() == [1.0, 2.0] and obs.prcp.tolist() == [0.0, 0.0]
     assert str(obs.time_kst.dt.tz) == C.TZ and obs.time_kst.iat[0].hour == 0
 ```
 
@@ -98,6 +98,7 @@ Expected: FAIL (`ValueError: No objects to concatenate` — CSV가 없어서)
         obs = pd.read_parquet(pq)
         t = pd.DatetimeIndex(obs.time_kst)
         obs["time_kst"] = t.tz_localize(C.TZ) if t.tz is None else t.tz_convert(C.TZ)
+        obs["prcp"] = obs.prcp.fillna(0.0)                         # KMA leaves RN blank (-9) when it did not rain
         return meta, obs[["stn", "time_kst", "u10", "v10", "t2m", "rh2m", "psfc", "prcp"]]
 ```
 

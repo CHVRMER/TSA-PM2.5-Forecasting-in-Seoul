@@ -24,10 +24,10 @@ RAW = {  # optional raw inputs that are not in data_v5 yet
 
 # ---- time ---------------------------------------------------------------------------------------------
 TZ = "Asia/Seoul"
-HOURS = pd.date_range("2020-12-29 00:00", "2025-01-01 12:00", freq="h", tz=TZ)   # 48 h history + t+12 margin
+HOURS = pd.date_range("2020-12-29 00:00", "2025-01-03 00:00", freq="h", tz=TZ)   # 48 h history + t+48 margin
 ORIGINS_UTC_HOURS = (0, 3, 6, 9, 12, 15, 18, 21)          # GDAS1 times; KST = UTC + 9
 GDAS_ANALYSIS_UTC = (0, 6, 12, 18)                        # the others are 3 h forecast fields
-HORIZONS = (0, 3, 6, 12)
+HORIZONS = tuple(int(h) for h in os.environ.get("TSA_HORIZONS", "0,3,6,12").split(","))   # Seoul supplement: "24,48"
 LAGS = (0, 1, 3, 6)                                       # neighbour PM2.5 lags (hours) at each origin
 CN_LAGS = (0, 6, 12, 24)                                  # transport lags for the China block
 WINDOW = 48                                               # history window for C/D

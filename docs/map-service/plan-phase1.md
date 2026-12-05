@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.13, numpy/pandas, LightGBM, FastAPI + uvicorn, pytest, MapLibre GL JS 4.7.1(CDN), 순수 JS(빌드 도구 없음)
 
-**Spec:** `docs/superpowers/specs/2026-12-06-pm25-map-service-design.md`
+**Spec:** `docs/map-service/design.md`
 
 ## Global Constraints
 

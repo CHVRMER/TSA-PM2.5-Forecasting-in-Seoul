@@ -18,7 +18,7 @@
 | 1. 미측정 상황 만들기 | 평가 대상 120곳(지역·밀도 층화, 6폴드)마다 해당 측정소를 숨깁니다. 숨기는 범위를 세 가지로 둡니다: 목표 하나(`loso`), 반경 r km 안 전부(`buffer5/10/20/50`), 남은 최근접 거리 분포를 전국 5 km 격자에 맞춘 경우(`matched`). 목표 측정소 값은 입력에 절대 넣지 않습니다 | `final/unmonitored.py grid`, `final/experiments.py --scenario`, 누수 검사 `final/checks.py` | – |
 | 2. 추정·예측 | 모델 A·B·C·D로 지금(h=0)과 3·6·12시간 뒤를 예측합니다. 2023 검증 연도에서 설정을 모두 정합니다 | `final/experiments.py --phase val` | – |
 | 3. 정확도 | 측정소 동일 가중 MAE·RMSE·R²를 시나리오, 예측 시간, 최근접 거리 구간별로 계산합니다 | `final/evaluate.py`, `final/unmonitored.py` (`error_distance`, `degradation`) | H1-1, H1-2, H1-4, A-1, A-2, C-1 |
-| 4. 믿을 만한 정도 | 80% 예측구간의 포함률·폭을 거리별로 보고, 모델이 믿을 만한 범위(AOA)를 구합니다 | `final/unmonitored.py intervals`, `aoa`, `reliability` | H1-3, A-3 |
+| 4. 믿을 만한 정도 | 80% 예측구간의 포함률·폭을 거리별로 보고, 모델이 믿을 만한 범위(AOA)를 구합니다 | `final/unmonitored.py intervals`, `aoa`; `final/hypotheses.py coverage`, `geometry` | H1-3, A-3 |
 | 5. 고농도 | 미측정 지점에서도 고농도(≥36, ≥76, 주의보)를 잡는지 봅니다 | `final/alerts.py` | X-1, D-2 |
 | 6. 확인 | 2024 테스트로 설정마다 한 번 실행해 판정이 유지되는지 봅니다 | 같은 명령 `--phase final` | B-2 |
 
@@ -42,7 +42,7 @@
 | 2. 기댄 정도 측정 | B 모델의 TreeSHAP를 칸에서 측정소 단위로 바꿔, 목표 × 이웃 × 계절 × 풍향 구간별 평균 \|SHAP\|를 냅니다 | `final/importance.py` | H2-1, H2-2 |
 | 3. 풍상·풍하로 바꾸기 | 이웃의 방위(목표 기준)와 그 시각 풍향을 비교해, 이웃을 풍상·측면·풍하로 다시 나누고, 거리대·계절별로 풍상−풍하 기여 차이를 Wilcoxon으로 검정합니다 | `final/importance.py` (`wind_rel`, `upwind_test` → `upwind_test__*.csv`) | H2-1 |
 | 4. 꼭 필요한지 확인 | SHAP 상위 측정소를 실제로 빼고 다시 예측해 ΔMAE를 봅니다 | `final/importance.py --top 5` | H2-4 |
-| 5. 조건별 최적 선택 | 계절 × 풍향 × 밀도 조건마다 32칸 중 쓸 칸을 고르고(Optimized-K), 거리 기준(Nearest-K)·바람 기준(Wind-K)과 정확도를 비교합니다 | `final/s08_optimize.py`, `final/experiments.py --setting {nearest_k8, wind_k8, optimized_k8}` | H2-3, B-1 |
+| 5. 조건별 최적 선택 | 계절 × 풍향 × 밀도 조건마다 32칸 중 쓸 칸을 고르고(Optimized-K), 거리 기준(Nearest-K)·바람 기준(Wind-K)과 정확도를 비교합니다 | `final/s08_optimize.py`, `final/hypotheses.py jaccard`, `final/experiments.py --setting {nearest_k8, wind_k8, optimized_k8}` | H2-3, B-1 |
 | 6. 그래프 구조로 다시 확인 | 바람 방향 그래프와 거리 그래프의 DCRNN을 비교합니다. 모델이 달라도 같은 결론이 나오는지 보는 단계입니다 | `final/experiments.py --model D --setting nearest_k8_windgraph` | D-1 |
 | 7. 확인 | 2024 테스트에서 상위 측정소 목록과 조건별 선택이 유지되는지 봅니다 | 같은 명령 `--phase final` | – |
 
@@ -65,7 +65,7 @@
   | 비열등 | CI 상한 ≤ 1.05 |
   | 열세 | CI 하한 > 1 |
 
-- 모든 확인 방법은 `final/`의 모듈로 실행할 수 있습니다. 자체 점검은 `python -m final.test_alerts`입니다.
+- 모든 확인 방법은 `final/`의 모듈로 실행할 수 있습니다. 다른 모듈에 없는 판정표는 `final/hypotheses.py`가 만듭니다. 자체 점검은 `python -m final.test_alerts`, `python -m final.test_hypotheses`입니다(합성 자료).
 
 ---
 
@@ -75,7 +75,7 @@
 |---|---|---|---|---|
 | H1-1 | 실제 미측정 지점을 흉내 낸 `matched` 시나리오의 오차는 고장 난 센서(`loso`)보다 크다. 오차는 최근접 측정소 거리에 따라 커진다 | 시나리오별 측정소 동일 가중 MAE, 거리 구간별 MAE 곡선과 기울기(`unmonitored.error_distance`, `degradation`) | MAE(matched)/MAE(loso) CI 하한 > 1, 기울기 CI 하한 > 0 | 지도에는 LOSO가 아니라 `matched` 오차를 대표 성능으로 적습니다. 기울기는 거리별 신뢰도 표시의 근거가 됩니다 |
 | H1-2 | 학습 모델(B)은 공간 보간(A: IDW·크리깅)보다 미측정 지점에서 정확하다. 그 차이는 측정소에서 먼 곳일수록 커진다 | `matched`에서 B/A MAE 비율, 거리 구간별 비율 | 전체 B/A 우세, 먼 구간(>10 km)의 비율이 가까운 구간보다 작음 | 지도 엔진에 B를 쓰는 근거가 됩니다. 기각되면 계산이 싼 A로 충분합니다 |
-| H1-3 | 예측구간(분위수 + conformal)은 미측정 지점에서도 80% 포함률을 유지하고, 측정소에서 멀수록 넓어진다 | 거리 구간별 PICP·구간 폭(`unmonitored.reliability`) | 모든 거리 구간에서 PICP 0.75–0.85, 구간 폭이 거리에 따라 증가 | 지지되면 "불확실성" 레이어와 팝업의 80% 구간을 그대로 보여 줍니다. 포함률이 무너지는 거리부터는 "추정 불가"로 바꿉니다 |
+| H1-3 | 예측구간(분위수 + conformal)은 미측정 지점에서도 80% 포함률을 유지하고, 측정소에서 멀수록 넓어진다 | 거리 구간별 PICP·구간 폭(`hypotheses.py coverage`) | 모든 거리 구간에서 PICP 0.75–0.85, 구간 폭이 거리에 따라 증가 | 지지되면 "불확실성" 레이어와 팝업의 80% 구간을 그대로 보여 줍니다. 포함률이 무너지는 거리부터는 "추정 불가"로 바꿉니다 |
 | H1-4 | 공간 추정의 이점은 예측 시간이 길어질수록 줄어든다. 12시간 뒤에는 공간 지속(지금 추정값 유지)과 차이가 작다 | 예측 시간별 B/공간 지속 MAE 비율 | h=0·3에서 우세, h=12에서 비율이 1에 가까워짐(h=0보다 큼) | 슬라이더의 미래 칸마다 "얼마나 믿을 만한가"를 범례에 적는 근거가 됩니다 |
 
 ## RQ2. 풍향·거리·계절에 따라 유용한 관측소가 달라지는가
@@ -87,8 +87,8 @@
 | ID | 가설 | 확인 방법 | 판정 기준 | 서비스에 주는 의미 |
 |---|---|---|---|---|
 | H2-1 (풍향) | 같은 거리대에서 바람이 불어오는 쪽(풍상) 관측소의 기여가 반대쪽(풍하)보다 크다 | 목표 × 풍향 구간별 측정소 SHAP(`final/importance.py`), 이웃의 상대 방위를 풍상/풍하로 나눠 거리대별 비교 | 120개 목표의 풍상−풍하 차이 중앙값 > 0, Wilcoxon(Holm) p < 0.05 | 이웃 선택을 거리 기준에서 바람 기준(Wind-K)으로 바꾸는 근거가 됩니다. 팝업에 "주로 풍상 ○○ 측정소에 기댐" 설명을 붙일 수 있습니다 |
-| H2-2 (거리) | 관측소 기여는 거리에 따라 줄지만, 줄어드는 속도는 추운 계절에 더 느리다(먼 관측소와 중국 권역의 기여가 커진다) | 계절별 거리대 SHAP 곡선, 중국 블록 기여의 계절 비교 | 추운 계절의 거리 감쇠 기울기가 따뜻한 계절보다 완만(CI 비겹침) | 계절에 따라 이웃 반경이나 중국 자료 사용을 달리하는 근거가 됩니다 |
-| H2-3 (계절·조건) | 계절 × 풍향 조건마다 최적 칸 조합이 다르다. 조건별 선택(Optimized-K)은 고정 선택(Nearest-K)보다 같거나 낫다 | 조건별 선택 칸의 겹침 비율(`final/s08_optimize.py`), Optimized-K/Nearest-K MAE 비율 | 조건 간 선택 칸의 Jaccard < 0.7인 조건쌍이 과반, MAE 비율 비열등 | 지지되면 지도 엔진에서 시각마다 조건별 이웃을 고릅니다. 기각되면 고정 선택으로 단순하게 유지합니다 |
+| H2-2 (거리) | 관측소 기여는 거리에 따라 줄지만, 줄어드는 속도는 추운 계절에 더 느리다(먼 관측소와 중국 권역의 기여가 커진다) | 목표·계절마다 측정소 \|SHAP\|를 거리에 회귀한 기울기를 구하고, 추운 계절과 따뜻한 계절을 목표별로 짝지어 비교(`hypotheses.py decay`). 보조로 `shap_groups.parquet`(s08)의 `china` 그룹 기여를 계절별로 비교 | 추운 계절 기울기가 더 완만한 목표가 과반, Wilcoxon p < 0.05 | 계절에 따라 이웃 반경이나 중국 자료 사용을 달리하는 근거가 됩니다 |
+| H2-3 (계절·조건) | 계절 × 풍향 조건마다 최적 칸 조합이 다르다. 조건별 선택(Optimized-K)은 고정 선택(Nearest-K)보다 같거나 낫다 | 밀도대가 같은 조건쌍끼리 선택 칸의 Jaccard(`hypotheses.py jaccard`, 입력은 s08의 `optimal_groups.parquet`), Optimized-K/Nearest-K MAE 비율(`evaluate.compare`) | 조건 간 선택 칸의 Jaccard < 0.7인 조건쌍이 과반, MAE 비율 비열등 | 지지되면 지도 엔진에서 시각마다 조건별 이웃을 고릅니다. 기각되면 고정 선택으로 단순하게 유지합니다 |
 | H2-4 (대체 가능성) | SHAP 상위 관측소 중 상당수는 빼도 오차가 거의 늘지 않는다. 기댄다고 해서 꼭 필요한 것은 아니다 | 제거 검증(`importance.py --top 5`): 상위 측정소를 뺀 ΔMAE | 상위 5곳 중 ΔMAE CI가 0을 포함하는 비율 ≥ 50% | 실시간으로 일부 측정소가 빠져도 지도가 버티는지 판단합니다. 대체 불가능한 측정소 목록은 "핵심 측정소" 결측 경고에 씁니다 |
 
 ---
@@ -111,9 +111,9 @@
 
 | ID | 모델 | 가설 | 확인 방법 | 판정 기준 | 서비스에 주는 의미 | RQ |
 |---|---|---|---|---|---|---|
-| A-3 | A: IDW·크리깅 | 미측정 지점의 오차는 모델을 돌리지 않아도 측정소 배치만으로 예측할 수 있다. 배치는 최근접 거리, 20 km 안 측정소 수, 8방위 중 빈 방향 수로 본다 | `matched`·버퍼 시나리오의 지점별 오차를 배치 지표로 설명. 폴드를 나눠 학습·평가하고 최근접 거리 하나만 쓸 때와 비교 | 배치 지표 모델의 순위상관이 거리 하나보다 높음(CI 비겹침) | 격자 칸마다 "예상 오차"를 미리 계산해 신뢰도 지도로 보여 줍니다. "30 km 넘으면 경고" 같은 일괄 기준을 칸별 기준으로 바꿉니다 | RQ1 |
-| B-2 | B: LightGBM | 2021–2023으로 학습한 모델은 2024년에도 재학습 없이 성능을 유지한다. 단, 측정망이 바뀐 지역(좌표 변경 측정소 주변)에서는 떨어진다 | 2024년 월별 MAE를 2023 검증과 비교하고 추세를 본다. `coord_changed` 측정소 주변과 나머지를 나눠 본다 | 월별 MAE 추세 기울기 CI가 0 포함, 측정망 변경 지역만 열세 | 실시간 서비스(2단계)의 재학습 주기와, 측정망 변경 지역만 재학습·경고하는 규칙을 정합니다 | RQ1 |
-| C-2 | C: GCN-GRU | 실시간으로 일부 측정소 자료가 늦게 들어와도 C는 B보다 덜 무너진다. 시간 기억이 빈 값을 메우기 때문이다 | 평가 때 국내 입력 측정소의 10·30%를 무작위로 빼는 시나리오 `drop10`, `drop30`(반복은 `drop30_1`, `drop30_2` …, 시드 고정)으로 C와 B를 예측하고, `unmonitored.degradation`으로 MAE(drop)/MAE(loso)를 비교. 빠지는 측정소는 1년 내내 같습니다(시각마다 바뀌는 결측은 아직 지원하지 않음) | C의 저하 폭/B의 저하 폭 CI 상한 < 1 | 지지되면 자료가 불완전한 시각에 C로 바꿔 씁니다. 기각되면 결측 측정소 비율에 따른 "자료 지연" 표시 기준을 정합니다 | RQ1 |
+| A-3 | A: IDW·크리깅 | 미측정 지점의 오차는 모델을 돌리지 않아도 측정소 배치만으로 예측할 수 있다. 배치는 최근접 거리, 20 km 안 측정소 수, 8방위 중 빈 방향 수로 본다 | `matched`·버퍼 시나리오의 지점별 h=0 MAE(로그)를 배치 지표로 선형 회귀. 평가 대상 폴드로 나눠 학습·평가하고 최근접 거리 하나만 쓸 때와 순위상관 비교(`hypotheses.py geometry`) | 순위상관 차이(배치 지표 − 거리 하나)의 측정소 부트스트랩 CI 하한 > 0 | 격자 칸마다 "예상 오차"를 미리 계산해 신뢰도 지도로 보여 줍니다. "30 km 넘으면 경고" 같은 일괄 기준을 칸별 기준으로 바꿉니다 | RQ1 |
+| B-2 | B: LightGBM | 2021–2023으로 학습한 모델은 2024년에도 재학습 없이 성능을 유지한다. 단, 측정망이 바뀐 지역(좌표 변경 측정소 주변)에서는 떨어진다 | 2024년 측정소 동일 가중 월별 MAE의 추세 기울기(측정소 부트스트랩 CI)와 MAE(2024)/MAE(2023)을, 좌표가 바뀐 측정소 20 km 안의 평가 대상과 나머지로 나눠 계산(`hypotheses.py trend`). 좌표가 바뀐 측정소는 입력에서 빠져 있어 그 주변만 볼 수 있습니다 | 나머지 지역의 기울기 CI가 0 포함, 측정망 변경 주변만 MAE 비율이 더 큼 | 실시간 서비스(2단계)의 재학습 주기와, 측정망 변경 지역만 재학습·경고하는 규칙을 정합니다 | RQ1 |
+| C-2 | C: GCN-GRU | 실시간으로 일부 측정소 자료가 늦게 들어와도 C는 B보다 덜 무너진다. 시간 기억이 빈 값을 메우기 때문이다 | 평가 때 국내 입력 측정소의 10·30%를 무작위로 빼는 시나리오 `drop10`, `drop30`(반복은 `drop30_1`, `drop30_2` …, 시드 고정)으로 C와 B를 예측하고, [MAE(C drop)/MAE(C loso)] / [MAE(B drop)/MAE(B loso)]를 7일 블록 부트스트랩 CI와 함께 계산(`hypotheses.py dropout`). 빠지는 측정소는 1년 내내 같습니다(시각마다 바뀌는 결측은 아직 지원하지 않음) | C의 저하 폭/B의 저하 폭 CI 상한 < 1 | 지지되면 자료가 불완전한 시각에 C로 바꿔 씁니다. 기각되면 결측 측정소 비율에 따른 "자료 지연" 표시 기준을 정합니다 | RQ1 |
 | D-2 | D: DCRNN | 바람 방향 그래프의 DCRNN은 고농도 시작 시점을 B보다 먼저 잡는다(경보 선행 시간이 길다) | 고농도(≥76) 사례별 시작 시각을 정하고, 사례마다 경보를 낸 가장 긴 예측 시간(선행 시간)과 시작 시각의 예측 시간별 적중률 비교(`final/alerts.py --lead-compare D파일 B파일`, `onsets__*.csv`) | 선행 시간 평균 차이(D−B)의 7일 블록 부트스트랩 CI 하한 > 0 | "+6시간 주의보 가능" 목록은 선행 시간이 긴 모델로, 평소 농도 지도는 B로 나눠 쓰는 근거가 됩니다 | RQ1 |
 
 ### 공통 가설
@@ -127,7 +127,7 @@
 ## 실행 순서
 
 1. 기상: `python -m final.s03_met`
-2. 2023 검증 예측. 모델 × 설정 × 시나리오(`loso`, `matched`, `buffer5/10/20/50`)로 돌립니다.
+2. 2023 검증 예측. 모델 × 설정 × 시나리오(`loso`, `matched`, `buffer5/10/20/50`, C·B는 `drop10`·`drop30`도)로 돌립니다.
 
    ```bash
    python -m final.experiments --model A --setting nearest_k8 --scheme fold --phase val --scenario matched
@@ -138,6 +138,11 @@
    python -m final.unmonitored intervals --setting nearest_k8 --scheme fold --scenario matched --phase val
    python -m final.importance --setting nearest_k8 --scheme fold --top 5
    python -m final.s08_optimize
+   python -m final.hypotheses jaccard
+   python -m final.hypotheses decay results/final/importance_by_station__nearest_k8__fold.parquet
+   python -m final.hypotheses coverage results/final/intervals/B_quantile__nearest_k8__fold__matched__val.parquet
+   python -m final.hypotheses geometry results/final/predictions/A__nearest_k8__fold__val__matched.parquet results/final/predictions/A__nearest_k8__fold__val__buffer10.parquet --model idw_persist
+   python -m final.hypotheses dropout results/final/predictions/C__nearest_k8__fold__val__loso.parquet results/final/predictions/C__nearest_k8__fold__val__drop30.parquet results/final/predictions/B__nearest_k8__fold__val__loso.parquet results/final/predictions/B__nearest_k8__fold__val__drop30.parquet
    python -m final.alerts results/final/predictions/*__val__matched.parquet
 python -m final.alerts results/final/predictions/D__nearest_k8_windgraph__fold__val__matched.parquet results/final/predictions/B__nearest_k8__fold__val__matched.parquet --lead-compare
 python -m final.experiments --model C --setting nearest_k8 --scheme fold --phase val --scenario drop30

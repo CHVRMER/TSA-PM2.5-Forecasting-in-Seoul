@@ -38,8 +38,9 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | `experiments.py` | ⑪ | 모델 × 설정 × 회차 × 단계 실행, 공통 형식 예측 저장 |
 | `evaluate.py` | ⑪ | 측정소 동일 가중 MAE·RMSE·MBE·R², 조건별 분해, 7일 블록 부트스트랩 비교 |
 | `checks.py` | ⑬ | 목표 누수·미래값 누수·폴드 누수 검사 |
-| `importance.py` | 설명 | LOSO 목표마다 어느 이웃 **측정소**에 기댔는지(슬롯 SHAP을 선택 기록으로 측정소에 연결, 계절·풍향별) + 상위 측정소를 실제로 빼 본 MAE 변화(제거 검증) |
-| `alerts.py` | 고농도 경보 | 나쁨(≥36)·매우나쁨(≥76)·주의보(75 이상 2시간)·경보(≥151) 사건별 ROC-AUC, PR-AUC, F1, POD, FAR, CSI(분위수 모델은 초과확률·Brier). 임계는 단순/2023 검증 F1 최대 두 가지, 7일 블록 부트스트랩 CI. `python -m final.alerts PRED [--tune-on VAL_PRED]` |
+| `importance.py` | 설명 | LOSO 목표마다 어느 이웃 **측정소**에 기댔는지(슬롯 SHAP을 선택 기록으로 측정소에 연결, 계절·풍향별) + 상위 측정소를 실제로 빼 본 MAE 변화(제거 검증) + 풍상·풍하 기여 비교(`upwind_test__*.csv`, Holm 보정) |
+| `alerts.py` | 고농도 경보 | 나쁨(≥36)·매우나쁨(≥76)·주의보(75 이상 2시간)·경보(≥151) 사건별 ROC-AUC, PR-AUC, F1, POD, FAR, CSI(분위수 모델은 초과확률·Brier). 임계는 단순/2023 검증 F1 최대 두 가지, 7일 블록 부트스트랩 CI. 고농도 시작 시점별 선행 시간(`onsets__*.csv`), 두 모델 비교 `--lead-compare`. `python -m final.alerts PRED [--tune-on VAL_PRED]` |
+| `hypotheses.py` | 가설 판정표 | [가설 문서](../docs/hypotheses.md)에서 다른 모듈에 없는 판정: 거리별 구간 포함률(H1-3), 계절별 거리 감쇠(H2-2), 조건별 선택 칸 Jaccard(H2-3), 배치로 오차 예측(A-3), 2024 월별 추세(B-2), 결측 시 성능 저하 비(C-2). `python -m final.hypotheses CMD FILES` |
 | `unmonitored.py` | 미관측 지점 | 예측 격자, 검증 시나리오(버퍼·거리 맞춤), 분위수 LightGBM + conformal 예측구간, AOA, 신뢰성·공간 일반화 지표, 격자 추론 |
 
 ## 미관측 지점 추정
@@ -51,6 +52,7 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | `loso` | 목표 하나 | 고장 난 센서 |
 | `buffer5` / `10` / `20` / `50` | 목표 반경 r km 안의 모든 입력 측정소 | 오차–거리 곡선 |
 | `matched` | 목표마다 반경을 뽑아, 남은 최근접 측정소 거리 분포가 예측 격자의 분포와 같아지게 함 (NNDM 방식) | 미관측 지점 대표 오차 |
+| `drop<p>[_<rep>]` | 목표 + 국내 입력 측정소 p % (시드 고정 무작위, 1년 내내 같은 측정소) | 실시간 자료 일부 누락(가설 C-2) |
 
 정확도 외 평가 지표는 두 축입니다.
 
@@ -88,7 +90,7 @@ python -m final.unmonitored report
 | C·D | 코드만 작성. 빠른 실행(40배치)에서 일부 지평이 발산해 아직 검증되지 않음 |
 | SARIMA+IDW, s08 최적화, 지형, 기상 | 아직 실행하지 않음. 전국 ASOS 시간 자료(97곳, 2020-12 ~ 2024-12)는 확보, DEM·WorldCover는 아직 없음 |
 | 측정소별 중요도 | 목표 1곳·학습 측정소 15곳으로 동작 확인. 예: SHAP 상위 2곳을 빼도 MAE가 오히려 줄어 "기대지만 대체 가능"한 경우가 나옴 |
-| 고농도 경보 평가 | 합성 자료 자체 점검 통과(`python -m final.test_alerts`), 예측 파일 형식으로 동작 확인. 실제 수치는 2023·2024 예측 재실행 후 산출 |
+| 고농도 경보 평가·가설 판정 | 합성 자료 자체 점검 통과(`python -m final.test_alerts`, `python -m final.test_hypotheses`), 예측 파일 형식으로 동작 확인. 실제 수치는 2023·2024 예측 재실행 후 산출 |
 | 미관측 지점 모듈 | 격자 생성(5,019점), 시나리오별 제외, 격자 지점 피처, conformal 보정(합성 자료 PICP 0.80) 확인. 실제 학습·AOA·격자 추론은 아직 실행하지 않음 |
 
 ## 관측망 규모와 국외 자료

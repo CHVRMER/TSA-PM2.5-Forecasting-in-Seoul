@@ -12,7 +12,8 @@ with that station also excluded, re-predict with the same model and report the M
 
 Upwind / downwind (hypothesis H2-1): each row also gets wind_rel - upwind when the neighbour lies within 45 deg of
 the direction the wind blows FROM (wind_sector centre), downwind within 45 deg of the opposite, side otherwise, calm.
-upwind_test() compares upwind vs downwind contribution per target and distance band (Wilcoxon over targets).
+upwind_test() compares upwind vs downwind contribution per target and distance band (Wilcoxon over targets,
+Holm-adjusted across bands and seasons).
 
 Outputs (RESULTS): importance_by_station.parquet (+ upwind_test.csv), removal_check.parquet
 Usage: python -m final.importance --setting nearest_k8 --scheme loso [--top 5] [--quick]
@@ -23,6 +24,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
+from statsmodels.stats.multitest import multipletests
 
 from final import config as C
 from final import data as D
@@ -57,7 +59,10 @@ def upwind_test(imp):
         rows.append({"dist_band": f"{C.DIST_BANDS[keys[0]]:g}-{C.DIST_BANDS[keys[0] + 1]:g} km", **dict(zip(["season"], keys[1:])),
                      "n_targets": len(w), "median_diff": diff.median(), "share_up_gt_down": (diff > 0).mean(),
                      "p_wilcoxon": wilcoxon(diff).pvalue if diff.ne(0).any() else 1.0})
-    return pd.DataFrame(rows)
+    r = pd.DataFrame(rows)
+    if len(r):
+        r["p_holm"] = multipletests(r.p_wilcoxon, method="holm")[1]
+    return r
 
 
 def slot_contributions(b, ev, cols, k):

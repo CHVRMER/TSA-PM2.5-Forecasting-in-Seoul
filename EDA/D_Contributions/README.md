@@ -21,7 +21,7 @@
 | [11 현재 DCRNN 입력 수](11_input_balance_dcrnn634/README.md) | Domestic514 대 국외120의 F634 구성 |
 | [12 계절별 선택의 후속 방향](12_seasonal_selection_concept/README.md) | 향후 검증할 선택적 국외 입력 구조의 개념 |
 
-모델 학습·추론 결과는 [DCRNN 결과와 2023 validation 발표 자료](../../results/D/DCRNN/presentation2023/README.md)에서 확인합니다.
+모델 학습·추론 결과는 [DCRNN 결과와 2023 validation 발표 자료](../../legacy/results/D/DCRNN/presentation2023/README.md)에서 확인합니다.
 
 ## 개수를 혼동하지 않기
 
@@ -60,5 +60,5 @@ python D/reproduce_figure.py pre_east_counts
 
 `reproduce_figure.py`는 입력 표·자산을 새 실행 폴더로 복사해 그리므로 기존 그림을 덮어쓰지 않습니다.
 `actual_network`, `expansion_stages`, `outlier_ranges`, `current_counts`, `seasonal_concept`, `all`도 선택할 수 있습니다.
-결과는 `results/D/reproduced/Run_...`에 저장합니다. 이 경량 재그리기는 모델 학습이나 원자료 재처리가 아닙니다.
+결과는 `legacy/results/D/reproduced/Run_...`에 저장합니다. 이 경량 재그리기는 모델 학습이나 원자료 재처리가 아닙니다.
 모든 원자료부터 재계산하는 분석은 각 README의 Dataset 의존성을 따릅니다.

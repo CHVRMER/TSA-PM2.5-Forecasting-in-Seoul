@@ -5,3 +5,12 @@ results/C/queue.log
 results/**/model.pt
 results/**/queue.log
 results/A_queue.log
+
+# large per-row scores and result archives: kept in tag v0.1-intermediate, not tracked going forward
+**/score_rows.parquet
+legacy/results/**/*.zip
+# final pipeline outputs (regenerate with python -m final.*)
+results/final/predictions/
+results/final/intervals/
+results/final/alerts/
+*.parquet.tmp

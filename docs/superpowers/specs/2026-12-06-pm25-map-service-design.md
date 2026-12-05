@@ -74,9 +74,9 @@ class Model:
 
 ```
 store/
-├─ manifest.json        기준 시각 목록, now, model {name, version}, conformal 버전, data 버전
+├─ manifest.json        기준 시각 목록, now, model {name, version}, conformal 버전, 경보 기준선·테스트 성능, data 버전
 ├─ grid.json            정규 위경도 격자: lon0, lat0, dlon, dlat, nx, ny, 유효 칸 마스크, AOA 마스크
-├─ fields/YYYYMMDDHH.npz  float16 [4 지평, 3 (lo, mid, hi), ny, nx], NaN = 범위 밖
+├─ fields/YYYYMMDDHH.npz  float16 [4 지평, 4 (lo, mid, hi, p75), ny, nx], NaN = 범위 밖
 ├─ stations/YYYYMM.parquet  측정소 실측(1시간)
 └─ models/<name>/       지도용 모델 파일, conformal 표
 ```
@@ -91,6 +91,7 @@ store/
 | `GET /api/meta` | 기간, now, 기준 시각 목록, 격자 정보, 색 척도 |
 | `GET /api/field?origin=&h=&band=mid\|lo\|hi` | float16 바이너리 `[ny, nx]` (약 20 KB) |
 | `GET /api/stations?time=` | 측정소 좌표·값·결측 여부(JSON) |
+| `GET /api/alerts?origin=&h=` | 기준선, 주의보 가능 칸의 시도별 칸 수·최고 확률 |
 | `GET /api/point?lon=&lat=&origin=` | 지평 0·3·6·12의 q10·q50·q90, 최근접 측정소 거리, AOA 안/밖, 사용한 이웃 측정소 |
 
 - 미래 레이어는 now 기준 시각의 지평 3·6·12입니다. 과거 구간은 각 기준 시각의 지평 0입니다.
@@ -107,7 +108,10 @@ store/
 | 측정소 점 | 1시간 실측, 등급 색, 마우스를 올리면 값 표시 |
 | 시간 슬라이더 | 지난 24시간(3시간 눈금 8칸) + 지금 + 미래 +3·+6·+12. 재생 버튼, 미래 구간 색 구분, 눈금 사이 "보간 화면" 표시 |
 | 레이어 전환 | 중앙값 / 불확실성(hi − lo) / 적용 범위 밖 빗금 |
-| 클릭 팝업 | 지평별 값과 신뢰구간 막대, 최근접 측정소 거리, 사용한 이웃, 적용 범위 밖 경고 |
+| 클릭 팝업 | 지평별 값과 신뢰구간 막대, 75 µg/m³ 초과 확률, 최근접 측정소 거리, 사용한 이웃, 적용 범위 밖 경고 |
+| 경보 레이어 | 75 µg/m³ 이상 2시간(주의보 조건) 확률이 기준선 이상인 칸에 빗금·테두리. 기준선은 경보 평가(`final/alerts.py`)에서 2023 검증 F1 최대로 고른 값 |
+| 경보 목록 | 선택한 시각(예: +6시간)의 "주의보 가능 지역"을 시도별 칸 수·최고 확률로 표시 |
+| 경보 범례 | 2024 테스트 기준 적중률·오경보율과 출처(측정소 가리기 평가). 기준선이 없으면 "경보 기준 미설정" |
 | 날짜 선택 | 2024년 안 아무 날짜로 이동 |
 
 ## 4. 오류 처리

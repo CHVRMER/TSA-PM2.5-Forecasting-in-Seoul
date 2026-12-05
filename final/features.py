@@ -28,7 +28,12 @@ warnings.filterwarnings("ignore", "All-NaN slice")
 def panel():
     if "panel" not in _CACHE:
         z = np.load(C.work("panel.npz"))
-        _CACHE["panel"] = (list(z["keys"]), z["pm25"])
+        pm = z["pm25"]
+        if "hours_utc" in z:
+            assert pd.Timestamp(int(z["hours_utc"][0]) * 3600, unit="s", tz="UTC") == C.HOURS[0], "panel must start at C.HOURS[0]"
+        if len(pm) < len(C.HOURS):            # panel ends before the HOURS margin: pad so C.HOURS masks line up
+            pm = np.vstack([pm, np.full((len(C.HOURS) - len(pm), pm.shape[1]), np.nan, pm.dtype)])
+        _CACHE["panel"] = (list(z["keys"]), pm)
     return _CACHE["panel"]
 
 

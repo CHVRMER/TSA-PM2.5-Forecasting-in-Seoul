@@ -1,0 +1,78 @@
+"""Assemble training / evaluation tables from the FeatureStore for one spatial round.
+
+Spatial rounds (`rounds(scheme)`): 'loso' = one round per target; 'fold' = N_TARGET_FOLDS rounds of target groups.
+In a round the held-out targets are removed from training rows AND from every neighbour pool (exclude=held-out);
+at evaluation only the target itself is removed (scenario 'loso') or its whole 25 km block ('sparse').
+Phases: 'val' = train 2021-22, score 2023 (settings chosen here); 'final' = train 2021-23, score 2024 once.
+"""
+import numpy as np
+import pandas as pd
+
+from final import config as C
+from final import features as F
+
+PHASE = {"val": (("train",), "validation"), "final": (("train", "validation"), "test")}
+ID_COLS = ["station_key", "time_kst", "year", "split"]
+CAT_COLS = ["season", "wind_sector", "density_tier", "region_group", "coastal"]
+
+GROUPS = {  # feature groups for ablation (E3); regex on column names
+    "nb_hist": r"^(cell\d\d_l(1|3|6)|slot\d+_l(1|3|6)|idw_(all|k)_l(1|3|6)|idw_all_24h)$",
+    "wind": r"^(u10|v10|ws|westerly|calm|wind_sector|slot\d+_(cos|sin))$",
+    "mixing": r"^(pblh|psfc|d3_pblh|d3_psfc)$",
+    "thermo": r"^(t2m|rh2m|prcp|d3_t2m)$",
+    "terrain": r"^(elev|slope_deg|relief_\w+|urban_\w+|green_\w+|coast_km|cell\d\d_(dz|barrier))$",
+    "density": r"^(n_valid_\d+km|nearest_valid_km|density_tier|n_selected|cell\d\d_n)$",
+    "time": r"^(doy\w*|hour_\w+|month|weekend|season|gdas_analysis)$",
+    "china": r"^CN_",
+}
+
+
+def rounds(scheme):
+    m = F.master()
+    t = m[m.is_target]
+    if scheme == "loso":
+        return [[k] for k in t.station_key]
+    return [t.station_key[t.target_fold.eq(f)].tolist() for f in range(C.N_TARGET_FOLDS)]
+
+
+def train_table(store, held_out, phase, train_subset=None):
+    splits, _ = PHASE[phase]
+    keys = train_subset or F.train_targets(held_out)
+    parts = [store.get(k, exclude=held_out) for k in keys]
+    df = pd.concat(parts, ignore_index=True)
+    return df[df.split.isin(splits)]
+
+
+def eval_table(store, targets, phase, scenario="loso"):
+    _, split = PHASE[phase]
+    parts = []
+    for k in targets:
+        ex = (k,) if scenario == "loso" else tuple(F.block_mates(k))
+        f = store.get(k, exclude=ex)
+        parts.append(f[f.split.eq(split)].assign(scenario=scenario))
+    return pd.concat(parts, ignore_index=True)
+
+
+def model_columns(df, drop_groups=(), representation="slots"):
+    """Numeric + categorical model inputs; representation 'slots' (K selected) or 'cells' (all 32 cells)."""
+    import re
+    skip = re.compile(r"^(y_h\d+|slot\d+_cell|scenario)$")
+    cols = [c for c in df.columns if c not in ID_COLS and not skip.match(c)]
+    if representation == "slots":
+        cols = [c for c in cols if not re.match(r"^(cell\d\d_|idw_all_|nb_(std|min|max))", c)]
+    else:
+        cols = [c for c in cols if not re.match(r"^(slot\d+_|idw_k_|n_selected)", c)]
+    for g in drop_groups:
+        cols = [c for c in cols if not re.match(GROUPS[g], c)]
+    return cols
+
+
+def to_lgb(df, cols):
+    x = df[cols].copy()
+    for c in CAT_COLS:
+        if c in x:
+            x[c] = x[c].astype("category")
+    for c in x.columns:
+        if x[c].dtype == bool:
+            x[c] = x[c].astype(np.int8)
+    return x

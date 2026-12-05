@@ -1,0 +1,102 @@
+"""Shared settings for the final pipeline (PM2.5 estimation at unmonitored sites).
+
+Every numeric default marked (val) is a proposal fixed on the 2023 validation year, never on 2024.
+Paths: TSA_DATA = folder holding Dataset/ and Model/ (data_v5); TSA_WORK = cache folder (default <repo>/work/final).
+"""
+import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+DATA = Path(os.environ.get("TSA_DATA", REPO.parent / "data_v5"))
+WORK = Path(os.environ.get("TSA_WORK", REPO / "work" / "final"))
+RESULTS = REPO / "results" / "final"
+RAW = {  # optional raw inputs that are not in data_v5 yet
+    "gdas1": Path(os.environ.get("TSA_GDAS1", REPO.parent / "data" / "gdas1")),          # gdas1.<mon><yy>.w<k> ARL files
+    "asos": Path(os.environ.get("TSA_ASOS", REPO.parent / "data" / "asos_national")),    # KMA ASOS hourly CSV exports
+    "asos_meta": Path(os.environ.get("TSA_ASOS_META", REPO.parent / "data" / "asos_national" / "asos_stations.csv")),
+    "dem": Path(os.environ.get("TSA_DEM", REPO.parent / "data" / "dem")),                # GeoTIFF tiles (Copernicus 30 m)
+    "landcover": Path(os.environ.get("TSA_LC", REPO.parent / "data" / "worldcover")),    # ESA WorldCover GeoTIFF tiles
+    "coast": Path(os.environ.get("TSA_COAST", REPO.parent / "data" / "coastline.csv")),  # lon,lat points along the coast
+}
+
+# ---- time ---------------------------------------------------------------------------------------------
+TZ = "Asia/Seoul"
+HOURS = pd.date_range("2020-12-29 00:00", "2025-01-01 12:00", freq="h", tz=TZ)   # 48 h history + t+12 margin
+ORIGINS_UTC_HOURS = (0, 3, 6, 9, 12, 15, 18, 21)          # GDAS1 times; KST = UTC + 9
+GDAS_ANALYSIS_UTC = (0, 6, 12, 18)                        # the others are 3 h forecast fields
+HORIZONS = (0, 3, 6, 12)
+LAGS = (0, 1, 3, 6)                                       # neighbour PM2.5 lags (hours) at each origin
+CN_LAGS = (0, 6, 12, 24)                                  # transport lags for the China block
+WINDOW = 48                                               # history window for C/D
+SPLIT_YEARS = {"train": (2021, 2022), "validation": (2023,), "test": (2024,)}
+
+# ---- space --------------------------------------------------------------------------------------------
+RADIUS_KM = 50.0
+DIST_BANDS = (0.0, 5.0, 15.0, 30.0, 50.0)
+N_DIR = 8
+N_CELLS = N_DIR * (len(DIST_BANDS) - 1)                   # 32
+BLOCK_KM = 25.0
+ISLAND_K8_KM = 50.0                                       # 8th neighbour farther than this -> isolated
+CN_MAX_KM = 600.0                                         # China stations within this distance of Seoul Jung-gu
+SEOUL_JUNGGU = (126.97466, 37.56431)
+CN_REGIONS = ("CN_LIAONING", "CN_SHANDONG", "CN_JILIN")    # what the 600 km rule actually selects (14 / 5 / 2)
+
+# ---- selection ----------------------------------------------------------------------------------------
+K = 8                                                     # (val) also 4 and 16
+POOL_FACTOR = 3                                           # Wind-K chooses K from the nearest POOL_FACTOR*K valid
+WIND_LAMBDA = 1.0                                         # (val) score = d * (1 + lambda * (1 - cos dtheta))
+CALM_MS = 1.5                                             # (val)
+IDW_POWER = 2.0
+
+# ---- targets and folds --------------------------------------------------------------------------------
+N_TARGETS = 120
+N_TARGET_FOLDS = 6
+MIN_COVERAGE = 0.75                                       # valid-hour share needed for inputs (2021-24) and targets (2024)
+SEED = 20261205
+
+# ---- optimisation -------------------------------------------------------------------------------------
+DROPOUT = 0.3                                             # (val) group dropout during training
+KEEP_TOL = 0.05                                           # keep the smallest group set within +5 % of the best MAE
+MIN_COND_ROWS = 2000                                      # smaller condition cells fall back to season x wind
+
+
+def utc_hour(t):
+    return (pd.DatetimeIndex(t).tz_convert("UTC").hour)
+
+
+def origins():
+    """3-hourly origins (GDAS1 times) inside 2021-2024, KST."""
+    o = HOURS[(HOURS.year >= 2021) & (HOURS.year <= 2024)]
+    return o[np.isin(utc_hour(o), ORIGINS_UTC_HOURS)]
+
+
+def split_of(year):
+    year = np.asarray(year)
+    return np.select([np.isin(year, SPLIT_YEARS[k]) for k in SPLIT_YEARS], list(SPLIT_YEARS), "none")
+
+
+def season_of(month):
+    month = np.asarray(month)
+    return np.where(np.isin(month, (11, 12, 1, 2, 3)), "cold", "warm")
+
+
+def haversine(lon1, lat1, lon2, lat2):
+    lo1, la1, lo2, la2 = map(np.radians, (lon1, lat1, lon2, lat2))
+    a = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
+    return 6371.0088 * 2 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
+
+
+def bearing(lon1, lat1, lon2, lat2):
+    """Initial bearing from point 1 to point 2, degrees clockwise from north."""
+    lo1, la1, lo2, la2 = map(np.radians, (lon1, lat1, lon2, lat2))
+    y = np.sin(lo2 - lo1) * np.cos(la2)
+    x = np.cos(la1) * np.sin(la2) - np.sin(la1) * np.cos(la2) * np.cos(lo2 - lo1)
+    return (np.degrees(np.arctan2(y, x)) + 360) % 360
+
+
+def work(name):
+    WORK.mkdir(parents=True, exist_ok=True)
+    return WORK / name

@@ -10,7 +10,11 @@ slot contributions become per-station contributions. Aggregated per target x nei
 Removal check (the question SHAP cannot answer): for the top-N stations of a target, rebuild the target's features
 with that station also excluded, re-predict with the same model and report the MAE change on the target's rows.
 
-Outputs (RESULTS): importance_by_station.parquet, removal_check.parquet
+Upwind / downwind (hypothesis H2-1): each row also gets wind_rel - upwind when the neighbour lies within 45 deg of
+the direction the wind blows FROM (wind_sector centre), downwind within 45 deg of the opposite, side otherwise, calm.
+upwind_test() compares upwind vs downwind contribution per target and distance band (Wilcoxon over targets).
+
+Outputs (RESULTS): importance_by_station.parquet (+ upwind_test.csv), removal_check.parquet
 Usage: python -m final.importance --setting nearest_k8 --scheme loso [--top 5] [--quick]
 """
 import argparse
@@ -18,12 +22,42 @@ import argparse
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+from scipy.stats import wilcoxon
 
 from final import config as C
 from final import data as D
 from final import features as F
 from final.experiments import parse, store_for
 from final.model_b import PARAMS
+
+
+SECTOR_FROM = {"N": 0.0, "E": 90.0, "S": 180.0, "W": 270.0}              # s03_met.derive sector centres
+
+
+def wind_rel(bearing_deg, wind_sector):
+    """Neighbour bearing (from the target) vs wind sector -> 'upwind' | 'side' | 'downwind' | 'calm'."""
+    frm = pd.Series(wind_sector).map(SECTOR_FROM).to_numpy(float)
+    diff = np.abs((np.asarray(bearing_deg, float) - frm + 180) % 360 - 180)
+    out = np.where(diff <= 45, "upwind", np.where(diff >= 135, "downwind", "side")).astype(object)
+    out[~np.isfinite(frm)] = "calm"
+    return out
+
+
+def upwind_test(imp):
+    """Per distance band (and season): upwind minus downwind mean |SHAP| per target, Wilcoxon over targets."""
+    d = imp[imp.wind_rel.isin(["upwind", "downwind"])].assign(
+        dist_band=lambda x: np.digitize(x.dist_km, C.DIST_BANDS[1:-1]))
+    rows = []
+    for keys, g in d.groupby(["dist_band", *(["season"] if "season" in d else [])]):
+        w = g.pivot_table(index="target", columns="wind_rel", values="mean_abs_shap", aggfunc="mean").dropna()
+        if len(w) < 10 or not {"upwind", "downwind"} <= set(w):
+            continue
+        diff = w.upwind - w.downwind
+        keys = keys if isinstance(keys, tuple) else (keys,)
+        rows.append({"dist_band": f"{C.DIST_BANDS[keys[0]]:g}-{C.DIST_BANDS[keys[0] + 1]:g} km", **dict(zip(["season"], keys[1:])),
+                     "n_targets": len(w), "median_diff": diff.median(), "share_up_gt_down": (diff > 0).mean(),
+                     "p_wilcoxon": wilcoxon(diff).pvalue if diff.ne(0).any() else 1.0})
+    return pd.DataFrame(rows)
 
 
 def slot_contributions(b, ev, cols, k):
@@ -64,7 +98,10 @@ def run(setting="nearest_k8", scheme="loso", phase="val", h=0, top=5, quick=Fals
             g["share_selected"] = g.n_rows / len(ev)
             g["target"] = k
             pk = pairs[pairs.target.eq(k)].set_index("neighbor")[["dist_km", "bearing_deg", "cell"]]
-            imp.append(g.join(pk, on="neighbor"))
+            g = g.join(pk, on="neighbor")
+            if "wind_sector" in g:
+                g["wind_rel"] = wind_rel(g.bearing_deg, g.wind_sector)
+            imp.append(g)
 
             # removal check for the stations the model leaned on most overall
             y = ev[f"y_h{h}"].to_numpy()
@@ -80,6 +117,8 @@ def run(setting="nearest_k8", scheme="loso", phase="val", h=0, top=5, quick=Fals
     C.RESULTS.mkdir(parents=True, exist_ok=True)
     imp, rem = pd.concat(imp, ignore_index=True), pd.DataFrame(rem)
     imp.to_parquet(C.RESULTS / f"importance_by_station__{setting}__{scheme}.parquet", index=False)
+    if "wind_rel" in imp:
+        upwind_test(imp).to_csv(C.RESULTS / f"upwind_test__{setting}__{scheme}.csv", index=False)
     rem.to_parquet(C.RESULTS / f"removal_check__{setting}__{scheme}.parquet", index=False)
     return imp, rem
 

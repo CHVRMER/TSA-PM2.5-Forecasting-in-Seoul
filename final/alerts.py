@@ -11,9 +11,13 @@ Metrics: ROC-AUC, PR-AUC (average precision, the honest one for rare events), ba
 F1, precision, POD (recall), FAR (false alarm ratio), CSI; Brier for probabilities.
 Thresholds: 'plain' (y_hat >= T, or P >= 0.5) and 'tuned' (max F1 on a validation file; 2023 only, never the test).
 CI: 7-day block bootstrap (episodes last days) for the per-horizon table.
+Onsets (hypothesis D-2): an onset is an hour tau with y(tau) >= T and y(tau-1) < T at a station. For each onset and
+horizon h the forecast issued at tau-h is a hit if its score passes the threshold; lead = largest hit h (-1 = missed).
+With two files --lead-compare reports the paired lead difference (file 1 - file 2) with a 7-day block bootstrap CI.
 
 Usage: python -m final.alerts PRED_FILE [...] [--tune-on VAL_FILE] [--by dbin season region_group] [--boot 200]
-Output: results/final/alerts/alerts__<file stem>.csv
+                              [--onset-event E76] [--lead-compare]
+Output: results/final/alerts/alerts__<file stem>.csv, onsets__<file stem>.csv
 """
 import argparse
 from pathlib import Path
@@ -23,6 +27,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
 
 from final import config as C
+from final import features as F
 from final.evaluate import truth
 from final.unmonitored import DIST_BINS
 
@@ -157,10 +162,57 @@ def evaluate(d, tuned=None, by=(), n_boot=0):
     return pd.DataFrame(rows)
 
 
-def main(files, tune_on=None, by=(), n_boot=200):
+def prev_truth(d):
+    """Truth one hour before the forecast target time t+h (NaN at the panel start)."""
+    keys, pm = F.panel()
+    col = {k: i for i, k in enumerate(keys)}
+    hi = C.HOURS.get_indexer(pd.DatetimeIndex(d.time_kst)) + d.h.to_numpy() - 1
+    return np.where(hi >= 0, pm[np.maximum(hi, 0), d.station_key.map(col).to_numpy()], np.nan).astype(float)
+
+
+def onsets(d, event="E76", tuned=None, prev=None):
+    """One row per onset (station, tau): hit_h<h> per horizon and lead (largest hit horizon, -1 if none)."""
+    T = 75.0 if event == "ADV" else EVENTS[event]
+    prev = prev_truth(d) if prev is None else prev
+    d = d.assign(tau=pd.DatetimeIndex(d.time_kst) + pd.to_timedelta(d.h, "h"))
+    d = d[(d[f"lab_{event}"] == 1) & (prev < T)]
+    hits = []
+    for h, g in d.groupby("h"):
+        s, prob = scores(g, event)
+        thr = (tuned or {}).get((event, h), plain_threshold(event, prob))
+        hits.append(g[["station_key", "tau"]].assign(**{f"hit_h{h}": s >= thr}))
+    if not hits:
+        return pd.DataFrame(columns=["station_key", "tau", "lead"])
+    out = hits[0]
+    for x in hits[1:]:
+        out = out.merge(x, on=["station_key", "tau"], how="outer")
+    hc = sorted(c for c in out if c.startswith("hit_h"))
+    out[hc] = out[hc].fillna(False).astype(bool)
+    hs = np.array([int(c[5:]) for c in hc])
+    out["lead"] = np.where(out[hc].any(axis=1), (out[hc].to_numpy() * (hs + 1)).max(1) - 1, -1)
+    return out
+
+
+def lead_compare(a, b, n_boot=1000, seed=C.SEED):
+    """Paired lead difference a - b over the onsets both files cover; median and 7-day block bootstrap CI."""
+    m = a.merge(b, on=["station_key", "tau"], suffixes=("_a", "_b"))
+    diff = (m.lead_a - m.lead_b).to_numpy(float)
+    if len(m) < MIN_POS:
+        return {"n_onsets": len(m), "status": "too_few_onsets"}
+    blk = pd.DatetimeIndex(m.tau).tz_convert("UTC").asi8 // (7 * 86400 * 10 ** 9)
+    idx = list(pd.Series(np.arange(len(m))).groupby(blk).indices.values())
+    rng = np.random.default_rng(seed)
+    bs = [np.mean(diff[np.concatenate([idx[i] for i in rng.integers(0, len(idx), len(idx))])]) for _ in range(n_boot)]
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    return {"n_onsets": len(m), "status": "ok", "mean_diff_h": diff.mean(), "median_diff_h": np.median(diff),
+            "ci_lo": lo, "ci_hi": hi, "share_earlier": (diff > 0).mean(), "share_later": (diff < 0).mean()}
+
+
+def main(files, tune_on=None, by=(), n_boot=200, onset_event="E76", compare=False):
     tuned = tune(load(tune_on)) if tune_on else None
     out_dir = C.RESULTS / "alerts"
     out_dir.mkdir(parents=True, exist_ok=True)
+    ons = []
     for f in files:
         d = load(f)
         top = evaluate(d, tuned, (), n_boot)
@@ -169,6 +221,13 @@ def main(files, tune_on=None, by=(), n_boot=200):
         cols = ["model", "event", "mode", "h", "n_pos", "base_rate", "roc_auc", "pr_auc", "f1", "pod", "far", "csi", "status"]
         print(Path(f).name)
         print(top[[c for c in cols if c in top]].round(3).to_string(index=False))
+        on = onsets(d, onset_event, tuned)
+        on.to_csv(out_dir / f"onsets__{Path(f).stem}.csv", index=False)
+        ons.append(on)
+        hc = [c for c in on if c.startswith("hit_h")]
+        print(f"{onset_event} onsets: {len(on)}, onset POD " + ", ".join(f"{c[4:]}={on[c].mean():.2f}" for c in hc))
+    if compare and len(ons) == 2:
+        print("lead difference (file 1 - file 2, hours):", lead_compare(*ons))
 
 
 if __name__ == "__main__":
@@ -177,5 +236,7 @@ if __name__ == "__main__":
     ap.add_argument("--tune-on")
     ap.add_argument("--by", nargs="*", default=["dbin", "season", "region_group"])
     ap.add_argument("--boot", type=int, default=200)
+    ap.add_argument("--onset-event", default="E76", choices=list(EVENTS))
+    ap.add_argument("--lead-compare", action="store_true", help="two files: paired onset lead difference")
     a = ap.parse_args()
-    main(a.files, a.tune_on, tuple(a.by), a.boot)
+    main(a.files, a.tune_on, tuple(a.by), a.boot, a.onset_event, a.lead_compare)

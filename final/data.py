@@ -5,6 +5,8 @@ In a round the held-out targets are removed from training rows AND from every ne
 at evaluation only the target itself is removed (scenario 'loso') or its whole 25 km block ('sparse').
 Phases: 'val' = train 2021-22, score 2023 (settings chosen here); 'final' = train 2021-23, score 2024 once.
 """
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -50,9 +52,17 @@ def eval_exclusion(k, scenario):
     buffer<r> every input station within r km of k (error-distance curve)
     matched   a radius drawn so that k's nearest remaining station follows the distance distribution of the
               prediction grid (grid.parquet) - an NNDM-style stand-in for a truly unmonitored location
+    drop<p>[_<rep>]  k plus p % of all Korean input stations, one random set per (p, rep) shared by every target -
+              live data that did not arrive (hypothesis C-2: robustness to missing inputs at inference)
     """
     if scenario == "loso":
         return (k,)
+    if m := re.match(r"^drop(\d+)(?:_(\d+))?$", scenario):
+        # ponytail: the same stations are missing all year; per-hour outages would need a time-varying mask in the store
+        mm = F.master()
+        inp = mm.station_key[mm.country.eq("KR") & mm.is_input].sort_values().to_numpy()
+        rng = np.random.default_rng(C.SEED + 1000 * int(m[1]) + int(m[2] or 0))
+        return tuple(set(rng.choice(inp, round(len(inp) * int(m[1]) / 100), replace=False)) | {k})
     if scenario == "sparse":
         return tuple(F.block_mates(k))
     m = F.master().set_index("station_key")
@@ -80,7 +90,6 @@ def eval_table(store, targets, phase, scenario="loso"):
 
 def model_columns(df, drop_groups=(), representation="slots"):
     """Numeric + categorical model inputs; representation 'slots' (K selected) or 'cells' (all 32 cells)."""
-    import re
     skip = re.compile(r"^(y_h\d+|slot\d+_cell|scenario)$")
     cols = [c for c in df.columns if c not in ID_COLS and not skip.match(c)]
     if representation == "slots":

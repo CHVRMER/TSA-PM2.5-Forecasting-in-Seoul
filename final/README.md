@@ -39,6 +39,7 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | `evaluate.py` | ⑪ | 측정소 동일 가중 MAE·RMSE·MBE·R², 조건별 분해, 7일 블록 부트스트랩 비교 |
 | `checks.py` | ⑬ | 목표 누수·미래값 누수·폴드 누수 검사 |
 | `importance.py` | 설명 | LOSO 목표마다 어느 이웃 **측정소**에 기댔는지(슬롯 SHAP을 선택 기록으로 측정소에 연결, 계절·풍향별) + 상위 측정소를 실제로 빼 본 MAE 변화(제거 검증) |
+| `alerts.py` | 고농도 경보 | 나쁨(≥36)·매우나쁨(≥76)·주의보(75 이상 2시간)·경보(≥151) 사건별 ROC-AUC, PR-AUC, F1, POD, FAR, CSI(분위수 모델은 초과확률·Brier). 임계는 단순/2023 검증 F1 최대 두 가지, 7일 블록 부트스트랩 CI. `python -m final.alerts PRED [--tune-on VAL_PRED]` |
 | `unmonitored.py` | 미관측 지점 | 예측 격자, 검증 시나리오(버퍼·거리 맞춤), 분위수 LightGBM + conformal 예측구간, AOA, 신뢰성·공간 일반화 지표, 격자 추론 |
 
 ## 미관측 지점 추정 (unmonitored-sites 브랜치)

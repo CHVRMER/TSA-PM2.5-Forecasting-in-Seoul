@@ -102,6 +102,12 @@ def load_asos():
     lat = next(c for c in meta.columns if "위도" in c)
     lon = next(c for c in meta.columns if "경도" in c)
     meta = meta.groupby("stn")[[lon, lat]].last().rename(columns={lon: "lon", lat: "lat"}).reset_index()
+    pq = sorted(C.RAW["asos"].glob("asos_hourly_*.parquet"))
+    if pq:      # fetch_asos.py output: [stn, time_kst, u10, v10, t2m, rh2m, psfc, prcp], KMA -9 already NaN
+        obs = pd.concat([pd.read_parquet(f) for f in pq], ignore_index=True)
+        # KMA leaves hourly rain blank when none fell: summed hours match the daily totals (99.9 % of rainy days)
+        obs["prcp"] = obs.prcp.fillna(0.0)
+        return meta, obs.drop_duplicates(["stn", "time_kst"])
     frames = []
     for f in sorted(C.RAW["asos"].rglob("*.csv")):
         if f == C.RAW["asos_meta"]:
@@ -131,12 +137,13 @@ def idw_weights(tlon, tlat, slon, slat, exclude_km=1.0, radius=C.RADIUS_KM, k=5)
     return w
 
 
-def idw_apply(R, W):
-    """R [times x sites] residuals (NaN allowed), W [targets x sites] -> [times x targets], 0 where nothing usable."""
+def idw_apply(R, W, empty=0.0):
+    """R [times x sites] (NaN allowed), W [targets x sites] -> [times x targets]; `empty` where nothing usable
+    (0 suits residuals; raw values need NaN)."""
     ok = np.isfinite(R)
     num = np.nan_to_num(R) @ W.T
     den = ok.astype(float) @ W.T
-    return np.where(den > 0, num / np.where(den > 0, den, 1), 0.0)
+    return np.where(den > 0, num / np.where(den > 0, den, 1), empty)
 
 
 # --------------------------------------------------------------------------------------- build
@@ -212,7 +219,7 @@ def met_at_points(points):
     o = C.origins()
     out = pd.DataFrame({"station_key": np.repeat(points.key.to_numpy(), len(o)), "time_kst": np.tile(o, len(points))})
     for v, R in a["vars"].items():
-        out[v] = idw_apply(R.to_numpy(float), W).T.reshape(-1)
+        out[v] = idw_apply(R.to_numpy(float), W, np.nan).T.reshape(-1)   # raw values: no data -> NaN, not 0
     out.loc[np.repeat(W.sum(1) == 0, len(o)), list(a["vars"])] = np.nan          # no ASOS within the radius
     out = derive(out)
     out["sel_u"], out["sel_v"] = out.u10, out.v10
@@ -238,8 +245,8 @@ def asos_loso_only(a):
     rows = []
     for v, R in a["vars"].items():
         R = R[o.year == 2023].to_numpy(float)
-        est = idw_apply(R, W)
-        ok = np.isfinite(R) & (W.sum(1) > 0)[None]
+        est = idw_apply(R, W, np.nan)
+        ok = np.isfinite(R) & np.isfinite(est)
         rows.append({"var": v, "mae_idw": np.abs(R - est)[ok].mean(), "mae_climatology": np.abs(R - np.nanmean(R, 0))[ok].mean(),
                      "n": int(ok.sum())})
     return pd.DataFrame(rows)

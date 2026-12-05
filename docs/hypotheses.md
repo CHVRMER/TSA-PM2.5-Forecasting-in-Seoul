@@ -112,9 +112,9 @@
 | ID | 모델 | 가설 | 확인 방법 | 판정 기준 | 서비스에 주는 의미 | RQ |
 |---|---|---|---|---|---|---|
 | A-3 | A: IDW·크리깅 | 미측정 지점의 오차는 모델을 돌리지 않아도 측정소 배치만으로 예측할 수 있다. 배치는 최근접 거리, 20 km 안 측정소 수, 8방위 중 빈 방향 수로 본다 | `matched`·버퍼 시나리오의 지점별 h=0 MAE(로그)를 배치 지표로 선형 회귀. 평가 대상 폴드로 나눠 학습·평가하고 최근접 거리 하나만 쓸 때와 순위상관 비교(`hypotheses.py geometry`) | 순위상관 차이(배치 지표 − 거리 하나)의 측정소 부트스트랩 CI 하한 > 0 | 격자 칸마다 "예상 오차"를 미리 계산해 신뢰도 지도로 보여 줍니다. "30 km 넘으면 경고" 같은 일괄 기준을 칸별 기준으로 바꿉니다 | RQ1 |
-| B-2 | B: LightGBM | 2021–2023으로 학습한 모델은 2024년에도 재학습 없이 성능을 유지한다. 단, 측정망이 바뀐 지역(좌표 변경 측정소 주변)에서는 떨어진다 | 2024년 측정소 동일 가중 월별 MAE의 추세 기울기(측정소 부트스트랩 CI)와 MAE(2024)/MAE(2023)을, 좌표가 바뀐 측정소 20 km 안의 평가 대상과 나머지로 나눠 계산(`hypotheses.py trend`). 좌표가 바뀐 측정소는 입력에서 빠져 있어 그 주변만 볼 수 있습니다 | 나머지 지역의 기울기 CI가 0 포함, 측정망 변경 주변만 MAE 비율이 더 큼 | 실시간 서비스(2단계)의 재학습 주기와, 측정망 변경 지역만 재학습·경고하는 규칙을 정합니다 | RQ1 |
+| B-2 | B: LightGBM | 2021–2023으로 학습한 모델은 2024년에도 재학습 없이 성능을 유지한다. 단, 측정망이 바뀐 지역(2024년에 자료가 크게 줄어든 입력 측정소 주변)에서는 떨어진다 | 2024년 측정소 동일 가중 월별 MAE의 추세 기울기(측정소 부트스트랩 CI)와 MAE(2024)/MAE(2023)을, 2024년 자료 비율이 2023년보다 20%p 넘게 떨어진 입력 측정소(12곳) 20 km 안의 평가 대상(36곳)과 나머지로 나눠 계산(`hypotheses.py trend`). 좌표가 바뀐 측정소는 처음부터 입력이 아니라서 이 정의에 쓰지 않습니다 | 나머지 지역의 기울기 CI가 0 포함, 측정망 변경 주변만 MAE 비율이 더 큼 | 실시간 서비스(2단계)의 재학습 주기와, 측정망 변경 지역만 재학습·경고하는 규칙을 정합니다 | RQ1 |
 | C-2 | C: GCN-GRU | 실시간으로 일부 측정소 자료가 늦게 들어와도 C는 B보다 덜 무너진다. 시간 기억이 빈 값을 메우기 때문이다 | 평가 때 국내 입력 측정소의 10·30%를 무작위로 빼는 시나리오 `drop10`, `drop30`(반복은 `drop30_1`, `drop30_2` …, 시드 고정)으로 C와 B를 예측하고, [MAE(C drop)/MAE(C loso)] / [MAE(B drop)/MAE(B loso)]를 7일 블록 부트스트랩 CI와 함께 계산(`hypotheses.py dropout`). 빠지는 측정소는 1년 내내 같습니다(시각마다 바뀌는 결측은 아직 지원하지 않음) | C의 저하 폭/B의 저하 폭 CI 상한 < 1 | 지지되면 자료가 불완전한 시각에 C로 바꿔 씁니다. 기각되면 결측 측정소 비율에 따른 "자료 지연" 표시 기준을 정합니다 | RQ1 |
-| D-2 | D: DCRNN | 바람 방향 그래프의 DCRNN은 고농도 시작 시점을 B보다 먼저 잡는다(경보 선행 시간이 길다) | 고농도(≥76) 사례별 시작 시각을 정하고, 사례마다 경보를 낸 가장 긴 예측 시간(선행 시간)과 시작 시각의 예측 시간별 적중률 비교(`final/alerts.py --lead-compare D파일 B파일`, `onsets__*.csv`) | 선행 시간 평균 차이(D−B)의 7일 블록 부트스트랩 CI 하한 > 0 | "+6시간 주의보 가능" 목록은 선행 시간이 긴 모델로, 평소 농도 지도는 B로 나눠 쓰는 근거가 됩니다 | RQ1 |
+| D-2 | D: DCRNN | 바람 방향 그래프의 DCRNN은 고농도 시작 시점을 B보다 먼저 잡는다(경보 선행 시간이 길다) | 고농도(≥76) 사례별 시작 시각을 정하고, 사례마다 경보를 낸 가장 긴 예측 시간(선행 시간)과 시작 시각의 예측 시간별 적중률 비교(`final/alerts.py --lead-compare D파일 B파일 --tune-on D검증 B검증`, `onsets__*.csv`). 경보 임계는 2023년에 모델별로 맞춘 값만 씁니다. 늘 경보를 내는 모델은 선행 시간이 길어지므로, 같은 출력의 모델별 오경보율(FAR)을 함께 봅니다 | 선행 시간 평균 차이(D−B)의 7일 블록 부트스트랩 CI 하한 > 0, 그리고 D의 E76 오경보율이 B보다 높지 않음 | "+6시간 주의보 가능" 목록은 선행 시간이 긴 모델로, 평소 농도 지도는 B로 나눠 쓰는 근거가 됩니다 | RQ1 |
 
 ### 공통 가설
 
@@ -141,10 +141,10 @@
    python -m final.hypotheses jaccard
    python -m final.hypotheses decay results/final/importance_by_station__nearest_k8__fold.parquet
    python -m final.hypotheses coverage results/final/intervals/B_quantile__nearest_k8__fold__matched__val.parquet
-   python -m final.hypotheses geometry results/final/predictions/A__nearest_k8__fold__val__matched.parquet results/final/predictions/A__nearest_k8__fold__val__buffer10.parquet --model idw_persist
+   python -m final.hypotheses geometry results/final/predictions/A__nearest_k8__fold__val__matched.parquet results/final/predictions/A__nearest_k8__fold__val__buffer10.parquet --model A_idw
    python -m final.hypotheses dropout results/final/predictions/C__nearest_k8__fold__val__loso.parquet results/final/predictions/C__nearest_k8__fold__val__drop30.parquet results/final/predictions/B__nearest_k8__fold__val__loso.parquet results/final/predictions/B__nearest_k8__fold__val__drop30.parquet
    python -m final.alerts results/final/predictions/*__val__matched.parquet
-python -m final.alerts results/final/predictions/D__nearest_k8_windgraph__fold__val__matched.parquet results/final/predictions/B__nearest_k8__fold__val__matched.parquet --lead-compare
+python -m final.alerts results/final/predictions/D__nearest_k8_windgraph__fold__val__matched.parquet results/final/predictions/B__nearest_k8__fold__val__matched.parquet --lead-compare --tune-on results/final/predictions/D__nearest_k8_windgraph__fold__val__matched.parquet results/final/predictions/B__nearest_k8__fold__val__matched.parquet   # 2023 안에서 맞추고 보는 값이라 참고용; 판정은 2024(final) 파일로
 python -m final.experiments --model C --setting nearest_k8 --scheme fold --phase val --scenario drop30
 python -m final.experiments --model B --setting nearest_k8 --scheme fold --phase val --scenario drop30
    ```

@@ -91,7 +91,11 @@ def run(model, setting, scheme, phase, scenario="loso", seeds=(11,), quick=False
             from final import model_cd as M
             splits = D.PHASE[phase][0]
             trs = tr_sub or F.train_targets(held)
-            tr = M.build_samples(store, trs, lambda k: held, splits)
+            es = []
+            if phase == "val":      # early stopping on held-back TRAINING stations (their 2021-22 rows), never on `held`
+                es = sorted(np.random.default_rng(C.SEED + r).choice(trs, max(2, len(trs) // 6), replace=False))
+            tr = M.build_samples(store, [k for k in trs if k not in es], lambda k: held, splits)
+            va = M.build_samples(store, es, lambda k: held, splits) if es else None
             evs = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
                                   (D.PHASE[phase][1],))
             p = []
@@ -99,7 +103,7 @@ def run(model, setting, scheme, phase, scenario="loso", seeds=(11,), quick=False
                 graph = "wind" if setting.endswith("_windgraph") else "distance"
                 run_ = M.Runner(model, graph)
                 ep = log.get(key.replace("final", "val"), {}).get(str(s), {}).get("epochs", 30)
-                run_.fit(tr, evs if phase == "val" else None, s, epochs=2 if quick else ep, max_batches=20 if quick else 0)
+                run_.fit(tr, va, s, epochs=2 if quick else ep, max_batches=20 if quick else 0)
                 log.setdefault(key, {})[str(s)] = {"epochs": run_.epochs}
                 p.append(M.to_frame(evs, run_.predict(evs), "C_gcngru" if model == "C" else "D_dcrnn").assign(seed=s))
             p = pd.concat(p, ignore_index=True)

@@ -39,7 +39,7 @@ def test_onset_lead():
     # one onset at 2023-01-01 12:00; model a warns 6 h ahead (h=6 hit, h=12 miss), model b only at h=0
     tau = pd.Timestamp("2023-01-01 12:00", tz="Asia/Seoul")
     hs = np.array([0, 3, 6, 12])
-    base = pd.DataFrame({"station_key": "S", "h": hs, "time_kst": [tau - pd.Timedelta(hours=int(h)) for h in hs],
+    base = pd.DataFrame({"model": "X", "station_key": "S", "h": hs, "time_kst": [tau - pd.Timedelta(hours=int(h)) for h in hs],
                          "lab_E76": 1.0})
     a = A.onsets(base.assign(y_hat=[90, 80, 77, 40.0]), prev=np.full(4, 50.0))
     b = A.onsets(base.assign(y_hat=[90, 40, 40, 40.0]), prev=np.full(4, 50.0))

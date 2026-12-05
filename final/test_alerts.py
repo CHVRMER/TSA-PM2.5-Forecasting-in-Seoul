@@ -1,5 +1,6 @@
 """Self-check for final.alerts on synthetic data. Run: python -m final.test_alerts"""
 import numpy as np
+import pandas as pd
 
 from final import alerts as A
 
@@ -32,6 +33,27 @@ def test_tuned_threshold_maximises_f1():
     s = np.r_[np.linspace(0, 50, 900), np.linspace(40, 90, 100)]
     t = A.best_f1_threshold(y, s)
     assert A.metrics(y, s, t, False)["f1"] >= A.metrics(y, s, 76.0, False)["f1"]
+
+
+def test_onset_lead():
+    # one onset at 2023-01-01 12:00; model a warns 6 h ahead (h=6 hit, h=12 miss), model b only at h=0
+    tau = pd.Timestamp("2023-01-01 12:00", tz="Asia/Seoul")
+    hs = np.array([0, 3, 6, 12])
+    base = pd.DataFrame({"station_key": "S", "h": hs, "time_kst": [tau - pd.Timedelta(hours=int(h)) for h in hs],
+                         "lab_E76": 1.0})
+    a = A.onsets(base.assign(y_hat=[90, 80, 77, 40.0]), prev=np.full(4, 50.0))
+    b = A.onsets(base.assign(y_hat=[90, 40, 40, 40.0]), prev=np.full(4, 50.0))
+    assert a.lead.tolist() == [6] and b.lead.tolist() == [0]
+    assert A.onsets(base.assign(y_hat=90.0), prev=np.full(4, 80.0)).empty              # already high: no onset
+    many = lambda x: pd.concat([x.assign(station_key=f"S{i}", tau=x.tau + pd.Timedelta(days=i)) for i in range(40)])
+    r = A.lead_compare(many(a), many(b), n_boot=50)
+    assert r["status"] == "ok" and r["mean_diff_h"] == 6 and r["ci_lo"] == 6
+
+
+def test_wind_rel():
+    from final.importance import wind_rel
+    # wind from the west: a neighbour to the west (270) is upwind, east (90) downwind, north (0) side
+    assert wind_rel([270, 90, 0, 300], ["W", "W", "W", "calm"]).tolist() == ["upwind", "downwind", "side", "calm"]
 
 
 if __name__ == "__main__":

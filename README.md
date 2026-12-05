@@ -7,10 +7,12 @@
 
 ## 연구 질문
 
-1. 측정소가 없는 지점의 PM₂.₅를 얼마나 정확하고, **얼마나 믿을 만하게** 추정할 수 있는가?
-2. 바람을 고려해 이웃 측정소를 고르면(Wind-K, 조건별 Optimized-K) 거리만으로 고를 때보다 나은가?
-3. 국외(중국) 관측은 국내 관측망만 쓸 때보다 도움이 되는가? 국내 관측망 규모에 따라 그 효과가 달라지는가?
-4. 고농도(나쁨·매우나쁨·주의보)를 놓치지 않는가?
+| | 질문 |
+|---|---|
+| **RQ1** | 학습에서 보지 못한 위치의 PM₂.₅를 얼마나 정확하게 추정·예측할 수 있는가? |
+| **RQ2** | 풍향·거리·계절에 따라 유용한 관측소가 달라지는가? |
+
+📄 **[가설과 수행 과정 → `docs/hypotheses.md`](docs/hypotheses.md)**: 두 질문을 어떤 단계로 답하는지, 질문별 가설(H1-1 ~ H2-4), 모델 A·B·C·D별 가설과 판정 기준, 각 결과가 지도 서비스에 주는 의미를 정리했습니다.
 
 ## 방법 한눈에 보기
 
@@ -54,13 +56,14 @@
 | 설명 | 목표 지점마다 어떤 이웃 측정소에 기댔는지(SHAP), 그 측정소를 실제로 빼면 오차가 얼마나 변하는지 | `final/importance.py` |
 | 관측망 규모 | 국내 관측망을 줄이거나 묶었을 때 국외 자료의 이득, 비열등성 판정 | `final/network.py` |
 
-검증 시나리오는 세 가지입니다.
+검증 시나리오는 네 가지입니다.
 
 | 시나리오 | 평가할 때 숨기는 측정소 | 의미 |
 |---|---|---|
 | `loso` | 목표 하나 | 고장 난 센서 |
 | `buffer<r>` | 목표 반경 r km 안 전부 | 측정소에서 멀어질 때의 오차 |
 | `matched` | 남은 최근접 거리 분포가 전국 5 km 격자와 같아지도록 | 실제 미측정 지점의 대표 오차 |
+| `drop<p>` | 목표 + 국내 입력 측정소 p % (무작위, 1년 내내 같은 측정소) | 실시간 자료가 일부 안 들어올 때 |
 
 누수 검사(`final/checks.py`)는 세 가지를 확인합니다: 목표값 누수, 미래값 누수, 폴드 누수.
 
@@ -85,6 +88,7 @@ python -m final.alerts results/final/predictions/B__nearest_k8__fold__val__match
 | 경로 | 내용 |
 |---|---|
 | [`final/`](final/README.md) | 최종 파이프라인 코드 |
+| [`docs/hypotheses.md`](docs/hypotheses.md) | 연구 질문별 수행 과정과 가설, 판정 기준 |
 | [`docs/map-service/`](docs/map-service/design.md) | 지도 서비스 [설계](docs/map-service/design.md)와 [1단계 구현 계획](docs/map-service/plan-phase1.md) |
 | [`EDA/`](EDA/README.md) | 탐색 분석 |
 | [`legacy/`](legacy/README.md) | 중간발표 단계: 서울 중구 3–24시간 예측, 모델 A(SARIMAX)·B(LightGBM)·C(GRU/GCN-GRU)·D(DCRNN/Graph WaveNet) 코드와 결과 |
@@ -109,3 +113,22 @@ python -m final.alerts results/final/predictions/B__nearest_k8__fold__val__match
 |---|---|
 | `main` | 최종 파이프라인, 평가 모듈, 지도 서비스 문서 |
 | 태그 `v0.1-intermediate` | 중간발표 시점 스냅숏. 지금은 추적하지 않는 대용량 결과(`score_rows.parquet`, 결과 zip)도 여기서 받을 수 있습니다 |
+
+## 자료 현황
+
+| 자료 | 상태 | 비고 |
+|---|---|---|
+| 측정소 PM2.5(국내 573 + 중국 21) | 있음 | `work/final/panel.npz`, 2020-12-29 ~ 2025-01-01 12시 |
+| ASOS 기상(시간별) | 있음 | `asos_hourly_2021_2024.parquet`: 344만 행, 97개 지점, 2020-12 ~ 2024-12, 월별 원본 49개 |
+| ASOS 지점 좌표 | 있음 | `asos_stations.csv` (97곳) |
+| 예측 격자·측정소 쌍·가상 측정소 묶음 | 있음 | `grid.parquet`, `pairs_kr.parquet`, `groups_d*.parquet` |
+| 지형(DEM 표고) | 없음 | `data/dem` 비어 있음 |
+| 토지피복(WorldCover) | 없음 | `data/worldcover` 비어 있음 |
+| 해안선 | 없음 | `data/coastline.csv` 없음 |
+| GDAS1 | 없음 | ASOS만 쓰기로 해서 받지 않음 |
+
+### 자료는 있지만 아직 처리하지 않은 것
+
+- **기상 가공 파일이 없습니다.** `met_at_station.parquet`는 `python -m final.s03_met`을 실행해야 생깁니다. 이 파일이 있어야 모델이 기상 피처를 씁니다.
+- **`load_asos()`를 먼저 고쳐야 합니다.** 지금 코드는 CSV만 읽으므로, parquet을 읽도록 바꿔야 합니다([지도 계획 Task 1](docs/map-service/plan-phase1.md)).
+- **ASOS 강수량의 91%가 결측입니다.** 기상청 자료는 비가 오지 않은 시간을 빈칸으로 두는 것으로 보여, 가공할 때 0으로 채울 계획입니다. 이 해석은 추정이며 아직 확인하지 않았습니다.

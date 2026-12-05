@@ -6,7 +6,7 @@ Settings (E2 2x2, E3 ablation, E4 K, E5 optimised, E6 China):
   optimized_k{K}            neighbours restricted to the cells kept for the row's condition (needs s08 output)
   ablate_<group>            nearest_k8 without one feature group (data.GROUPS), e.g. ablate_china = Korea only
 Schemes: loso (one round per target) | fold (N_TARGET_FOLDS rounds). Phases: val (2023) | final (2024, once).
-Scenario: loso | sparse | buffer<r> | matched - see data.eval_exclusion.
+Scenario: loso | sparse | buffer<r> | matched | drop<p>[_<rep>] - see data.eval_exclusion.
 
 Usage: python -m final.experiments --model B --setting nearest_k8 --scheme fold --phase val [--quick]
 """
@@ -129,7 +129,7 @@ if __name__ == "__main__":
     ap.add_argument("--setting", required=True)
     ap.add_argument("--scheme", default="fold", choices=["loso", "fold"])
     ap.add_argument("--phase", default="val", choices=["val", "final"])
-    ap.add_argument("--scenario", default="loso", help="loso | sparse | buffer<r> | matched")
+    ap.add_argument("--scenario", default="loso", help="loso | sparse | buffer<r> | matched | drop<p>[_<rep>]")
     ap.add_argument("--seeds", nargs="+", type=int, default=[11])
     ap.add_argument("--quick", action="store_true", help="1 round, 15 training stations, few iterations (smoke test)")
     a = ap.parse_args()

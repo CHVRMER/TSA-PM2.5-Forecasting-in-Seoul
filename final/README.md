@@ -38,6 +38,7 @@ python -m final.evaluate results/final/predictions/*.parquet --by season density
 | `experiments.py` | ⑪ | 모델 × 설정 × 회차 × 단계 실행, 공통 형식 예측 저장 |
 | `evaluate.py` | ⑪ | 측정소 동일 가중 MAE·RMSE·MBE·R², 조건별 분해, 7일 블록 부트스트랩 비교 |
 | `checks.py` | ⑬ | 목표 누수·미래값 누수·폴드 누수 검사 |
+| `importance.py` | 설명 | LOSO 목표마다 어느 이웃 **측정소**에 기댔는지(슬롯 SHAP을 선택 기록으로 측정소에 연결, 계절·풍향별) + 상위 측정소를 실제로 빼 본 MAE 변화(제거 검증) |
 | `unmonitored.py` | 미관측 지점 | 예측 격자, 검증 시나리오(버퍼·거리 맞춤), 분위수 LightGBM + conformal 예측구간, AOA, 신뢰성·공간 일반화 지표, 격자 추론 |
 
 ## 미관측 지점 추정 (unmonitored-sites 브랜치)
@@ -85,4 +86,5 @@ python -m final.unmonitored report
 | B (LightGBM) | 폴드 1개 빠른 실행 확인(학습 측정소 15곳, 200회) |
 | C·D | 코드만 작성. 빠른 실행(40배치)에서 일부 지평이 발산해 아직 검증되지 않음 |
 | SARIMA+IDW, s08 최적화, 지형, 기상 | 아직 실행하지 않음. 전국 ASOS·DEM·WorldCover가 아직 없음(기상은 ASOS부터 시작) |
+| 측정소별 중요도 | 목표 1곳·학습 측정소 15곳으로 동작 확인. 예: SHAP 상위 2곳을 빼도 MAE가 오히려 줄어 "기대지만 대체 가능"한 경우가 나옴 |
 | 미관측 지점 모듈 | 격자 생성(5,019점), 시나리오별 제외, 격자 지점 피처, conformal 보정(합성 자료 PICP 0.80) 확인. 실제 학습·AOA·격자 추론은 아직 실행하지 않음 |

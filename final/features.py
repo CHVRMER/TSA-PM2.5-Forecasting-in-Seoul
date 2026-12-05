@@ -140,12 +140,15 @@ def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=
     return location_table(tkey, *m.loc[tkey, ["lon", "lat"]].to_numpy(float), p, st, method, k, allowed_fn, label=True)
 
 
-def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allowed_fn=None, label=False):
-    """Features of any location (station or grid point) over all origins; `p` = its candidate neighbours."""
+def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allowed_fn=None, label=False, values=None):
+    """Features of any location (station or grid point) over all origins; `p` = its candidate neighbours.
+    values(hour_idx) -> [len(hour_idx) x len(p)] overrides the candidates' PM2.5 (virtual stations, network.py);
+    the selection matrix then holds candidate row numbers instead of panel columns."""
     keys, pm = panel()
     col = {kk: i for i, kk in enumerate(keys)}
     m = master().set_index("station_key")
-    cidx = p.neighbor.map(col).to_numpy()
+    cidx = p.neighbor.map(col).to_numpy() if values is None else np.arange(len(p))
+    vals_at = (lambda hi: pm[hi][:, cidx].astype(np.float64)) if values is None else values
     dist, bear, cell = p.dist_km.to_numpy(), p.bearing_deg.to_numpy(), p.cell.to_numpy()
     o = C.origins()
     oi = C.HOURS.get_indexer(o)
@@ -153,7 +156,7 @@ def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allow
     w = 1 / np.maximum(dist, 0.1) ** C.IDW_POWER
     M = np.zeros((len(cidx), C.N_CELLS))
     M[np.arange(len(cidx)), cell] = 1.0
-    V = {lag: pm[oi - lag][:, cidx].astype(np.float64) for lag in C.LAGS}
+    V = {lag: vals_at(oi - lag) for lag in C.LAGS}
     valid0 = np.isfinite(V[0])
 
     # cells: IDW mean per direction x distance cell, per lag
@@ -169,7 +172,7 @@ def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allow
     # full-pool aggregates and network density
     for lag in C.LAGS:
         f[f"idw_all_l{lag}"] = _idw(V[lag], w)
-    f["idw_all_24h"] = _idw(np.nanmean(np.stack([pm[oi - h][:, cidx] for h in range(24)]), 0), w)
+    f["idw_all_24h"] = _idw(np.nanmean(np.stack([vals_at(oi - h) for h in range(24)]), 0), w)
     with np.errstate(all="ignore"):
         f["nb_std"], f["nb_min"], f["nb_max"] = np.nanstd(V[0], 1), np.nanmin(V[0], 1), np.nanmax(V[0], 1)
     for r in (10, 20, 50):
@@ -265,7 +268,8 @@ class FeatureStore:
 
     def __init__(self, method="nearest", k=C.K, allowed_fn=None, tag=None):
         self.method, self.k, self.allowed_fn = method, k, allowed_fn
-        self.dir = C.work(f"features/{tag or method}_k{k}")
+        hz = "" if C.HORIZONS == (0, 3, 6, 12) else "_h" + "-".join(map(str, C.HORIZONS))
+        self.dir = C.work(f"features/{tag or method}_k{k}{hz}")
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def get(self, tkey, exclude=()):

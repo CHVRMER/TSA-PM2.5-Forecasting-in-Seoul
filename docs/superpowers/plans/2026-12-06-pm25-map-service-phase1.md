@@ -767,8 +767,9 @@ def write_stations(store, year):
     keys, pm = F.panel()
     xy = F.master().set_index("station_key")[["lon", "lat"]]
     kr = [i for i, k in enumerate(keys) if k.startswith("KR:")]
-    rows = C.HOURS.year == year
-    t, v = C.HOURS[rows], pm[rows][:, kr]
+    hours = C.HOURS[:len(pm)]                                            # the panel may end before C.HOURS
+    rows = hours.year == year
+    t, v = hours[rows], pm[rows][:, kr]
     df = pd.DataFrame({"station_key": np.tile(np.array(keys)[kr], len(t)), "time_kst": np.repeat(t, len(kr)),
                        "pm25": v.ravel()})
     store.put_stations(df.join(xy, on="station_key"))

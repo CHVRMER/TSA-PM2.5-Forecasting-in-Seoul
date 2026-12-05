@@ -5,3 +5,8 @@ scipy
 torch>=2.1
 tabulate
 matplotlib
+lightgbm
+statsmodels
+scikit-learn
+# optional, terrain step only
+rasterio

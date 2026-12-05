@@ -20,6 +20,7 @@
 - 50 km 안에 유효 측정소가 없는 시각·지점은 값 대신 NaN("추정 불가").
 - "지금" = 저장된 마지막 기준 시각(2024-12-31 21시 KST).
 - 색 척도 경계: 0–15 좋음 / 16–35 보통 / 36–75 나쁨 / 76+ 매우나쁨.
+- 경보 표시는 '주의보 가능'(75 µg/m³ 이상 2시간 확률 ≥ 2023 검증 F1 최대 기준선)이며, 범례 성능은 `final/` 평가 모델의 2024 테스트 결과만 쓰고 출처를 적는다.
 - 시각 문자열은 ISO 8601(`Timestamp.isoformat()`, 예 `2024-12-31T21:00:00+09:00`).
 - 커밋: `git -c user.name="dain77-d" -c user.email="149990219+dain77-d@users.noreply.github.com" commit -m "..."`, 메시지에 attribution 줄 없음. 아래 커밋 단계의 `git commit`은 모두 이 형식으로 실행한다.
 - 작업 브랜치: `map-service`. 서비스 저장소는 `TSA_STORE`(기본 `<repo>/work/store`). `results/final/`, `work/`는 커밋하지 않는다.
@@ -30,12 +31,12 @@
 |---|---|
 | `final/s03_met.py` (수정) | ASOS를 정리된 parquet에서 읽기 |
 | `final/features.py` (수정) | `location_table(..., origins=)` 일부 기준 시각 모드, 3시간 변화량을 기상표에서 직접 계산 |
-| `service/grid.py` | 정규 격자(`Grid`), 유효 칸, 격자 점 목록, JSON 직렬화 |
+| `service/grid.py` | 정규 격자(`Grid`), 유효 칸, 격자 점 목록, JSON 직렬화, 칸별 시도(`cell_regions`) |
 | `service/store.py` | 파일 저장소: 기준 시각별 격자 배열, 측정소 실측, manifest, `STORE` 경로 |
 | `service/model.py` | 모델 인터페이스(`LgbmQuantile`), 저장·불러오기, 레지스트리 |
 | `service/engine.py` | 임의 지점 피처 + 예측 + conformal → 분위수·구간, 클릭 응답 |
 | `service/batch.py` | 지도용 모델 학습, 2024년 격자 계산(병렬), 측정소 파일, manifest |
-| `service/api.py` | FastAPI 앱: 네 API + 정적 화면 |
+| `service/api.py` | FastAPI 앱: 네 API + 경보 목록(`/api/alerts`) + 정적 화면 |
 | `service/web/` | `index.html`, `style.css`, `layer.js`(WebGL 색 레이어), `app.js`(슬라이더·팝업) |
 | `service/tests/` | pytest |
 | `service/README.md` | 실행 방법 |
@@ -1269,15 +1270,263 @@ git commit -m "Add map front end with WebGL layer, time slider and click popup"
 
 ---
 
-### Task 10: 전체 실행과 문서
+### Task 10: 고농도 경보 표시 (주의보 가능 칸·목록·확률·성능 범례)
+
+**Files:**
+- Modify: `service/engine.py` (`p75` 추가), `service/store.py` (`BANDS`), `service/grid.py` (`cell_regions`), `service/batch.py` (`BANDCOLS`, `assemble`, `alert_config`, manifest), `service/api.py` (`/api/alerts`), `service/web/index.html`, `service/web/app.js`
+- Test: `service/tests/test_alerts_display.py`
+
+**Interfaces:**
+- Consumes: `final.alerts.exceed_prob(q[n x 5], T)`, `final.alerts.QC`, `final.alerts.tune(load(val_file)) -> {(event, h): 확률 기준선}`, 경보 평가 CSV(`results/final/alerts/alerts__…__final.csv`)
+- Produces:
+  - `estimate(...)` 출력에 `p75` = P(Y ≥ 75) 열(분위수 5개가 없으면 NaN). `click(...)`의 `estimates[i]`에 `"p75"`.
+  - `BANDS = {"lo": 0, "mid": 1, "hi": 2, "p75": 3}`. 배치 배열은 `(len(HORIZONS), 4, ny, nx)`.
+  - `cell_regions(grid, stations[lon, lat, sido]) -> ndarray[str, (ny, nx)]` (칸마다 가장 가까운 입력 측정소의 시도)
+  - manifest `"alert"`: `{"event": "ADV", "level": 75, "thresholds": {"0": p, "3": p, ...}, "test_skill": {"6": {"pod", "far"}, ...} | null, "skill_source": "..."}` 또는 `null`
+  - `create_app(store, point_fn, regions=None)`, `GET /api/alerts?origin=&h=` → `{"threshold": p | null, "regions": [{"sido", "n_cells", "max_p"}]}` (최고 확률 내림차순)
+
+**결정:**
+- 경보 사건은 경보 평가의 `ADV`: 75 µg/m³ 이상이 2시간 이어지는 주의보 조건을 예측 시각 기준으로 근사한다.
+- 기준선은 2023 검증 분위수 결과에서 F1이 최대인 확률값이다(`final.alerts.tune`). 지평별로 따로 정한다.
+- 범례의 적중률·오경보율은 `final/` 평가 모델(측정소 가리기, matched)의 2024 테스트 결과다. 지도용 모델의 2024 결과는 쓰지 않는다(Global Constraints). 범례에 출처를 적는다.
+- `p75`는 conformal로 넓히기 전 분위수에서 계산한다. 기준선도 같은 분위수에서 골랐으므로 서로 일관된다.
+
+- [ ] **Step 1: 실패하는 테스트** (`service/tests/test_alerts_display.py`)
+
+```python
+import numpy as np
+import pandas as pd
+from fastapi.testclient import TestClient
+
+from final import config as C
+from service import engine as E
+from service.api import create_app
+from service.grid import Grid, cell_regions
+from service.store import FileStore
+
+T = pd.Timestamp("2024-12-31 21:00", tz=C.TZ)
+
+
+class QuantModel:
+    name, feature_columns = "q5", []
+
+    def predict(self, df):
+        return pd.concat([pd.DataFrame({"station_key": df.station_key.to_numpy(), "time_kst": df.time_kst.to_numpy(), "h": h,
+                                        "q10": 40.0, "q25": 55.0, "q50": 75.0, "q75": 90.0, "q90": 100.0})
+                          for h in C.HORIZONS], ignore_index=True)
+
+
+def test_estimate_has_p75():
+    f = pd.DataFrame({"station_key": "P", "time_kst": [T], "nearest_valid_km": [3.0]})
+    out = E.estimate(QuantModel(), f, None)
+    assert np.allclose(out.p75, 0.5)
+
+
+def test_cell_regions_nearest_sido():
+    g = Grid(127.0, 37.0, 0.5, 0.5, 2, 1, np.ones((1, 2), bool))
+    st = pd.DataFrame({"lon": [127.0, 127.5], "lat": [37.0, 37.0], "sido": ["A", "B"]})
+    assert cell_regions(g, st).tolist() == [["A", "B"]]
+
+
+def test_alerts_endpoint(tmp_path):
+    s = FileStore(tmp_path)
+    s.put_grid(Grid(127.0, 37.0, 0.05, 0.05, 3, 1, np.ones((1, 3), bool)))
+    a = np.zeros((len(C.HORIZONS), 4, 1, 3))
+    a[C.HORIZONS.index(6), 3] = [[0.9, 0.2, 0.6]]
+    s.put_field(T, a)
+    s.write_manifest({"origins": [T.isoformat()], "now": T.isoformat(),
+                      "alert": {"event": "ADV", "level": 75, "thresholds": {"6": 0.5}, "test_skill": None}})
+    c = TestClient(create_app(s, lambda *a: {}, regions=np.array([["서울", "서울", "인천"]])))
+    r = c.get("/api/alerts", params={"origin": T.isoformat(), "h": 6}).json()
+    assert r["threshold"] == 0.5
+    assert [(x["sido"], x["n_cells"]) for x in r["regions"]] == [("서울", 1), ("인천", 1)]
+    assert c.get("/api/alerts", params={"origin": T.isoformat(), "h": 3}).json()["threshold"] is None
+```
+
+- [ ] **Step 2: 실패 확인**
+
+Run: `python -m pytest service/tests/test_alerts_display.py -v`
+Expected: FAIL (`ImportError: cannot import name 'cell_regions'`)
+
+- [ ] **Step 3: 엔진** — `service/engine.py`
+
+```python
+from final import alerts as A                                       # import 블록에 추가
+
+VALS = ["q10", "q50", "q90", "pi_lo", "pi_hi", "p75"]                  # 기존 VALS 교체
+
+
+def estimate(model, feats, conformal):
+    p = model.predict(feats).merge(feats[["time_kst", "nearest_valid_km"]], on="time_kst")
+    p["p75"] = A.exceed_prob(p[A.QC].to_numpy(float), 75.0) if set(A.QC) <= set(p) else np.nan
+    p = U.apply_conformal(p, conformal) if conformal is not None else p.assign(pi_lo=p.q10, pi_hi=p.q90)
+    p.loc[p.nearest_valid_km.isna(), VALS] = np.nan
+    return p[["time_kst", "h", *VALS, "nearest_valid_km"]]
+```
+`click`의 `estimates` 항목에 `"p75": None if np.isnan(r.p75) else float(r.p75)`를 추가한다.
+
+- [ ] **Step 4: 저장소·격자·배치**
+
+`service/store.py`: `BANDS = {"lo": 0, "mid": 1, "hi": 2, "p75": 3}`
+
+`service/grid.py` 끝에 추가:
+```python
+def cell_regions(g, stations):
+    """Sido of the nearest input station for every cell -> [ny x nx] str (alert list grouping)."""
+    LO, LA = g.lonlat()
+    d = C.haversine(LO.ravel()[:, None], LA.ravel()[:, None], stations.lon.to_numpy()[None], stations.lat.to_numpy()[None])
+    return stations.sido.to_numpy()[d.argmin(1)].reshape(g.ny, g.nx)
+```
+
+`service/batch.py`:
+```python
+BANDCOLS = ("pi_lo", "q50", "pi_hi", "p75")
+VAL_Q = C.RESULTS / "intervals" / "B_quantile__nearest_k8__fold__matched__val.parquet"
+TEST_ALERTS = C.RESULTS / "alerts" / "alerts__B_quantile__nearest_k8__fold__matched__final.csv"
+ALERT_EVENT = "ADV"
+
+
+def alert_config():
+    """Probability thresholds tuned on 2023 (max F1) + 2024 test skill of the evaluation model, or None."""
+    if not VAL_Q.exists():
+        return None
+    from final import alerts as A
+    thr = A.tune(A.load(VAL_Q))
+    out = {"event": ALERT_EVENT, "level": 75, "test_skill": None,
+           "thresholds": {str(h): thr.get((ALERT_EVENT, h)) for h in C.HORIZONS},
+           "skill_source": "final/ quantile LightGBM, held-out stations (matched), 2024 test"}
+    if TEST_ALERTS.exists():
+        t = pd.read_csv(TEST_ALERTS)
+        t = t[t.event.eq(ALERT_EVENT) & t["mode"].eq("tuned") & t.status.eq("ok")]
+        t = t[t[[c for c in ("dbin", "season", "region_group") if c in t]].isna().all(1)]
+        out["test_skill"] = {str(int(r.h)): {"pod": float(r.pod), "far": float(r.far)} for r in t.itertuples()}
+    return out
+```
+`assemble`의 배열 생성 줄을 띠 개수에 맞춘다:
+```python
+        a = np.full((len(C.HORIZONS), arr.shape[-1], grid.ny, grid.nx), np.nan, np.float16)
+```
+`write_manifest`의 딕셔너리에 `"alert": alert_config(),`를 추가한다.
+
+- [ ] **Step 5: API** — `service/api.py`
+
+시그니처를 `def create_app(store, point_fn, regions=None):`로 바꾸고 `point` 엔드포인트 뒤에 추가:
+```python
+    @app.get("/api/alerts")
+    def alerts(origin: str, h: int):
+        thr = ((store.read_manifest().get("alert") or {}).get("thresholds") or {}).get(str(h))
+        if thr is None or regions is None:
+            return {"threshold": None, "regions": []}
+        try:
+            p = store.get_field(pd.Timestamp(origin), h, "p75").astype(float)
+        except (KeyError, IndexError):
+            raise HTTPException(404, "no alert field for this origin")
+        hit = np.isfinite(p) & (p >= thr)
+        g = pd.DataFrame({"sido": regions[hit], "p": p[hit]}).groupby("sido").p.agg(["size", "max"])
+        return {"threshold": thr, "regions": [{"sido": s, "n_cells": int(r["size"]), "max_p": float(r["max"])}
+                                              for s, r in g.sort_values("max", ascending=False).iterrows()]}
+```
+`_default_app()`에서 지역표를 만들어 넘긴다:
+```python
+    from final import features as F
+    from service.grid import cell_regions
+    m = F.master()
+    regions = cell_regions(s.get_grid(), m[m.country.eq("KR") & m.is_input])
+    return create_app(s, lambda lon, lat, origin: E.click(model, conf, lon, lat, origin), regions)
+```
+
+- [ ] **Step 6: 통과 확인**
+
+Run: `python -m pytest service/tests -v`
+Expected: 모두 PASS (Task 4·7·8 테스트는 3띠 배열을 그대로 써도 통과해야 한다)
+
+- [ ] **Step 7: 화면** — `index.html` 패널의 `.row` 안과 아래에 추가
+
+```html
+      <label><input id="alertOn" type="checkbox" checked> 주의보 가능 칸</label>
+    </div>
+    <div id="alertList"></div>
+    <div id="alertLegend" style="font-size:11px;color:#bbb"></div>
+```
+(기존 `.row`의 닫는 `</div>`를 위 블록의 `</div>`로 대신한다.)
+
+`app.js` — `cache` 선언 아래에 추가:
+```javascript
+  const alertCfg = meta.alert;                         // null until thresholds were tuned on 2023
+  const pct = v => Math.round(v * 100) + "%";
+  function cellSquares(p, thr) {                       // flagged cells -> GeoJSON squares
+    const out = [], a = grid.dlon / 2, b = grid.dlat / 2;
+    for (let iy = 0; iy < grid.ny; iy++) for (let ix = 0; ix < grid.nx; ix++) {
+      const v = p[iy * grid.nx + ix];
+      if (!(v >= thr)) continue;
+      const x = grid.lon0 + ix * grid.dlon, y = grid.lat0 + iy * grid.dlat;
+      out.push({ type: "Feature", properties: { p: v }, geometry: { type: "Polygon",
+        coordinates: [[[x - a, y - b], [x + a, y - b], [x + a, y + b], [x - a, y + b], [x - a, y - b]]] } });
+    }
+    return { type: "FeatureCollection", features: out };
+  }
+  async function showAlerts(t) {
+    const thr = alertCfg && alertCfg.thresholds[String(t.h)];
+    const on = $("alertOn").checked && thr != null;
+    const p = on ? await frame(t, "p75") : null;
+    map.getSource("alerts").setData(p ? cellSquares(p, thr) : { type: "FeatureCollection", features: [] });
+    if (!on) { $("alertList").textContent = thr == null ? "경보 기준 미설정" : ""; return; }
+    const r = await (await fetch(`/api/alerts?origin=${encodeURIComponent(t.origin)}&h=${t.h}`)).json();
+    $("alertList").textContent = `${t.h ? "+" + t.h + "h" : "현재"} 주의보 가능 지역: ` + (r.regions.length
+      ? r.regions.map(x => `${x.sido}(${x.n_cells}칸, 최고 ${pct(x.max_p)})`).join(", ") : "없음");
+  }
+  $("alertLegend").textContent = !alertCfg ? "경보 기준 미설정" :
+    "주의보 가능 = 75 µg/m³ 이상 2시간 확률이 기준선 이상(2023 검증 F1 최대). " + (alertCfg.test_skill
+      ? Object.entries(alertCfg.test_skill).map(([h, s]) => `${h === "0" ? "현재" : "+" + h + "h"} 적중률 ${pct(s.pod)}·오경보율 ${pct(s.far)}`).join(" / ")
+        + " (2024 테스트, 측정소 가리기 평가)"
+      : "2024 테스트 성능 미산출");
+```
+`show()` 끝에 `showAlerts(t);`, `$("alertOn").onchange = show;`.
+`map.on("load")` 안 `stations` 레이어 앞에 빗금 무늬와 레이어를 추가:
+```javascript
+    const cv = document.createElement("canvas"); cv.width = cv.height = 8;
+    const cx = cv.getContext("2d"); cx.strokeStyle = "rgba(200,0,0,.8)"; cx.beginPath(); cx.moveTo(0, 8); cx.lineTo(8, 0); cx.stroke();
+    map.addImage("hatch", cx.getImageData(0, 0, 8, 8));
+    map.addSource("alerts", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    map.addLayer({ id: "alerts-fill", type: "fill", source: "alerts", paint: { "fill-pattern": "hatch" } });
+    map.addLayer({ id: "alerts-line", type: "line", source: "alerts", paint: { "line-color": "#c00", "line-width": 1 } });
+```
+클릭 팝업 표에 열을 추가한다. 머리글에 `<th>75 초과 확률</th>`, 행마다:
+```javascript
+<td>${r.p75 == null ? "–" : pct(r.p75)}${alertCfg && r.p75 >= alertCfg.thresholds[String(r.h)] ? " ⚠" : ""}</td>
+```
+
+- [ ] **Step 8: 브라우저 확인** (Task 9 Step 5 목록에 더해)
+- 기준선이 없을 때(검증 분위수 파일 없음) "경보 기준 미설정"이 뜨고 빗금이 없는지
+- 기준선이 있을 때 빗금 칸과 목록의 시도·칸 수가 맞는지, 체크 해제 시 사라지는지
+- 팝업에 지평별 75 초과 확률과 ⚠가 뜨는지, 범례에 2024 테스트 적중률·오경보율과 출처가 보이는지
+
+- [ ] **Step 9: 커밋**
+
+```bash
+git add service/engine.py service/store.py service/grid.py service/batch.py service/api.py service/web service/tests/test_alerts_display.py
+git commit -m "Show advisory-likely cells, region list, exceedance probability and test skill on the map"
+```
+
+---
+
+### Task 11: 전체 실행과 문서
 
 **Files:**
 - Create: `service/README.md`
 
-- [ ] **Step 1: conformal 보정표 생성 (2023년 검증 자료만 사용, 선택)**
+- [ ] **Step 1: conformal 보정표·경보 기준선 자료 생성 (2023년 검증 자료만 사용, 선택)**
 
 Run: `python -m final.unmonitored grid --km 5` 후 `python -m final.unmonitored intervals --setting nearest_k8 --scheme fold --scenario matched --phase val`
-Expected: `results/final/intervals/B_quantile__nearest_k8__fold__matched__conformal.csv` 생성. 실패하면 건너뛴다(manifest `conformal: null`).
+Expected:
+- `results/final/intervals/B_quantile__nearest_k8__fold__matched__conformal.csv`가 생성된다.
+- `results/final/intervals/B_quantile__nearest_k8__fold__matched__val.parquet`가 생성된다(경보 기준선용).
+- 실패하면 건너뛴다(manifest `conformal: null`, `alert: null`).
+
+- [ ] **Step 1b: 경보 성능(2024 테스트, 한 번만)**
+
+Run: `python -m final.unmonitored intervals --setting nearest_k8 --scheme fold --scenario matched --phase final` 후 `python -m final.alerts results/final/intervals/B_quantile__nearest_k8__fold__matched__final.parquet --tune-on results/final/intervals/B_quantile__nearest_k8__fold__matched__val.parquet`
+Expected: `results/final/alerts/alerts__B_quantile__nearest_k8__fold__matched__final.csv`가 생성되고, 범례에 쓰인다. 건너뛰면 범례에 "2024 테스트 성능 미산출"이 표시된다.
 
 - [ ] **Step 2: 2024년 전체 배치 (16코어 서버 권장, 1–2시간)**
 
@@ -1303,6 +1552,7 @@ Expected: 모두 PASS, `all checks passed`
 5. 서버: `uvicorn service.api:app --port 8000` → http://127.0.0.1:8000
 
 - 지도용 모델은 2021–2023년 모든 측정소로 학습합니다. 성능 수치는 `final/`의 LOSO·matched 평가만 인용합니다.
+- 빗금 칸은 '주의보 가능'(75 µg/m³ 이상 2시간 확률이 2023 검증 기준선 이상)입니다. 범례의 적중률·오경보율은 측정소 가리기 평가의 2024 테스트 결과입니다.
 - 눈금 사이 장면은 화면 보간이며 "보간 화면"으로 표시됩니다. 미래 칸은 "예측"으로 표시됩니다.
 - 인증키는 1단계에 필요 없습니다. 2단계 실시간 모드에서 `AIRKOREA_KEY`, `KMA_AUTH_KEY` 환경변수로만 읽습니다.
 ```

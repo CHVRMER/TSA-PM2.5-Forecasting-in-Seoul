@@ -11,6 +11,9 @@ Usage: python -m final.features --pairs            (build pairs_kr.parquet)
 """
 import argparse
 import hashlib
+import json
+import os
+from pathlib import Path
 import warnings
 
 import numpy as np
@@ -39,7 +42,13 @@ def panel():
 
 def master():
     if "master" not in _CACHE:
-        _CACHE["master"] = pd.read_parquet(C.work("stations_master.parquet"))
+        table = pd.read_parquet(C.work("stations_master.parquet"))
+        if "cohort_id" not in table:
+            raise ValueError("stations_master.parquet is missing cohort_id; regenerate it with "
+                             "python -m final.s01_data using the frozen pre-2024 cohort before running experiments")
+        from final.cohort import validate_assembled_master
+        validate_assembled_master(table)
+        _CACHE["master"] = table
     return _CACHE["master"]
 
 
@@ -90,11 +99,16 @@ def _idw(V, w):
 def select(valid0, dist, bear, method, k, wind_from=None, calm=None, allowed=None):
     """Return slot -> candidate-column index [n_origins x k] (-1 = empty) for one target."""
     n, c = valid0.shape
+    if k < 1:
+        raise ValueError("k must be positive")
+    if c == 0:
+        return np.full((n, k), -1, dtype=np.int64)
     if method in ("nearest", "optimized"):
         ok = valid0 if allowed is None else valid0 & allowed
         score = np.where(ok, dist[None, :], np.inf)
     elif method == "wind":
-        assert wind_from is not None, "wind selection needs met_at_station.parquet (selector wind)"
+        wind_from = np.full(n, np.nan) if wind_from is None else np.asarray(wind_from, float)
+        calm = np.ones(n, bool) if calm is None else np.asarray(calm, bool)
         rank = np.cumsum(valid0, 1)
         pool = valid0 & (rank <= C.POOL_FACTOR * k)
         dth = np.radians(bear[None, :] - wind_from[:, None])
@@ -137,133 +151,215 @@ def point_static(lon, lat):
 
 
 def target_table(tkey, exclude=frozenset(), method="nearest", k=C.K, allowed_fn=None):
-    """Feature table for one station target (labels included), plus the selection matrix (panel columns)."""
+    """One target; its own concentration is excluded even if the caller omits it."""
     m = master().set_index("station_key")
+    exclude = frozenset(exclude) | {tkey}
     p = pairs()
     p = p[p.target.eq(tkey) & ~p.neighbor.isin(exclude)]
     st = {c_: m.loc[tkey, c_] for c_ in ("density_tier", "region_group", "coastal")}
-    return location_table(tkey, *m.loc[tkey, ["lon", "lat"]].to_numpy(float), p, st, method, k, allowed_fn, label=True)
+    return location_table(tkey, *m.loc[tkey, ["lon", "lat"]].to_numpy(float), p, st,
+                          method, k, allowed_fn, label=True, exclude=exclude)
 
 
-def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allowed_fn=None, label=False, values=None):
-    """Features of any location (station or grid point) over all origins; `p` = its candidate neighbours.
-    values(hour_idx) -> [len(hour_idx) x len(p)] overrides the candidates' PM2.5 (virtual stations, network.py);
-    the selection matrix then holds candidate row numbers instead of panel columns."""
+def _slot_values(v, slots):
+    """Gather safely, including an empty candidate axis; -1 is always missing."""
+    if v.shape[1] == 0:
+        return np.full(slots.shape, np.nan)
+    return np.where(slots >= 0, np.take_along_axis(v, np.maximum(slots, 0), 1), np.nan)
+
+
+def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allowed_fn=None,
+                   label=False, values=None, exclude=()):
+    """Build every concentration-derived feature from the SAME selected donors.
+
+    Selection is determined at origin t and held fixed for all historical lags. Full
+    uses every available allowed donor; K methods never retain excluded donors via
+    cell aggregates, rolling means, extrema, or virtual-group diagnostics.
+    ``values`` supplies virtual-donor concentrations and selection then uses local
+    candidate indices rather than physical panel indices.
+    """
     keys, pm = panel()
     col = {kk: i for i, kk in enumerate(keys)}
     m = master().set_index("station_key")
-    cidx = p.neighbor.map(col).to_numpy() if values is None else np.arange(len(p))
-    vals_at = (lambda hi: pm[hi][:, cidx].astype(np.float64)) if values is None else values
-    dist, bear, cell = p.dist_km.to_numpy(), p.bearing_deg.to_numpy(), p.cell.to_numpy()
+    p = p.reset_index(drop=True)  # callers provide distance order; keep virtual values aligned
+    cidx = p.neighbor.map(col).to_numpy(dtype=int) if values is None else np.arange(len(p))
+    base_values = (lambda hi: pm[hi][:, cidx].astype(np.float64)) if values is None else values
+
+    def vals_at(hi):
+        hi = np.asarray(hi, dtype=int)
+        out = np.full((len(hi), len(p)), np.nan)
+        ok = (hi >= 0) & (hi < len(pm))
+        if ok.any():
+            out[ok] = base_values(hi[ok])
+        return out
+
+    dist, bear = p.dist_km.to_numpy(float), p.bearing_deg.to_numpy(float)
+    cell = p.cell.to_numpy(int)
     o = C.origins()
     oi = C.HOURS.get_indexer(o)
-    f = {"station_key": np.full(len(o), tkey), "time_kst": o}
-    w = 1 / np.maximum(dist, 0.1) ** C.IDW_POWER
-    M = np.zeros((len(cidx), C.N_CELLS))
-    M[np.arange(len(cidx)), cell] = 1.0
-    V = {lag: vals_at(oi - lag) for lag in C.LAGS}
-    valid0 = np.isfinite(V[0])
-
-    # cells: IDW mean per direction x distance cell, per lag
-    for lag in C.LAGS:
-        ok = np.isfinite(V[lag])
-        den = (ok * w) @ M
-        num = (np.nan_to_num(V[lag]) * w) @ M
-        cellv = np.where(den > 0, num / np.where(den > 0, den, 1), np.nan)
-        f.update({f"cell{j:02d}_l{lag}": cellv[:, j] for j in range(C.N_CELLS)})
-    cnt = valid0 @ M
-    f.update({f"cell{j:02d}_n": cnt[:, j] for j in range(C.N_CELLS)})
-
-    # full-pool aggregates and network density
-    for lag in C.LAGS:
-        f[f"idw_all_l{lag}"] = _idw(V[lag], w)
-    f["idw_all_24h"] = _idw(np.nanmean(np.stack([vals_at(oi - h) for h in range(24)]), 0), w)
-    with np.errstate(all="ignore"):
-        f["nb_std"], f["nb_min"], f["nb_max"] = np.nanstd(V[0], 1), np.nanmin(V[0], 1), np.nanmax(V[0], 1)
-    for r in (10, 20, 50):
-        f[f"n_valid_{r}km"] = (valid0 & (dist[None] <= r)).sum(1)
-    f["nearest_valid_km"] = np.where(valid0.any(1), np.where(valid0, dist[None], np.inf).min(1), np.nan)
-
-    # met at the target (selector wind = raw GDAS1)
-    met = optional("met_at_station.parquet")
-    wind_from = calm = None
-    if met is not None:
-        mt = met[met.station_key.eq(tkey)].set_index("time_kst").reindex(o)
-        if mt.u10.isna().all():                                            # grid point: interpolate on the fly
-            from final.s03_met import met_at_points
-            mt = met_at_points(pd.DataFrame({"key": [tkey], "lon": [t_lon], "lat": [t_lat]})).set_index("time_kst").reindex(o)
-        for c_ in ("u10", "v10", "t2m", "rh2m", "pblh", "psfc", "prcp", "ws", "westerly"):
-            if c_ in mt:
-                f[c_] = mt[c_].to_numpy()
-        for c_ in ("t2m", "psfc", "pblh"):
-            if c_ in mt and mt[c_].notna().any():
-                f[f"d3_{c_}"] = pd.Series(f[c_]).diff().to_numpy()                                   # previous origin is 3 h earlier
-        f["calm"], f["wind_sector"] = mt.calm.to_numpy(), mt.wind_sector.to_numpy()
-        wind_from, calm = mt.sel_wd.to_numpy(float), mt.sel_calm.to_numpy(bool)
-
-    # slots
-    if method != "full":
-        allowed = None
-        if method == "optimized":
-            allowed = allowed_fn(pd.DataFrame(f), cell)                                  # [origins x candidates] bool
-        S = select(valid0, dist, bear, method, k, wind_from, calm, allowed)
-        has = S >= 0
-        Sc = np.where(has, S, 0)
-        ref = np.where(np.isfinite(wind_from), wind_from, 0.0)[:, None] if wind_from is not None else 0.0
-        for lag in C.LAGS:
-            vals = np.where(has, np.take_along_axis(V[lag], Sc, 1), np.nan)
-            for s in range(k):
-                f[f"slot{s}_l{lag}"] = vals[:, s]
-            f[f"idw_k_l{lag}"] = _idw(vals, np.where(has, w[Sc], 0.0))
-        rel = np.radians(bear[Sc] - ref)
-        for s in range(k):
-            f[f"slot{s}_km"] = np.where(has[:, s], dist[Sc[:, s]], np.nan)
-            f[f"slot{s}_cos"] = np.where(has[:, s], np.cos(rel[:, s]), np.nan)
-            f[f"slot{s}_sin"] = np.where(has[:, s], np.sin(rel[:, s]), np.nan)
-            f[f"slot{s}_cell"] = np.where(has[:, s], cell[Sc[:, s]], -1)
-        f["n_selected"] = has.sum(1)
-        sel_cols = np.where(has, cidx[Sc], -1)
-    else:
-        sel_cols = None
-
-    # China block: region means with transport lags + static distance / bearing
-    cn = m[m.country.eq("CN")]
-    t_xy = np.array([t_lon, t_lat])
-    for r in C.CN_REGIONS:
-        ri = [col[s] for s in cn.index[cn.region_group.eq(r)]]
-        for lag in C.CN_LAGS:
-            with np.errstate(all="ignore"):
-                f[f"{r}_l{lag}"] = np.nanmean(pm[oi - lag][:, ri], 1)
-        f[f"{r}_n"] = np.isfinite(pm[oi][:, ri]).sum(1)
-        cxy = cn.loc[cn.region_group.eq(r), ["lon", "lat"]].mean().to_numpy()
-        f[f"{r}_km"] = np.full(len(o), C.haversine(*t_xy, *cxy))
-        f[f"{r}_bearing"] = np.full(len(o), C.bearing(*t_xy, *cxy))
-
-    # calendar / season / GDAS kind
-    doy = o.dayofyear.to_numpy() / 365.25 * 2 * np.pi
-    f["doy_sin"], f["doy_cos"], f["doy2_sin"], f["doy2_cos"] = np.sin(doy), np.cos(doy), np.sin(2 * doy), np.cos(2 * doy)
+    n, nc = len(o), len(p)
+    f = {"station_key": np.full(n, tkey), "time_kst": o}
+    doy = o.day_of_year.to_numpy() / 365.25 * 2 * np.pi
+    f["doy_sin"], f["doy_cos"] = np.sin(doy), np.cos(doy)
+    f["doy2_sin"], f["doy2_cos"] = np.sin(2 * doy), np.cos(2 * doy)
     f["hour_sin"], f["hour_cos"] = np.sin(2 * np.pi * o.hour / 24), np.cos(2 * np.pi * o.hour / 24)
-    f["month"], f["weekend"] = o.month.to_numpy(), o.dayofweek.to_numpy() >= 5
+    f["month"], f["weekend"] = o.month.to_numpy(), o.day_of_week.to_numpy() >= 5
     f["season"] = C.season_of(o.month.to_numpy())
+    for c_ in ("density_tier", "region_group", "coastal"):
+        f[c_] = np.full(n, static.get(c_, pd.NA), dtype=object)
 
-    # static target attributes
+    # Current ASOS-interpolated wind only. Missing/weak wind falls back to distance.
+    met = optional("met_at_station.parquet")
+    wind_from, calm = np.full(n, np.nan), np.ones(n, bool)
+    if met is not None:
+        mt = met[met.station_key.eq(tkey)].set_index("time_kst")
+        if mt.empty:
+            from final.s03_met import met_at_points
+            mt = met_at_points(pd.DataFrame({"key": [tkey], "lon": [t_lon], "lat": [t_lat]})).set_index("time_kst")
+        now = mt.reindex(o)
+        for c_ in ("u10", "v10", "t2m", "rh2m", "pblh", "psfc", "prcp", "ws", "wd", "westerly", "mslp", "prcp6h", "prcp_strict", "rain3h_complete",
+                   "rain3h_assumedzero_count", "rain3h_coverage_hours", "weather_donor_count"):
+            if c_ in now:
+                f[c_] = now[c_].to_numpy()
+        for c_ in ("t2m", "psfc", "mslp", "pblh"):
+            if c_ in now and now[c_].notna().any():
+                f[f"d3_{c_}"] = (now[c_].to_numpy() - mt.reindex(o - pd.Timedelta(hours=3))[c_].to_numpy())
+        if "calm" in now:
+            f["calm"] = now.calm.fillna(True).to_numpy(bool)
+        if "wind_sector" in now:
+            f["wind_sector"] = now.wind_sector.fillna("missing").to_numpy()
+        if "sel_wd" in now:
+            wind_from = now.sel_wd.to_numpy(float)
+        elif "wd" in now:
+            wind_from = now.wd.to_numpy(float)
+        if "sel_calm" in now:
+            calm = now.sel_calm.fillna(True).to_numpy(bool)
+        elif "calm" in now:
+            calm = now.calm.fillna(True).to_numpy(bool)
+        # CALM_MS is tuned in validation. Recompute from components rather than
+        # trusting flags baked into an earlier meteorology cache at another threshold.
+        def wind_fields(u, v):
+            u, v = np.asarray(u, float), np.asarray(v, float)
+            valid = np.isfinite(u) & np.isfinite(v)
+            speed = np.hypot(u, v)
+            direction = np.where(valid, (np.degrees(np.arctan2(-u, -v)) + 360) % 360, np.nan)
+            weak = valid & (speed < C.CALM_MS)
+            sector = np.array(["N", "E", "S", "W"])[((np.nan_to_num(direction) + 45) % 360 // 90).astype(int)]
+            sector = np.where(~valid, "missing", np.where(weak, "calm", sector))
+            return speed, direction, weak, sector
+        if {"u10", "v10"} <= set(now):
+            speed, direction, weak, sector = wind_fields(now.u10, now.v10)
+            f.update(ws=speed, wd=direction, calm=weak, wind_sector=sector, westerly=now.u10.to_numpy(float))
+        if {"sel_u", "sel_v"} <= set(now):
+            _, wind_from, calm, _ = wind_fields(now.sel_u, now.sel_v)
+        elif {"u10", "v10"} <= set(now):
+            _, wind_from, calm, _ = wind_fields(now.u10, now.v10)
+
+    raw = {lag: vals_at(oi - lag) for lag in C.LAGS}
+    valid0 = np.isfinite(raw[0])
+    if method == "full":
+        S = np.where(valid0, np.broadcast_to(np.arange(nc), (n, nc)), -1)
+        selected = valid0.copy()
+    else:
+        if method == "optimized" and allowed_fn is None:
+            raise ValueError("optimized selection requires a frozen validation rule")
+        allowed = allowed_fn(pd.DataFrame(f), cell) if method == "optimized" else None
+        S = select(valid0, dist, bear, method, k, wind_from, calm, allowed)
+        selected = np.zeros((n, nc), bool)
+        rr, ss = np.where(S >= 0)
+        selected[rr, S[rr, ss]] = True
+    V = {lag: np.where(selected, v, np.nan) for lag, v in raw.items()}
+    w = 1 / np.maximum(dist, 0.1) ** C.IDW_POWER
+    M = np.zeros((nc, C.N_CELLS))
+    M[np.arange(nc), cell] = 1.0
+    for lag, v in V.items():
+        ok = np.isfinite(v)
+        den = (ok * w) @ M
+        num = (np.nan_to_num(v) * w) @ M
+        cellv = np.divide(num, den, out=np.full_like(num, np.nan), where=den > 0)
+        f.update({f"cell{j:02d}_l{lag}": cellv[:, j] for j in range(C.N_CELLS)})
+        f[f"idw_all_l{lag}"] = _idw(v, w)  # compatibility name; SAME selected set for every policy
+        f[f"idw_k_l{lag}"] = f[f"idw_all_l{lag}"]
+    cnt = selected @ M
+    f.update({f"cell{j:02d}_n": cnt[:, j] for j in range(C.N_CELLS)})
+    sums, counts = np.zeros((n, nc)), np.zeros((n, nc))
+    for h in range(24):
+        v = np.where(selected, vals_at(oi - h), np.nan)
+        sums += np.nan_to_num(v)
+        counts += np.isfinite(v)
+    hist = np.divide(sums, counts, out=np.full_like(sums, np.nan), where=counts > 0)
+    f["idw_all_24h"] = _idw(hist, w)
+    if nc:
+        f["nb_std"] = np.nanstd(V[0], 1)
+        f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
+        near = np.where(selected, dist[None], np.inf).min(1)
+        f["nearest_valid_km"] = np.where(np.isfinite(near), near, np.nan)
+    else:
+        f.update({c: np.full(n, np.nan) for c in ("nb_std", "nb_min", "nb_max", "nearest_valid_km")})
+    for r in (10, 20, 50):
+        f[f"n_valid_{r}km"] = (selected & (dist[None] <= r)).sum(1)
+    f["n_selected"] = selected.sum(1)
+    sel_cols = _slot_values(np.broadcast_to(cidx, (n, nc)), S)
+    sel_cols = np.where(np.isfinite(sel_cols), sel_cols, -1).astype(np.int32)
+
+    if method != "full":
+        has = S >= 0
+        ref = np.where(np.isfinite(wind_from), wind_from, 0.0)[:, None]
+        for lag in C.LAGS:
+            vals = _slot_values(V[lag], S)
+            for slot in range(k):
+                f[f"slot{slot}_l{lag}"] = vals[:, slot]
+        dd = _slot_values(np.broadcast_to(dist, (n, nc)), S)
+        bb = _slot_values(np.broadcast_to(bear, (n, nc)), S)
+        cc = _slot_values(np.broadcast_to(cell, (n, nc)), S)
+        rel = np.radians(bb - ref)
+        for slot in range(k):
+            f[f"slot{slot}_km"] = dd[:, slot]
+            f[f"slot{slot}_cos"] = np.cos(rel[:, slot])
+            f[f"slot{slot}_sin"] = np.sin(rel[:, slot])
+            f[f"slot{slot}_cell"] = np.where(has[:, slot], cc[:, slot], -1)
+
+    # Chinese blocks are a separately controlled input, never an optimization shortcut.
+    cn = m[m.country.eq("CN") & ~m.index.isin(set(exclude) | {tkey})]
+    if "is_input" in cn:
+        cn = cn[cn.is_input]
+    for r in C.CN_REGIONS:
+        region = cn[cn.region_group.eq(r)]
+        ri = [col[s] for s in region.index if s in col]
+        for lag in C.CN_LAGS:
+            hi = oi - lag
+            ok = (hi >= 0) & (hi < len(pm))
+            value = np.full(n, np.nan)
+            if ri and ok.any():
+                value[ok] = np.nanmean(pm[hi[ok]][:, ri], 1)
+            f[f"{r}_l{lag}"] = value
+        f[f"{r}_n"] = np.isfinite(pm[oi][:, ri]).sum(1) if ri else np.zeros(n)
+        cxy = region[["lon", "lat"]].mean().to_numpy()
+        f[f"{r}_km"] = np.full(n, C.haversine(t_lon, t_lat, *cxy))
+        f[f"{r}_bearing"] = np.full(n, C.bearing(t_lon, t_lat, *cxy))
+
     terr = optional("terrain_station.parquet")
     if terr is not None and tkey in set(terr.station_key):
         for c_, v in terr.set_index("station_key").loc[tkey].items():
-            f[c_] = np.full(len(o), v)
-    for c_ in ("density_tier", "region_group", "coastal"):
-        f[c_] = np.full(len(o), static[c_], dtype=object)
+            f[c_] = np.full(n, v)
     if "dz_m" in p:
         for j in range(C.N_CELLS):
-            q = p[p.cell.eq(j)]
-            f[f"cell{j:02d}_dz"] = np.full(len(o), q.dz_m.mean() if len(q) else np.nan)
-            f[f"cell{j:02d}_barrier"] = np.full(len(o), q.barrier_m.max() if len(q) else np.nan)
-
-    # labels: the target's own values at t + h (never used as inputs); cross-year horizons dropped
+            chosen = selected & (cell[None] == j)
+            den = chosen.sum(1)
+            dz = np.where(chosen, p.dz_m.to_numpy()[None], np.nan)
+            f[f"cell{j:02d}_dz"] = np.nanmean(dz, 1) if nc else np.full(n, np.nan)
+            if "barrier_m" in p:
+                ba = np.where(chosen, p.barrier_m.to_numpy()[None], np.nan)
+                f[f"cell{j:02d}_barrier"] = np.nanmax(ba, 1) if nc else np.full(n, np.nan)
     yr = o.year.to_numpy()
     for h in C.HORIZONS:
-        y = pm[oi + h, col[tkey]].astype(np.float64) if label else np.full(len(o), np.nan)
-        f[f"y_h{h}"] = np.where(C.HOURS[oi + h].year == yr, y, np.nan)
+        hi = oi + h
+        ok = (hi >= 0) & (hi < len(pm)) & (hi < len(C.HOURS))
+        y = np.full(n, np.nan)
+        if label and ok.any():
+            ok[ok] &= C.HOURS[hi[ok]].year == yr[ok]
+            y[ok] = pm[hi[ok], col[tkey]]
+        f[f"y_h{h}"] = y
     f["year"], f["split"] = yr, C.split_of(yr)
     return pd.DataFrame(f), sel_cols
 
@@ -271,42 +367,98 @@ def location_table(tkey, t_lon, t_lat, p, static, method="nearest", k=C.K, allow
 CACHE_INPUTS = ("panel.npz", "stations_master.parquet", "pairs_kr.parquet", "met_at_station.parquet", "terrain_station.parquet")
 
 
-def inputs_fingerprint(optimized=False):
-    """Short hash of the cached inputs (name, size, mtime; missing files count too) so a rebuilt input -
-    e.g. weather added later - never reuses feature tables made without it."""
-    files = [C.work(n) for n in CACHE_INPUTS] + ([C.RESULTS / "optimal_groups.parquet"] if optimized else [])
-    sig = [(f.name, f.stat().st_size, int(f.stat().st_mtime)) if f.exists() else (f.name, 0, 0) for f in files]
-    return hashlib.sha1(repr(sig).encode()).hexdigest()[:8]
+CACHE_VERSION = "asos-selected-donors-v3"
+
+
+def file_signature(path, hash_small=True):
+    """Nanosecond timestamps + content digest for small manifests/configuration."""
+    path = Path(path)
+    if not path.exists():
+        return [str(path), None]
+    stat = path.stat()
+    if hash_small and stat.st_size <= 2_000_000:
+        # Rewriting an identical small rule / manifest during resume must not
+        # invalidate its matching validation-round checkpoint.
+        return [str(path.resolve()), stat.st_size, "sha256", hashlib.sha256(path.read_bytes()).hexdigest()]
+    return [str(path.resolve()), stat.st_size, stat.st_mtime_ns]
+
+
+def inputs_fingerprint(optimized=False, extra=None):
+    files = [C.work(n) for n in CACHE_INPUTS]
+    if optimized:
+        files.append(C.RESULTS / "optimal_groups.parquet")
+    settings = {k: getattr(C, k, None) for k in (
+        "WIND_LAMBDA", "CALM_MS", "IDW_POWER", "POOL_FACTOR", "RADIUS_KM", "DIST_BANDS",
+        "N_DIR", "N_CELLS", "LAGS", "CN_LAGS", "CN_REGIONS", "HORIZONS", "ORIGINS_UTC_HOURS",
+        "SPLIT_YEARS", "SEED")}
+    settings["hours"] = [str(C.HOURS[0]), str(C.HOURS[-1]), len(C.HOURS)]
+    origin_array = C.origins().tz_convert("UTC").tz_localize(None).to_numpy(dtype="datetime64[s]")
+    settings["origins_digest"] = hashlib.sha256(origin_array.tobytes()).hexdigest()
+    settings["pipeline_version"] = getattr(C, "PIPELINE_VERSION", None)
+    payload = {"version": CACHE_VERSION, "settings": settings, "inputs": [file_signature(f) for f in files],
+               "code": file_signature(__file__), "extra": extra}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()[:20]
+
+
+def atomic_cache(path, frame, selection):
+    """Interrupted writes never leave a completed-looking parquet/selection pair."""
+    path = Path(path)
+    tmp = path.with_suffix(".parquet.tmp")
+    stmp = path.with_suffix(".sel.npy.tmp")
+    frame.to_parquet(tmp, index=False)
+    with stmp.open("wb") as f:
+        np.save(f, selection.astype(np.int32))
+    os.replace(stmp, path.with_suffix(".sel.npy"))
+    os.replace(tmp, path)
 
 
 class FeatureStore:
-    """Disk cache of target tables keyed by (target, method, k, excluded neighbours inside the 50 km pool)."""
+    """Cache identity includes selector values, frozen rules, inputs, and feature code."""
 
-    def __init__(self, method="nearest", k=C.K, allowed_fn=None, tag=None):
-        self.method, self.k, self.allowed_fn = method, k, allowed_fn
-        hz = "" if C.HORIZONS == (0, 3, 6, 12) else "_h" + "-".join(map(str, C.HORIZONS))
-        self.dir = C.work(f"features/{tag or method}_k{k}{hz}_{inputs_fingerprint(method == 'optimized')}")
+    def __init__(self, method="nearest", k=C.K, allowed_fn=None, tag=None, horizon=None, cache_extra=None):
+        self.method, self.k, self.allowed_fn, self.horizon = method, k, allowed_fn, horizon
+        if method == "optimized" and allowed_fn is None:
+            raise ValueError("optimized selection requires validation rules")
+        rule = getattr(allowed_fn, "fingerprint", None)
+        if method == "optimized" and rule is None:
+            raise ValueError("optimized callback must expose its frozen-rule fingerprint")
+        hz = "all" if horizon is None else str(horizon)
+        extra = {"rule": rule, "horizon": horizon, "extra": cache_extra}
+        self.fingerprint = inputs_fingerprint(method == "optimized", extra)
+        self.dir = C.work(f"features/{tag or method}_k{k}_h{hz}_{self.fingerprint}")
         self.dir.mkdir(parents=True, exist_ok=True)
 
+    def exclusions(self, tkey, exclude):
+        # Distant KR exclusions cannot change this target. CN exclusions CAN change
+        # the separate country block even when outside the domestic radius.
+        relevant = set(pairs().neighbor[pairs().target.eq(tkey)])
+        mm = master()
+        relevant.update(mm.loc[mm.country.eq("CN"), "station_key"])
+        return sorted((set(exclude) & relevant) | {tkey})
+
+    def path_for(self, tkey, exclude=()):
+        ex = self.exclusions(tkey, exclude)
+        h = hashlib.sha256(json.dumps(ex).encode()).hexdigest()[:16]
+        return self.dir / f"{tkey.replace(':', '_')}__{h}.parquet"
+
     def get(self, tkey, exclude=()):
-        cand = set(pairs().neighbor[pairs().target.eq(tkey)])
-        ex = sorted(set(exclude) & cand)
-        h = hashlib.sha1(",".join(ex).encode()).hexdigest()[:10] if ex else "none"
-        path = self.dir / f"{tkey.replace(':', '_')}__{h}.parquet"
-        if path.exists():
-            return pd.read_parquet(path)
+        ex = self.exclusions(tkey, exclude)
+        path = self.path_for(tkey, ex)
+        if path.exists() and path.with_suffix(".sel.npy").exists():
+            try:
+                frame = pd.read_parquet(path)
+                selected = np.load(path.with_suffix(".sel.npy"), allow_pickle=False)
+                if len(frame) == len(C.origins()) and len(selected) == len(frame):
+                    return frame
+            except (OSError, ValueError, EOFError):
+                pass  # rebuild this derived cache, never modify the input panel
         f, sel = target_table(tkey, frozenset(ex), self.method, self.k, self.allowed_fn)
-        f.to_parquet(path, index=False)
-        if sel is not None:
-            np.save(path.with_suffix(".sel.npy"), sel.astype(np.int32))
+        atomic_cache(path, f, sel)
         return f
 
     def selection(self, tkey, exclude=()):
         self.get(tkey, exclude)
-        cand = set(pairs().neighbor[pairs().target.eq(tkey)])
-        ex = sorted(set(exclude) & cand)
-        h = hashlib.sha1(",".join(ex).encode()).hexdigest()[:10] if ex else "none"
-        return np.load(self.dir / f"{tkey.replace(':', '_')}__{h}.sel.npy")
+        return np.load(self.path_for(tkey, exclude).with_suffix(".sel.npy"), allow_pickle=False)
 
 
 def train_targets(eval_targets):

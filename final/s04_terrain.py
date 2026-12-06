@@ -2,7 +2,7 @@
 
 Needs rasterio and GeoTIFF tiles: Copernicus DEM 30 m (RAW['dem']) and ESA WorldCover 10 m (RAW['landcover']);
 coastline as a CSV of lon,lat points (RAW['coast']). Missing sources are skipped and their columns stay NaN.
-Run after s01_data: it fills `coastal` in stations_master and re-draws the stratified targets with it.
+Run after s01_data: it adds coastal descriptors while preserving the frozen target IDs and folds.
 
 Outputs (WORK): terrain_station.parquet, stations_master.parquet (updated)
 Usage: python -m final.s04_terrain
@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 
 from final import config as C
-from final.s01_data import assign_targets
 
 URBAN, GREEN = (50,), (10, 20, 30)          # WorldCover classes: built-up; tree, shrub, grass
 COASTAL_KM = 10.0
@@ -82,7 +81,7 @@ def build():
     t.to_parquet(C.work("terrain_station.parquet"), index=False)
     if "coast_km" in t:
         m["coastal"] = m.station_key.map(t.set_index("station_key").coast_km <= COASTAL_KM).astype("boolean")
-        m = assign_targets(m.drop(columns=["is_target", "stratum", "target_fold"]))
+        # Coast/terrain is a descriptor added after cohort freezing, not a reason to redraw targets.
         m.to_parquet(C.work("stations_master.parquet"), index=False)
     return t
 

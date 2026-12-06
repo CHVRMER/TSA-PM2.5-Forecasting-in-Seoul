@@ -1,16 +1,20 @@
 # PM₂.₅ 지도 서비스 1단계(데모) 구현 계획
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **역사적 구현 계획 — 아래 과거 지시는 실행하지 말 것**
+> 이 문서는 당시 `map-service` 브랜치의 구현안을 보존한 참고 자료입니다. 체크박스·코드·커밋·푸시 명령은 현재 작업 지시가 아닙니다. 현재 기준은 [프로젝트 README](../../README.md), [팀·AI 인계 문서](../EXPERIMENT_HANDOFF.md), [파이프라인](../../final/PIPELINE.md), [검증 기록](../../final/VALIDATION_20261206.json)을 따릅니다.
+> 현재 입력은 국내 504곳 + 중국 21곳(3권역), 평가는 2024 이전 정보로 고정한 120곳의 엄격한 LOSO, 기상은 감사된 ASOS 96지점입니다. 설정은 내부 개발 지점의 2023 holdout으로 선택하고 기본값은 3시간 기준 시각·h=0·3·6·12·공통 `cells` 표현입니다. GDAS/HYSPLIT/ERA5와 국외 입력 30% dropout은 현재 완료된 기능·성과가 아닙니다. 아래 서비스 재학습·배치는 전국 재학습의 새 성과를 뜻하지 않습니다.
+
+> **무효화한 과거 도구 지시(인용):** "For agentic workers: REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task." 이 과거 도구·진행 방식 요구는 현재 효력이 없으며 실행하지 않습니다. 원안은 체크박스(`- [ ]`)로 단계를 기록했습니다.
 
 **Goal:** 2024년을 재생 기간으로, 측정소 실측 + 미측정 지역 추정 + 3·6·12시간 예측을 Ventusky 같은 지도(색 레이어 + 시간 슬라이더 + 클릭 추정)로 보여 주는 로컬 데모를 만든다.
 
-**Architecture:** 기존 `final/` 파이프라인을 엔진으로 재사용한다(`location_table`, `unmonitored.fit_quantiles/predict_quantiles/apply_conformal`). 지도용 LightGBM 분위수 모델을 2021–2023년 모든 측정소로 학습하고, 2024년 3시간 기준 시각마다 5 km 격자 결과를 파일로 미리 계산한다. FastAPI가 격자·측정소·클릭 추정을 제공하고, MapLibre GL JS 화면이 WebGL로 격자를 부드럽게 그리며 인접 장면을 섞어 넘긴다.
+**Architecture (당시 확장안):** 기존 `final/` 파이프라인을 엔진으로 재사용한다(`location_table`, `unmonitored.fit_quantiles/predict_quantiles/apply_conformal`). 지도용 LightGBM 분위수 모델을 2021–2023년 모든 측정소로 학습하고, 2024년 3시간 기준 시각마다 5 km 격자 결과를 파일로 미리 계산한다. FastAPI가 격자·측정소·클릭 추정을 제공하고, MapLibre GL JS 화면이 WebGL로 격자를 부드럽게 그리며 인접 장면을 섞어 넘긴다.
 
 **Tech Stack:** Python 3.13, numpy/pandas, LightGBM, FastAPI + uvicorn, pytest, MapLibre GL JS 4.7.1(CDN), 순수 JS(빌드 도구 없음)
 
 **Spec:** `docs/map-service/design.md`
 
-## Global Constraints
+## Global Constraints (당시 설계 기록; 현재 실행 지시 아님)
 
 - 인증키는 환경변수(`AIRKOREA_KEY`, `KMA_AUTH_KEY`)로만 읽는다. 저장소·파일·로그에 쓰지 않는다. 1단계는 인증키 없이 동작해야 한다.
 - 지도용 모델은 2021–2023년 모든 측정소로 학습한다. 그 2024년 결과는 성능 수치로 쓰지 않는다.
@@ -22,8 +26,8 @@
 - 색 척도 경계: 0–15 좋음 / 16–35 보통 / 36–75 나쁨 / 76+ 매우나쁨.
 - 경보 표시는 '주의보 가능'(75 µg/m³ 이상 2시간 확률 ≥ 2023 검증 F1 최대 기준선)이며, 범례 성능은 `final/` 평가 모델의 2024 테스트 결과만 쓰고 출처를 적는다.
 - 시각 문자열은 ISO 8601(`Timestamp.isoformat()`, 예 `2024-12-31T21:00:00+09:00`).
-- 커밋: `git -c user.name="dain77-d" -c user.email="149990219+dain77-d@users.noreply.github.com" commit -m "..."`, 메시지에 attribution 줄 없음. 아래 커밋 단계의 `git commit`은 모두 이 형식으로 실행한다.
-- 작업 브랜치: `map-service`. 서비스 저장소는 `TSA_STORE`(기본 `<repo>/work/store`). `results/final/`, `work/`는 커밋하지 않는다.
+- 무효화한 과거 커밋 예시(인용, 실행하지 말 것): `git -c user.name="dain77-d" -c user.email="149990219+dain77-d@users.noreply.github.com" commit -m "..."`. 원안의 고정 작성자·메시지·커밋 형식 요구는 현재 효력이 없으며 아래 명령의 작성자 설정을 복사하지 않는다.
+- 당시 작업 브랜치 기록은 `map-service`이며 현재 브랜치 선택·생성·전환 지시가 아니다. 당시 서비스 저장소는 `TSA_STORE`(기본 `<repo>/work/store`)였고 `results/final/`, `work/`는 커밋하지 않도록 계획했다. 현재 작업 경로·게시 범위는 현재 인계 문서와 명시된 사용자 지시를 따른다.
 
 ## 파일 구조
 
@@ -44,6 +48,8 @@
 ---
 
 ### Task 1: 테스트 환경과 ASOS parquet 읽기
+
+아래는 당시 legacy 단일 parquet 입력을 위한 코드 제안입니다. 현재 감사된 96지점 전처리 loader와 QC·강수 처리 대신 복사해 사용하지 않습니다.
 
 **Files:**
 - Modify: `final/s03_met.py:99-119` (`load_asos`), `requirements.txt`
@@ -657,6 +663,8 @@ git commit -m "Add map engine for arbitrary-point estimates"
 ---
 
 ### Task 7: 배치 — 지도용 모델 학습과 2024년 격자 계산 (`service/batch.py`)
+
+아래 전 측정소 학습·배치는 서비스 확장 제안입니다. 코드 예시의 `slots`와 fold·matched 보정표는 당시 원안이며 현재 비교의 공통 기본 표현은 `cells`, 주 평가는 엄격한 LOSO입니다. 이 절의 실행 시간·출력 예시는 현재 전국 재학습의 측정 결과가 아닙니다.
 
 **Files:**
 - Create: `service/batch.py`, `service/tests/test_batch.py`

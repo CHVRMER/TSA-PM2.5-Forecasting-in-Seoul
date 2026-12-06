@@ -1,0 +1,636 @@
+[
+  {
+    "id": "111231",
+    "name": "영등포구",
+    "pre_max_km": 0.14030348897513925,
+    "all_max_km": 0.14030348897513925,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.89737,
+        "latitude": 37.52504
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.8961,
+        "latitude": 37.5258
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.8961,
+        "latitude": 37.5258
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.8961,
+        "latitude": 37.5258
+      }
+    ]
+  },
+  {
+    "id": "111281",
+    "name": "금천구",
+    "pre_max_km": 0.0,
+    "all_max_km": 1.1127105298800808,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.9083,
+        "latitude": 37.45239
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.9083,
+        "latitude": 37.45239
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.9047,
+        "latitude": 37.4428
+      }
+    ]
+  },
+  {
+    "id": "131115",
+    "name": "천천동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.6881127866558738,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.9753,
+        "latitude": 37.29276
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.9753,
+        "latitude": 37.29276
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.9753,
+        "latitude": 37.29276
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.9778,
+        "latitude": 37.2869
+      }
+    ]
+  },
+  {
+    "id": "131192",
+    "name": "원시동",
+    "pre_max_km": 0.0,
+    "all_max_km": 3.191487870638713,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.81221,
+        "latitude": 37.33464
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.81221,
+        "latitude": 37.33464
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.81221,
+        "latitude": 37.33464
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.7965,
+        "latitude": 37.3088
+      }
+    ]
+  },
+  {
+    "id": "132112",
+    "name": "중앙로",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.027776501351875385,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.72048,
+        "latitude": 37.87564
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.72048,
+        "latitude": 37.87564
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.72048,
+        "latitude": 37.87564
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.72019,
+        "latitude": 37.87554
+      }
+    ]
+  },
+  {
+    "id": "132113",
+    "name": "석사동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.026548432829866964,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.7495,
+        "latitude": 37.85707
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.7495,
+        "latitude": 37.85707
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.7495,
+        "latitude": 37.85707
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.7498,
+        "latitude": 37.8571
+      }
+    ]
+  },
+  {
+    "id": "221284",
+    "name": "당리동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.1144354912368694,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 128.97374,
+        "latitude": 35.105221
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 128.97374,
+        "latitude": 35.105221
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 128.97374,
+        "latitude": 35.105221
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 128.9727,
+        "latitude": 35.1058
+      }
+    ]
+  },
+  {
+    "id": "238141",
+    "name": "명서동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.39785122614904816,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 128.64401,
+        "latitude": 35.24032
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 128.64401,
+        "latitude": 35.24032
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 128.64401,
+        "latitude": 35.24032
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 128.64176,
+        "latitude": 35.24339
+      }
+    ]
+  },
+  {
+    "id": "238201",
+    "name": "아주동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.3167052591291732,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 128.6903,
+        "latitude": 34.8636
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 128.6903,
+        "latitude": 34.8636
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 128.6903,
+        "latitude": 34.8636
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 128.69215,
+        "latitude": 34.86601
+      }
+    ]
+  },
+  {
+    "id": "238471",
+    "name": "산청읍",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.07637068280216579,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.8741,
+        "latitude": 35.415
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.8741,
+        "latitude": 35.415
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.87339,
+        "latitude": 35.41463
+      }
+    ]
+  },
+  {
+    "id": "324133",
+    "name": "두암동",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.058631118997983754,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.93215,
+        "latitude": 35.17388
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.93215,
+        "latitude": 35.17388
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.93215,
+        "latitude": 35.17388
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.93254,
+        "latitude": 35.1743
+      }
+    ]
+  },
+  {
+    "id": "336353",
+    "name": "태인동",
+    "pre_max_km": 50.51718613634781,
+    "all_max_km": 50.51718613634781,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.75707,
+        "latitude": 34.94187
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.75707,
+        "latitude": 34.94187
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.451967,
+        "latitude": 34.562978
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.7557,
+        "latitude": 34.9419
+      }
+    ]
+  },
+  {
+    "id": "336541",
+    "name": "강진읍",
+    "pre_max_km": 40.54084077612306,
+    "all_max_km": 40.54084077612306,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.7707,
+        "latitude": 34.6446
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.463,
+        "latitude": 34.3826
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.463,
+        "latitude": 34.3826
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.7707,
+        "latitude": 34.6446
+      }
+    ]
+  },
+  {
+    "id": "339312",
+    "name": "고산리",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.153965918294933,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.16216,
+        "latitude": 33.29247
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.16216,
+        "latitude": 33.29247
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.16216,
+        "latitude": 33.29247
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.16282,
+        "latitude": 33.29374
+      }
+    ]
+  },
+  {
+    "id": "437541",
+    "name": "태하리",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.41738320476549795,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 130.79667,
+        "latitude": 37.52233
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 130.79667,
+        "latitude": 37.52233
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 130.79667,
+        "latitude": 37.52233
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 130.7972,
+        "latitude": 37.5186
+      }
+    ]
+  },
+  {
+    "id": "533112",
+    "name": "송정동",
+    "pre_max_km": 2.1022823320011863,
+    "all_max_km": 2.1022823320011863,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.43680833333332,
+        "latitude": 36.64469722222222
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.43680833333332,
+        "latitude": 36.64469722222222
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.4596,
+        "latitude": 36.6399
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.4596,
+        "latitude": 36.6399
+      }
+    ]
+  },
+  {
+    "id": "534461",
+    "name": "파도리",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.27862831011453965,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.13437,
+        "latitude": 36.73818
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.13437,
+        "latitude": 36.73818
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.13437,
+        "latitude": 36.73818
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.13212,
+        "latitude": 36.73644
+      }
+    ]
+  },
+  {
+    "id": "632432",
+    "name": "횡성읍",
+    "pre_max_km": 0.0043234650619632395,
+    "all_max_km": 0.0043234650619632395,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.982866,
+        "latitude": 37.489872
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.9829,
+        "latitude": 37.4899
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.9829,
+        "latitude": 37.4899
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.9829,
+        "latitude": 37.4899
+      }
+    ]
+  },
+  {
+    "id": "633491",
+    "name": "보은읍",
+    "pre_max_km": 0.03398442945357673,
+    "all_max_km": 0.03398442945357673,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 127.71696,
+        "latitude": 36.48373
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 127.71684,
+        "latitude": 36.48344
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 127.71684,
+        "latitude": 36.48344
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 127.71684,
+        "latitude": 36.48344
+      }
+    ]
+  },
+  {
+    "id": "735135",
+    "name": "용동면",
+    "pre_max_km": 0.10676527961738222,
+    "all_max_km": 0.10676527961738222,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.9918,
+        "latitude": 36.1097
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.992986,
+        "latitude": 36.109638
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.992986,
+        "latitude": 36.109638
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.992986,
+        "latitude": 36.109638
+      }
+    ]
+  },
+  {
+    "id": "735136",
+    "name": "함열읍",
+    "pre_max_km": 0.058832529427241265,
+    "all_max_km": 0.058832529427241265,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.9663,
+        "latitude": 36.078
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.966117,
+        "latitude": 36.078508
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.966117,
+        "latitude": 36.078508
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.966117,
+        "latitude": 36.078508
+      }
+    ]
+  },
+  {
+    "id": "735522",
+    "name": "장항읍",
+    "pre_max_km": 0.0,
+    "all_max_km": 0.004906428324427911,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 126.69414,
+        "latitude": 36.00907
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 126.69414,
+        "latitude": 36.00907
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 126.69414,
+        "latitude": 36.00907
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 126.6941,
+        "latitude": 36.0091
+      }
+    ]
+  },
+  {
+    "id": "831492",
+    "name": "백령도",
+    "pre_max_km": 1.1353006112211971e-11,
+    "all_max_km": 0.601951052942296,
+    "coords": [
+      {
+        "snapshot_year": 2021,
+        "longitude": 124.63401111111112,
+        "latitude": 37.96474722222222
+      },
+      {
+        "snapshot_year": 2022,
+        "longitude": 124.63401111111112,
+        "latitude": 37.96474722222222
+      },
+      {
+        "snapshot_year": 2023,
+        "longitude": 124.634011111111,
+        "latitude": 37.9647472222222
+      },
+      {
+        "snapshot_year": 2024,
+        "longitude": 124.628911,
+        "latitude": 37.968372
+      }
+    ]
+  }
+]

@@ -1,0 +1,1108 @@
+{
+  "registry_stations": 573,
+  "snapshot_counts": {
+    "2021": 544,
+    "2022": 561,
+    "2023": 566,
+    "2024": 573
+  },
+  "pre2024_metadata_stations": 568,
+  "new_2024_metadata_only": [
+    "238186",
+    "336532",
+    "632133",
+    "633134",
+    "735372",
+    "735392"
+  ],
+  "old_coordinate_changed_count": 23,
+  "pre2024_coordinate_changed_count": 9,
+  "changed_2021_2023": [
+    {
+      "station_id": "111231",
+      "name": "영등포구"
+    },
+    {
+      "station_id": "336353",
+      "name": "태인동"
+    },
+    {
+      "station_id": "336541",
+      "name": "강진읍"
+    },
+    {
+      "station_id": "533112",
+      "name": "송정동"
+    },
+    {
+      "station_id": "632432",
+      "name": "횡성읍"
+    },
+    {
+      "station_id": "633491",
+      "name": "보은읍"
+    },
+    {
+      "station_id": "735135",
+      "name": "용동면"
+    },
+    {
+      "station_id": "735136",
+      "name": "함열읍"
+    },
+    {
+      "station_id": "831492",
+      "name": "백령도"
+    }
+  ],
+  "changed_only_after_2023": [
+    {
+      "station_id": "111281",
+      "name": "금천구"
+    },
+    {
+      "station_id": "131115",
+      "name": "천천동"
+    },
+    {
+      "station_id": "131192",
+      "name": "원시동"
+    },
+    {
+      "station_id": "132112",
+      "name": "중앙로"
+    },
+    {
+      "station_id": "132113",
+      "name": "석사동"
+    },
+    {
+      "station_id": "221284",
+      "name": "당리동"
+    },
+    {
+      "station_id": "238141",
+      "name": "명서동"
+    },
+    {
+      "station_id": "238201",
+      "name": "아주동"
+    },
+    {
+      "station_id": "238471",
+      "name": "산청읍"
+    },
+    {
+      "station_id": "324133",
+      "name": "두암동"
+    },
+    {
+      "station_id": "339312",
+      "name": "고산리"
+    },
+    {
+      "station_id": "437541",
+      "name": "태하리"
+    },
+    {
+      "station_id": "534461",
+      "name": "파도리"
+    },
+    {
+      "station_id": "735522",
+      "name": "장항읍"
+    }
+  ],
+  "pre2024_network_change_count": 11,
+  "pre2024_network_changed": [
+    "336462",
+    "336522",
+    "336523",
+    "339312",
+    "437541",
+    "534464",
+    "534484",
+    "735126",
+    "831492",
+    "831494",
+    "831495"
+  ],
+  "invalid_coordinate_rows_pre2024": 0,
+  "coordinate_rule": "exact distinct (longitude,latitude) float tuple; no rounding, epsilon or distance tolerance",
+  "old_reference_snapshot_counts": {
+    "2022-12": 560,
+    "2023-12": 7,
+    "2024-12": 6
+  },
+  "stations": [
+    {
+      "station_id": "111231",
+      "station_name": "영등포구",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.89737,
+          "latitude": 37.52504,
+          "network": "도시대기측정망",
+          "station_name": "영등포구"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.8961,
+          "latitude": 37.5258,
+          "network": "도시대기 측정망",
+          "station_name": "영등포구"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.8961,
+          "latitude": 37.5258,
+          "network": "도시대기 측정망",
+          "station_name": "영등포구"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.8961,
+          "latitude": 37.5258,
+          "network": "도시대기 측정망",
+          "station_name": "영등포구"
+        }
+      ]
+    },
+    {
+      "station_id": "111281",
+      "station_name": "금천구",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.9083,
+          "latitude": 37.45239,
+          "network": "도시대기측정망",
+          "station_name": "금천구"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.9083,
+          "latitude": 37.45239,
+          "network": "도시대기 측정망",
+          "station_name": "금천구"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.9047,
+          "latitude": 37.4428,
+          "network": "도시대기 측정망",
+          "station_name": "금천구"
+        }
+      ]
+    },
+    {
+      "station_id": "131115",
+      "station_name": "천천동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.9753,
+          "latitude": 37.29276,
+          "network": "도시대기측정망",
+          "station_name": "천천동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.9753,
+          "latitude": 37.29276,
+          "network": "도시대기 측정망",
+          "station_name": "천천동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.9753,
+          "latitude": 37.29276,
+          "network": "도시대기 측정망",
+          "station_name": "천천동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.9778,
+          "latitude": 37.2869,
+          "network": "도시대기 측정망",
+          "station_name": "천천동"
+        }
+      ]
+    },
+    {
+      "station_id": "131192",
+      "station_name": "원시동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.81221,
+          "latitude": 37.33464,
+          "network": "도시대기측정망",
+          "station_name": "원시동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.81221,
+          "latitude": 37.33464,
+          "network": "도시대기 측정망",
+          "station_name": "원시동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.81221,
+          "latitude": 37.33464,
+          "network": "도시대기 측정망",
+          "station_name": "원시동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.7965,
+          "latitude": 37.3088,
+          "network": "도시대기 측정망",
+          "station_name": "초지동"
+        }
+      ]
+    },
+    {
+      "station_id": "132112",
+      "station_name": "중앙로",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.72048,
+          "latitude": 37.87564,
+          "network": "도시대기측정망",
+          "station_name": "중앙로"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.72048,
+          "latitude": 37.87564,
+          "network": "도시대기 측정망",
+          "station_name": "중앙로"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.72048,
+          "latitude": 37.87564,
+          "network": "도시대기 측정망",
+          "station_name": "중앙로"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.72019,
+          "latitude": 37.87554,
+          "network": "도시대기 측정망",
+          "station_name": "중앙로"
+        }
+      ]
+    },
+    {
+      "station_id": "132113",
+      "station_name": "석사동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.7495,
+          "latitude": 37.85707,
+          "network": "도시대기측정망",
+          "station_name": "석사동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.7495,
+          "latitude": 37.85707,
+          "network": "도시대기 측정망",
+          "station_name": "석사동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.7495,
+          "latitude": 37.85707,
+          "network": "도시대기 측정망",
+          "station_name": "석사동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.7498,
+          "latitude": 37.8571,
+          "network": "도시대기 측정망",
+          "station_name": "석사동"
+        }
+      ]
+    },
+    {
+      "station_id": "221284",
+      "station_name": "당리동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 128.97374,
+          "latitude": 35.105221,
+          "network": "도시대기측정망",
+          "station_name": "당리동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 128.97374,
+          "latitude": 35.105221,
+          "network": "도시대기 측정망",
+          "station_name": "당리동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 128.97374,
+          "latitude": 35.105221,
+          "network": "도시대기 측정망",
+          "station_name": "당리동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 128.9727,
+          "latitude": 35.1058,
+          "network": "도시대기 측정망",
+          "station_name": "당리동"
+        }
+      ]
+    },
+    {
+      "station_id": "238141",
+      "station_name": "명서동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 128.64401,
+          "latitude": 35.24032,
+          "network": "도시대기측정망",
+          "station_name": "명서동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 128.64401,
+          "latitude": 35.24032,
+          "network": "도시대기 측정망",
+          "station_name": "명서동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 128.64401,
+          "latitude": 35.24032,
+          "network": "도시대기 측정망",
+          "station_name": "명서동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 128.64176,
+          "latitude": 35.24339,
+          "network": "도시대기 측정망",
+          "station_name": "명서동"
+        }
+      ]
+    },
+    {
+      "station_id": "238201",
+      "station_name": "아주동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 128.6903,
+          "latitude": 34.8636,
+          "network": "도시대기측정망",
+          "station_name": "아주동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 128.6903,
+          "latitude": 34.8636,
+          "network": "도시대기 측정망",
+          "station_name": "아주동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 128.6903,
+          "latitude": 34.8636,
+          "network": "도시대기 측정망",
+          "station_name": "아주동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 128.69215,
+          "latitude": 34.86601,
+          "network": "도시대기 측정망",
+          "station_name": "아주동"
+        }
+      ]
+    },
+    {
+      "station_id": "238471",
+      "station_name": "산청읍",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.8741,
+          "latitude": 35.415,
+          "network": "도시대기측정망",
+          "station_name": "산청읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.8741,
+          "latitude": 35.415,
+          "network": "도시대기 측정망",
+          "station_name": "산청읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.87339,
+          "latitude": 35.41463,
+          "network": "도시대기 측정망",
+          "station_name": "산청읍"
+        }
+      ]
+    },
+    {
+      "station_id": "324133",
+      "station_name": "두암동",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.93215,
+          "latitude": 35.17388,
+          "network": "도시대기측정망",
+          "station_name": "두암동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.93215,
+          "latitude": 35.17388,
+          "network": "도시대기 측정망",
+          "station_name": "두암동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.93215,
+          "latitude": 35.17388,
+          "network": "도시대기 측정망",
+          "station_name": "두암동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.93254,
+          "latitude": 35.1743,
+          "network": "도시대기 측정망",
+          "station_name": "두암동"
+        }
+      ]
+    },
+    {
+      "station_id": "336353",
+      "station_name": "태인동",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.75707,
+          "latitude": 34.94187,
+          "network": "도시대기측정망",
+          "station_name": "태인동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.75707,
+          "latitude": 34.94187,
+          "network": "도시대기 측정망",
+          "station_name": "태인동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.451967,
+          "latitude": 34.562978,
+          "network": "도시대기 측정망",
+          "station_name": "태인동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.7557,
+          "latitude": 34.9419,
+          "network": "도시대기 측정망",
+          "station_name": "태인동"
+        }
+      ]
+    },
+    {
+      "station_id": "336541",
+      "station_name": "강진읍",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.7707,
+          "latitude": 34.6446,
+          "network": "도시대기측정망",
+          "station_name": "강진읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.463,
+          "latitude": 34.3826,
+          "network": "도시대기 측정망",
+          "station_name": "강진읍"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.463,
+          "latitude": 34.3826,
+          "network": "도시대기 측정망",
+          "station_name": "강진읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.7707,
+          "latitude": 34.6446,
+          "network": "도시대기 측정망",
+          "station_name": "강진읍"
+        }
+      ]
+    },
+    {
+      "station_id": "339312",
+      "station_name": "고산리",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.16216,
+          "latitude": 33.29247,
+          "network": "국가배경농도측정망",
+          "station_name": "고산리"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.16216,
+          "latitude": 33.29247,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "고산리"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.16216,
+          "latitude": 33.29247,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "고산리"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.16282,
+          "latitude": 33.29374,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "고산리"
+        }
+      ]
+    },
+    {
+      "station_id": "437541",
+      "station_name": "태하리",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 130.79667,
+          "latitude": 37.52233,
+          "network": "국가배경농도측정망",
+          "station_name": "태하리"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 130.79667,
+          "latitude": 37.52233,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "태하리"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 130.79667,
+          "latitude": 37.52233,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "태하리"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 130.7972,
+          "latitude": 37.5186,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "태하리"
+        }
+      ]
+    },
+    {
+      "station_id": "533112",
+      "station_name": "송정동",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.43680833333332,
+          "latitude": 36.64469722222222,
+          "network": "도시대기측정망",
+          "station_name": "송정동"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.43680833333332,
+          "latitude": 36.64469722222222,
+          "network": "도시대기 측정망",
+          "station_name": "송정동"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.4596,
+          "latitude": 36.6399,
+          "network": "도시대기 측정망",
+          "station_name": "봉명동"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.4596,
+          "latitude": 36.6399,
+          "network": "도시대기 측정망",
+          "station_name": "봉명동"
+        }
+      ]
+    },
+    {
+      "station_id": "534461",
+      "station_name": "파도리",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.13437,
+          "latitude": 36.73818,
+          "network": "교외대기측정망",
+          "station_name": "파도리"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.13437,
+          "latitude": 36.73818,
+          "network": "교외대기 측정망",
+          "station_name": "파도리"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.13437,
+          "latitude": 36.73818,
+          "network": "교외대기 측정망",
+          "station_name": "파도리"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.13212,
+          "latitude": 36.73644,
+          "network": "교외대기 측정망",
+          "station_name": "파도리"
+        }
+      ]
+    },
+    {
+      "station_id": "632432",
+      "station_name": "횡성읍",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.982866,
+          "latitude": 37.489872,
+          "network": "도시대기측정망",
+          "station_name": "횡성읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.9829,
+          "latitude": 37.4899,
+          "network": "도시대기 측정망",
+          "station_name": "횡성읍"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.9829,
+          "latitude": 37.4899,
+          "network": "도시대기 측정망",
+          "station_name": "횡성읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.9829,
+          "latitude": 37.4899,
+          "network": "도시대기 측정망",
+          "station_name": "횡성읍"
+        }
+      ]
+    },
+    {
+      "station_id": "633491",
+      "station_name": "보은읍",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 127.71696,
+          "latitude": 36.48373,
+          "network": "도시대기측정망",
+          "station_name": "보은읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 127.71684,
+          "latitude": 36.48344,
+          "network": "도시대기 측정망",
+          "station_name": "보은읍"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 127.71684,
+          "latitude": 36.48344,
+          "network": "도시대기 측정망",
+          "station_name": "보은읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 127.71684,
+          "latitude": 36.48344,
+          "network": "도시대기 측정망",
+          "station_name": "보은읍"
+        }
+      ]
+    },
+    {
+      "station_id": "735135",
+      "station_name": "용동면",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.9918,
+          "latitude": 36.1097,
+          "network": "도시대기측정망",
+          "station_name": "용동면"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.992986,
+          "latitude": 36.109638,
+          "network": "도시대기 측정망",
+          "station_name": "용동면"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.992986,
+          "latitude": 36.109638,
+          "network": "도시대기 측정망",
+          "station_name": "용동면"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.992986,
+          "latitude": 36.109638,
+          "network": "도시대기 측정망",
+          "station_name": "용동면"
+        }
+      ]
+    },
+    {
+      "station_id": "735136",
+      "station_name": "함열읍",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": false,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.9663,
+          "latitude": 36.078,
+          "network": "도시대기측정망",
+          "station_name": "함열읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.966117,
+          "latitude": 36.078508,
+          "network": "도시대기 측정망",
+          "station_name": "함열읍"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.966117,
+          "latitude": 36.078508,
+          "network": "도시대기 측정망",
+          "station_name": "함열읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.966117,
+          "latitude": 36.078508,
+          "network": "도시대기 측정망",
+          "station_name": "함열읍"
+        }
+      ]
+    },
+    {
+      "station_id": "735522",
+      "station_name": "장항읍",
+      "changed_2021_2023": false,
+      "changed_only_after_2023": true,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 126.69414,
+          "latitude": 36.00907,
+          "network": "도시대기측정망",
+          "station_name": "장항읍"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 126.69414,
+          "latitude": 36.00907,
+          "network": "도시대기 측정망",
+          "station_name": "장항읍"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 126.69414,
+          "latitude": 36.00907,
+          "network": "도시대기 측정망",
+          "station_name": "장항읍"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 126.6941,
+          "latitude": 36.0091,
+          "network": "도시대기 측정망",
+          "station_name": "장항읍"
+        }
+      ]
+    },
+    {
+      "station_id": "831492",
+      "station_name": "백령도",
+      "changed_2021_2023": true,
+      "changed_only_after_2023": false,
+      "train_quality_eligible": true,
+      "snapshots": [
+        {
+          "snapshot_year": 2021,
+          "longitude": 124.63401111111112,
+          "latitude": 37.96474722222222,
+          "network": "국가배경농도측정망",
+          "station_name": "백령도"
+        },
+        {
+          "snapshot_year": 2022,
+          "longitude": 124.63401111111112,
+          "latitude": 37.96474722222222,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "백령도"
+        },
+        {
+          "snapshot_year": 2023,
+          "longitude": 124.634011111111,
+          "latitude": 37.9647472222222,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "백령도"
+        },
+        {
+          "snapshot_year": 2024,
+          "longitude": 124.628911,
+          "latitude": 37.968372,
+          "network": "국가배경농도(도서) 측정망",
+          "station_name": "백령도"
+        }
+      ]
+    }
+  ],
+  "noise_tolerant_coordinate_audit": {
+    "threshold_m": 1.0,
+    "note": "Proposal fixed before model validation, removes float parser noise only; record differences are not proof of real relocation",
+    "changed_pre2024": [
+      {
+        "station_id": "111231",
+        "name": "영등포구",
+        "max_shift_m": 140.30348897513926
+      },
+      {
+        "station_id": "336353",
+        "name": "태인동",
+        "max_shift_m": 50517.18613634781
+      },
+      {
+        "station_id": "336541",
+        "name": "강진읍",
+        "max_shift_m": 40540.84077612306
+      },
+      {
+        "station_id": "533112",
+        "name": "송정동",
+        "max_shift_m": 2102.282332001186
+      },
+      {
+        "station_id": "632432",
+        "name": "횡성읍",
+        "max_shift_m": 4.3234650619632395
+      },
+      {
+        "station_id": "633491",
+        "name": "보은읍",
+        "max_shift_m": 33.98442945357673
+      },
+      {
+        "station_id": "735135",
+        "name": "용동면",
+        "max_shift_m": 106.76527961738222
+      },
+      {
+        "station_id": "735136",
+        "name": "함열읍",
+        "max_shift_m": 58.83252942724126
+      }
+    ],
+    "changed_only_2024": [
+      {
+        "station_id": "111281",
+        "name": "금천구",
+        "max_shift_m": 1112.7105298800807
+      },
+      {
+        "station_id": "131115",
+        "name": "천천동",
+        "max_shift_m": 688.1127866558738
+      },
+      {
+        "station_id": "131192",
+        "name": "원시동",
+        "max_shift_m": 3191.487870638713
+      },
+      {
+        "station_id": "132112",
+        "name": "중앙로",
+        "max_shift_m": 27.776501351875385
+      },
+      {
+        "station_id": "132113",
+        "name": "석사동",
+        "max_shift_m": 26.548432829866965
+      },
+      {
+        "station_id": "221284",
+        "name": "당리동",
+        "max_shift_m": 114.4354912368694
+      },
+      {
+        "station_id": "238141",
+        "name": "명서동",
+        "max_shift_m": 397.85122614904816
+      },
+      {
+        "station_id": "238201",
+        "name": "아주동",
+        "max_shift_m": 316.7052591291732
+      },
+      {
+        "station_id": "238471",
+        "name": "산청읍",
+        "max_shift_m": 76.37068280216579
+      },
+      {
+        "station_id": "324133",
+        "name": "두암동",
+        "max_shift_m": 58.631118997983755
+      },
+      {
+        "station_id": "339312",
+        "name": "고산리",
+        "max_shift_m": 153.965918294933
+      },
+      {
+        "station_id": "437541",
+        "name": "태하리",
+        "max_shift_m": 417.38320476549796
+      },
+      {
+        "station_id": "534461",
+        "name": "파도리",
+        "max_shift_m": 278.62831011453966
+      },
+      {
+        "station_id": "735522",
+        "name": "장항읍",
+        "max_shift_m": 4.90642832442791
+      },
+      {
+        "station_id": "831492",
+        "name": "백령도",
+        "max_shift_m": 601.951052942296
+      }
+    ],
+    "parser_noise_station": "831492"
+  },
+  "upstream_refs": {
+    "builder": "C:/Users/kimjy/Desktop/Time Series Analysis/Project/Revised_Project/Dataset/Codes/Korea_National/build_korea_national.py",
+    "snapshot_year_loop_line": 167,
+    "reference_coordinate_selection_line": 188,
+    "coordinate_flag_loop_line": 196,
+    "coordinate_flag_exact_comparison_line": 199,
+    "allowed_primary_source_networks_line": 343
+  }
+}

@@ -1,0 +1,7 @@
+# Core runtime for the current cohort / ASOS / IDW / LightGBM pipeline.
+# C/D and optional diagnostics use the additional dependencies in requirements.txt.
+numpy
+pandas
+pyarrow
+scipy
+lightgbm

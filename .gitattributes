@@ -3,3 +3,5 @@
 /legacy/D/** -text
 /EDA/D_Contributions/** -text
 /legacy/results/D/** -text
+# Frozen cohort manifests verify the original bytes, including CSV line endings.
+/cohorts/pre2024-station-cohort-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -11,6 +11,7 @@ Output = IDW base of the neighbours at t (log space) + learned correction, for e
 """
 import numpy as np
 import pandas as pd
+import re
 import torch
 from torch import nn
 
@@ -24,7 +25,7 @@ HID = 32
 
 
 # ------------------------------------------------------------------------------------------ data
-def build_samples(store, targets, exclude, splits):
+def build_samples(store, targets, exclude, splits, drop_groups=()):
     """Arrays for all (target, origin) rows in `splits` with at least one label: node columns, labels, globals."""
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
@@ -33,24 +34,49 @@ def build_samples(store, targets, exclude, splits):
     for t in targets:
         f = store.get(t, exclude=exclude(t))
         S = store.selection(t, exclude=exclude(t))
+        if S is None or np.ndim(S) != 2 or len(S) != len(f):
+            raise ValueError("graph models need a 2-D origin-aligned selection matrix, including Full")
+        if not np.issubdtype(S.dtype, np.integer) or ((S < -1) | (S >= len(keys))).any():
+            raise ValueError("graph selections must contain panel-column indices or -1 padding")
         keep = f.split.isin(splits).to_numpy() & np.isfinite(f[[f"y_h{h}" for h in C.HORIZONS]].to_numpy()).any(1)
-        rows.append((t, f[keep], S[keep]))
-    gcols = [c for c in D.model_columns(rows[0][1], representation="slots") if not c.startswith(("slot", "idw_k"))]
+        if keep.any():
+            rows.append((t, f[keep], S[keep]))
+    if not rows:
+        raise ValueError(f"no labelled graph samples for targets={list(targets)} in splits={tuple(splits)}")
+    # PM histories already enter as graph nodes. Do not duplicate full-pool/cell
+    # concentrations in the global head, where unselected donors could re-enter.
+    gcols = [c for c in D.model_columns(rows[0][1], drop_groups, representation="cells")
+             if not re.match(r"^(slot\d+_|cell\d+_|idw_|nb_|group_)", c)]
     gcols = [c for c in gcols if rows[0][1][c].dtype.kind in "fiub"]
-    nodes = np.concatenate([np.c_[np.full(len(S), col[t]), S] for t, _, S in rows])
+    width = max(S.shape[1] for _, _, S in rows)
+    nodes = np.concatenate([np.c_[np.full(len(S), col[t]),
+                            np.pad(S, ((0, 0), (0, width - S.shape[1])), constant_values=-1)]
+                            for t, _, S in rows]).astype(np.int64)
     hour = np.concatenate([C.HOURS.get_indexer(pd.DatetimeIndex(f.time_kst)) for _, f, _ in rows])
     y = np.concatenate([f[[f"y_h{h}" for h in C.HORIZONS]].to_numpy(float) for _, f, _ in rows])
     g = np.concatenate([f[gcols].to_numpy(float) for _, f, _ in rows])
-    wind = np.concatenate([np.radians(f["wd"].to_numpy(float)) if "wd" in f else np.zeros(len(f)) for _, f, _ in rows])
+    wind = np.concatenate([np.radians(f["wd"].to_numpy(float)) if "wd" in f and "wind" not in drop_groups
+                           else np.full(len(f), np.nan) for _, f, _ in rows])
     meta = pd.concat([f[["station_key", "time_kst"]] for _, f, _ in rows], ignore_index=True)
-    return dict(nodes=nodes, hour=hour, y=y, g=g, wind=wind, meta=meta, gcols=gcols)
+    return dict(nodes=nodes, hour=hour, y=y, g=g, wind=wind, meta=meta, gcols=gcols,
+                current_only="nb_hist" in drop_groups)
 
 
 class Scaler:
     def fit(self, pm_log, g):
-        self.mu, self.sd = np.nanmean(pm_log), np.nanstd(pm_log)
-        self.gmu, self.gsd = np.nanmean(g, 0), np.nanstd(g, 0)
-        self.gsd = np.where(self.gsd > 0, self.gsd, 1.0)
+        values = np.asarray(pm_log, dtype=float)
+        good = values[np.isfinite(values)]
+        self.mu = float(good.mean()) if len(good) else 0.0
+        self.sd = float(good.std()) if len(good) else 1.0
+        if not np.isfinite(self.sd) or self.sd < 1e-8:
+            self.sd = 1.0
+        g = np.asarray(g, dtype=float)
+        finite = np.isfinite(g)
+        n = finite.sum(0)
+        self.gmu = np.where(n > 0, np.where(finite, g, 0).sum(0) / np.maximum(n, 1), 0)
+        variance = np.where(finite, (g - self.gmu) ** 2, 0).sum(0) / np.maximum(n, 1)
+        self.gsd = np.sqrt(variance)
+        self.gsd = np.where(np.isfinite(self.gsd) & (self.gsd > 1e-8), self.gsd, 1.0)
         return self
 
 
@@ -60,9 +86,12 @@ def adjacency(xy, wind_to=None, mode="distance"):
     d = torch.cdist(xy, xy)
     a = torch.exp(-(d / SIGMA_KM) ** 2)
     if mode == "wind":
+        if wind_to is None:
+            raise ValueError("wind graph requires wind angles; missing values fall back to distance")
         v = xy[:, None, :, :] - xy[:, :, None, :]                       # j -> i vector, indexed [b, i, j]
         bear = torch.atan2(-v[..., 0], -v[..., 1])                      # direction from j to i (east, north)
-        a = a * torch.clamp(torch.cos(bear - wind_to[:, None, None]), min=0.0)
+        directed = a * torch.clamp(torch.cos(bear - torch.nan_to_num(wind_to)[:, None, None]), min=0.0)
+        a = torch.where(torch.isfinite(wind_to)[:, None, None], directed, a)
     a = a + torch.eye(a.shape[1], device=a.device)
     return a / a.sum(-1, keepdim=True)
 
@@ -138,9 +167,12 @@ class Runner:
         nodes = torch.as_tensor(s["nodes"][idx], device=self.dev).long()
         hour = torch.as_tensor(s["hour"][idx], device=self.dev).long()
         hrs = hour[:, None] - torch.arange(C.WINDOW - 1, -1, -1, device=self.dev)[None]
-        v = self.pm[hrs[:, :, None], nodes.clamp(min=0)[:, None, :]]          # [B, T, N]
-        ok = torch.isfinite(v) & (nodes >= 0)[:, None, :]
+        in_time = (hrs >= 0) & (hrs < len(self.pm))
+        v = self.pm[hrs.clamp(min=0, max=len(self.pm) - 1)[:, :, None], nodes.clamp(min=0)[:, None, :]]
+        ok = torch.isfinite(v) & (nodes >= 0)[:, None, :] & in_time[:, :, None]
         ok[:, :, 0] = False                                                    # target always masked
+        if s.get("current_only", False):
+            ok[:, :-1] = False
         if train:
             ok &= (torch.rand(ok.shape[0], 1, ok.shape[2], device=self.dev) > NB_DROP)
         z = torch.where(ok, (v - self.sc.mu) / self.sc.sd, torch.zeros_like(v))
@@ -149,7 +181,8 @@ class Runner:
         xy = torch.where((nodes >= 0)[..., None], xy, xy[:, :1] + 1e4)         # empty slot -> far away
         wind_to = torch.as_tensor(s["wind"][idx], device=self.dev).float() + np.pi
         A = adjacency(xy, wind_to, self.graph)
-        g = torch.as_tensor(np.nan_to_num((s["g"][idx] - self.sc.gmu) / self.sc.gsd), device=self.dev).float()
+        glob = (s["g"][idx] - self.sc.gmu) / self.sc.gsd
+        g = torch.as_tensor(np.nan_to_num(glob, nan=0.0, posinf=0.0, neginf=0.0), device=self.dev).float()
         d0 = torch.cdist(xy[:, :1], xy)[:, 0, 1:]                              # target -> neighbours
         w = torch.where(ok[:, -1, 1:], 1 / d0.clamp(min=0.1) ** 2, torch.zeros_like(d0))
         base = (w * torch.nan_to_num(v[:, -1, 1:])).sum(1) / w.sum(1).clamp(min=1e-9)
@@ -157,11 +190,18 @@ class Runner:
         return x, A, g, base
 
     def fit(self, tr, va, seed, epochs=30, bs=256, patience=5, max_batches=0):
+        if not len(tr["hour"]) or epochs < 1:
+            raise ValueError("graph training requires nonempty samples and at least one epoch")
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
         keys, pm = F.panel()
         trs = np.unique(tr["nodes"][:, 0])
-        self.sc = Scaler().fit(np.log1p(pm[np.isin(C.HOURS.year, (2021, 2022))][:, trs]), tr["g"])
+        train_years = np.unique(C.HOURS[np.asarray(tr["hour"], dtype=np.int64)].year)
+        if 2024 in train_years or np.max(train_years) > 2023:
+            raise ValueError("2024+ samples may not be used to fit the graph model/scaler")
+        train_time = np.isin(C.HOURS.year, train_years)
+        self.scaler_years = tuple(int(y) for y in train_years)
+        self.sc = Scaler().fit(np.log1p(pm[train_time][:, trs]), tr["g"])
         net = (GCNGRU if self.kind == "C" else DCRNN)(tr["g"].shape[1]).to(self.dev)
         opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)
@@ -178,6 +218,8 @@ class Runner:
                 y = ytr[idx]
                 m = torch.isfinite(y)
                 loss = ((pred - torch.nan_to_num(y)) ** 2 * m).sum() / m.sum().clamp(min=1)
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("non-finite graph training loss; no checkpoint is valid")
                 opt.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(net.parameters(), 5.0)
@@ -190,6 +232,8 @@ class Runner:
                 bad += 1
                 if bad >= patience:
                     break
+        if state is None:
+            raise FloatingPointError("no finite graph validation score; check labels and input availability")
         net.load_state_dict(state)
         self.net, self.epochs = net, best_ep + 1          # best epoch count: what phase "final" reuses
         return self
@@ -197,6 +241,8 @@ class Runner:
     @torch.no_grad()
     def predict(self, s, bs=1024):
         self.net.eval()
+        if not len(s["hour"]):
+            return np.empty((0, len(C.HORIZONS)))
         out = []
         for i in range(0, len(s["hour"]), bs):
             idx = np.arange(i, min(i + bs, len(s["hour"])))
@@ -206,9 +252,11 @@ class Runner:
         return np.clip(np.expm1(z * self.sc.sd + self.sc.mu), 0, None)
 
     def score(self, s):
+        from final.evaluate import station_equal_mean
         p = self.predict(s)
-        m = np.isfinite(s["y"])
-        return float(np.abs(p - np.nan_to_num(s["y"]))[m].mean())
+        errs = np.abs(p - s["y"])
+        scores = [station_equal_mean(errs[:, j], s["meta"].station_key) for j in range(len(C.HORIZONS))]
+        return float(np.nanmean(scores)) if np.isfinite(scores).any() else np.nan
 
 
 def to_frame(s, pred, model):

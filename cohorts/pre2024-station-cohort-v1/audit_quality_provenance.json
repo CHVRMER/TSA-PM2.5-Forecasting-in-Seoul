@@ -1,0 +1,32 @@
+{
+  "status": "verified",
+  "registry_stations": 573,
+  "reproduced_quality_true": 513,
+  "stored_quality_true": 513,
+  "quality_mismatches": 0,
+  "train_count_mismatches": 0,
+  "train_period": [
+    "2021-01-01T00:00:00+09:00",
+    "2022-12-31T23:00:00+09:00"
+  ],
+  "train_calendar_hours": 17520,
+  "coverage_threshold": 0.8,
+  "metadata_period": "December snapshots 2021 and 2022, choosing latest available <=2022",
+  "notna_pm_with_nonzero_flag_in_train": 0,
+  "eligible_with_post2022_coordinates": 0,
+  "fallback_2023_stations": 7,
+  "fallback_2024_stations": 6,
+  "all_quality_true_have_training_metadata": true,
+  "all_quality_true_coordinates_reproduced": true,
+  "train_rows_scanned": 9507611,
+  "seconds": 3.604,
+  "sources": {
+    "registry": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Korea_National_2021_2024\\station_registry.csv",
+    "metadata": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Korea_National_2021_2024\\station_metadata_yearly.csv",
+    "pm25": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Korea_National_2021_2024\\korea_national_pm25_hourly_2021_2024_kst.parquet",
+    "builder": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Codes\\Korea_National\\build_korea_national.py"
+  },
+  "source_files_modified": false,
+  "conclusion": "train_quality_eligible=True uses 2021-2022 labels and <=2022 metadata; no eligible site uses later coordinate fallback",
+  "recommendation": "retain explicit training coverage >=80% over 2021-2022, then separately apply pre2024 metadata stability and 2021-2023 coverage >=75%"
+}

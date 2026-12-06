@@ -1,0 +1,76 @@
+{
+  "cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+  "selection_source_signature": "2aa98e87c5137c2600e0cf22276034e265ec4444205aa700d62c9ba1ed344e46",
+  "recipe": {
+    "version": "pre2024-station-cohort-v1",
+    "availability_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "training_quality_years": [
+      2021,
+      2022
+    ],
+    "min_train_coverage": 0.8,
+    "min_development_coverage": 0.75,
+    "coordinate_tolerance_m": 1.0,
+    "representative_coordinate": "last finite official snapshot <=2022; <=2023 descriptive fallback only",
+    "coordinate_scope": "2021-2023 snapshots only; max pairwise distance > tolerance",
+    "target_count": 120,
+    "seed": 20261205,
+    "density_radius_km": 20,
+    "strata": [
+      "region_group",
+      "density_tier"
+    ],
+    "geographic_island_exclusion": false,
+    "target_folds_auxiliary": 6,
+    "isolation_threshold_km": 50.0
+  },
+  "metadata_scope": "2021-2023 December snapshots only",
+  "pm_scan": {
+    "rows_scanned": 14426432,
+    "validity_signature": "0a2ec85f00e92696073db0aa6df2387990b602de0c3f88085c3fc657ba3ce8df",
+    "train_calendar_hours": 17520,
+    "development_calendar_hours": 26280
+  },
+  "n_inventory": 568,
+  "n_train_quality_eligible": 513,
+  "n_coordinate_differences_pre2024": 8,
+  "n_inputs_kr": 504,
+  "n_evaluation_targets_kr": 120,
+  "input_regions": {
+    "Capital": 162,
+    "Chungcheong": 81,
+    "Gangwon": 28,
+    "Honam": 83,
+    "Jeju": 9,
+    "Yeongnam": 141
+  },
+  "target_regions": {
+    "Capital": 39,
+    "Chungcheong": 20,
+    "Gangwon": 7,
+    "Honam": 19,
+    "Jeju": 2,
+    "Yeongnam": 33
+  },
+  "pre2024_flags_recomputed": true,
+  "legacy_registry_used_for_selection": false,
+  "test_2024_used_for_selection": false,
+  "exact_relocation_dates_available": false,
+  "coastal_used_for_target_sampling": false,
+  "source_paths": {
+    "pm25": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Korea_National_2021_2024\\korea_national_pm25_hourly_2021_2024_kst.parquet",
+    "metadata": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Revised_Project\\Dataset\\Korea_National_2021_2024\\station_metadata_yearly.csv"
+  },
+  "file_hash_scope": "generated pre-2024 artifacts only; full 2021-2024 raw file hash does not drive selection",
+  "files": {
+    "stations_master_pre2024.parquet": "f51367b472a959abaa9ad4c9cbeea17b711f719554d45cc45a1cb489d7214e4f",
+    "station_inventory_pre2024.csv": "e51fe69b588d7e3dede1f4b7e005f79d92d9ae3259f9e1800534fe832097fccb",
+    "input_candidates_kr.csv": "2f8ce8adfd58e01fcd8d71f530a0d6c4fc9483b70373511bcc27d07d5afbc5bd",
+    "evaluation_targets_kr.csv": "902636b322f7d278c39512d0da472a7870938f2ed7a52744e5f4341cb59c6cda",
+    "exclusions.csv": "777760120265f3330b2d66924b501dc091c6b863b655405240f82a2782f57fe5"
+  }
+}

@@ -12,7 +12,9 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("TSA_DATA", REPO.parent / "data_v5"))
 WORK = Path(os.environ.get("TSA_WORK", REPO / "work" / "final"))
-RESULTS = REPO / "results" / "final"
+RESULTS = Path(os.environ.get("TSA_RESULTS", REPO / "results" / "final"))
+PIPELINE_VERSION = "asos_sensorless_v3_pre2024_cohort_20261206"
+MET_MODE = "asos"             # GDAS1 / HYSPLIT are deferred, not required by the main pipeline.
 RAW = {  # optional raw inputs that are not in data_v5 yet
     "gdas1": Path(os.environ.get("TSA_GDAS1", REPO.parent / "data" / "gdas1")),          # gdas1.<mon><yy>.w<k> ARL files
     "asos": Path(os.environ.get("TSA_ASOS", REPO.parent / "data" / "asos_national")),    # KMA ASOS hourly CSV exports
@@ -25,7 +27,7 @@ RAW = {  # optional raw inputs that are not in data_v5 yet
 # ---- time ---------------------------------------------------------------------------------------------
 TZ = "Asia/Seoul"
 HOURS = pd.date_range("2020-12-29 00:00", "2025-01-03 00:00", freq="h", tz=TZ)   # 48 h history + t+48 margin
-ORIGINS_UTC_HOURS = (0, 3, 6, 9, 12, 15, 18, 21)          # GDAS1 times; KST = UTC + 9
+ORIGINS_UTC_HOURS = (0, 3, 6, 9, 12, 15, 18, 21)          # 3-hourly sampling for compute; raw PM/ASOS stay hourly
 GDAS_ANALYSIS_UTC = (0, 6, 12, 18)                        # the others are 3 h forecast fields
 HORIZONS = tuple(int(h) for h in os.environ.get("TSA_HORIZONS", "0,3,6,12").split(","))   # Seoul supplement: "24,48"
 LAGS = (0, 1, 3, 6)                                       # neighbour PM2.5 lags (hours) at each origin
@@ -54,8 +56,14 @@ IDW_POWER = 2.0
 # ---- targets and folds --------------------------------------------------------------------------------
 N_TARGETS = 120
 N_TARGET_FOLDS = 6
-MIN_COVERAGE = 0.75                                       # valid-hour share needed for inputs (2021-24) and targets (2024)
+MIN_COVERAGE = 0.75                                       # cohort is fixed using 2021-23 only
+MIN_TRAIN_COVERAGE = 0.80                                 # preserve original 2021-22 training quality rule
+COORD_CHANGE_TOL_M = 1.0                                 # fixed before scoring; suppress numerical coordinate noise
+COHORT_VERSION = "pre2024-station-cohort-v1"
+COHORT = Path(os.environ.get("TSA_COHORT", REPO / "cohorts" / COHORT_VERSION))
 SEED = 20261205
+INNER_VALID_SHARE = 0.2                                  # internal spatial holdout, never final targets
+PRIMARY_REPRESENTATION = "cells"                         # identical encoding for Full / Nearest / Wind / Optimized
 
 # ---- optimisation -------------------------------------------------------------------------------------
 DROPOUT = 0.3                                             # (val) group dropout during training
@@ -68,7 +76,7 @@ def utc_hour(t):
 
 
 def origins():
-    """3-hourly origins (GDAS1 times) inside 2021-2024, KST."""
+    """3-hourly origins inside 2021-2024, KST; independent of a GDAS1 download."""
     o = HOURS[(HOURS.year >= 2021) & (HOURS.year <= 2024)]
     return o[np.isin(utc_hour(o), ORIGINS_UTC_HOURS)]
 

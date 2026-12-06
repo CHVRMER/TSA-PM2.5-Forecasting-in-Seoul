@@ -19,9 +19,13 @@ Usage:
   python -m final.network groups --diameter 20
   python -m final.network run --network subset:60:0 --setting nearest_k8 --scheme fold --phase val
   python -m final.network compare --network subset:60:0 --setting nearest_k8 --scheme fold --phase val
-Seoul 24-48 h supplement: TSA_HORIZONS=24,48 TSA_WORK=work/final_h48 python -m final.network run ... --targets KR:111121
+Explicit --targets must be selected from the frozen evaluation target list; arbitrary-site supplements are deferred.
 """
 import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -31,7 +35,7 @@ from scipy.spatial.distance import squareform
 from final import config as C
 from final import data as D
 from final import features as F
-from final.experiments import parse
+from final.experiments import parse, scope_suffix
 
 MAX_MEMBERS = 8
 MIN_VALID_SHARE = 0.7
@@ -65,8 +69,12 @@ def make_groups(diameter=20.0):
             lab = _cluster(s, dia)
             for c in np.unique(lab):
                 g = s[lab == c].reset_index(drop=True)
-                if len(g) > MAX_MEMBERS:                              # too many members: split with a smaller diameter
-                    stack.append((g, dia * 0.7))
+                if len(g) > MAX_MEMBERS:
+                    if dia > 1e-6 and g[["lon", "lat"]].drop_duplicates().shape[0] > 1:
+                        stack.append((g, dia * 0.7))
+                    else:  # co-located stations cannot be split by reducing diameter
+                        for begin in range(0, len(g), MAX_MEMBERS):
+                            stack.append((g.iloc[begin:begin + MAX_MEMBERS], dia))
                     continue
                 d = C.haversine(g.lon.to_numpy()[:, None], g.lat.to_numpy()[:, None], g.lon.to_numpy()[None], g.lat.to_numpy()[None])
                 med = g.iloc[int(d.sum(1).argmin())]
@@ -136,9 +144,11 @@ def group_candidates(groups, t_lon, t_lat):
 class SubsetStore(F.FeatureStore):
     """Inputs restricted to a spatially balanced subset of KR stations (all others excluded as candidates)."""
 
-    def __init__(self, n, rep, method="nearest", k=C.K):
-        super().__init__(method, k, tag=f"subset{n}r{rep}_{method}")
-        self.hide = tuple(sorted(set(kr_inputs().station_key) - set(balanced_subset(n, rep))))
+    def __init__(self, n, rep, method="nearest", k=C.K, allowed_fn=None, horizon=None):
+        kept = balanced_subset(n, rep)
+        self.hide = tuple(sorted(set(kr_inputs().station_key) - set(kept)))
+        super().__init__(method, k, allowed_fn, tag=f"subset{n}r{rep}_{method}", horizon=horizon,
+                         cache_extra={"selected_members": sorted(kept), "network_code": F.file_signature(__file__)})
 
     def get(self, tkey, exclude=()):
         return super().get(tkey, tuple(exclude) + self.hide)
@@ -150,40 +160,60 @@ class SubsetStore(F.FeatureStore):
 class GroupStore(F.FeatureStore):
     """Inputs = virtual stations; the target and every excluded station are removed from group means per sample."""
 
-    def __init__(self, diameter, method="nearest", k=C.K):
-        super().__init__(method, k, tag=f"group{diameter:g}_{method}")
+    def __init__(self, diameter, method="nearest", k=C.K, allowed_fn=None, horizon=None):
         path = C.work(f"groups_d{diameter:g}.parquet")
         self.groups = pd.read_parquet(path) if path.exists() else make_groups(diameter)
+        if set(self.groups.member) != set(kr_inputs().station_key):
+            raise ValueError("group membership does not match the current input cohort; rebuild with network groups")
+        manifest = self.groups.sort_values(["group_id", "member"]).to_json(orient="records", double_precision=15)
+        super().__init__(method, k, allowed_fn, tag=f"group{diameter:g}_{method}", horizon=horizon,
+                         cache_extra={"groups": hashlib.sha256(manifest.encode()).hexdigest(),
+                                      "min_valid_share": MIN_VALID_SHARE, "max_members": MAX_MEMBERS,
+                                      "network_code": F.file_signature(__file__)})
         self.gv = GroupValues(self.groups)
 
+    def exclusions(self, tkey, exclude):
+        m = F.master().set_index("station_key")
+        lon, lat = m.loc[tkey, ["lon", "lat"]].to_numpy(float)
+        ids = group_candidates(self.groups, lon, lat).neighbor
+        relevant = set(self.groups.loc[self.groups.group_id.isin(ids), "member"])
+        relevant.update(m.index[m.country.eq("CN")])
+        return sorted((set(exclude) & relevant) | {tkey})
+
     def get(self, tkey, exclude=()):
-        ex = tuple(sorted(set(exclude) | {tkey}))
-        import hashlib
-        h = hashlib.sha1(",".join(ex).encode()).hexdigest()[:10]
-        path = self.dir / f"{tkey.replace(':', '_')}__{h}.parquet"
-        if path.exists():
-            return pd.read_parquet(path)
+        ex = self.exclusions(tkey, exclude)
+        path = self.path_for(tkey, ex)
+        if path.exists() and path.with_suffix(".sel.npy").exists():
+            try:
+                frame = pd.read_parquet(path)
+                selected = np.load(path.with_suffix(".sel.npy"), allow_pickle=False)
+                if len(frame) == len(C.origins()) and len(selected) == len(frame):
+                    return frame
+            except (OSError, ValueError, EOFError):
+                pass
         m = F.master().set_index("station_key")
         lon, lat = m.loc[tkey, ["lon", "lat"]].to_numpy(float)
         p = group_candidates(self.groups, lon, lat)
         vals, stats = self.gv.values(p.neighbor.tolist(), ex)
         st = {c_: m.loc[tkey, c_] for c_ in ("density_tier", "region_group", "coastal")}
-        f, sel = F.location_table(tkey, lon, lat, p, st, self.method, self.k, label=True, values=vals)
+        f, sel = F.location_table(tkey, lon, lat, p, st, self.method, self.k, self.allowed_fn,
+                                  label=True, values=vals, exclude=ex)
         oi = C.HOURS.get_indexer(C.origins())
         _, std, n = stats(oi)
-        f["group_std_mean"] = np.nanmean(np.where(np.isfinite(std), std, np.nan), 1)       # how uneven the groups are
-        f["group_valid_mean"] = n.mean(1)
-        f.to_parquet(path, index=False)
-        np.save(path.with_suffix(".sel.npy"), sel.astype(np.int32))
+        # Diagnostic summaries ONLY over selected groups; never unselected-group concentrations.
+        picked_std, picked_n = F._slot_values(std, sel), F._slot_values(n, sel)
+        def finite_mean(v):
+            count = np.isfinite(v).sum(1)
+            return np.divide(np.nansum(v, 1), count, out=np.full(len(v), np.nan), where=count > 0)
+        f["group_std_mean"] = finite_mean(picked_std)
+        f["group_valid_mean"] = finite_mean(picked_n)
+        F.atomic_cache(path, f, sel)
         return f
 
     def selection(self, tkey, exclude=()):
-        """Selection matrix of candidate row numbers (group order of group_candidates), not panel columns."""
-        import hashlib
+        """Candidate row indices, NOT physical panel columns; Full is supported too."""
         self.get(tkey, exclude)
-        ex = tuple(sorted(set(exclude) | {tkey}))
-        h = hashlib.sha1(",".join(ex).encode()).hexdigest()[:10]
-        return np.load(self.dir / f"{tkey.replace(':', '_')}__{h}.sel.npy")
+        return np.load(self.path_for(tkey, exclude).with_suffix(".sel.npy"), allow_pickle=False)
 
 
 def balanced_subset(n, rep):
@@ -204,47 +234,130 @@ def balanced_subset(n, rep):
     return out
 
 
-def store_for_network(network, cfg):
+def store_for_network(network, cfg, horizon=None):
     kind, *arg = network.split(":")
+    allowed_fn = None
+    if cfg["method"] == "optimized":
+        from final.s08_optimize import allowed_fn_from
+        opt = pd.read_parquet(C.RESULTS / "optimal_groups.parquet")
+        allowed_fn = allowed_fn_from(opt, horizon=horizon)
     if kind == "full":
-        return F.FeatureStore(cfg["method"], cfg["k"])
+        return F.FeatureStore(cfg["method"], cfg["k"], allowed_fn, horizon=horizon)
     if kind == "subset":
-        return SubsetStore(int(arg[0]), int(arg[1]), cfg["method"], cfg["k"])
+        return SubsetStore(int(arg[0]), int(arg[1]), cfg["method"], cfg["k"], allowed_fn, horizon)
     if kind == "group":
-        return GroupStore(float(arg[0]), cfg["method"], cfg["k"])
+        return GroupStore(float(arg[0]), cfg["method"], cfg["k"], allowed_fn, horizon)
     raise ValueError(network)
 
 
 # ------------------------------------------------------------------------------------------ run + compare
-def run(network, setting, scheme, phase, foreign, targets=None, seed=11):
+def _atomic_json(path, value):
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(value, sort_keys=True, indent=2, default=str), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _network_identity(network, setting, held, h, seed, store):
     from final import model_b as B
-    cfg = parse(setting)
-    store = store_for_network(network, cfg)
-    rounds = [targets] if targets else D.rounds(scheme)
-    drop = tuple(cfg["drop"]) + (() if foreign else ("china",))
-    preds = []
-    for held in rounds:
-        tr = D.train_table(store, held, phase)
-        ev = D.eval_table(store, held, phase, "loso")
-        cols = D.model_columns(tr, drop, cfg["rep"])
-        p, _ = B.fit_predict(tr, ev, cols, seed, phase)
-        keep = ["station_key", "time_kst"] + [c for c in ("season", "wind_sector", "density_tier", "nearest_valid_km") if c in ev]
-        preds.append(p.merge(ev[keep], on=["station_key", "time_kst"]))
-    out = pd.concat(preds, ignore_index=True).assign(model="B_lgbm", setting=setting, network=network,
-                                                     foreign=foreign, scheme=scheme, phase=phase)
-    d = C.RESULTS / "network"
-    d.mkdir(parents=True, exist_ok=True)
+    payload = {"network": network, "setting": setting, "held": sorted(held), "h": int(h), "seed": seed,
+               "features": store.fingerprint, "predictor": B.PARAMS,
+               "code": [F.file_signature(p) for p in (B.__file__, D.__file__, __file__)]}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()[:24]
+
+
+def out_path(network, setting, scheme, phase, foreign, targets=None):
+    """Matching aggregate path for run and compare; no arguments retain the full-run name."""
     tag = network.replace(":", "-")
     hz = "" if C.HORIZONS == (0, 3, 6, 12) else "_h" + "-".join(map(str, C.HORIZONS))
-    out.to_parquet(d / f"{tag}__{setting}__{'kr_cn' if foreign else 'kr'}__{scheme}__{phase}{hz}.parquet", index=False)
+    scope = scope_suffix(targets=targets)
+    return C.RESULTS / "network" / f"{tag}__{setting}__{'kr_cn' if foreign else 'kr'}__{scheme}__{phase}{hz}{scope}.parquet"
+
+
+def run(network, setting, scheme, phase, foreign, targets=None, seed=11):
+    """Complete-unit resume; val tunes only on INTERNAL unseen stations, final requires its saved rounds."""
+    from final import model_b as B
+    if phase not in ("val", "final"):
+        raise ValueError(phase)
+    cfg = parse(setting)
+    if targets is not None:
+        m = F.master()
+        target_set = set(targets)
+        frozen_targets = set(m.loc[m.is_target, "station_key"])
+        if not target_set <= frozen_targets:
+            raise ValueError("--targets must be in the frozen evaluation target list; invalid targets: "
+                             + ", ".join(sorted(target_set - frozen_targets)))
+        selected = sorted(target_set)
+        rounds = [[t] for t in selected] if scheme == "loso" else [selected]
+    else:
+        rounds = D.rounds(scheme)
+    if not rounds or not any(rounds):
+        raise ValueError("No evaluation targets")
+    drop = tuple(cfg["drop"]) + (() if foreign else ("china",))
+    units = C.RESULTS / "network" / "units"
+    units.mkdir(parents=True, exist_ok=True)
+    preds = []
+    for h in C.HORIZONS:
+        store = store_for_network(network, cfg, horizon=h)
+        for held in rounds:
+            identity = _network_identity(network, setting + ("__cn" if foreign else "__kr"), held, h, seed, store)
+            path = units / f"{identity}__{phase}.parquet"
+            done = path.with_suffix(".complete.json")
+            rounds_path = units / f"{identity}__rounds.json"
+            if path.exists() and done.exists():
+                metadata = json.loads(done.read_text(encoding="utf-8"))
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if metadata.get("sha256") == digest:
+                    preds.append(pd.read_parquet(path))
+                    continue
+            fixed_rounds, tune_tr, validation = None, None, None
+            if phase == "val":
+                tune_tr, validation, manifest = D.internal_validation_tables(store, held)
+            else:
+                if not rounds_path.exists():
+                    raise ValueError(f"missing validation rounds for network unit {identity}; run matching val first")
+                saved = json.loads(rounds_path.read_text(encoding="utf-8"))
+                if saved.get("identity") != identity:
+                    raise ValueError("validation fingerprint mismatch")
+                fixed_rounds = saved["rounds"]
+            tr = D.train_table(store, held, phase)
+            ev = D.eval_table(store, held, phase, "loso")
+            cols = D.model_columns(tr, drop, cfg["rep"])
+            diagnostics = {}
+            p, used = B.fit_predict(tr, ev, cols, seed, phase, rounds=fixed_rounds,
+                                    validation=validation, tuning_train=tune_tr, horizons=(h,), diagnostics=diagnostics)
+            if phase == "val":
+                _atomic_json(rounds_path, {"identity": identity, "rounds": {str(k): int(v) for k, v in used.items()},
+                                           "internal_validation": manifest, "selection_scores": diagnostics})
+            keep = ["station_key", "time_kst"] + [c for c in ("season", "wind_sector", "density_tier", "nearest_valid_km", "n_selected") if c in ev]
+            p = p.merge(ev[keep], on=["station_key", "time_kst"], validate="many_to_one").assign(seed=seed)
+            tmp = path.with_suffix(".parquet.tmp")
+            p.to_parquet(tmp, index=False)
+            os.replace(tmp, path)
+            _atomic_json(done, {"identity": identity, "rows": len(p), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+            preds.append(p)
+    out = pd.concat(preds, ignore_index=True).assign(model="B_lgbm", setting=setting, network=network,
+                                                     foreign=foreign, scheme=scheme, phase=phase)
+    output = out_path(network, setting, scheme, phase, foreign, targets=targets)
+    tmp = output.with_suffix(".parquet.tmp")
+    out.to_parquet(tmp, index=False)
+    os.replace(tmp, output)
     return out
 
 
 def conditions(p):
     """Masks fixed before 2024: all, high hour (truth >= HIGH_UG), high day (daily mean truth >= HIGH_UG), cold, westerly."""
-    day = pd.DatetimeIndex(p.time_kst).normalize()
-    daymean = p.groupby([p.station_key, day]).y.transform("mean")
-    c = {"all": np.ones(len(p), bool), "high_hour": (p.y >= HIGH_UG).to_numpy(), "high_day": (daymean >= HIGH_UG).to_numpy()}
+    # High-pollution DAY is based on the actual verification day's hourly truth,
+    # not the mean of 3-hourly forecast rows or a mixture of horizons.
+    keys, pm = F.panel()
+    ci = {k: i for i, k in enumerate(keys)}
+    target_day = (pd.DatetimeIndex(p.time_kst) + pd.to_timedelta(p.h.to_numpy(), unit="h")).normalize()
+    daymean = np.full(len(p), np.nan)
+    for station, idx in p.groupby("station_key").indices.items():
+        y = pd.Series(pm[:, ci[station]], index=C.HOURS)
+        daily = y.groupby(y.index.normalize()).agg(["mean", "count"])
+        daily.loc[daily["count"] < 18, "mean"] = np.nan
+        daymean[idx] = daily["mean"].reindex(target_day[idx]).to_numpy()
+    c = {"all": np.ones(len(p), bool), "high_hour": (p.y >= HIGH_UG).to_numpy(), "high_day": daymean >= HIGH_UG}
     if "season" in p:
         c["cold"] = p.season.eq("cold").to_numpy()
     if "wind_sector" in p:
@@ -253,30 +366,22 @@ def conditions(p):
 
 
 def compare_foreign(kr, krcn, n_boot=1000, seed=C.SEED):
-    """Per condition x horizon: gain = 1 - MAE(+foreign)/MAE(domestic) with a 7-day block bootstrap CI, MBE change,
-    and non-inferiority of domestic-only (upper CI of MAE(dom)/MAE(+foreign) <= 1 + NONINF_MARGIN)."""
-    from final.evaluate import truth
-    k = ["station_key", "time_kst", "h"]
-    j = kr.merge(krcn[k + ["y_hat"]], on=k, suffixes=("_kr", "_cn"))
-    j["y"] = truth(j)
-    j = j.dropna(subset=["y", "y_hat_kr", "y_hat_cn"]).reset_index(drop=True)
-    j["e_kr"], j["e_cn"] = (j.y_hat_kr - j.y).abs(), (j.y_hat_cn - j.y).abs()
-    j["blk"] = pd.DatetimeIndex(j.time_kst).tz_convert("UTC").asi8 // (7 * 86400 * 10 ** 9)
-    rng = np.random.default_rng(seed)
+    """Station-equal comparison on common rows; insufficient date blocks give no decision."""
+    from final.evaluate import paired_frame, bootstrap_ratio, station_equal_mean
+    j = paired_frame(kr, krcn)
     rows = []
     for name, mask in conditions(j).items():
         for h, d in j[mask].groupby("h"):
-            s = d.groupby("blk")[["e_kr", "e_cn"]].sum()
-            if len(s) < 5:
-                continue
-            boot = np.array([(lambda r: r.e_kr.sum() / r.e_cn.sum())(s.iloc[rng.integers(0, len(s), len(s))])
-                             for _ in range(n_boot)])
-            ratio = s.e_kr.sum() / s.e_cn.sum()                       # > 1: foreign data help
-            lo, hi = np.percentile(boot, [2.5, 97.5])
-            rows.append({"condition": name, "h": h, "n": len(d), "mae_kr": d.e_kr.mean(), "mae_kr_cn": d.e_cn.mean(),
-                         "gain_pct": 100 * (1 - 1 / ratio), "ratio_ci_lo": lo, "ratio_ci_hi": hi,
-                         "mbe_kr": (d.y_hat_kr - d.y).mean(), "mbe_kr_cn": (d.y_hat_cn - d.y).mean(),
-                         "domestic_noninferior": hi <= 1 + NONINF_MARGIN})
+            r = bootstrap_ratio(d, n_boot=n_boot, seed=seed, tolerance=NONINF_MARGIN)
+            ratio = r["mae_ratio"]
+            gain = 100 * (1 - 1 / ratio) if np.isfinite(ratio) and ratio > 0 else np.nan
+            rows.append({"condition": name, "h": h, "n": r["n"], "n_stations": r["n_stations"],
+                         "n_blocks": r["n_blocks"], "n_boot_valid": r["n_boot_valid"],
+                         "mae_kr": r["mae_a"], "mae_kr_cn": r["mae_b"], "gain_pct": gain,
+                         "ratio_ci_lo": r["ci_lo"], "ratio_ci_hi": r["ci_hi"],
+                         "mbe_kr": station_equal_mean(d.y_hat_a - d.y, d.station_key),
+                         "mbe_kr_cn": station_equal_mean(d.y_hat_b - d.y, d.station_key),
+                         "domestic_noninferior": r["kept_within_tol"], "status": r["status"]})
     return pd.DataFrame(rows)
 
 
@@ -288,9 +393,9 @@ if __name__ == "__main__":
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--network", default="full")
     ap.add_argument("--setting", default="nearest_k8")
-    ap.add_argument("--scheme", default="fold")
+    ap.add_argument("--scheme", default="loso", choices=["loso", "fold"])
     ap.add_argument("--phase", default="val")
-    ap.add_argument("--targets", nargs="*")
+    ap.add_argument("--targets", nargs="+")
     a = ap.parse_args()
     if a.cmd == "groups":
         g = make_groups(a.diameter)
@@ -303,8 +408,6 @@ if __name__ == "__main__":
         for fg in (False, True):
             run(a.network, a.setting, a.scheme, a.phase, fg, a.targets)
     else:
-        d = C.RESULTS / "network"
-        tag = a.network.replace(":", "-")
-        kr = pd.read_parquet(d / f"{tag}__{a.setting}__kr__{a.scheme}__{a.phase}.parquet")
-        cn = pd.read_parquet(d / f"{tag}__{a.setting}__kr_cn__{a.scheme}__{a.phase}.parquet")
+        kr = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, False, targets=a.targets))
+        cn = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, True, targets=a.targets))
         print(compare_foreign(kr, cn).round(3).to_string(index=False))

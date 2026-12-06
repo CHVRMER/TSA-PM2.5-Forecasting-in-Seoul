@@ -1,0 +1,226 @@
+{
+  "cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+  "n_inputs_kr": 504,
+  "n_inputs_cn": 21,
+  "n_evaluation_targets_kr": 120,
+  "legacy_quality_reproduction": {
+    "registry_stations": 573,
+    "reproduced_quality_true": 513,
+    "quality_mismatches": 0,
+    "train_count_mismatches": 0
+  },
+  "legacy_coordinate_flag_scope": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "new_coordinate_flag_scope": [
+    2021,
+    2022,
+    2023
+  ],
+  "coordinate_tolerance_m": 1.0,
+  "new_pre2024_coordinate_record_differences": 8,
+  "real_checks": {
+    "all_2024_pm_missing_input_membership_unchanged": true,
+    "all_2024_pm_missing_redrawn_target_ids_unchanged": true,
+    "all_2024_pm_missing_coverage_is_zero_report_only": true,
+    "2024_coordinate_name_network_and_new_id_mutation_metadata_unchanged": true,
+    "2024_metadata_mutation_cohort_id_unchanged": true
+  },
+  "scope": "Domestic cohort is frozen using pre-2024 information. China static metadata are retained, not claimed to have dated annual-coordinate verification.",
+  "post2023_coordinate_differences": "Retrospective QC only; no membership changes or redraw. Exact relocation dates remain unknown.",
+  "source_files_modified": false,
+  "model_training_performed": false,
+  "new_cohort_independent_audit": {
+    "cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+    "inventory_stations_not_in_legacy_registry": [
+      {
+        "station_id": "422153",
+        "station_name": "(폐쇄) 노원동",
+        "quality_eligible": false,
+        "is_input": false
+      }
+    ],
+    "new_input_count": 504,
+    "new_target_count": 120,
+    "quality_eligible_count": 513,
+    "quality_eligible_excluded_for_pre2024_coordinate_difference": 7,
+    "quality_eligible_excluded_for_coverage_only": 2,
+    "legacy_all_year_coordinate_rule_input_count_with_same_development_coverage": 490,
+    "coordinate_rule_only_restored_count": 15,
+    "final_restored_count": 14,
+    "final_removed_count": 0,
+    "restored_targets_count": 4,
+    "restored": [
+      {
+        "station_id": "111281",
+        "station_name": "금천구",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 1112.7105298801
+      },
+      {
+        "station_id": "131115",
+        "station_name": "천천동",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 688.1127866559
+      },
+      {
+        "station_id": "131192",
+        "station_name": "원시동",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 3191.4878706387
+      },
+      {
+        "station_id": "132112",
+        "station_name": "중앙로",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 27.7765013519
+      },
+      {
+        "station_id": "221284",
+        "station_name": "당리동",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 114.4354912369
+      },
+      {
+        "station_id": "238141",
+        "station_name": "명서동",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 397.851226149
+      },
+      {
+        "station_id": "238201",
+        "station_name": "아주동",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 316.7052591292
+      },
+      {
+        "station_id": "238471",
+        "station_name": "산청읍",
+        "is_target": true,
+        "distance_to_2024_snapshot_m_qc": 76.3706828022
+      },
+      {
+        "station_id": "324133",
+        "station_name": "두암동",
+        "is_target": true,
+        "distance_to_2024_snapshot_m_qc": 58.631118998
+      },
+      {
+        "station_id": "339312",
+        "station_name": "고산리",
+        "is_target": true,
+        "distance_to_2024_snapshot_m_qc": 153.9659182949
+      },
+      {
+        "station_id": "437541",
+        "station_name": "태하리",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 417.3832047655
+      },
+      {
+        "station_id": "534461",
+        "station_name": "파도리",
+        "is_target": true,
+        "distance_to_2024_snapshot_m_qc": 278.6283101145
+      },
+      {
+        "station_id": "735522",
+        "station_name": "장항읍",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 4.9064283244
+      },
+      {
+        "station_id": "831492",
+        "station_name": "백령도",
+        "is_target": false,
+        "distance_to_2024_snapshot_m_qc": 601.9510529423
+      }
+    ],
+    "quality_eligible_but_excluded": [
+      {
+        "station_id": "111231",
+        "station_name": "영등포구",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.9890791476
+      },
+      {
+        "station_id": "132113",
+        "station_name": "석사동",
+        "exclusion_reasons": "development_coverage_below_75pct",
+        "coverage_2021_2023": 0.749238965
+      },
+      {
+        "station_id": "336353",
+        "station_name": "태인동",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.9592846271
+      },
+      {
+        "station_id": "336541",
+        "station_name": "강진읍",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.9091704718
+      },
+      {
+        "station_id": "437561",
+        "station_name": "군위군",
+        "exclusion_reasons": "development_coverage_below_75pct",
+        "coverage_2021_2023": 0.5673515982
+      },
+      {
+        "station_id": "533112",
+        "station_name": "송정동",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.9221841705
+      },
+      {
+        "station_id": "632432",
+        "station_name": "횡성읍",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.9777016743
+      },
+      {
+        "station_id": "633491",
+        "station_name": "보은읍",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.8963089802
+      },
+      {
+        "station_id": "735135",
+        "station_name": "용동면",
+        "exclusion_reasons": "coordinate_record_difference_pre2024",
+        "coverage_2021_2023": 0.8876331811
+      }
+    ],
+    "targets_with_postfreeze_2024_coordinate_difference": [
+      {
+        "station_id": "238471",
+        "station_name": "산청읍",
+        "distance_to_2024_snapshot_m_qc": 76.3706828022
+      },
+      {
+        "station_id": "324133",
+        "station_name": "두암동",
+        "distance_to_2024_snapshot_m_qc": 58.631118998
+      },
+      {
+        "station_id": "339312",
+        "station_name": "고산리",
+        "distance_to_2024_snapshot_m_qc": 153.9659182949
+      },
+      {
+        "station_id": "534461",
+        "station_name": "파도리",
+        "distance_to_2024_snapshot_m_qc": 278.6283101145
+      }
+    ],
+    "targets_with_postfreeze_2024_coordinate_difference_count": 4,
+    "postfreeze_qc_note": "2024 coordinate differences are inspected after cohort freeze and do not change input/target flags; exact relocation dates are unknown.",
+    "raw_source_modified": false,
+    "frozen_master_modified": false,
+    "new_rule_note": "513 quality eligible minus 7 pre2024 coordinate-record differences minus 2 development-coverage failures = 504 inputs; final targets are fixed 120."
+  }
+}

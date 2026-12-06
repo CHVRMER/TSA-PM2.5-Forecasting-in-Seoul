@@ -14,3 +14,13 @@ results/final/predictions/
 results/final/intervals/
 results/final/alerts/
 *.parquet.tmp
+# Local environments, personal credentials, and current runtime outputs.
+.venv/
+venv/
+.asos_api_key
+.cdsapirc
+.cdsapi
+.env
+.env.*
+!.env.example
+/results/asos_final_*/

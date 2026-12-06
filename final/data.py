@@ -19,9 +19,9 @@ CAT_COLS = ["season", "wind_sector", "density_tier", "region_group", "coastal"]
 
 GROUPS = {  # feature groups for ablation (E3); regex on column names
     "nb_hist": r"^(cell\d\d_l(1|3|6)|slot\d+_l(1|3|6)|idw_(all|k)_l(1|3|6)|idw_all_24h)$",
-    "wind": r"^(u10|v10|ws|westerly|calm|wind_sector|slot\d+_(cos|sin))$",
-    "mixing": r"^(pblh|psfc|d3_pblh|d3_psfc)$",
-    "thermo": r"^(t2m|rh2m|prcp|d3_t2m)$",
+    "wind": r"^(u10|v10|wd|ws|westerly|calm|wind_sector|sel_\w+|d3_(u10|v10|ws)|slot\d+_(cos|sin))$",
+    "mixing": r"^(pblh|psfc|mslp|d3_(pblh|psfc|mslp))$",
+    "thermo": r"^(t2m|rh2m|prcp\w*|rain\w*|d3_t2m)$",
     "terrain": r"^(elev|slope_deg|relief_\w+|urban_\w+|green_\w+|coast_km|cell\d\d_(dz|barrier))$",
     "density": r"^(n_valid_\d+km|nearest_valid_km|density_tier|n_selected|cell\d\d_n)$",
     "time": r"^(doy\w*|hour_\w+|month|weekend|season)$",
@@ -35,6 +35,45 @@ def rounds(scheme):
     if scheme == "loso":
         return [[k] for k in t.station_key]
     return [t.station_key[t.target_fold.eq(f)].tolist() for f in range(C.N_TARGET_FOLDS)]
+
+
+def internal_validation_keys(held_out=(), candidates=None):
+    """One reproducible station holdout among development sites, independent of outer targets/2024 labels.
+
+    This is NOT a spatial-block outage. Only these individual stations are withheld. Their labels and PM
+    donor values are excluded from tuning training; their 2023 labels are used only for validation.
+    """
+    m = F.master()
+    final_targets = set(m.loc[m.is_target, "station_key"])
+    available = sorted(set(candidates or F.train_targets(held_out)) - final_targets - set(held_out))
+    if len(available) < 3:
+        raise ValueError("Need at least 3 development stations, separate from final targets, for internal validation")
+    rng = np.random.default_rng(C.SEED)
+    n = min(len(available) - 1, max(1, int(np.ceil(len(available) * C.INNER_VALID_SHARE))))
+    return sorted(rng.choice(available, n, replace=False).tolist())
+
+
+def internal_validation_tables(store, held_out=(), train_subset=None):
+    """Return tuning-train (2021-22), unseen-station validation (2023), and a provenance manifest.
+
+    All final targets are excluded even if the current outer round is LOSO. Thus the common settings are
+    never tuned on another round's final target. Final outer refitting may subsequently use all sites except s.
+    """
+    m = F.master()
+    final_targets = set(m.loc[m.is_target, "station_key"])
+    candidates = sorted(set(train_subset or F.train_targets(held_out)) - final_targets - set(held_out))
+    inner = internal_validation_keys(held_out, candidates)
+    excluded = sorted(final_targets | set(held_out) | set(inner))
+    train_keys = sorted(set(candidates) - set(inner))
+    tr = train_table(store, excluded, "val", train_keys)
+    parts = [store.get(k, exclude=excluded) for k in inner]
+    va = pd.concat(parts, ignore_index=True)
+    va = va[va.split.eq("validation")].reset_index(drop=True)
+    if tr.empty or va.empty:
+        raise ValueError("Internal training/validation table is empty")
+    manifest = {"train_keys": train_keys, "validation_keys": inner, "excluded": excluded,
+                "train_years": [2021, 2022], "validation_year": 2023}
+    return tr.reset_index(drop=True), va, manifest
 
 
 def train_table(store, held_out, phase, train_subset=None):
@@ -91,11 +130,14 @@ def eval_table(store, targets, phase, scenario="loso"):
 def model_columns(df, drop_groups=(), representation="slots"):
     """Numeric + categorical model inputs; representation 'slots' (K selected) or 'cells' (all 32 cells)."""
     skip = re.compile(r"^(y_h\d+|slot\d+_cell|scenario)$")
-    cols = [c for c in df.columns if c not in ID_COLS and not skip.match(c)]
+    diagnostic = re.compile(r"^(group_(std|valid)_mean|nearest_valid_km|n_valid_\d+km|n_selected|selection_\w+)$")
+    cols = [c for c in df.columns if c not in ID_COLS and not skip.match(c) and not diagnostic.match(c)]
     if representation == "slots":
         cols = [c for c in cols if not re.match(r"^(cell\d\d_|idw_all_|nb_(std|min|max))", c)]
     else:
-        cols = [c for c in cols if not re.match(r"^(slot\d+_|idw_k_|n_selected)", c)]
+        # All selection policies use the same 32-cell encoding. Aggregate concentration shortcuts would
+        # bypass cell masking during selection; retain them only for diagnostics and the IDW baseline.
+        cols = [c for c in cols if not re.match(r"^(slot\d+_|idw_(all|k)_|nb_(std|min|max))", c)]
     for g in drop_groups:
         cols = [c for c in cols if not re.match(GROUPS[g], c)]
     return cols

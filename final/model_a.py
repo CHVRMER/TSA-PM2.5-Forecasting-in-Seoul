@@ -24,10 +24,10 @@ def idw_persist(ev, setting_full=False):
 
 
 # ------------------------------------------------------------------------------------------ kriging
-def fit_correlogram(stations, season):
+def fit_correlogram(stations, season, phase="val"):
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
-    hrs = (C.HOURS.year <= 2022) & (C.HOURS.year >= 2021) & (C.season_of(C.HOURS.month) == season)
+    hrs = (C.HOURS.year <= (2023 if phase == "final" else 2022)) & (C.HOURS.year >= 2021) & (C.season_of(C.HOURS.month) == season)
     p = F.pairs()
     p = p[p.target.isin(stations) & p.neighbor.isin(stations)]
     p = p.sample(min(4000, len(p)), random_state=C.SEED)
@@ -76,15 +76,15 @@ def kriging(ev, sel, correl):
 
 
 # ------------------------------------------------------------------------------------------ SARIMA + IDW
-def sarima_forecasts(stations, cache=None):
+def sarima_forecasts(stations, cache=None, phase="val"):
     """Per station: [origins x len(HORIZONS)] forecasts (h = 0 entry is the filtered level)."""
     import statsmodels.api as sm
-    cache = cache or C.work("sarima")
-    cache.mkdir(exist_ok=True)
+    cache = cache or C.work(f"sarima_{phase}_{F.inputs_fingerprint()}")
+    cache.mkdir(exist_ok=True, parents=True)
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
     oi = C.HOURS.get_indexer(C.origins())
-    fit_rows = C.HOURS.year == 2022
+    fit_rows = np.isin(C.HOURS.year, (2021, 2022, 2023) if phase == "final" else (2021, 2022))
     out = {}
     for s in stations:
         path = cache / f"{s.replace(':', '_')}.npy"

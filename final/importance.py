@@ -16,7 +16,7 @@ upwind_test() compares upwind vs downwind contribution per target and distance b
 Holm-adjusted across bands and seasons).
 
 Outputs (RESULTS): importance_by_station.parquet (+ upwind_test.csv), removal_check.parquet
-Usage: python -m final.importance --setting nearest_k8 --scheme loso [--top 5] [--quick]
+Usage: python -m final.importance --setting nearest_k8_slots --scheme loso [--top 5] [--quick]
 """
 import argparse
 
@@ -72,10 +72,10 @@ def slot_contributions(b, ev, cols, k):
     return np.column_stack([contrib[:, [ci[c] for c in cols if c.startswith(f"slot{s}_")]].sum(1) for s in range(k)])
 
 
-def run(setting="nearest_k8", scheme="loso", phase="val", h=0, top=5, quick=False, seed=11):
+def run(setting="nearest_k8_slots", scheme="loso", phase="val", h=0, top=5, quick=False, seed=11):
     cfg = parse(setting)
     assert cfg["rep"] == "slots", "station importance needs a slot setting (nearest/wind/optimized)"
-    store = store_for(cfg)
+    store = store_for(cfg, horizon=h)
     keys, _ = F.panel()
     pairs = F.pairs()
     o = C.origins()
@@ -130,7 +130,7 @@ def run(setting="nearest_k8", scheme="loso", phase="val", h=0, top=5, quick=Fals
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--setting", default="nearest_k8")
+    ap.add_argument("--setting", default="nearest_k8_slots")
     ap.add_argument("--scheme", default="loso")
     ap.add_argument("--phase", default="val")
     ap.add_argument("--h", type=int, default=0)

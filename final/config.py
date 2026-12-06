@@ -2,6 +2,7 @@
 
 Every numeric default marked (val) is a proposal fixed on the 2023 validation year, never on 2024.
 Paths: TSA_DATA = folder holding Dataset/ and Model/ (data_v5); TSA_WORK = cache folder (default <repo>/work/final).
+ASOS defaults to the repository's preprocessed dataset; TSA_ASOS/TSA_ASOS_META override it.
 """
 import os
 from pathlib import Path
@@ -10,15 +11,20 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
+BUNDLED_ASOS = REPO / "datasets" / "asos_national_2021_2024"
+_ASOS_ROOT = Path(os.environ.get("TSA_ASOS") or BUNDLED_ASOS)
+_ASOS_META = _ASOS_ROOT / "metadata_snapshot" / "stations.csv"
+if _ASOS_ROOT != BUNDLED_ASOS and not _ASOS_META.is_file():
+    _ASOS_META = _ASOS_ROOT / "asos_stations.csv"  # legacy tidy/KMA directory convention
 DATA = Path(os.environ.get("TSA_DATA", REPO.parent / "data_v5"))
 WORK = Path(os.environ.get("TSA_WORK", REPO / "work" / "final"))
 RESULTS = Path(os.environ.get("TSA_RESULTS", REPO / "results" / "final"))
 PIPELINE_VERSION = "asos_sensorless_v3_pre2024_cohort_20261206"
 MET_MODE = "asos"             # GDAS1 / HYSPLIT are deferred, not required by the main pipeline.
-RAW = {  # optional raw inputs that are not in data_v5 yet
+RAW = {  # ASOS is bundled; other optional raw inputs may remain external.
     "gdas1": Path(os.environ.get("TSA_GDAS1", REPO.parent / "data" / "gdas1")),          # gdas1.<mon><yy>.w<k> ARL files
-    "asos": Path(os.environ.get("TSA_ASOS", REPO.parent / "data" / "asos_national")),    # KMA ASOS hourly CSV exports
-    "asos_meta": Path(os.environ.get("TSA_ASOS_META", REPO.parent / "data" / "asos_national" / "asos_stations.csv")),
+    "asos": _ASOS_ROOT,                                                             # audited hourly Parquet, or legacy exports
+    "asos_meta": Path(os.environ.get("TSA_ASOS_META") or _ASOS_META),
     "dem": Path(os.environ.get("TSA_DEM", REPO.parent / "data" / "dem")),                # GeoTIFF tiles (Copernicus 30 m)
     "landcover": Path(os.environ.get("TSA_LC", REPO.parent / "data" / "worldcover")),    # ESA WorldCover GeoTIFF tiles
     "coast": Path(os.environ.get("TSA_COAST", REPO.parent / "data" / "coastline.csv")),  # lon,lat points along the coast

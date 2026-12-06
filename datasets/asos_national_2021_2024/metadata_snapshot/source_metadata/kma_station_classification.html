@@ -1,0 +1,173 @@
+<link rel="stylesheet" href="/resources/module/ztree/zTreeStyle/zTreeStyle.css" type="text/css">
+<link rel="stylesheet" href="/resources/css/jquery-ui-draggable.min.css" />
+<script src="/resources/js/jquery-ui-draggable.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="/resources/module/ztree/jquery.ztree.all-3.5.min.js"></script>
+<script type="text/javascript">
+var zTreeObj = null;
+var setting = {
+		check: {
+			enable: false,
+			//chkStyle: "radio",
+			chkDisabledInherit: true,
+			nocheckInherit: true
+		},
+		view: {
+			showIcon: showIconForTree
+		},
+		data: {
+			simpleData: {
+				enable: true
+			}
+		},
+		callback: {
+			onClick: itemClickSuccess
+		}
+	};
+
+var zNodes =[{ id:'ROOT', pId:-1, name:"전체", open:true}
+		,
+		{id:'WWRPT', pId:'ROOT', name: '기후통계분석',depth:'0', chkDisabled:true },
+		{id:'WWRPT01', pId:'WWRPT', name: '눈일수',depth:'1',  },
+		{id:'WWRPT02', pId:'WWRPT', name: '황사일수',depth:'1',  },
+		{id:'WWRPT03', pId:'WWRPT', name: '안개일수',depth:'1',  },
+		{id:'WWRPT04', pId:'WWRPT', name: '서리일수',depth:'1',  },
+		{id:'WWRPT05', pId:'WWRPT', name: '결빙일수',depth:'1',  },
+		{id:'WWRPT06', pId:'WWRPT', name: '우박일수',depth:'1',  },
+		{id:'WWRPT07', pId:'WWRPT', name: '폭풍일수',depth:'1',  },
+		{id:'WWRPT08', pId:'WWRPT', name: '뇌전일수',depth:'1',  },
+		{id:'SFC', pId:'ROOT', name: '지상',depth:'0', chkDisabled:true },
+		{id:'SFC01', pId:'SFC', name: '종관기상관측',depth:'1',  },
+		{id:'SFC02', pId:'SFC', name: '방재기상관측',depth:'1',  },
+		{id:'SFC03', pId:'SFC', name: '계절',depth:'1',  },
+		{id:'SFC04', pId:'SFC', name: '농업기상관측',depth:'1',  },
+		{id:'HR', pId:'ROOT', name: '고층',depth:'0', chkDisabled:true },
+		{id:'HR01', pId:'HR', name: '레윈존데',depth:'1',  },
+		{id:'HR02', pId:'HR', name: '연직바람관측',depth:'1',  },
+		{id:'SEA', pId:'ROOT', name: '해양',depth:'0', chkDisabled:true },
+		{id:'SEA01', pId:'SEA', name: '해양기상부이',depth:'1',  },
+		{id:'SEA02', pId:'SEA', name: '등표기상관측',depth:'1',  },
+		{id:'SEA03', pId:'SEA', name: '파고부이',depth:'1',  },
+		{id:'CCI', pId:'ROOT', name: '환경및기후변화',depth:'0', chkDisabled:true },
+		{id:'CCI01', pId:'CCI', name: '황사',depth:'1',  },
+		{id:'CCI06', pId:'CCI', name: '에어로졸',depth:'1',  },
+		{id:'CCI07', pId:'CCI', name: '성층권오존(오존전량)',depth:'1',  },
+		{id:'CCI09', pId:'CCI', name: '성층권오존(연직분포)',depth:'1',  },
+		{id:'CCI08', pId:'CCI', name: '대기복사',depth:'1',  },
+		{id:'CCI10', pId:'CCI', name: '가뭄',depth:'1',  },
+		{id:'OGD', pId:'ROOT', name: '세계기상',depth:'0', chkDisabled:true },
+		{id:'OGD02', pId:'OGD', name: 'GTS기상',depth:'1',  },
+		{id:'OGD08', pId:'OGD', name: 'GTS기후',depth:'1',  },
+		{id:'OGD03', pId:'OGD', name: '북한기상관측',depth:'1',  },
+		{id:'AIR', pId:'ROOT', name: '항공',depth:'0', chkDisabled:true },
+		{id:'AIR01', pId:'AIR', name: '공항기상관측',depth:'1',  },
+		{id:'WTF', pId:'ROOT', name: '기상예보',depth:'0', chkDisabled:true },
+		{id:'WTF01', pId:'WTF', name: '생활기상지수',depth:'1',  },
+		{id:'WTF02', pId:'WTF', name: '보건기상지수',depth:'1',  },
+		{id:'WTF03', pId:'WTF', name: '해구별예측자료',depth:'1',  },
+		{id:'WRM', pId:'ROOT', name: '기상자원지도',depth:'0', chkDisabled:true },
+		{id:'WRM01', pId:'WRM', name: '풍력기상자원지도',depth:'1',  },
+		{id:'WRM02', pId:'WRM', name: '태양광기상자원지도',depth:'1',  },
+		{id:'WRM03', pId:'WRM', name: '위성기반 일사량자원지도',depth:'1',  },
+		{id:'WRM04', pId:'WRM', name: '재현바람장',depth:'1',  },
+		{id:'WRM05', pId:'WRM', name: '풍력자원지도',depth:'1',  },
+		{id:'ISS', pId:'ROOT', name: '날씨이슈별',depth:'0', chkDisabled:true },
+		{id:'ISS01', pId:'ISS', name: '폭염',depth:'1',  },
+		{id:'ISS02', pId:'ISS', name: '황사',depth:'1',  },
+		{id:'ISS03', pId:'ISS', name: '한파',depth:'1',  },
+		{id:'ISS04', pId:'ISS', name: '태풍',depth:'1',  }];
+
+$(document).ready(function() {
+	zTreeObj = $.fn.zTree.init($("#ztree"), setting, zNodes);
+
+	expandNode(false);
+	$("#ztree_1_switch").click();
+
+	var dTreeId = $('#dTreeId').val();
+	$('#' + dTreeId).trigger('click');
+});
+
+
+function showIconForTree(treeId, treeNode) {
+	//return false;
+	return treeNode.isParent;
+};
+
+//트리 노드 전체 열기
+function expandNode(flag){
+	zTreeObj.expandAll(flag);
+}
+
+//지점 선택 완료
+function itemClickSuccess(event, treeId, treeNode){
+	//$.fn.zTree.getZTreeObj("ztree1").checkAllNodes(true);
+
+
+	//var checkCount = zTreeObj.getCheckedNodes(true).length;
+	/* var cnt = 0;
+	$(zTreeObj.getSelectedNodes()).each(function(){
+		if(this.level == 2){
+			cnt++;
+		}
+	});
+
+	if(cnt == 0){
+		Message.alert('선택된 지점 분류가 없습니다.');
+		return false;
+	} */
+	/*
+	$(zTreeObj.getCheckedNodes(true)).each(function(){
+		if(this.level == 2){ //말단 노드만 데이터를 가져온다.
+			alert(this.id);
+		}
+	});
+	*/
+
+	var selectNode = getSelectNode();
+	var nodeName = selectNode.name;
+	var nodeKey = selectNode.id;
+	var tIdVal = treeNode.tId;
+	openStnDtaGroupLayerHandler(nodeName, nodeKey);
+	openStnGroupLayer();
+	//선택한 분류 요소ID 값을 가져 온다.
+	$('#dTreeId').val(tIdVal + "_a");
+}
+
+function getSelectNode(){
+	var nodes = zTreeObj.getSelectedNodes();
+	var selectNode = null;
+		if(nodes.length > 0){
+		selectNode = nodes[0];
+	}
+	return selectNode;
+}
+
+</script>
+<div id="wrap-datapop3" style="position: relative; top: 0px;">
+	<div class="datapop-container">
+		<!-- datapop-tab1 -->
+			<!-- datapop-tab1 -->
+			<div class="datapop-tab-content" id="datapop-tab1" style="display:block;">
+				<!-- <h3 class="hide">분류 선택</h3> -->
+				<div id="sidetree">
+					<!-- <div id="sidetreecontrol">
+						<ul class="fl">
+
+							<li><a href="#" onclick='expandNode(false); return false;'>전체 닫기</a></li>
+							<li><a href="#" onclick='expandNode(true); return false;'>전체 열기</a></li>
+							<li><a href="#" onclick="allChecked(true);return false;">전체 선택</a></li>
+							<li><a href="#" onclick="allChecked(false);return false;">전체 해제</a></li>
+							</ul>
+						<ul class="fr">
+							<li class="btn-sitetree-complete"><a href="#" onclick="itemClickSuccess();return false;">선택완료</a></li>
+
+							<li class="btn-sitetree-close"><a href="#" class="btn-close" onclick="LayerUtil.hide(); return false;">닫기<span></span></a></li>
+
+
+						</ul>
+					</div> -->
+					<ul id="ztree" class="ztree treeview"></ul>
+				</div>
+			</div>
+		<!-- //datapop-tab1 -->
+	</div>
+</div>

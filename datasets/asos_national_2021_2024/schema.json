@@ -1,0 +1,1104 @@
+{
+  "column_count": 183,
+  "notes": "Descriptive groups do not designate final model inputs. See DATA_DICTIONARY.md and final/s03_met.py.",
+  "fields": [
+    {
+      "name": "time_kst",
+      "arrow_type": "timestamp[us, tz=Asia/Seoul]",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "station_id",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "source_row_present",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "raw_time_kst",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_tm",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_stnId",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_stnNm",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ta",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_taQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_rn",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_rnQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ws",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_wsQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_wd",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_wdQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_hm",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_hmQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_pa",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_paQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ps",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_psQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_td",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_pv",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ss",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ssQcflag",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_icsr",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_dsnw",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_hr3Fhsc",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_dc10Tca",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_dc10LmcsCa",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_clfmAbbrCd",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_lcsCh",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_vs",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_gndSttCd",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_dmstMtphNo",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ts",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_tsQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_m005Te",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_m01Te",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_m02Te",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_m03Te",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_hmQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_paQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_psQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_rnQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_rnum",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_ssQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_taQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_wdQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_wsQcflg",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_qc_fields_absent",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_source_month",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_source_sha256",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "raw_source_file",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "source_audit_only"
+    },
+    {
+      "name": "station_operating",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "station_history_id",
+      "arrow_type": "int32",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "latitude",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "longitude",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "elevation_m",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "metadata_valid_from",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "metadata_valid_to",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "metadata_station_name",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "station_metadata_unknown",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "identity_or_station_history"
+    },
+    {
+      "name": "temperature_c",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "weather_value"
+    },
+    {
+      "name": "ta_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ta_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "dewpoint_c",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "weather_value"
+    },
+    {
+      "name": "td_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "td_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "relative_humidity_pct",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "weather_value"
+    },
+    {
+      "name": "hm_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "hm_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wind_speed_mps",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "ws_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ws_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wind_direction_deg",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wd_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wd_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "station_pressure_hpa",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "weather_value"
+    },
+    {
+      "name": "pa_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "pa_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "sea_level_pressure_hpa",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "weather_value"
+    },
+    {
+      "name": "ps_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "ps_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rain_reported_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rn_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_value_status",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_valid",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "rn_unverified",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "variable_quality"
+    },
+    {
+      "name": "wind_u_mps",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wind_v_mps",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "westerly_component_mps",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wind_calm",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wind_direction_calm_code",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wind_direction_inconsistent",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "wind_vector_unknown",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "wind_value_or_quality"
+    },
+    {
+      "name": "rain_observational_date",
+      "arrow_type": "large_string",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_expected_interval_hours",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_native_interval_hours",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_scheduled_time",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_interval_unknown",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_numeric_off_schedule",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_reported_zero",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_assumed_zero_eligible",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_assumed_zero",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_other_weather_valid_count",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_interval_context_supported",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_native_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_native_mm_strict",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_partial_native_sum_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_coverage_hours",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_complete",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_assumed_zero_interval_count",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_mm_strict",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_partial_reported_sum_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_coverage_hours_strict",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_complete_strict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_3h_unknown_interval",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_partial_native_sum_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_coverage_hours",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_complete",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_assumed_zero_interval_count",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_mm_strict",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_partial_reported_sum_mm",
+      "arrow_type": "double",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_coverage_hours_strict",
+      "arrow_type": "int8",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_complete_strict",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    },
+    {
+      "name": "rain_6h_unknown_interval",
+      "arrow_type": "bool",
+      "nullable": true,
+      "group": "precipitation_value_or_quality"
+    }
+  ]
+}

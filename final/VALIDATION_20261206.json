@@ -2,11 +2,11 @@
   "date_kst": "2026-12-06",
   "pipeline": "asos_sensorless_v3_pre2024_cohort_20261206",
   "success": true,
-  "tests_run": 93,
+  "tests_run": 105,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "seconds": 25.555,
+  "seconds": 71.214,
   "modules": [
     "final.test_scoring",
     "final.test_met",
@@ -16,7 +16,8 @@
     "final.test_spatial_protocol",
     "final.test_pipeline_integration",
     "final.test_cohort",
-    "final.test_publish_guards"
+    "final.test_publish_guards",
+    "final.test_bundled_asos"
   ],
   "python": "3.12.10",
   "numpy": "2.5.5",
@@ -275,7 +276,7 @@
     "Annual coordinate snapshots do not establish exact relocation dates; four frozen targets need retrospective 2024 position-consistency reporting",
     "Optional legacy grid/conformal/continuous-alert workflows are outside the main verified protocol"
   ],
-  "syntax_final_python_files": 32,
+  "syntax_final_python_files": 33,
   "checked_markdown_documents": 11,
   "checked_local_links": 67,
   "frozen_artifact_checksums": "passed",
@@ -284,5 +285,27 @@
     "restrict manual network targets to the frozen evaluation cohort",
     "isolate quick/target-subset aggregates and preserve full-run outputs"
   ],
-  "optional_suite_scope": "Legacy alert/hypothesis test discovery needs optional sklearn/statsmodels, absent from the local core environment; these tests are outside this core run."
+  "optional_suite_scope": "Legacy alert/hypothesis test discovery needs optional sklearn/statsmodels, absent from the local core environment; these tests are outside this core run.",
+  "bundled_asos_publication": {
+    "dataset_id": "asos-national-2021-2024-preprocessed-v1",
+    "path": "datasets/asos_national_2021_2024",
+    "manifest_sha256": "7a8da4e2f8a03cc06ad3fd4656154dfdba628d99cbf48343cb8855ae0029d537",
+    "station_files": 96,
+    "rows_read_full": 3366144,
+    "columns": 183,
+    "station_parquet_bytes": 148177113,
+    "sha256_checks": "all 110 manifested files matched; 96 Parquet also match original preprocessing checkpoints",
+    "full_read_checks": "common schema, exact hourly KST calendar, station ID, no duplicate station-times",
+    "loader_sample_rows": 4704,
+    "loader_sample_stations": 96,
+    "environment_overrides": "repo default, arbitrary cwd, empty overrides, explicit source and metadata, legacy format passed",
+    "checker_negative_cases": "altered bytes, missing file, duplicate resolved alias and path escape rejected",
+    "syntax_python_files": 34,
+    "checked_markdown_documents": 6,
+    "checked_local_links": 45,
+    "frozen_cohort_sha256": "unchanged and verified",
+    "raw_data_modified": false,
+    "api_requests": 0,
+    "scope": "Data publication and loader regression checks; no nationwide performance claim"
+  }
 }

@@ -6,6 +6,7 @@
 2. `docs/EXPERIMENT_HANDOFF.md` — current execution/research contract
 3. `final/PIPELINE.md` and `final/README.md`
 4. `cohorts/pre2024-station-cohort-v1/README.md` and its manifest
+5. [ASOS dataset guide](datasets/asos_national_2021_2024/README.md), [data dictionary](datasets/asos_national_2021_2024/DATA_DICTIONARY.md), and [dataset manifest](datasets/asos_national_2021_2024/dataset_manifest.json)
 
 Use Python by default and show Windows execution commands in Git Bash form. Write user-facing explanations in Korean 존댓말. Use existing code and the current contract; do not treat old map-service plans as operative tool, branch, or commit-author instructions.
 
@@ -14,7 +15,7 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 - Target has neither PM₂.₅ nor weather sensors. Coordinates are known.
 - Primary tasks: h=0 estimation and h=3/6/12 forecasting, using data at or before t only.
 - Hourly PM/ASOS source data; three-hourly origins for compute. Verification timestamps must remain in the origin's year; no 2025 labels.
-- National ASOS: audited 96-site processed dataset. GDAS1/HYSPLIT/ERA5 are deferred for the main pipeline.
+- National ASOS: audited 96-site processed dataset committed at `datasets/asos_national_2021_2024/` and used by default after cloning. No ASOS download or external-path setup is required. `TSA_ASOS`/`TSA_ASOS_META` remain optional overrides. PM source data must still be provided separately through `TSA_DATA`. GDAS1/HYSPLIT/ERA5 are deferred for the main pipeline.
 - Frozen domestic input cohort: 504. Frozen evaluation locations: 120, selected from pre-2024 information.
 - Primary evaluation: LOSO, not simultaneous removal of all 120 targets or spatial-block 5-fold.
 - Common settings/selection rules/round counts use internal unseen development stations' 2023 validation; final targets' labels do not select settings.
@@ -26,6 +27,7 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 ## Data and experiment integrity
 
 - Preserve raw files and old outputs; put new derived data in a new work/results namespace.
+- The audited ASOS bundle is an explicit version-control exception to the runtime-data exclusion: 96 `stations/ASOS_*.parquet` files, `metadata_snapshot/stations.csv`, documentation and `dataset_manifest.json`. It covers KST 2021–2024 with 35,064 rows per site (3,366,144 total; about 148MB Parquet). Preserve the committed bundle bytes and manifest; runtime processing must not rewrite them. Keep raw downloads and generated caches/model outputs out of commits.
 - Do not silently redraw frozen targets. `cohort.py` verifies recipe/source/artifact identities; a changed recipe requires an explicit documented rebuild.
 - Preserve frozen cohort artifact bytes and `.gitattributes` rules. Do not manually edit target CSVs to change membership.
 - Retain only selected donors in all concentration aggregates. Removing a donor must remove its indirect mean/max/group paths too.
@@ -46,7 +48,7 @@ python -m unittest final.test_scoring final.test_met final.test_protocol final.t
 
 `requirements-local.txt` contains the core A/B dependencies. Full `requirements.txt` includes graph/optional diagnostics. The archived alert/hypothesis tests need their optional sklearn/statsmodels dependencies. Consult `final/VALIDATION_20261206.json` for the tested environment and scope.
 
-Before publishing changes, check modified Python syntax, relevant regressions, Markdown links, frozen artifact checksums, Git diff, and current remote changes. Use normal pushes and preserve other contributors' commits. Keep API keys, local credentials, runtime datasets, and full model outputs out of commits.
+Before publishing changes, check modified Python syntax, relevant regressions, Markdown links, frozen artifact checksums, Git diff, and current remote changes. Use normal pushes and preserve other contributors' commits. Keep API keys, local credentials, PM/raw-download datasets, generated runtime caches, and full model outputs out of commits. The versioned processed ASOS bundle above is intentionally included; preserve its documentation, checksums and `.gitattributes` rules.
 
 ## Historical or optional material
 

@@ -1,0 +1,4500 @@
+{
+  "audit_protocol": "asos-preprocessed-full-read-v1",
+  "audited_at_utc": "2026-12-06T11:50:44.796507+00:00",
+  "source_folder_name": "ASOS_National_2021_2024_Training_20261205",
+  "read_only_source": true,
+  "network_requests": 0,
+  "passed": true,
+  "issues": [],
+  "checksum_verified_fresh": true,
+  "checksum_original_run_summary_recorded": false,
+  "original_summary_note": "checksum_verified=false is preserved historical generation-time state; this audit freshly rehashed every station parquet and matched its checkpoint.",
+  "station_count": 96,
+  "rows_per_station": 35064,
+  "dense_rows": 3366144,
+  "time_range_kst": [
+    "2021-01-01T00:00:00+09:00",
+    "2024-12-31T23:00:00+09:00"
+  ],
+  "timezone": "Asia/Seoul",
+  "station_parquet_bytes": 148177113,
+  "all_source_file_count": 202,
+  "all_source_bytes": 150032464,
+  "policy_fingerprint": "cf098e7ac67ef1a00922c88f5af6730c84ee4ccb683c8bfcabcb80fc5da82e5b",
+  "quality_totals_reproduced": {
+    "dense_rows": 3366144,
+    "source_rows_in_range": 3356832,
+    "missing_source_rows": 9312,
+    "metadata_unknown_rows": 9240,
+    "assumed_zero_count": 1715136,
+    "off_schedule_numeric_count": 33,
+    "reported_zero_count": 103139,
+    "wind_direction_inconsistent_count": 22,
+    "ta_valid": 3353321,
+    "ta_unverified": 3353315,
+    "td_valid": 3352207,
+    "td_unverified": 3352207,
+    "hm_valid": 3352432,
+    "hm_unverified": 3352429,
+    "ws_valid": 3349420,
+    "ws_unverified": 3349408,
+    "wd_valid": 3349192,
+    "wd_unverified": 3349180,
+    "pa_valid": 3353561,
+    "pa_unverified": 3353558,
+    "ps_valid": 3353038,
+    "ps_unverified": 3353035,
+    "rn_valid": 317795,
+    "rn_unverified": 317791,
+    "rain_3h_complete": 1928522,
+    "rain_3h_complete_strict": 223358,
+    "rain_6h_complete": 1800645,
+    "rain_6h_complete_strict": 143073,
+    "rain_interval_unknown": 33,
+    "rain_assumed_zero_eligible": 1715136,
+    "wind_vector_unknown": 16950
+  },
+  "quality_status_counts": {
+    "ta": {
+      "qc_status": {
+        "blank_unverified": 3353315,
+        "rejected_9": 3499,
+        "passed_0": 6,
+        "rejected_1": 12,
+        "row_absent": 9312
+      },
+      "value_status": {
+        "valid_unverified": 3353315,
+        "qc_rejected": 3511,
+        "valid_qc0": 6,
+        "row_absent": 9312
+      }
+    },
+    "td": {
+      "qc_status": {
+        "field_absent_unverified": 3356832,
+        "row_absent": 9312
+      },
+      "value_status": {
+        "valid_qc_field_absent": 3352207,
+        "value_missing": 4625,
+        "row_absent": 9312
+      }
+    },
+    "hm": {
+      "qc_status": {
+        "blank_unverified": 3352429,
+        "rejected_9": 4400,
+        "row_absent": 9312,
+        "passed_0": 3
+      },
+      "value_status": {
+        "valid_unverified": 3352429,
+        "qc_rejected": 4400,
+        "row_absent": 9312,
+        "valid_qc0": 3
+      }
+    },
+    "ws": {
+      "qc_status": {
+        "blank_unverified": 3353158,
+        "rejected_9": 3662,
+        "passed_0": 12,
+        "row_absent": 9312
+      },
+      "value_status": {
+        "valid_unverified": 3349408,
+        "qc_rejected": 3662,
+        "value_missing": 3750,
+        "valid_qc0": 12,
+        "row_absent": 9312
+      }
+    },
+    "wd": {
+      "qc_status": {
+        "blank_unverified": 3352952,
+        "rejected_9": 3868,
+        "passed_0": 12,
+        "row_absent": 9312
+      },
+      "value_status": {
+        "valid_unverified": 3349180,
+        "qc_rejected": 3868,
+        "value_missing": 3750,
+        "wind_direction_inconsistent": 22,
+        "valid_qc0": 12,
+        "row_absent": 9312
+      }
+    },
+    "pa": {
+      "qc_status": {
+        "blank_unverified": 3353559,
+        "rejected_9": 3266,
+        "row_absent": 9312,
+        "rejected_1": 4,
+        "passed_0": 3
+      },
+      "value_status": {
+        "valid_unverified": 3353558,
+        "qc_rejected": 3270,
+        "row_absent": 9312,
+        "valid_qc0": 3,
+        "value_missing": 1
+      }
+    },
+    "ps": {
+      "qc_status": {
+        "blank_unverified": 3353035,
+        "rejected_9": 3790,
+        "row_absent": 9312,
+        "rejected_1": 4,
+        "passed_0": 3
+      },
+      "value_status": {
+        "valid_unverified": 3353035,
+        "qc_rejected": 3794,
+        "row_absent": 9312,
+        "valid_qc0": 3
+      }
+    },
+    "rn": {
+      "qc_status": {
+        "blank_unverified": 2751093,
+        "rejected_9": 605735,
+        "passed_0": 4,
+        "row_absent": 9312
+      },
+      "value_status": {
+        "value_missing": 2433302,
+        "qc_rejected": 605735,
+        "valid_unverified": 317791,
+        "valid_qc0": 4,
+        "row_absent": 9312
+      }
+    }
+  },
+  "schema_variants": {
+    "0371f2f670ac625119c9d67629b1cbebd93ade18407096c8395455bdf7a911e9": [
+      "90",
+      "93",
+      "95",
+      "98",
+      "99",
+      "100",
+      "101",
+      "102",
+      "104",
+      "105",
+      "106",
+      "108",
+      "112",
+      "114",
+      "115",
+      "119",
+      "121",
+      "127",
+      "129",
+      "130",
+      "131",
+      "133",
+      "135",
+      "136",
+      "137",
+      "138",
+      "140",
+      "143",
+      "146",
+      "152",
+      "155",
+      "156",
+      "159",
+      "162",
+      "165",
+      "168",
+      "169",
+      "170",
+      "172",
+      "174",
+      "177",
+      "181",
+      "184",
+      "185",
+      "188",
+      "189",
+      "192",
+      "201",
+      "202",
+      "203",
+      "211",
+      "212",
+      "216",
+      "217",
+      "221",
+      "226",
+      "232",
+      "235",
+      "236",
+      "238",
+      "239",
+      "243",
+      "244",
+      "245",
+      "247",
+      "248",
+      "251",
+      "252",
+      "253",
+      "254",
+      "255",
+      "257",
+      "258",
+      "259",
+      "260",
+      "261",
+      "262",
+      "263",
+      "264",
+      "266",
+      "268",
+      "271",
+      "272",
+      "273",
+      "276",
+      "277",
+      "278",
+      "279",
+      "281",
+      "283",
+      "284",
+      "285",
+      "288",
+      "289",
+      "294",
+      "295"
+    ]
+  },
+  "first_schema": [
+    {
+      "name": "time_kst",
+      "arrow_type": "timestamp[us, tz=Asia/Seoul]",
+      "nullable": true
+    },
+    {
+      "name": "station_id",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "source_row_present",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "raw_time_kst",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_tm",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_stnId",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_stnNm",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ta",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_taQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_rn",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_rnQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ws",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_wsQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_wd",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_wdQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_hm",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_hmQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_pa",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_paQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ps",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_psQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_td",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_pv",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ss",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ssQcflag",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_icsr",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_dsnw",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_hr3Fhsc",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_dc10Tca",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_dc10LmcsCa",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_clfmAbbrCd",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_lcsCh",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_vs",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_gndSttCd",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_dmstMtphNo",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ts",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_tsQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_m005Te",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_m01Te",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_m02Te",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_m03Te",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_hmQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_paQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_psQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_rnQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_rnum",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_ssQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_taQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_wdQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_wsQcflg",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_qc_fields_absent",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_source_month",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_source_sha256",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "raw_source_file",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "station_operating",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "station_history_id",
+      "arrow_type": "int32",
+      "nullable": true
+    },
+    {
+      "name": "latitude",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "longitude",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "elevation_m",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "metadata_valid_from",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "metadata_valid_to",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "metadata_station_name",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "station_metadata_unknown",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "temperature_c",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ta_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ta_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ta_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ta_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ta_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ta_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ta_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ta_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ta_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "dewpoint_c",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "td_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "td_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "td_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "td_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "td_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "td_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "td_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "td_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "td_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "relative_humidity_pct",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "hm_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "hm_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "hm_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "hm_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "hm_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "hm_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "hm_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "hm_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "hm_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_speed_mps",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ws_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ws_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ws_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ws_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ws_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ws_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ws_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ws_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ws_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_direction_deg",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "wd_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wd_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wd_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wd_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "wd_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "wd_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wd_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "wd_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wd_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "station_pressure_hpa",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pa_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "pa_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "pa_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "pa_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "pa_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "pa_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "pa_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "pa_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "pa_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "sea_level_pressure_hpa",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "ps_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ps_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ps_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ps_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ps_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ps_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ps_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "ps_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "ps_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_reported_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rn_source_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rn_raw_missing",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rn_qc_field_absent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rn_qc_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "rn_qc_code",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "rn_qc_alias_conflict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rn_value_status",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "rn_valid",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rn_unverified",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_u_mps",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "wind_v_mps",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "westerly_component_mps",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "wind_calm",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_direction_calm_code",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_direction_inconsistent",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "wind_vector_unknown",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_observational_date",
+      "arrow_type": "large_string",
+      "nullable": true
+    },
+    {
+      "name": "rain_expected_interval_hours",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_native_interval_hours",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_scheduled_time",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_interval_unknown",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_numeric_off_schedule",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_reported_zero",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_assumed_zero_eligible",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_assumed_zero",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_other_weather_valid_count",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_interval_context_supported",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_native_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_native_mm_strict",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_partial_native_sum_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_coverage_hours",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_complete",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_assumed_zero_interval_count",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_mm_strict",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_partial_reported_sum_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_coverage_hours_strict",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_complete_strict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_3h_unknown_interval",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_partial_native_sum_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_coverage_hours",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_complete",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_assumed_zero_interval_count",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_mm_strict",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_partial_reported_sum_mm",
+      "arrow_type": "double",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_coverage_hours_strict",
+      "arrow_type": "int8",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_complete_strict",
+      "arrow_type": "bool",
+      "nullable": true
+    },
+    {
+      "name": "rain_6h_unknown_interval",
+      "arrow_type": "bool",
+      "nullable": true
+    }
+  ],
+  "metadata_tables": {
+    "stations.csv": {
+      "rows": 96,
+      "columns": [
+        "station_id",
+        "station_name",
+        "latitude",
+        "longitude",
+        "elevation_m",
+        "start_date",
+        "end_date",
+        "history_rows",
+        "metadata_valid_from",
+        "metadata_valid_to"
+      ]
+    },
+    "stations_history.csv": {
+      "rows": 99,
+      "columns": [
+        "station_id",
+        "station_name",
+        "valid_from",
+        "valid_to",
+        "latitude",
+        "longitude",
+        "elevation_m",
+        "address",
+        "managing_station",
+        "pressure_sensor_elevation_m",
+        "temperature_sensor_height_m",
+        "wind_sensor_height_m",
+        "rain_sensor_height_m"
+      ]
+    },
+    "source_metadata/kma_asos_station_history.csv": {
+      "rows": 148,
+      "columns": [
+        "지점",
+        "시작일",
+        "종료일",
+        "지점명",
+        "지점주소",
+        "관리관서",
+        "위도",
+        "경도",
+        "노장해발고도(m)",
+        "기압계(관측장비지상높이(m))",
+        "기온계(관측장비지상높이(m))",
+        "풍속계(관측장비지상높이(m))",
+        "강우계(관측장비지상높이(m))"
+      ]
+    }
+  },
+  "metadata_snapshot_hash_checks": [
+    {
+      "path": "metadata_snapshot/source_metadata/kma_asos_station_history.csv",
+      "sha256_match": true
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_classification.html",
+      "sha256_match": true
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_metadata_page.html",
+      "sha256_match": true
+    },
+    {
+      "path": "metadata_snapshot/stations.csv",
+      "sha256_match": true
+    },
+    {
+      "path": "metadata_snapshot/stations_history.csv",
+      "sha256_match": true
+    },
+    {
+      "path": "metadata_snapshot/stations_source.json",
+      "sha256_match": true
+    }
+  ],
+  "source_manifest_sha256_match": true,
+  "credential_scan_findings": [],
+  "station_audits": [
+    {
+      "station_id": "90",
+      "path": "stations/ASOS_90_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "be95577c20353b8bde169e08ce535c4d6290289fa616304fe8f5c6ace5ca5269",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17306,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1305,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "93",
+      "path": "stations/ASOS_93_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "78b7ee871f7589967372e7d63ba253d84f5e06889d538584c03c7aeaab9cf5ae",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17798,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1447,
+        "wind_direction_inconsistent_count": 4
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "95",
+      "path": "stations/ASOS_95_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "b8652298ce5856f2af8c053efe83e3159268c2b7ed33a0d13325c05ef1bf5f21",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17775,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 991,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "98",
+      "path": "stations/ASOS_98_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "923301f13b9a5493b11e9e965c2ead6302cc901fac2f4edbf1f02a44790379ef",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17657,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 923,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "99",
+      "path": "stations/ASOS_99_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "b0e799bb438608040fa7597847f7e4a8f265af20d75e6c1bea041f0a333976d7",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18123,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 860,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "100",
+      "path": "stations/ASOS_100_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ad80c822b38db82922bb9ac8264c76b0d709dcdfa2b534b083a6bb602b51fb05",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17015,
+        "off_schedule_numeric_count": 1,
+        "reported_zero_count": 981,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "101",
+      "path": "stations/ASOS_101_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e7e3c7fcfb1b55a89fc011da2ee0cfaa5bda94ed0ccb10d7587444d7a5209900",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18360,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 656,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "102",
+      "path": "stations/ASOS_102_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "1efa3196590ac7a1f5a9f5d4bcab9388f3d215b4a8b234b3bccb7e299b5b6a13",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17640,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1779,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "104",
+      "path": "stations/ASOS_104_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "da0d5d362db1b3e756af5a923746f935b1153d867429e48ab096c06ef80cb0eb",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17083,
+        "off_schedule_numeric_count": 3,
+        "reported_zero_count": 1705,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "105",
+      "path": "stations/ASOS_105_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "5310d3ab9356e0ebc4aa82775554289c831d2e0f12cf5f2c6dfe9eb30edaa28c",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18630,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 677,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "106",
+      "path": "stations/ASOS_106_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "26117815299f3daff02154f15b48453d15e1f1d526b0b4a371f2496004c7771b",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18124,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 952,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "108",
+      "path": "stations/ASOS_108_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "4bb1c2a7fac8ab0ea1725f91898052900c69a213e1cb2f3df0eadc5039ffbb99",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17184,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1740,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "112",
+      "path": "stations/ASOS_112_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "54e1ab9881c0411983c0d933d8bcc0d2b69dd58b257a815f55b67a059c9fe3d8",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17740,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1572,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "114",
+      "path": "stations/ASOS_114_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "4333d8658182ce36d68984934488ee787e277a7f22514052de5ef67b40582ba6",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16632,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 2020,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "115",
+      "path": "stations/ASOS_115_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e659b51d0cbd77fa83112bd5186ff8a16c0d9629296eebb51ba6419149b7c364",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16260,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1722,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "119",
+      "path": "stations/ASOS_119_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "b0050fae9a49f884af072d48217aae483c8ff3012724f6696eb42fad58dc279f",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17492,
+        "off_schedule_numeric_count": 6,
+        "reported_zero_count": 1426,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "121",
+      "path": "stations/ASOS_121_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "185e0cade0491ead3cf6211d537c118efcd095d806e5c7e5103ca1ef2547e979",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18006,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 944,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "127",
+      "path": "stations/ASOS_127_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "c8cd3472a183d2e0ea54a1121b9591292d2edfc363e655a37965512e33b79a91",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18073,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 818,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "129",
+      "path": "stations/ASOS_129_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "088acc347b394118ee5ae8c691259002ef7824f7b672f64a6d76bf42f61f434c",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18155,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1104,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "130",
+      "path": "stations/ASOS_130_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "fb4683b9c25b94e41f4f5a257dfbb5187d975378620f79ca3205e0cd21346ab3",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18478,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1076,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "131",
+      "path": "stations/ASOS_131_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "474e25b9cbfdceb5655f3f0374a722ca2e434153c1a97f4090441ad75e79fe22",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17364,
+        "off_schedule_numeric_count": 10,
+        "reported_zero_count": 1658,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "133",
+      "path": "stations/ASOS_133_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "93caca749c6bfdb365a565dd4404afde76acaaecf2f5372c1db8f5c0ff7e1149",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17426,
+        "off_schedule_numeric_count": 1,
+        "reported_zero_count": 1653,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "135",
+      "path": "stations/ASOS_135_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e2d32a4c9a514c9e46550e99c72cc486d9913e787486beb0bbd0fe0904af4572",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18086,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 899,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "136",
+      "path": "stations/ASOS_136_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "308705be49ca3204e8f90ecc6b281bb9ae2a2260f4bf66e4b1d1e660e700ced7",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18959,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 967,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "137",
+      "path": "stations/ASOS_137_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "c8693b216e2751e5ef3e77241e0eaca7036a9f6479dd9a7059e8ad1f1361b6b3",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18498,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 800,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "138",
+      "path": "stations/ASOS_138_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e612413d80f626db08d471b6cfe97b129dd702ae764812284b192745e3f5458b",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17976,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1569,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "140",
+      "path": "stations/ASOS_140_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "7ff314380d0114f804125e674a7accf88872cfcb950fdf3fdb19b9168e4bbcfe",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17596,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1058,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "143",
+      "path": "stations/ASOS_143_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a47023fbd0fde69cc07556fa1d64ef5ddc75d9e89d1268423990c7c67daea7f2",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18611,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1003,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "146",
+      "path": "stations/ASOS_146_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ac06ddb73d023a8c54ad7fa80b25b255febd10fc5ee76c0892eff55400145d56",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16780,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1702,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "152",
+      "path": "stations/ASOS_152_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "828e03092ee67333bc1adc23a553c5c404f91774b52f79f109d15fb9c65e199b",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17924,
+        "off_schedule_numeric_count": 1,
+        "reported_zero_count": 1283,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "155",
+      "path": "stations/ASOS_155_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "40e6f53f2d8cc496c65150a7f6c9684fb353499b09beeb16616156943cfb4d9c",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18019,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1253,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "156",
+      "path": "stations/ASOS_156_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "8b982dca2453db8b694c374faf9fa7d2daface56480b27610d0c9457259a04ac",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17527,
+        "off_schedule_numeric_count": 3,
+        "reported_zero_count": 1542,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "159",
+      "path": "stations/ASOS_159_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "8562feac1da785e7ac7d49665790fad74aefbbd54e41a0ff1ac36702341d01bc",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18155,
+        "off_schedule_numeric_count": 1,
+        "reported_zero_count": 1231,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "162",
+      "path": "stations/ASOS_162_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "4cc79956e579053070f9911fb879273025288529e408a602a6e2c599be32f47c",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18697,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 770,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "165",
+      "path": "stations/ASOS_165_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "f30be7735d3665b1f8ed752ca66eedcd24021f1c6be1de33b957b2edf7e46118",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17540,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1481,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "168",
+      "path": "stations/ASOS_168_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a44c55630174527b9e65e8b2dcfd74211100853a1bb6c4b93e11c8edd945e675",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18450,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1148,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "169",
+      "path": "stations/ASOS_169_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "c7b459edb3faa9bf880a9139d9c31a0b184140966b73175b019b86030ef11ad1",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17617,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1284,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "170",
+      "path": "stations/ASOS_170_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "8f5d8dfffbb136e9b29eeebb68ac1ce5ffd75c781c545abb60d61384cd894636",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17521,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1128,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "172",
+      "path": "stations/ASOS_172_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "efa1af8130fd9227e39930bcdafcc0959a6d5dbd1d9ac0208968a679ebc4499d",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17008,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1142,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "174",
+      "path": "stations/ASOS_174_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "c5d47a71d7449f4370f98b89838fea73d055006b9588d9cbf36f5d3553ae4d86",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17153,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1158,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "177",
+      "path": "stations/ASOS_177_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ca953e4c5c09885f77169c4bd70b4d8234a9eed0e9f9ec79ab057b285028e081",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17085,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1768,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "181",
+      "path": "stations/ASOS_181_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "063809e5990ee63e4ceace0ac5cee67b531c2ee31a628002d6304780cd2be5e7",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 25752,
+        "missing_source_rows": 9312,
+        "metadata_unknown_rows": 9240,
+        "assumed_zero_count": 13753,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 590,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 2,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "184",
+      "path": "stations/ASOS_184_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "859852acdbdbdb91a4c714873e6e98b6dca03ef43e93f63867d36caaf23c96ce",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16256,
+        "off_schedule_numeric_count": 3,
+        "reported_zero_count": 1857,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "185",
+      "path": "stations/ASOS_185_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "559cc6e7886e73c02c2ea5d34ba285d59f7d0874d0c7e8e96ae8b11e219de1fc",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17156,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1145,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "188",
+      "path": "stations/ASOS_188_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "6b4d6c3e28a02ef94a442c33e89da211bc6e43e944592b26da81db070ede8d71",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16949,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 977,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "189",
+      "path": "stations/ASOS_189_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "45e6e95fe7811b057a4b1a6c4edf7585b90c8c891a4389d154ff771bdafd4719",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16202,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1532,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "192",
+      "path": "stations/ASOS_192_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "0574e44e6a15b5ea27884644beb170d5305acd41d6aef761522f8bb9d71bee8f",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18781,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 721,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "201",
+      "path": "stations/ASOS_201_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "17cd995253302da385189454cf0c4baae0907730be8aca3b22746a16e2175e82",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18703,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 611,
+        "wind_direction_inconsistent_count": 16
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "202",
+      "path": "stations/ASOS_202_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a9c430abcc913630e17d77fde2fa1864e900a6ad57e53f02777c05c527da23a0",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18235,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 731,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "203",
+      "path": "stations/ASOS_203_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "d143f63285644ebf39d3afd9e37551e2a3ab156b3f6f87e7e8189016ef9e9f47",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18281,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 613,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "211",
+      "path": "stations/ASOS_211_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a88f4f28ac2d421e8f5853b91f34c5fc3af9a22515c76ce069ddc85e2696d4a5",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18864,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 494,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "212",
+      "path": "stations/ASOS_212_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "5c90795d66d75899fb40d04fd3b18eb5979964a917dfcb1db31dc5e9a14a5ab9",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18195,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 936,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "216",
+      "path": "stations/ASOS_216_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "8f174a90de229ac892f38db7997b1e177df461be0c1c9a892bf3fc7318244748",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17275,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1260,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "217",
+      "path": "stations/ASOS_217_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a23699c60342afa0478e2393f0a4ba77454b220680738662b2b4d3926504c121",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18140,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 832,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 2,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "221",
+      "path": "stations/ASOS_221_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "fe0f01f6d28c42a0777a1d125ac90c6a7c17d530583a3724137a40c621a42515",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17903,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 864,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "226",
+      "path": "stations/ASOS_226_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "9e1113a74a66dd94ec7e52f5549102acecef5188d85d1553ddac0d4da2a595b7",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17991,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 872,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "232",
+      "path": "stations/ASOS_232_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a289b61777ea2b91008a0bde958c23d7d89591eeec689cf42c3a8e0127dd9451",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18016,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 867,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "235",
+      "path": "stations/ASOS_235_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "961d64811351d203405ecb39249d89a358cf2a870424f7621171f1fc22855ef5",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17719,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1130,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "236",
+      "path": "stations/ASOS_236_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "64ad91ba33c50ba98360364c6c9104efd49d0d881a8c87e682c1c6f1994d3bb0",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17995,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1010,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "238",
+      "path": "stations/ASOS_238_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "0aa68eca9837cf065f529e3d2cd5b47cc6eda5a31ebe1ddb89f713c978358d28",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17826,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1198,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "239",
+      "path": "stations/ASOS_239_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "b6b7142db55820835702697b86a3874b5b34d6d2170df05136f015784cc9ef90",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18951,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 531,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "243",
+      "path": "stations/ASOS_243_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "7b976daf3b114e00990c8e19a6c1c6a3541e1a92a47ffad844a7d82e1c599a86",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17278,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1147,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "244",
+      "path": "stations/ASOS_244_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "720e9170faa1c4fea843128736c8ef206e0300678e3bf840e46aea4a47af7b95",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17347,
+        "off_schedule_numeric_count": 4,
+        "reported_zero_count": 1018,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "245",
+      "path": "stations/ASOS_245_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ac9a10668e7bab548bfb0fc24c3063ebc203db99cdc8a2e412949a71339bff21",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17181,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1130,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "247",
+      "path": "stations/ASOS_247_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "7db19bbb3a919f5d9d8be2e28e057f98910def1c21554411df98c3436abfe008",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17494,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 968,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "248",
+      "path": "stations/ASOS_248_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "a1c7e28f3d6d34d419b6b8440cfaeec886c6cc4eda6d4b75f46f0e25d9c870b7",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16971,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1142,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "251",
+      "path": "stations/ASOS_251_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "7191ed7f7fc849add37ba8ad5e3402919ad35c0346adf7f2b126969e4c8deec4",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17052,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1116,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "252",
+      "path": "stations/ASOS_252_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ac2ba066c4666a0d80d4e4c8ba12daf3f7076d6ea4c85f35660958c088bee5f4",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17150,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 882,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "253",
+      "path": "stations/ASOS_253_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e58602c3bd5381a9ffa74cb676b2fba5888700684a8f2132b9ac60ea2439a531",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18503,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 888,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "254",
+      "path": "stations/ASOS_254_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "65d180ff4a123538169cff7a209c54392b327bc6820eca897214153b3612b9bc",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17875,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 948,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "255",
+      "path": "stations/ASOS_255_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "82da4c51475062e80efa2a68eda11c9eb915882fb61753a55a2a3bf6c38ea415",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18983,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 648,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "257",
+      "path": "stations/ASOS_257_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "57f5062d413a1574a177d1067735b3a59e506c112b36f204f06e9a032f749e42",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18663,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 796,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "258",
+      "path": "stations/ASOS_258_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "5a695c8ce762bdb86426034b5bc865ea40f7c7e46e000091981fd771f37a6d4a",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18083,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1010,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "259",
+      "path": "stations/ASOS_259_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "fed2afb3e1c9a929225fd8bd4fbde925a08f14dad923469139504c064d9cf948",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18007,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 862,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 2,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "260",
+      "path": "stations/ASOS_260_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "abf4697758ae00e0c77e2b25320bd1927a3019f6d7ce1700ac67c52662d18276",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17363,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1113,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "261",
+      "path": "stations/ASOS_261_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "d332bd1ad8a1be0026f54f566e3a71538c84ba85f9c9397337bb35df009b1d84",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 16857,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1310,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "262",
+      "path": "stations/ASOS_262_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "57ca076a8cc8945adaf6f7b5ba547e2489665d5f7e15e5489bdd3046972598ea",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18316,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1170,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "263",
+      "path": "stations/ASOS_263_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "cd708addb8e87bd0cc4d8df525dc00e6bfd2e1edb66935fccc2dc91a1ce11eb4",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 19340,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 565,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "264",
+      "path": "stations/ASOS_264_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "ae33344312d4ce2270841e4f646a18c174f492799a67e759331416b75f0fa87d",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18922,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 584,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "266",
+      "path": "stations/ASOS_266_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "bd3e61d43594e380331170f0d2b3b1089e497d5a08561a679587094c6a25e095",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18266,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1153,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "268",
+      "path": "stations/ASOS_268_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "c895b132eec727a990fdc26271a8baf95560f8688c16717a372d12d400a16aa3",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17768,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1112,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "271",
+      "path": "stations/ASOS_271_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "803774ce8b99a18cb3efb25cd43de2642214d1b397d0cafc2f6d0292e05213e3",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18832,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 636,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "272",
+      "path": "stations/ASOS_272_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "3e225ddd2f8e5ca856b8230f83e783b3bb197059fa6010b869bdc2945bb579bf",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18245,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 910,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "273",
+      "path": "stations/ASOS_273_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "cb0dab015b89bec541cc98d7e47e4af9e4e09371fc892a54497aeb9d0d1825e0",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18318,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 814,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "276",
+      "path": "stations/ASOS_276_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "6014eb11a93d83a6932790695567957657669618d1e6b98d2d81625416736880",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 19348,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 504,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "277",
+      "path": "stations/ASOS_277_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "d1f14b8ea59873915d3ee869bf9db22d7b432c124080add6033a0b5744c0340e",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18451,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 832,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "278",
+      "path": "stations/ASOS_278_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "9ebd35dccdeb4f2f9c549c41b56042a49b0674cc1da1d597cc165832322f2a98",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18829,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 885,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "279",
+      "path": "stations/ASOS_279_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "9585261a94bad5eec2fd1f8d5ecec116d7fad88d2724ee548fbf3ea1d6cd2884",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17826,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1286,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "281",
+      "path": "stations/ASOS_281_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "4dbae71fa45c1689fceaf4b406af7670bd10e79b945aac162671a39573b70804",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18761,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 768,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "283",
+      "path": "stations/ASOS_283_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "d1ad8dfc26d51f2a3d10ae2676cc485ec3f6c7e42f499e9adafd795161fa1b3f",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18558,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 878,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "284",
+      "path": "stations/ASOS_284_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "d35bd6152869fae836be376cdce1c76dbe4727a7e2a7c198e824fdf0c023b632",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17299,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1568,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "285",
+      "path": "stations/ASOS_285_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "8f3a9574f9665545e0e887d3aeecbbba018a836000966a5d6ff171decda6dedf",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 19321,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 705,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "288",
+      "path": "stations/ASOS_288_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "4ef148161bd81ae3c53bc8e73c1a060660ca333a47b8717045ae6ad2499e9aae",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 17972,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 1297,
+        "wind_direction_inconsistent_count": 2
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "289",
+      "path": "stations/ASOS_289_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "92224c6a1883fc3439e63a7f0db0fb104a7c919634a5c02817444d1402a0fad4",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18285,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 864,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "294",
+      "path": "stations/ASOS_294_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "e1f0f4022b07355e2defb5f03c0f97f9b047ac0f6ee8d2e22d965059fb210acb",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18344,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 859,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    },
+    {
+      "station_id": "295",
+      "path": "stations/ASOS_295_20210101_20241231.parquet",
+      "rows": 35064,
+      "columns": 183,
+      "sha256": "1803ffc927bfc0c1da994091ebec749dfc3e6180388901b33f57dc5b14518d5d",
+      "checkpoint_sha256_match": true,
+      "min_time_kst": "2021-01-01T00:00:00+09:00",
+      "max_time_kst": "2024-12-31T23:00:00+09:00",
+      "quality_counts": {
+        "dense_rows": 35064,
+        "source_rows_in_range": 35064,
+        "missing_source_rows": 0,
+        "metadata_unknown_rows": 0,
+        "assumed_zero_count": 18614,
+        "off_schedule_numeric_count": 0,
+        "reported_zero_count": 805,
+        "wind_direction_inconsistent_count": 0
+      },
+      "historical_rows": 1,
+      "failures": [],
+      "checkpoint_source_signature_valid": true
+    }
+  ],
+  "file_inventory": [
+    {
+      "path": ".preprocess.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "checkpoints/100.json",
+      "bytes": 16960,
+      "sha256": "409f91f09f3cb4812ce684bc1a09e8e16d90c978fe9041f1b9693970c2cb7f8f"
+    },
+    {
+      "path": "checkpoints/101.json",
+      "bytes": 16965,
+      "sha256": "cc70b49ccec956297b9af98e0592e92796d05df14461690b36fdceff7065d2a6"
+    },
+    {
+      "path": "checkpoints/102.json",
+      "bytes": 16868,
+      "sha256": "28f6fde28bb5fb9121e11aad48d68fef09dec7f050414df342f5c7f8ffa50b93"
+    },
+    {
+      "path": "checkpoints/104.json",
+      "bytes": 16924,
+      "sha256": "c0f42d9723af71f82b7f34829b92a5e18b7c3b6ad7ad67d3c2b5692b6ba59928"
+    },
+    {
+      "path": "checkpoints/105.json",
+      "bytes": 16966,
+      "sha256": "3fbefb8759724f5a93f63b485d406d2314513e9dcedfe392f2fe0b597ed721d5"
+    },
+    {
+      "path": "checkpoints/106.json",
+      "bytes": 16962,
+      "sha256": "7f4a58fc58a3a1470821d3adc9616fe0650e88a19e44ff37a908060a304e3260"
+    },
+    {
+      "path": "checkpoints/108.json",
+      "bytes": 16816,
+      "sha256": "900d1f3e95afbb7d8a703212abdcb3f90155d0471fb55e2d142b961521ea6d5b"
+    },
+    {
+      "path": "checkpoints/112.json",
+      "bytes": 16712,
+      "sha256": "881f0ef9dcf6530f5d9b3838517688e1a70a19e5af363c000a38e88c2fcfd694"
+    },
+    {
+      "path": "checkpoints/114.json",
+      "bytes": 16967,
+      "sha256": "434c761bc4eee5d5b9dba1249f1a861b70bc6fe983047654007f8ac6095ab447"
+    },
+    {
+      "path": "checkpoints/115.json",
+      "bytes": 16972,
+      "sha256": "c1a2d140d169b2adcb1c5db61f19d4554f87a4834b701a34030118de80175400"
+    },
+    {
+      "path": "checkpoints/119.json",
+      "bytes": 16893,
+      "sha256": "d9b5202056e1d04d51b81e8cff2e7833a2fec76e67b9f2f4a0292d25402edadd"
+    },
+    {
+      "path": "checkpoints/121.json",
+      "bytes": 16962,
+      "sha256": "ed9c55bac696b7191f7d15e3b67653e060c8735863b7e94e5025068700598024"
+    },
+    {
+      "path": "checkpoints/127.json",
+      "bytes": 16978,
+      "sha256": "55426ff05945f37a5b2f3041d0828f8d9de673c5a516f40c85009a3a620c8695"
+    },
+    {
+      "path": "checkpoints/129.json",
+      "bytes": 16973,
+      "sha256": "ff48b626e1fb3fbfb439344586ef06f4d14af33d1a9e1467d6bbeead4f2b3626"
+    },
+    {
+      "path": "checkpoints/130.json",
+      "bytes": 16971,
+      "sha256": "475e7f9ed755f43661115f753630e4efb6d7fc704316cb7ccaf182ee582b6f46"
+    },
+    {
+      "path": "checkpoints/131.json",
+      "bytes": 16929,
+      "sha256": "73d5bba1a551af340f39c43252824b8363030ae4f3c899dd0e0096a85bd6d22e"
+    },
+    {
+      "path": "checkpoints/133.json",
+      "bytes": 16989,
+      "sha256": "b66e86f95b5922099ef7aaa73874fbcb2c04fb756641a1113df81bfa61ee751a"
+    },
+    {
+      "path": "checkpoints/135.json",
+      "bytes": 16967,
+      "sha256": "5dfa9c1f01a5f3de27b168b186025c918830ab1eee825bc1fd933695e64de558"
+    },
+    {
+      "path": "checkpoints/136.json",
+      "bytes": 16916,
+      "sha256": "dcbe874204f12302f2f40424218d0ae2734fd2c55d3651b6cad9257289401a26"
+    },
+    {
+      "path": "checkpoints/137.json",
+      "bytes": 16951,
+      "sha256": "0f147e1d8492d3a04859d8e7022150ace6eafd76208b84d9eea1b8602cd65eb9"
+    },
+    {
+      "path": "checkpoints/138.json",
+      "bytes": 16712,
+      "sha256": "82e0fafde1864a70769f4f5c04e865f9b200866506c979a539e3442c381f6acf"
+    },
+    {
+      "path": "checkpoints/140.json",
+      "bytes": 16967,
+      "sha256": "bb2f4cef351b6984dbf2ae877c1718c3d1db2aed891350eff502adf7d3a24760"
+    },
+    {
+      "path": "checkpoints/143.json",
+      "bytes": 16916,
+      "sha256": "0eaca51fddb9917692192184ad18851540f964d1be498f1dedb694236d86d3ad"
+    },
+    {
+      "path": "checkpoints/146.json",
+      "bytes": 16916,
+      "sha256": "886818ac330f846cba26f25b4d7ce64d73b70f2430cae5753b443875bb89126d"
+    },
+    {
+      "path": "checkpoints/152.json",
+      "bytes": 16712,
+      "sha256": "5384e4b1434c61486a87373e7ac0d90b58c791d539e58c75f46c69df5cdcce3d"
+    },
+    {
+      "path": "checkpoints/155.json",
+      "bytes": 16952,
+      "sha256": "db20a49c7c7d53ab5cf0415a80872e0bf96f48d829fc9d4054248cfa95b76d55"
+    },
+    {
+      "path": "checkpoints/156.json",
+      "bytes": 16960,
+      "sha256": "bf80cc7a6f85970587e0bed1ce819235fee3350989d653460b2ea9433b860bf4"
+    },
+    {
+      "path": "checkpoints/159.json",
+      "bytes": 16965,
+      "sha256": "300e8f24cac7522bf71cf8ece2810775a797ada45335dfb82c8dae84707cf700"
+    },
+    {
+      "path": "checkpoints/162.json",
+      "bytes": 16970,
+      "sha256": "026fa4d2a2ef6efd7789dd70711a88e672f6e0c020d654ea44aa50658c0b938a"
+    },
+    {
+      "path": "checkpoints/165.json",
+      "bytes": 16902,
+      "sha256": "7b7b00e7bfe6f068e36bc849ca704d5bd3e7901001c791172bc9ff0383eeac8a"
+    },
+    {
+      "path": "checkpoints/168.json",
+      "bytes": 16814,
+      "sha256": "11a394afa39a5c8f3b40320ed14655c6907a1b320cebe04ba2516b4b23b92a82"
+    },
+    {
+      "path": "checkpoints/169.json",
+      "bytes": 16959,
+      "sha256": "85e02c61ef52eca19360085e93cf344c974ce4e93a44ffda8b28909569f5e513"
+    },
+    {
+      "path": "checkpoints/170.json",
+      "bytes": 16976,
+      "sha256": "9ffdefe04cfddedbe4339bfa0486db60daaafc8c765617383690ff77c7778ed4"
+    },
+    {
+      "path": "checkpoints/172.json",
+      "bytes": 16978,
+      "sha256": "0c8cb51f20a2ec037bbf884560e8e82ca4a558bd14e1cf08e712e35b6556431c"
+    },
+    {
+      "path": "checkpoints/174.json",
+      "bytes": 16978,
+      "sha256": "1d1b7fbfff28383468aeffb162e6bfe0641539ff9d77c36aa3031db21d838007"
+    },
+    {
+      "path": "checkpoints/177.json",
+      "bytes": 16883,
+      "sha256": "25898f15a2ec7da54c3484f8868fcb3600ede93990efd5cc5fd6228c7bd2ae14"
+    },
+    {
+      "path": "checkpoints/181.json",
+      "bytes": 17239,
+      "sha256": "2e8a2d95be54d486cc8b52156c6d8f741fc01583462b668a62237020ba10e241"
+    },
+    {
+      "path": "checkpoints/184.json",
+      "bytes": 16958,
+      "sha256": "6415941e5c1a7eb6d806d93b27d1d61201772fe5e3616c50819c2e3716d8ce77"
+    },
+    {
+      "path": "checkpoints/185.json",
+      "bytes": 16964,
+      "sha256": "d4bc007d375f8aa40560dca8c96d0f7ddefff40a5db5c91a37ea64022c8f74fc"
+    },
+    {
+      "path": "checkpoints/188.json",
+      "bytes": 16951,
+      "sha256": "75947585b6fcd8ff488248307ffe495949a9be68a6c629ce1bdbb218946980f0"
+    },
+    {
+      "path": "checkpoints/189.json",
+      "bytes": 16896,
+      "sha256": "311f430975c7d8c74781bf5d6ac73ccc6652f68528492476351ef567990325ff"
+    },
+    {
+      "path": "checkpoints/192.json",
+      "bytes": 16962,
+      "sha256": "35ca50ef4627ddc9db97b6d549271ff9e7be627f7573c7f3337b1d30d5aff1d5"
+    },
+    {
+      "path": "checkpoints/201.json",
+      "bytes": 16998,
+      "sha256": "1d6443d55fa84955b4820ea0b9827a7d08c6db7101e841ea484fea5aa3b2a58a"
+    },
+    {
+      "path": "checkpoints/202.json",
+      "bytes": 16958,
+      "sha256": "6e55fa75afaa511ad81eaebc34d2b856f8dcaa350449beddc13782c260094694"
+    },
+    {
+      "path": "checkpoints/203.json",
+      "bytes": 16957,
+      "sha256": "37026229b6a86ffa1540bee685c95800ec57fd2f0133d84274b95f15d69f59f5"
+    },
+    {
+      "path": "checkpoints/211.json",
+      "bytes": 16926,
+      "sha256": "ae4c809d47f1215865db2c5538611311725d69607625a769db3916746d0dc342"
+    },
+    {
+      "path": "checkpoints/212.json",
+      "bytes": 16813,
+      "sha256": "e13a0f95031aa2afded33847b5d072c40af1d4973d933611e2327c391dbe61c5"
+    },
+    {
+      "path": "checkpoints/216.json",
+      "bytes": 16982,
+      "sha256": "fd64e7405e542c655fdb85ac79aff71f5bc432275d169ba21473dff5ca2f7b15"
+    },
+    {
+      "path": "checkpoints/217.json",
+      "bytes": 17035,
+      "sha256": "479518f3b53cf2f3d8fb8f26daf2fb4271cf4320d0afab5a6d109dcd1c26ccf6"
+    },
+    {
+      "path": "checkpoints/221.json",
+      "bytes": 16962,
+      "sha256": "98f13db0cc2c3eaa56618f49982255f9ffd84e3061bb8bf4f9bfa97b5916909c"
+    },
+    {
+      "path": "checkpoints/226.json",
+      "bytes": 16992,
+      "sha256": "8ea506a97c8db0696d27497c0d0df8b28b77686501174213ced04d8ba8231d4a"
+    },
+    {
+      "path": "checkpoints/232.json",
+      "bytes": 17020,
+      "sha256": "f6647df31951c5ace9144466c4e097f41779130a89b5d9e608cc3c438de9f755"
+    },
+    {
+      "path": "checkpoints/235.json",
+      "bytes": 16964,
+      "sha256": "7a38aa412979407c20665291c8167383e5fc9b7b48be7b7cc8792941043d60b7"
+    },
+    {
+      "path": "checkpoints/236.json",
+      "bytes": 17153,
+      "sha256": "3f93625c3a7c0ba9b0d4903fe12427ac41e118ccb4f19bf25c94bfeb32c97005"
+    },
+    {
+      "path": "checkpoints/238.json",
+      "bytes": 16978,
+      "sha256": "9a42c48fdd9db03cd1412b903c7aa02963b5c048bd1d8f960030aa0aeae0ad6a"
+    },
+    {
+      "path": "checkpoints/239.json",
+      "bytes": 16966,
+      "sha256": "e913e2b607ada2253c6b9ae4342665ec5b52adfb27e7f42e5f22c9a286aa04dc"
+    },
+    {
+      "path": "checkpoints/243.json",
+      "bytes": 16968,
+      "sha256": "4624d978d5cfd29a6671b768208e7973708d197f6009363c15efc4b4fbae1d10"
+    },
+    {
+      "path": "checkpoints/244.json",
+      "bytes": 16952,
+      "sha256": "2e830eb1da59d739752c9fe8fc283a2031042f3c72ebe3558d099e3a98c5c503"
+    },
+    {
+      "path": "checkpoints/245.json",
+      "bytes": 16962,
+      "sha256": "ff5d7b03d62dedcd8e5d35303610dcd66b77fae8e29b7625967217413b5ec6b9"
+    },
+    {
+      "path": "checkpoints/247.json",
+      "bytes": 17000,
+      "sha256": "044dc62aace037b7914447fd4bae6716828c959a3369252ad7ac0b5762b8cfb0"
+    },
+    {
+      "path": "checkpoints/248.json",
+      "bytes": 16978,
+      "sha256": "808827fcbaf000f2ca028078c3ff70dc45abc099c659740267b4a5e7112f65ba"
+    },
+    {
+      "path": "checkpoints/251.json",
+      "bytes": 16966,
+      "sha256": "7fa0b00948dc881e5860165085dc9d975f5db1316f26063739ec7db9c73a1e64"
+    },
+    {
+      "path": "checkpoints/252.json",
+      "bytes": 16969,
+      "sha256": "7d61bc4c34375bddc90eda0607ec3d2013949bf4680d00ae3c423eeeb82fbe6c"
+    },
+    {
+      "path": "checkpoints/253.json",
+      "bytes": 17008,
+      "sha256": "6ca4ebfe1ccfa9985c6ef2cea48affe28932151c34cc36a8afaaf273faa745d5"
+    },
+    {
+      "path": "checkpoints/254.json",
+      "bytes": 17014,
+      "sha256": "06f7e4c973f5e65ddbfbfa2444c623d0a1a51a2bcec9bdbb7c9489494d5e32cb"
+    },
+    {
+      "path": "checkpoints/255.json",
+      "bytes": 16965,
+      "sha256": "2b8a55b96135a4ddee1f9923efab3c88bf886d7ed5b07936245c09741e1f1a9a"
+    },
+    {
+      "path": "checkpoints/257.json",
+      "bytes": 16969,
+      "sha256": "a694be98b326d69d654198ee4751d783a14a22cc1b7106fe84086280d99ffb51"
+    },
+    {
+      "path": "checkpoints/258.json",
+      "bytes": 16976,
+      "sha256": "5035f91c0dae282acf7b456ec423ffc22bb3077811314310303e90487d71e078"
+    },
+    {
+      "path": "checkpoints/259.json",
+      "bytes": 16969,
+      "sha256": "75cfec6c013539d54714dd129c9a4849ec26522c6d804da72df5bc0a7a1f0705"
+    },
+    {
+      "path": "checkpoints/260.json",
+      "bytes": 16982,
+      "sha256": "2f3656a622c9e83c9d271c9286d2bd9f9cb7fff7a2704cef074e0802531fc5c4"
+    },
+    {
+      "path": "checkpoints/261.json",
+      "bytes": 16993,
+      "sha256": "5582be742156bbf6eac99b10109dd908e3185ea95d28b2326be527dbbd222c0d"
+    },
+    {
+      "path": "checkpoints/262.json",
+      "bytes": 16952,
+      "sha256": "55171b5173e8749d4f4ff82da69612582c12ea3e2c1e946a37422d509ee75f37"
+    },
+    {
+      "path": "checkpoints/263.json",
+      "bytes": 16980,
+      "sha256": "5c8b1fec1325ed86630cdbad88b514fee06a1ba2c4de4f65e6e255400ac2f0d3"
+    },
+    {
+      "path": "checkpoints/264.json",
+      "bytes": 16971,
+      "sha256": "8acf95c8225263f55bf122dd94f7e1ded6dd420808a6528ed380cecd998f34fe"
+    },
+    {
+      "path": "checkpoints/266.json",
+      "bytes": 16970,
+      "sha256": "69f6cd9f125c0e4adae868df340c907fce54cee08d759c606aa94ba31dc4691f"
+    },
+    {
+      "path": "checkpoints/268.json",
+      "bytes": 16981,
+      "sha256": "6bdc3cef1ac2cd790d432c55992a2be89b0ad4d695c239c3ab456690bcbbe416"
+    },
+    {
+      "path": "checkpoints/271.json",
+      "bytes": 16962,
+      "sha256": "0deabda820275ef9b5ca88677dccc5b4ad606c312ef8d5ba78f037bf58a8e7c6"
+    },
+    {
+      "path": "checkpoints/272.json",
+      "bytes": 16900,
+      "sha256": "f49fd517d7779d0ac26d52b96148b8c782a5e428ea419740cb97da669402fba4"
+    },
+    {
+      "path": "checkpoints/273.json",
+      "bytes": 16963,
+      "sha256": "432cf52ddbe6704eb6bf7619fc600672f3e711315a1afa916177f6c0978329bf"
+    },
+    {
+      "path": "checkpoints/276.json",
+      "bytes": 16980,
+      "sha256": "11da0e08e1a155c2ccd06309117a8a1e8d957109d0302cdbe9f29f47576c4715"
+    },
+    {
+      "path": "checkpoints/277.json",
+      "bytes": 16900,
+      "sha256": "93f47e7239b26fadea4cc2ca369f32f88a2564866324e215f51b6dac5f50c586"
+    },
+    {
+      "path": "checkpoints/278.json",
+      "bytes": 16967,
+      "sha256": "a6c0d610cfe5f8cadb5c7de7900d84b65e5d82f947f687651e61562e25905f30"
+    },
+    {
+      "path": "checkpoints/279.json",
+      "bytes": 16977,
+      "sha256": "7433647197249f2591537599171c3c4ce0dbeb8a1a9c6d8af351f2319606b0e3"
+    },
+    {
+      "path": "checkpoints/281.json",
+      "bytes": 16951,
+      "sha256": "82d8a0ca370136434fa394e09c963af3b317c908bfd6064346783d9d3ea86bdd"
+    },
+    {
+      "path": "checkpoints/283.json",
+      "bytes": 16969,
+      "sha256": "0f3d27d828e808121a17059c0d68be62690c69a73129c2621e810deff3df43db"
+    },
+    {
+      "path": "checkpoints/284.json",
+      "bytes": 16963,
+      "sha256": "53adbd1944591dcce974f1874cab3fb204af43d7adf5d26c4365d41ac6c68ec9"
+    },
+    {
+      "path": "checkpoints/285.json",
+      "bytes": 16957,
+      "sha256": "9931474ba4699ef639ac17cb1623e7722cf0c3bc0035235fa50eacf1ae03ed70"
+    },
+    {
+      "path": "checkpoints/288.json",
+      "bytes": 16995,
+      "sha256": "150af086cbe04d51958ef220b8bbe18aa546cb8982c624b2da41366b6cf38726"
+    },
+    {
+      "path": "checkpoints/289.json",
+      "bytes": 16711,
+      "sha256": "16297aabae66196b4285f8f6eec0588e062e631dbdabeee9e2c49447dfb349aa"
+    },
+    {
+      "path": "checkpoints/294.json",
+      "bytes": 16955,
+      "sha256": "48d623fbf8722252a4b7e758600c76453e738db95520da787f1d27f50d8ff95c"
+    },
+    {
+      "path": "checkpoints/295.json",
+      "bytes": 17022,
+      "sha256": "dc566fb8b8d6d09db70558ec0db13255a7e91791e0568286b935b13987707e77"
+    },
+    {
+      "path": "checkpoints/90.json",
+      "bytes": 16869,
+      "sha256": "02f5b3d2c2d47d6f4eb241500ab2f571e5d0c9f1ee87eb63f98edc45c3b66398"
+    },
+    {
+      "path": "checkpoints/93.json",
+      "bytes": 16685,
+      "sha256": "1f574c2a5e6d06f59e2216f4518e450303f12612a1cf55f9b1e79371ec74d734"
+    },
+    {
+      "path": "checkpoints/95.json",
+      "bytes": 16858,
+      "sha256": "b0ed7d1ee012c9a9161ebb84e3f9d61c0a2432bec487246fe2dd66184d7be501"
+    },
+    {
+      "path": "checkpoints/98.json",
+      "bytes": 16871,
+      "sha256": "69d8afacf9b0021272ed012131027ee409aa3c25b1a1ee8fb2c9c43eced0185a"
+    },
+    {
+      "path": "checkpoints/99.json",
+      "bytes": 16862,
+      "sha256": "ea5f12913cf660e9a987b6a807997d4d23a5a56848f2cdbff2b244ed02b703ed"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2487,
+      "sha256": "43c6d165a17d2033bb6fb0172d4c2f040ad91d35dfb0a3ae9e41bd375e126b39"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_asos_station_history.csv",
+      "bytes": 17899,
+      "sha256": "b40d062bd78c52eced1ae1ba4e1e1c00b8dabfbb4f29ee20811e424002775a11"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_classification.html",
+      "bytes": 6820,
+      "sha256": "a4b2e1e3a9a549309fc57b4defac7915eae7cc9dd1164bba06851a5b03ab43d9"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_metadata_page.html",
+      "bytes": 152027,
+      "sha256": "177a6e54dfc695257bba0976b7dd66b53a97973489ffbacde9b9d9f4f9a7e749"
+    },
+    {
+      "path": "metadata_snapshot/source_run_manifest.json",
+      "bytes": 23174,
+      "sha256": "c045e461d0c75a9a7ff25c6d5a165a4465079c71f4a1ded5397b1efca9d624a0"
+    },
+    {
+      "path": "metadata_snapshot/stations.csv",
+      "bytes": 6073,
+      "sha256": "cfb1462b96a8a04e5c323a1775b184f0842e6a509bcaadcdc8e5cd8a9f107207"
+    },
+    {
+      "path": "metadata_snapshot/stations_history.csv",
+      "bytes": 14123,
+      "sha256": "5cf39984fc0ebf339a1df62d644d777aafb2c7a11af2b9e123ce155348022a2a"
+    },
+    {
+      "path": "metadata_snapshot/stations_source.json",
+      "bytes": 5354,
+      "sha256": "b7000392a869fb7051fb7752c453fe5a60ad687a42f28c1d6aff2f812f450222"
+    },
+    {
+      "path": "run_summary.json",
+      "bytes": 676,
+      "sha256": "ce6591474367fb0520d4239907bfeaa2a075c2088ad3b24162a96bcc13eb346f"
+    },
+    {
+      "path": "stations/ASOS_100_20210101_20241231.parquet",
+      "bytes": 1524593,
+      "sha256": "ad80c822b38db82922bb9ac8264c76b0d709dcdfa2b534b083a6bb602b51fb05"
+    },
+    {
+      "path": "stations/ASOS_101_20210101_20241231.parquet",
+      "bytes": 1639586,
+      "sha256": "e7e3c7fcfb1b55a89fc011da2ee0cfaa5bda94ed0ccb10d7587444d7a5209900"
+    },
+    {
+      "path": "stations/ASOS_102_20210101_20241231.parquet",
+      "bytes": 1557876,
+      "sha256": "1efa3196590ac7a1f5a9f5d4bcab9388f3d215b4a8b234b3bccb7e299b5b6a13"
+    },
+    {
+      "path": "stations/ASOS_104_20210101_20241231.parquet",
+      "bytes": 1688033,
+      "sha256": "da0d5d362db1b3e756af5a923746f935b1153d867429e48ab096c06ef80cb0eb"
+    },
+    {
+      "path": "stations/ASOS_105_20210101_20241231.parquet",
+      "bytes": 1666698,
+      "sha256": "5310d3ab9356e0ebc4aa82775554289c831d2e0f12cf5f2c6dfe9eb30edaa28c"
+    },
+    {
+      "path": "stations/ASOS_106_20210101_20241231.parquet",
+      "bytes": 1510386,
+      "sha256": "26117815299f3daff02154f15b48453d15e1f1d526b0b4a371f2496004c7771b"
+    },
+    {
+      "path": "stations/ASOS_108_20210101_20241231.parquet",
+      "bytes": 1672109,
+      "sha256": "4bb1c2a7fac8ab0ea1725f91898052900c69a213e1cb2f3df0eadc5039ffbb99"
+    },
+    {
+      "path": "stations/ASOS_112_20210101_20241231.parquet",
+      "bytes": 1698608,
+      "sha256": "54e1ab9881c0411983c0d933d8bcc0d2b69dd58b257a815f55b67a059c9fe3d8"
+    },
+    {
+      "path": "stations/ASOS_114_20210101_20241231.parquet",
+      "bytes": 1500776,
+      "sha256": "4333d8658182ce36d68984934488ee787e277a7f22514052de5ef67b40582ba6"
+    },
+    {
+      "path": "stations/ASOS_115_20210101_20241231.parquet",
+      "bytes": 1715312,
+      "sha256": "e659b51d0cbd77fa83112bd5186ff8a16c0d9629296eebb51ba6419149b7c364"
+    },
+    {
+      "path": "stations/ASOS_119_20210101_20241231.parquet",
+      "bytes": 1628148,
+      "sha256": "b0050fae9a49f884af072d48217aae483c8ff3012724f6696eb42fad58dc279f"
+    },
+    {
+      "path": "stations/ASOS_121_20210101_20241231.parquet",
+      "bytes": 1473222,
+      "sha256": "185e0cade0491ead3cf6211d537c118efcd095d806e5c7e5103ca1ef2547e979"
+    },
+    {
+      "path": "stations/ASOS_127_20210101_20241231.parquet",
+      "bytes": 1506947,
+      "sha256": "c8cd3472a183d2e0ea54a1121b9591292d2edfc363e655a37965512e33b79a91"
+    },
+    {
+      "path": "stations/ASOS_129_20210101_20241231.parquet",
+      "bytes": 1661833,
+      "sha256": "088acc347b394118ee5ae8c691259002ef7824f7b672f64a6d76bf42f61f434c"
+    },
+    {
+      "path": "stations/ASOS_130_20210101_20241231.parquet",
+      "bytes": 1495026,
+      "sha256": "fb4683b9c25b94e41f4f5a257dfbb5187d975378620f79ca3205e0cd21346ab3"
+    },
+    {
+      "path": "stations/ASOS_131_20210101_20241231.parquet",
+      "bytes": 1527050,
+      "sha256": "474e25b9cbfdceb5655f3f0374a722ca2e434153c1a97f4090441ad75e79fe22"
+    },
+    {
+      "path": "stations/ASOS_133_20210101_20241231.parquet",
+      "bytes": 1704957,
+      "sha256": "93caca749c6bfdb365a565dd4404afde76acaaecf2f5372c1db8f5c0ff7e1149"
+    },
+    {
+      "path": "stations/ASOS_135_20210101_20241231.parquet",
+      "bytes": 1521624,
+      "sha256": "e2d32a4c9a514c9e46550e99c72cc486d9913e787486beb0bbd0fe0904af4572"
+    },
+    {
+      "path": "stations/ASOS_136_20210101_20241231.parquet",
+      "bytes": 1510379,
+      "sha256": "308705be49ca3204e8f90ecc6b281bb9ae2a2260f4bf66e4b1d1e660e700ced7"
+    },
+    {
+      "path": "stations/ASOS_137_20210101_20241231.parquet",
+      "bytes": 1504370,
+      "sha256": "c8693b216e2751e5ef3e77241e0eaca7036a9f6479dd9a7059e8ad1f1361b6b3"
+    },
+    {
+      "path": "stations/ASOS_138_20210101_20241231.parquet",
+      "bytes": 1674393,
+      "sha256": "e612413d80f626db08d471b6cfe97b129dd702ae764812284b192745e3f5458b"
+    },
+    {
+      "path": "stations/ASOS_140_20210101_20241231.parquet",
+      "bytes": 1494239,
+      "sha256": "7ff314380d0114f804125e674a7accf88872cfcb950fdf3fdb19b9168e4bbcfe"
+    },
+    {
+      "path": "stations/ASOS_143_20210101_20241231.parquet",
+      "bytes": 1514625,
+      "sha256": "a47023fbd0fde69cc07556fa1d64ef5ddc75d9e89d1268423990c7c67daea7f2"
+    },
+    {
+      "path": "stations/ASOS_146_20210101_20241231.parquet",
+      "bytes": 1531127,
+      "sha256": "ac06ddb73d023a8c54ad7fa80b25b255febd10fc5ee76c0892eff55400145d56"
+    },
+    {
+      "path": "stations/ASOS_152_20210101_20241231.parquet",
+      "bytes": 1510426,
+      "sha256": "828e03092ee67333bc1adc23a553c5c404f91774b52f79f109d15fb9c65e199b"
+    },
+    {
+      "path": "stations/ASOS_155_20210101_20241231.parquet",
+      "bytes": 1513429,
+      "sha256": "40e6f53f2d8cc496c65150a7f6c9684fb353499b09beeb16616156943cfb4d9c"
+    },
+    {
+      "path": "stations/ASOS_156_20210101_20241231.parquet",
+      "bytes": 1524495,
+      "sha256": "8b982dca2453db8b694c374faf9fa7d2daface56480b27610d0c9457259a04ac"
+    },
+    {
+      "path": "stations/ASOS_159_20210101_20241231.parquet",
+      "bytes": 1685613,
+      "sha256": "8562feac1da785e7ac7d49665790fad74aefbbd54e41a0ff1ac36702341d01bc"
+    },
+    {
+      "path": "stations/ASOS_162_20210101_20241231.parquet",
+      "bytes": 1488137,
+      "sha256": "4cc79956e579053070f9911fb879273025288529e408a602a6e2c599be32f47c"
+    },
+    {
+      "path": "stations/ASOS_165_20210101_20241231.parquet",
+      "bytes": 1709167,
+      "sha256": "f30be7735d3665b1f8ed752ca66eedcd24021f1c6be1de33b957b2edf7e46118"
+    },
+    {
+      "path": "stations/ASOS_168_20210101_20241231.parquet",
+      "bytes": 1683972,
+      "sha256": "a44c55630174527b9e65e8b2dcfd74211100853a1bb6c4b93e11c8edd945e675"
+    },
+    {
+      "path": "stations/ASOS_169_20210101_20241231.parquet",
+      "bytes": 1538026,
+      "sha256": "c7b459edb3faa9bf880a9139d9c31a0b184140966b73175b019b86030ef11ad1"
+    },
+    {
+      "path": "stations/ASOS_170_20210101_20241231.parquet",
+      "bytes": 1497285,
+      "sha256": "8f5d8dfffbb136e9b29eeebb68ac1ce5ffd75c781c545abb60d61384cd894636"
+    },
+    {
+      "path": "stations/ASOS_172_20210101_20241231.parquet",
+      "bytes": 1525497,
+      "sha256": "efa1af8130fd9227e39930bcdafcc0959a6d5dbd1d9ac0208968a679ebc4499d"
+    },
+    {
+      "path": "stations/ASOS_174_20210101_20241231.parquet",
+      "bytes": 1481018,
+      "sha256": "c5d47a71d7449f4370f98b89838fea73d055006b9588d9cbf36f5d3553ae4d86"
+    },
+    {
+      "path": "stations/ASOS_177_20210101_20241231.parquet",
+      "bytes": 1533065,
+      "sha256": "ca953e4c5c09885f77169c4bd70b4d8234a9eed0e9f9ec79ab057b285028e081"
+    },
+    {
+      "path": "stations/ASOS_181_20210101_20241231.parquet",
+      "bytes": 1240851,
+      "sha256": "063809e5990ee63e4ceace0ac5cee67b531c2ee31a628002d6304780cd2be5e7"
+    },
+    {
+      "path": "stations/ASOS_184_20210101_20241231.parquet",
+      "bytes": 1710230,
+      "sha256": "859852acdbdbdb91a4c714873e6e98b6dca03ef43e93f63867d36caaf23c96ce"
+    },
+    {
+      "path": "stations/ASOS_185_20210101_20241231.parquet",
+      "bytes": 1561824,
+      "sha256": "559cc6e7886e73c02c2ea5d34ba285d59f7d0874d0c7e8e96ae8b11e219de1fc"
+    },
+    {
+      "path": "stations/ASOS_188_20210101_20241231.parquet",
+      "bytes": 1511693,
+      "sha256": "6b4d6c3e28a02ef94a442c33e89da211bc6e43e944592b26da81db070ede8d71"
+    },
+    {
+      "path": "stations/ASOS_189_20210101_20241231.parquet",
+      "bytes": 1510787,
+      "sha256": "45e6e95fe7811b057a4b1a6c4edf7585b90c8c891a4389d154ff771bdafd4719"
+    },
+    {
+      "path": "stations/ASOS_192_20210101_20241231.parquet",
+      "bytes": 1468033,
+      "sha256": "0574e44e6a15b5ea27884644beb170d5305acd41d6aef761522f8bb9d71bee8f"
+    },
+    {
+      "path": "stations/ASOS_201_20210101_20241231.parquet",
+      "bytes": 1489442,
+      "sha256": "17cd995253302da385189454cf0c4baae0907730be8aca3b22746a16e2175e82"
+    },
+    {
+      "path": "stations/ASOS_202_20210101_20241231.parquet",
+      "bytes": 1478285,
+      "sha256": "a9c430abcc913630e17d77fde2fa1864e900a6ad57e53f02777c05c527da23a0"
+    },
+    {
+      "path": "stations/ASOS_203_20210101_20241231.parquet",
+      "bytes": 1473311,
+      "sha256": "d143f63285644ebf39d3afd9e37551e2a3ab156b3f6f87e7e8189016ef9e9f47"
+    },
+    {
+      "path": "stations/ASOS_211_20210101_20241231.parquet",
+      "bytes": 1476015,
+      "sha256": "a88f4f28ac2d421e8f5853b91f34c5fc3af9a22515c76ce069ddc85e2696d4a5"
+    },
+    {
+      "path": "stations/ASOS_212_20210101_20241231.parquet",
+      "bytes": 1470304,
+      "sha256": "5c90795d66d75899fb40d04fd3b18eb5979964a917dfcb1db31dc5e9a14a5ab9"
+    },
+    {
+      "path": "stations/ASOS_216_20210101_20241231.parquet",
+      "bytes": 1482633,
+      "sha256": "8f174a90de229ac892f38db7997b1e177df461be0c1c9a892bf3fc7318244748"
+    },
+    {
+      "path": "stations/ASOS_217_20210101_20241231.parquet",
+      "bytes": 1651854,
+      "sha256": "a23699c60342afa0478e2393f0a4ba77454b220680738662b2b4d3926504c121"
+    },
+    {
+      "path": "stations/ASOS_221_20210101_20241231.parquet",
+      "bytes": 1478123,
+      "sha256": "fe0f01f6d28c42a0777a1d125ac90c6a7c17d530583a3724137a40c621a42515"
+    },
+    {
+      "path": "stations/ASOS_226_20210101_20241231.parquet",
+      "bytes": 1478449,
+      "sha256": "9e1113a74a66dd94ec7e52f5549102acecef5188d85d1553ddac0d4da2a595b7"
+    },
+    {
+      "path": "stations/ASOS_232_20210101_20241231.parquet",
+      "bytes": 1474689,
+      "sha256": "a289b61777ea2b91008a0bde958c23d7d89591eeec689cf42c3a8e0127dd9451"
+    },
+    {
+      "path": "stations/ASOS_235_20210101_20241231.parquet",
+      "bytes": 1485421,
+      "sha256": "961d64811351d203405ecb39249d89a358cf2a870424f7621171f1fc22855ef5"
+    },
+    {
+      "path": "stations/ASOS_236_20210101_20241231.parquet",
+      "bytes": 1459359,
+      "sha256": "64ad91ba33c50ba98360364c6c9104efd49d0d881a8c87e682c1c6f1994d3bb0"
+    },
+    {
+      "path": "stations/ASOS_238_20210101_20241231.parquet",
+      "bytes": 1464190,
+      "sha256": "0aa68eca9837cf065f529e3d2cd5b47cc6eda5a31ebe1ddb89f713c978358d28"
+    },
+    {
+      "path": "stations/ASOS_239_20210101_20241231.parquet",
+      "bytes": 1493259,
+      "sha256": "b6b7142db55820835702697b86a3874b5b34d6d2170df05136f015784cc9ef90"
+    },
+    {
+      "path": "stations/ASOS_243_20210101_20241231.parquet",
+      "bytes": 1485574,
+      "sha256": "7b976daf3b114e00990c8e19a6c1c6a3541e1a92a47ffad844a7d82e1c599a86"
+    },
+    {
+      "path": "stations/ASOS_244_20210101_20241231.parquet",
+      "bytes": 1473584,
+      "sha256": "720e9170faa1c4fea843128736c8ef206e0300678e3bf840e46aea4a47af7b95"
+    },
+    {
+      "path": "stations/ASOS_245_20210101_20241231.parquet",
+      "bytes": 1500752,
+      "sha256": "ac9a10668e7bab548bfb0fc24c3063ebc203db99cdc8a2e412949a71339bff21"
+    },
+    {
+      "path": "stations/ASOS_247_20210101_20241231.parquet",
+      "bytes": 1508716,
+      "sha256": "7db19bbb3a919f5d9d8be2e28e057f98910def1c21554411df98c3436abfe008"
+    },
+    {
+      "path": "stations/ASOS_248_20210101_20241231.parquet",
+      "bytes": 1488003,
+      "sha256": "a1c7e28f3d6d34d419b6b8440cfaeec886c6cc4eda6d4b75f46f0e25d9c870b7"
+    },
+    {
+      "path": "stations/ASOS_251_20210101_20241231.parquet",
+      "bytes": 1659752,
+      "sha256": "7191ed7f7fc849add37ba8ad5e3402919ad35c0346adf7f2b126969e4c8deec4"
+    },
+    {
+      "path": "stations/ASOS_252_20210101_20241231.parquet",
+      "bytes": 1671486,
+      "sha256": "ac2ba066c4666a0d80d4e4c8ba12daf3f7076d6ea4c85f35660958c088bee5f4"
+    },
+    {
+      "path": "stations/ASOS_253_20210101_20241231.parquet",
+      "bytes": 1653532,
+      "sha256": "e58602c3bd5381a9ffa74cb676b2fba5888700684a8f2132b9ac60ea2439a531"
+    },
+    {
+      "path": "stations/ASOS_254_20210101_20241231.parquet",
+      "bytes": 1674913,
+      "sha256": "65d180ff4a123538169cff7a209c54392b327bc6820eca897214153b3612b9bc"
+    },
+    {
+      "path": "stations/ASOS_255_20210101_20241231.parquet",
+      "bytes": 1638239,
+      "sha256": "82da4c51475062e80efa2a68eda11c9eb915882fb61753a55a2a3bf6c38ea415"
+    },
+    {
+      "path": "stations/ASOS_257_20210101_20241231.parquet",
+      "bytes": 1668529,
+      "sha256": "57f5062d413a1574a177d1067735b3a59e506c112b36f204f06e9a032f749e42"
+    },
+    {
+      "path": "stations/ASOS_258_20210101_20241231.parquet",
+      "bytes": 1665360,
+      "sha256": "5a695c8ce762bdb86426034b5bc865ea40f7c7e46e000091981fd771f37a6d4a"
+    },
+    {
+      "path": "stations/ASOS_259_20210101_20241231.parquet",
+      "bytes": 1664383,
+      "sha256": "fed2afb3e1c9a929225fd8bd4fbde925a08f14dad923469139504c064d9cf948"
+    },
+    {
+      "path": "stations/ASOS_260_20210101_20241231.parquet",
+      "bytes": 1460583,
+      "sha256": "abf4697758ae00e0c77e2b25320bd1927a3019f6d7ce1700ac67c52662d18276"
+    },
+    {
+      "path": "stations/ASOS_261_20210101_20241231.parquet",
+      "bytes": 1480891,
+      "sha256": "d332bd1ad8a1be0026f54f566e3a71538c84ba85f9c9397337bb35df009b1d84"
+    },
+    {
+      "path": "stations/ASOS_262_20210101_20241231.parquet",
+      "bytes": 1448608,
+      "sha256": "57ca076a8cc8945adaf6f7b5ba547e2489665d5f7e15e5489bdd3046972598ea"
+    },
+    {
+      "path": "stations/ASOS_263_20210101_20241231.parquet",
+      "bytes": 1664262,
+      "sha256": "cd708addb8e87bd0cc4d8df525dc00e6bfd2e1edb66935fccc2dc91a1ce11eb4"
+    },
+    {
+      "path": "stations/ASOS_264_20210101_20241231.parquet",
+      "bytes": 1650626,
+      "sha256": "ae33344312d4ce2270841e4f646a18c174f492799a67e759331416b75f0fa87d"
+    },
+    {
+      "path": "stations/ASOS_266_20210101_20241231.parquet",
+      "bytes": 1668118,
+      "sha256": "bd3e61d43594e380331170f0d2b3b1089e497d5a08561a679587094c6a25e095"
+    },
+    {
+      "path": "stations/ASOS_268_20210101_20241231.parquet",
+      "bytes": 1493110,
+      "sha256": "c895b132eec727a990fdc26271a8baf95560f8688c16717a372d12d400a16aa3"
+    },
+    {
+      "path": "stations/ASOS_271_20210101_20241231.parquet",
+      "bytes": 1461263,
+      "sha256": "803774ce8b99a18cb3efb25cd43de2642214d1b397d0cafc2f6d0292e05213e3"
+    },
+    {
+      "path": "stations/ASOS_272_20210101_20241231.parquet",
+      "bytes": 1486220,
+      "sha256": "3e225ddd2f8e5ca856b8230f83e783b3bb197059fa6010b869bdc2945bb579bf"
+    },
+    {
+      "path": "stations/ASOS_273_20210101_20241231.parquet",
+      "bytes": 1489743,
+      "sha256": "cb0dab015b89bec541cc98d7e47e4af9e4e09371fc892a54497aeb9d0d1825e0"
+    },
+    {
+      "path": "stations/ASOS_276_20210101_20241231.parquet",
+      "bytes": 1664353,
+      "sha256": "6014eb11a93d83a6932790695567957657669618d1e6b98d2d81625416736880"
+    },
+    {
+      "path": "stations/ASOS_277_20210101_20241231.parquet",
+      "bytes": 1480125,
+      "sha256": "d1f14b8ea59873915d3ee869bf9db22d7b432c124080add6033a0b5744c0340e"
+    },
+    {
+      "path": "stations/ASOS_278_20210101_20241231.parquet",
+      "bytes": 1443137,
+      "sha256": "9ebd35dccdeb4f2f9c549c41b56042a49b0674cc1da1d597cc165832322f2a98"
+    },
+    {
+      "path": "stations/ASOS_279_20210101_20241231.parquet",
+      "bytes": 1434092,
+      "sha256": "9585261a94bad5eec2fd1f8d5ecec116d7fad88d2724ee548fbf3ea1d6cd2884"
+    },
+    {
+      "path": "stations/ASOS_281_20210101_20241231.parquet",
+      "bytes": 1472913,
+      "sha256": "4dbae71fa45c1689fceaf4b406af7670bd10e79b945aac162671a39573b70804"
+    },
+    {
+      "path": "stations/ASOS_283_20210101_20241231.parquet",
+      "bytes": 1671129,
+      "sha256": "d1ad8dfc26d51f2a3d10ae2676cc485ec3f6c7e42f499e9adafd795161fa1b3f"
+    },
+    {
+      "path": "stations/ASOS_284_20210101_20241231.parquet",
+      "bytes": 1475344,
+      "sha256": "d35bd6152869fae836be376cdce1c76dbe4727a7e2a7c198e824fdf0c023b632"
+    },
+    {
+      "path": "stations/ASOS_285_20210101_20241231.parquet",
+      "bytes": 1432699,
+      "sha256": "8f3a9574f9665545e0e887d3aeecbbba018a836000966a5d6ff171decda6dedf"
+    },
+    {
+      "path": "stations/ASOS_288_20210101_20241231.parquet",
+      "bytes": 1456873,
+      "sha256": "4ef148161bd81ae3c53bc8e73c1a060660ca333a47b8717045ae6ad2499e9aae"
+    },
+    {
+      "path": "stations/ASOS_289_20210101_20241231.parquet",
+      "bytes": 1487718,
+      "sha256": "92224c6a1883fc3439e63a7f0db0fb104a7c919634a5c02817444d1402a0fad4"
+    },
+    {
+      "path": "stations/ASOS_294_20210101_20241231.parquet",
+      "bytes": 1477999,
+      "sha256": "e1f0f4022b07355e2defb5f03c0f97f9b047ac0f6ee8d2e22d965059fb210acb"
+    },
+    {
+      "path": "stations/ASOS_295_20210101_20241231.parquet",
+      "bytes": 1466051,
+      "sha256": "1803ffc927bfc0c1da994091ebec749dfc3e6180388901b33f57dc5b14518d5d"
+    },
+    {
+      "path": "stations/ASOS_90_20210101_20241231.parquet",
+      "bytes": 1516157,
+      "sha256": "be95577c20353b8bde169e08ce535c4d6290289fa616304fe8f5c6ace5ca5269"
+    },
+    {
+      "path": "stations/ASOS_93_20210101_20241231.parquet",
+      "bytes": 1624641,
+      "sha256": "78b7ee871f7589967372e7d63ba253d84f5e06889d538584c03c7aeaab9cf5ae"
+    },
+    {
+      "path": "stations/ASOS_95_20210101_20241231.parquet",
+      "bytes": 1507036,
+      "sha256": "b8652298ce5856f2af8c053efe83e3159268c2b7ed33a0d13325c05ef1bf5f21"
+    },
+    {
+      "path": "stations/ASOS_98_20210101_20241231.parquet",
+      "bytes": 1522461,
+      "sha256": "923301f13b9a5493b11e9e965c2ead6302cc901fac2f4edbf1f02a44790379ef"
+    },
+    {
+      "path": "stations/ASOS_99_20210101_20241231.parquet",
+      "bytes": 1517339,
+      "sha256": "b0e799bb438608040fa7597847f7e4a8f265af20d75e6c1bea041f0a333976d7"
+    }
+  ],
+  "elapsed_seconds": 9.914,
+  "manifest_identity_fingerprint_valid": true,
+  "source_manifest_identity_fingerprint_valid": true,
+  "checkpoint_source_signatures_valid": true
+}

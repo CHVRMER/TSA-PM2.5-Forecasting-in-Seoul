@@ -5,3 +5,7 @@
 /legacy/results/D/** -text
 # Frozen cohort manifests verify the original bytes, including CSV line endings.
 /cohorts/pre2024-station-cohort-v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Versioned ASOS hashes require exact source bytes on every platform.
+/datasets/asos_national_2021_2024/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Official metadata snapshots are preserved verbatim, including source-page whitespace.
+/datasets/asos_national_2021_2024/metadata_snapshot/** -whitespace

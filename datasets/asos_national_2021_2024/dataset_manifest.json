@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "dataset_id": "asos-national-2021-2024-preprocessed-v1",
+  "release_date_kst": "2026-12-06",
+  "repository_relative_path": "datasets/asos_national_2021_2024",
+  "timezone": "Asia/Seoul",
+  "time_range_kst": [
+    "2021-01-01T00:00:00+09:00",
+    "2024-12-31T23:00:00+09:00"
+  ],
+  "interval": "1 hour",
+  "station_count": 96,
+  "rows_per_station": 35064,
+  "total_rows": 3366144,
+  "column_count": 183,
+  "station_parquet_bytes": 148177113,
+  "preprocessing_policy_fingerprint": "cf098e7ac67ef1a00922c88f5af6730c84ee4ccb683c8bfcabcb80fc5da82e5b",
+  "source_folder_name": "ASOS_National_2021_2024_Training_20261205",
+  "rain_blank_policy": "conditional_zero; assumptions and strict alternatives preserved",
+  "data_bytes_unchanged": true,
+  "integrity": "SHA-256 of exact stored bytes. The manifest itself is protected by Git history; every other file in this bundle is listed below.",
+  "excluded_source_artifacts": [
+    "monthly API files and receipts",
+    "credentials",
+    "runtime lock",
+    "runtime resume checkpoints"
+  ],
+  "files": [
+    {
+      "path": "DATA_DICTIONARY.md",
+      "size_bytes": 7606,
+      "sha256": "7920d9ad69e5bde6cc2bc961d995cdecba7294f03e739260b6f91b037e886ba7"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_asos_station_history.csv",
+      "size_bytes": 17899,
+      "sha256": "b40d062bd78c52eced1ae1ba4e1e1c00b8dabfbb4f29ee20811e424002775a11"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_classification.html",
+      "size_bytes": 6820,
+      "sha256": "a4b2e1e3a9a549309fc57b4defac7915eae7cc9dd1164bba06851a5b03ab43d9"
+    },
+    {
+      "path": "metadata_snapshot/source_metadata/kma_station_metadata_page.html",
+      "size_bytes": 152027,
+      "sha256": "177a6e54dfc695257bba0976b7dd66b53a97973489ffbacde9b9d9f4f9a7e749"
+    },
+    {
+      "path": "metadata_snapshot/source_run_manifest.json",
+      "size_bytes": 23174,
+      "sha256": "c045e461d0c75a9a7ff25c6d5a165a4465079c71f4a1ded5397b1efca9d624a0"
+    },
+    {
+      "path": "metadata_snapshot/stations.csv",
+      "size_bytes": 6073,
+      "sha256": "cfb1462b96a8a04e5c323a1775b184f0842e6a509bcaadcdc8e5cd8a9f107207"
+    },
+    {
+      "path": "metadata_snapshot/stations_history.csv",
+      "size_bytes": 14123,
+      "sha256": "5cf39984fc0ebf339a1df62d644d777aafb2c7a11af2b9e123ce155348022a2a"
+    },
+    {
+      "path": "metadata_snapshot/stations_source.json",
+      "size_bytes": 5354,
+      "sha256": "b7000392a869fb7051fb7752c453fe5a60ad687a42f28c1d6aff2f812f450222"
+    },
+    {
+      "path": "preprocessing_manifest.json",
+      "size_bytes": 2487,
+      "sha256": "43c6d165a17d2033bb6fb0172d4c2f040ad91d35dfb0a3ae9e41bd375e126b39"
+    },
+    {
+      "path": "preprocessing_run_summary.json",
+      "size_bytes": 676,
+      "sha256": "ce6591474367fb0520d4239907bfeaa2a075c2088ad3b24162a96bcc13eb346f"
+    },
+    {
+      "path": "quality_audit_20261206.json",
+      "size_bytes": 142307,
+      "sha256": "52c94f1ea8b4e1dcb7a3a7ecb088e3f59216ff882aa28803e8eefce3951de87d"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 7976,
+      "sha256": "590d87b922f4b086957e77b87ab581863c8e450473ca84a9648a37a2ac2be554"
+    },
+    {
+      "path": "schema.json",
+      "size_bytes": 26855,
+      "sha256": "3f243ba4f4275821c0b11e2c9b5280fa7f6fa727218adb5fc2ffc055c1eb203e"
+    },
+    {
+      "path": "stations/ASOS_100_20210101_20241231.parquet",
+      "size_bytes": 1524593,
+      "sha256": "ad80c822b38db82922bb9ac8264c76b0d709dcdfa2b534b083a6bb602b51fb05",
+      "station_id": "100",
+      "rows": 35064,
+      "source_signature": "60ad33861f7164f10bbf43b1aedef99fb7805c51f7d13c823f3cd3fcc60f695a"
+    },
+    {
+      "path": "stations/ASOS_101_20210101_20241231.parquet",
+      "size_bytes": 1639586,
+      "sha256": "e7e3c7fcfb1b55a89fc011da2ee0cfaa5bda94ed0ccb10d7587444d7a5209900",
+      "station_id": "101",
+      "rows": 35064,
+      "source_signature": "5032f38251c21e3408a0163e44eeeeca9a514f8778fda89c91ee2936b771d39e"
+    },
+    {
+      "path": "stations/ASOS_102_20210101_20241231.parquet",
+      "size_bytes": 1557876,
+      "sha256": "1efa3196590ac7a1f5a9f5d4bcab9388f3d215b4a8b234b3bccb7e299b5b6a13",
+      "station_id": "102",
+      "rows": 35064,
+      "source_signature": "8fb5ea9dfe1602aad99ab6fbad0d7c90b2833369d22c7fec5e20047372886604"
+    },
+    {
+      "path": "stations/ASOS_104_20210101_20241231.parquet",
+      "size_bytes": 1688033,
+      "sha256": "da0d5d362db1b3e756af5a923746f935b1153d867429e48ab096c06ef80cb0eb",
+      "station_id": "104",
+      "rows": 35064,
+      "source_signature": "9e320d0a98a6f1cc37d1a6a060c46f547695b5078101a9f7badd8727c693a7cd"
+    },
+    {
+      "path": "stations/ASOS_105_20210101_20241231.parquet",
+      "size_bytes": 1666698,
+      "sha256": "5310d3ab9356e0ebc4aa82775554289c831d2e0f12cf5f2c6dfe9eb30edaa28c",
+      "station_id": "105",
+      "rows": 35064,
+      "source_signature": "44d2ef5075ba136d153d6d5d3440a1ddb010a8b936e2acec7705ee79de2fcb16"
+    },
+    {
+      "path": "stations/ASOS_106_20210101_20241231.parquet",
+      "size_bytes": 1510386,
+      "sha256": "26117815299f3daff02154f15b48453d15e1f1d526b0b4a371f2496004c7771b",
+      "station_id": "106",
+      "rows": 35064,
+      "source_signature": "6c7b0080657ccfe3b5028fef47c80508211bcccc3619a0f45d3d924e067b3f75"
+    },
+    {
+      "path": "stations/ASOS_108_20210101_20241231.parquet",
+      "size_bytes": 1672109,
+      "sha256": "4bb1c2a7fac8ab0ea1725f91898052900c69a213e1cb2f3df0eadc5039ffbb99",
+      "station_id": "108",
+      "rows": 35064,
+      "source_signature": "326d6fbe43d323690903d20aa1ceafad52a0285ae784115a6a8d9fd8f3ed0894"
+    },
+    {
+      "path": "stations/ASOS_112_20210101_20241231.parquet",
+      "size_bytes": 1698608,
+      "sha256": "54e1ab9881c0411983c0d933d8bcc0d2b69dd58b257a815f55b67a059c9fe3d8",
+      "station_id": "112",
+      "rows": 35064,
+      "source_signature": "e6649c45ffd09691b1d8c1838ee0198a3c1dfad1105d33f20c52429465d78e3b"
+    },
+    {
+      "path": "stations/ASOS_114_20210101_20241231.parquet",
+      "size_bytes": 1500776,
+      "sha256": "4333d8658182ce36d68984934488ee787e277a7f22514052de5ef67b40582ba6",
+      "station_id": "114",
+      "rows": 35064,
+      "source_signature": "b811cb3ff62d757eb70046871f60be35b5a2c57759c1c0ab98f7428cfbc0ec2d"
+    },
+    {
+      "path": "stations/ASOS_115_20210101_20241231.parquet",
+      "size_bytes": 1715312,
+      "sha256": "e659b51d0cbd77fa83112bd5186ff8a16c0d9629296eebb51ba6419149b7c364",
+      "station_id": "115",
+      "rows": 35064,
+      "source_signature": "5f08ad41c3f62491a0af3618223092814e1d4565936069f5e745553d30750dfa"
+    },
+    {
+      "path": "stations/ASOS_119_20210101_20241231.parquet",
+      "size_bytes": 1628148,
+      "sha256": "b0050fae9a49f884af072d48217aae483c8ff3012724f6696eb42fad58dc279f",
+      "station_id": "119",
+      "rows": 35064,
+      "source_signature": "c626cbc6c200d495fe57d0679240a16bc319c0a67a5dd1e3c6ab025835943539"
+    },
+    {
+      "path": "stations/ASOS_121_20210101_20241231.parquet",
+      "size_bytes": 1473222,
+      "sha256": "185e0cade0491ead3cf6211d537c118efcd095d806e5c7e5103ca1ef2547e979",
+      "station_id": "121",
+      "rows": 35064,
+      "source_signature": "9fd82c3a907621de209e88e5e29d927f84889a8ff175bc8e6c61e8fa430569fb"
+    },
+    {
+      "path": "stations/ASOS_127_20210101_20241231.parquet",
+      "size_bytes": 1506947,
+      "sha256": "c8cd3472a183d2e0ea54a1121b9591292d2edfc363e655a37965512e33b79a91",
+      "station_id": "127",
+      "rows": 35064,
+      "source_signature": "a05e9025d3461a8136e70e78c894a358a048ac97308378a7300431fae774beb5"
+    },
+    {
+      "path": "stations/ASOS_129_20210101_20241231.parquet",
+      "size_bytes": 1661833,
+      "sha256": "088acc347b394118ee5ae8c691259002ef7824f7b672f64a6d76bf42f61f434c",
+      "station_id": "129",
+      "rows": 35064,
+      "source_signature": "55fdce90ed5e22a27c2c5c790cc47ec106f568ee5272cc2bc4bdb5fa80d0072e"
+    },
+    {
+      "path": "stations/ASOS_130_20210101_20241231.parquet",
+      "size_bytes": 1495026,
+      "sha256": "fb4683b9c25b94e41f4f5a257dfbb5187d975378620f79ca3205e0cd21346ab3",
+      "station_id": "130",
+      "rows": 35064,
+      "source_signature": "182090abaecb40ddb1e3804efafd8aebf776bd6dfa187d0ce2d2f1a4042c96ae"
+    },
+    {
+      "path": "stations/ASOS_131_20210101_20241231.parquet",
+      "size_bytes": 1527050,
+      "sha256": "474e25b9cbfdceb5655f3f0374a722ca2e434153c1a97f4090441ad75e79fe22",
+      "station_id": "131",
+      "rows": 35064,
+      "source_signature": "19c388be8d4ce60211a6e7968d98c630f62bdb69563655579317ad73d7c340b1"
+    },
+    {
+      "path": "stations/ASOS_133_20210101_20241231.parquet",
+      "size_bytes": 1704957,
+      "sha256": "93caca749c6bfdb365a565dd4404afde76acaaecf2f5372c1db8f5c0ff7e1149",
+      "station_id": "133",
+      "rows": 35064,
+      "source_signature": "0f54702a0885d035839a9c795b43d3ebab5f2db9530b76435e5aca32b5686c96"
+    },
+    {
+      "path": "stations/ASOS_135_20210101_20241231.parquet",
+      "size_bytes": 1521624,
+      "sha256": "e2d32a4c9a514c9e46550e99c72cc486d9913e787486beb0bbd0fe0904af4572",
+      "station_id": "135",
+      "rows": 35064,
+      "source_signature": "6a029825d338dc60bb18bfe8d97279dbc22a46addebc8125b87ad5136a71cc46"
+    },
+    {
+      "path": "stations/ASOS_136_20210101_20241231.parquet",
+      "size_bytes": 1510379,
+      "sha256": "308705be49ca3204e8f90ecc6b281bb9ae2a2260f4bf66e4b1d1e660e700ced7",
+      "station_id": "136",
+      "rows": 35064,
+      "source_signature": "447b98fa4366b08391be914e7a67d1e513fd0de7606cf70a546fa6875da8426a"
+    },
+    {
+      "path": "stations/ASOS_137_20210101_20241231.parquet",
+      "size_bytes": 1504370,
+      "sha256": "c8693b216e2751e5ef3e77241e0eaca7036a9f6479dd9a7059e8ad1f1361b6b3",
+      "station_id": "137",
+      "rows": 35064,
+      "source_signature": "153bdcf75b8a75c3a78074dae98d6aec77d352938c9dc800570ca9c0a2582a4f"
+    },
+    {
+      "path": "stations/ASOS_138_20210101_20241231.parquet",
+      "size_bytes": 1674393,
+      "sha256": "e612413d80f626db08d471b6cfe97b129dd702ae764812284b192745e3f5458b",
+      "station_id": "138",
+      "rows": 35064,
+      "source_signature": "3cf0d2dc13945127e8c5ec845db4141917d766cb2c8ce178868344a21dffb66c"
+    },
+    {
+      "path": "stations/ASOS_140_20210101_20241231.parquet",
+      "size_bytes": 1494239,
+      "sha256": "7ff314380d0114f804125e674a7accf88872cfcb950fdf3fdb19b9168e4bbcfe",
+      "station_id": "140",
+      "rows": 35064,
+      "source_signature": "4d70729d71fbba71415f5854e02ded6668c120b28a9f54f316b84b3f348f5d59"
+    },
+    {
+      "path": "stations/ASOS_143_20210101_20241231.parquet",
+      "size_bytes": 1514625,
+      "sha256": "a47023fbd0fde69cc07556fa1d64ef5ddc75d9e89d1268423990c7c67daea7f2",
+      "station_id": "143",
+      "rows": 35064,
+      "source_signature": "9d5dfdf26666e92f1bdc2013cc46aeda69ac0388e919c7e1520edbc89199a389"
+    },
+    {
+      "path": "stations/ASOS_146_20210101_20241231.parquet",
+      "size_bytes": 1531127,
+      "sha256": "ac06ddb73d023a8c54ad7fa80b25b255febd10fc5ee76c0892eff55400145d56",
+      "station_id": "146",
+      "rows": 35064,
+      "source_signature": "3480e2f1c70713684cfd951660049478d2ab70274a52b75227fd929143b2b52b"
+    },
+    {
+      "path": "stations/ASOS_152_20210101_20241231.parquet",
+      "size_bytes": 1510426,
+      "sha256": "828e03092ee67333bc1adc23a553c5c404f91774b52f79f109d15fb9c65e199b",
+      "station_id": "152",
+      "rows": 35064,
+      "source_signature": "6345486a1a6869d0d719204f26db43682622c8c8a54129267727398bcc2c44f2"
+    },
+    {
+      "path": "stations/ASOS_155_20210101_20241231.parquet",
+      "size_bytes": 1513429,
+      "sha256": "40e6f53f2d8cc496c65150a7f6c9684fb353499b09beeb16616156943cfb4d9c",
+      "station_id": "155",
+      "rows": 35064,
+      "source_signature": "e5f295e8535f29a524c6a82696a962e66a9f667b48e5d1c9981e8a93d7564273"
+    },
+    {
+      "path": "stations/ASOS_156_20210101_20241231.parquet",
+      "size_bytes": 1524495,
+      "sha256": "8b982dca2453db8b694c374faf9fa7d2daface56480b27610d0c9457259a04ac",
+      "station_id": "156",
+      "rows": 35064,
+      "source_signature": "6aa5fb32a18c638090752c02c2644b1853af1fc588a12ca40ebbeff305a73e2a"
+    },
+    {
+      "path": "stations/ASOS_159_20210101_20241231.parquet",
+      "size_bytes": 1685613,
+      "sha256": "8562feac1da785e7ac7d49665790fad74aefbbd54e41a0ff1ac36702341d01bc",
+      "station_id": "159",
+      "rows": 35064,
+      "source_signature": "efe998f260d0013d638ffe34e0ab35eb637166611b7cf185989e66a9f0cf893a"
+    },
+    {
+      "path": "stations/ASOS_162_20210101_20241231.parquet",
+      "size_bytes": 1488137,
+      "sha256": "4cc79956e579053070f9911fb879273025288529e408a602a6e2c599be32f47c",
+      "station_id": "162",
+      "rows": 35064,
+      "source_signature": "7162faf36ae6603403608cb95329563818b4a4826f8913e5c515fac55278fa65"
+    },
+    {
+      "path": "stations/ASOS_165_20210101_20241231.parquet",
+      "size_bytes": 1709167,
+      "sha256": "f30be7735d3665b1f8ed752ca66eedcd24021f1c6be1de33b957b2edf7e46118",
+      "station_id": "165",
+      "rows": 35064,
+      "source_signature": "12a340b0090f221693a0a028f5e462859d0e0d11fc5b411aceeacd1f9b9bd159"
+    },
+    {
+      "path": "stations/ASOS_168_20210101_20241231.parquet",
+      "size_bytes": 1683972,
+      "sha256": "a44c55630174527b9e65e8b2dcfd74211100853a1bb6c4b93e11c8edd945e675",
+      "station_id": "168",
+      "rows": 35064,
+      "source_signature": "f5219ff023e28d96a23711f54f8d7f99e71470762d0e436d0c0f50b96d59af83"
+    },
+    {
+      "path": "stations/ASOS_169_20210101_20241231.parquet",
+      "size_bytes": 1538026,
+      "sha256": "c7b459edb3faa9bf880a9139d9c31a0b184140966b73175b019b86030ef11ad1",
+      "station_id": "169",
+      "rows": 35064,
+      "source_signature": "b8d5adfd5bb3cec0fe97e476fc9cbdbe4393ebfc35acae5c0e3287fd7f489fd6"
+    },
+    {
+      "path": "stations/ASOS_170_20210101_20241231.parquet",
+      "size_bytes": 1497285,
+      "sha256": "8f5d8dfffbb136e9b29eeebb68ac1ce5ffd75c781c545abb60d61384cd894636",
+      "station_id": "170",
+      "rows": 35064,
+      "source_signature": "249e8044721850cc58cd00fb347cc5f08a06aad28b3c1c5f32c09feb05997d9a"
+    },
+    {
+      "path": "stations/ASOS_172_20210101_20241231.parquet",
+      "size_bytes": 1525497,
+      "sha256": "efa1af8130fd9227e39930bcdafcc0959a6d5dbd1d9ac0208968a679ebc4499d",
+      "station_id": "172",
+      "rows": 35064,
+      "source_signature": "a908f2b097dc3fa2705a654fe5a997818d37c47a59b8a1a558f599f400568bec"
+    },
+    {
+      "path": "stations/ASOS_174_20210101_20241231.parquet",
+      "size_bytes": 1481018,
+      "sha256": "c5d47a71d7449f4370f98b89838fea73d055006b9588d9cbf36f5d3553ae4d86",
+      "station_id": "174",
+      "rows": 35064,
+      "source_signature": "5045fe8f69b5e6778e2c3feebf306b61739a6e7d541b148bc50707bae797829d"
+    },
+    {
+      "path": "stations/ASOS_177_20210101_20241231.parquet",
+      "size_bytes": 1533065,
+      "sha256": "ca953e4c5c09885f77169c4bd70b4d8234a9eed0e9f9ec79ab057b285028e081",
+      "station_id": "177",
+      "rows": 35064,
+      "source_signature": "e7a84c5cb67c7b9c50bb38d4a3a4682f4910aa82c6c6895d88c3d2bbb6808c99"
+    },
+    {
+      "path": "stations/ASOS_181_20210101_20241231.parquet",
+      "size_bytes": 1240851,
+      "sha256": "063809e5990ee63e4ceace0ac5cee67b531c2ee31a628002d6304780cd2be5e7",
+      "station_id": "181",
+      "rows": 35064,
+      "source_signature": "aab8806528eb4269be147df49d92aaae00e10514ca46e17a6868b6cb1a3fbae0"
+    },
+    {
+      "path": "stations/ASOS_184_20210101_20241231.parquet",
+      "size_bytes": 1710230,
+      "sha256": "859852acdbdbdb91a4c714873e6e98b6dca03ef43e93f63867d36caaf23c96ce",
+      "station_id": "184",
+      "rows": 35064,
+      "source_signature": "2d4e0125ff1372cb54d6771b143dafc924d86b5589808f56f0531e847c2c5c33"
+    },
+    {
+      "path": "stations/ASOS_185_20210101_20241231.parquet",
+      "size_bytes": 1561824,
+      "sha256": "559cc6e7886e73c02c2ea5d34ba285d59f7d0874d0c7e8e96ae8b11e219de1fc",
+      "station_id": "185",
+      "rows": 35064,
+      "source_signature": "663c66e41d72198fb2d3ef87c6f0e57c59c9187e20e817fe27bc163ad8cd8f8d"
+    },
+    {
+      "path": "stations/ASOS_188_20210101_20241231.parquet",
+      "size_bytes": 1511693,
+      "sha256": "6b4d6c3e28a02ef94a442c33e89da211bc6e43e944592b26da81db070ede8d71",
+      "station_id": "188",
+      "rows": 35064,
+      "source_signature": "ebfebd0e50dcf36bf6f3ba844325ba298e2e424761c5a80db0bacf94d16ebd45"
+    },
+    {
+      "path": "stations/ASOS_189_20210101_20241231.parquet",
+      "size_bytes": 1510787,
+      "sha256": "45e6e95fe7811b057a4b1a6c4edf7585b90c8c891a4389d154ff771bdafd4719",
+      "station_id": "189",
+      "rows": 35064,
+      "source_signature": "94fe29b4b7b52414da01ce0734837240c764fcea35847b4113b37f995b01d342"
+    },
+    {
+      "path": "stations/ASOS_192_20210101_20241231.parquet",
+      "size_bytes": 1468033,
+      "sha256": "0574e44e6a15b5ea27884644beb170d5305acd41d6aef761522f8bb9d71bee8f",
+      "station_id": "192",
+      "rows": 35064,
+      "source_signature": "31df7737612b8bb3e9429f3cb256b21cf249d839f8bfb397157a4bf2cd175161"
+    },
+    {
+      "path": "stations/ASOS_201_20210101_20241231.parquet",
+      "size_bytes": 1489442,
+      "sha256": "17cd995253302da385189454cf0c4baae0907730be8aca3b22746a16e2175e82",
+      "station_id": "201",
+      "rows": 35064,
+      "source_signature": "c2b69c36bf282e18408c31f80d44bcda902e962068396c74dedeb9b87eae13c0"
+    },
+    {
+      "path": "stations/ASOS_202_20210101_20241231.parquet",
+      "size_bytes": 1478285,
+      "sha256": "a9c430abcc913630e17d77fde2fa1864e900a6ad57e53f02777c05c527da23a0",
+      "station_id": "202",
+      "rows": 35064,
+      "source_signature": "e77a212cdf4c3e1ccbe1b5c62211b8a74552e67aa0a5019006e6cc77853f0fa0"
+    },
+    {
+      "path": "stations/ASOS_203_20210101_20241231.parquet",
+      "size_bytes": 1473311,
+      "sha256": "d143f63285644ebf39d3afd9e37551e2a3ab156b3f6f87e7e8189016ef9e9f47",
+      "station_id": "203",
+      "rows": 35064,
+      "source_signature": "9aad9031574b3eb6da0bc60766aeffdf297c2e4705ad09b3a273493f0735777d"
+    },
+    {
+      "path": "stations/ASOS_211_20210101_20241231.parquet",
+      "size_bytes": 1476015,
+      "sha256": "a88f4f28ac2d421e8f5853b91f34c5fc3af9a22515c76ce069ddc85e2696d4a5",
+      "station_id": "211",
+      "rows": 35064,
+      "source_signature": "3fb8c7cc7316ca489fdd203373b7487c558f3ebf801cb946f1338510ad953c9b"
+    },
+    {
+      "path": "stations/ASOS_212_20210101_20241231.parquet",
+      "size_bytes": 1470304,
+      "sha256": "5c90795d66d75899fb40d04fd3b18eb5979964a917dfcb1db31dc5e9a14a5ab9",
+      "station_id": "212",
+      "rows": 35064,
+      "source_signature": "6e9bfe5aed02a8f4430dd6643176363b298cdbff286eb0b984037af22870536f"
+    },
+    {
+      "path": "stations/ASOS_216_20210101_20241231.parquet",
+      "size_bytes": 1482633,
+      "sha256": "8f174a90de229ac892f38db7997b1e177df461be0c1c9a892bf3fc7318244748",
+      "station_id": "216",
+      "rows": 35064,
+      "source_signature": "3517e32e8f418a2b1ff0180816a2b67702779f49511331406e4e6ff853224c31"
+    },
+    {
+      "path": "stations/ASOS_217_20210101_20241231.parquet",
+      "size_bytes": 1651854,
+      "sha256": "a23699c60342afa0478e2393f0a4ba77454b220680738662b2b4d3926504c121",
+      "station_id": "217",
+      "rows": 35064,
+      "source_signature": "2a4f8bfaaecbd417cffac19d9ec5607074dc58026fe57cee9baccb2a77df4ea8"
+    },
+    {
+      "path": "stations/ASOS_221_20210101_20241231.parquet",
+      "size_bytes": 1478123,
+      "sha256": "fe0f01f6d28c42a0777a1d125ac90c6a7c17d530583a3724137a40c621a42515",
+      "station_id": "221",
+      "rows": 35064,
+      "source_signature": "3b9ed3ce4bbd37e6287ea1de6775e550059b04aa0c2077e53a3259536491d659"
+    },
+    {
+      "path": "stations/ASOS_226_20210101_20241231.parquet",
+      "size_bytes": 1478449,
+      "sha256": "9e1113a74a66dd94ec7e52f5549102acecef5188d85d1553ddac0d4da2a595b7",
+      "station_id": "226",
+      "rows": 35064,
+      "source_signature": "19c584788a0928c5024c572527e058877563bf57034b05d873d4a62ab2eddfee"
+    },
+    {
+      "path": "stations/ASOS_232_20210101_20241231.parquet",
+      "size_bytes": 1474689,
+      "sha256": "a289b61777ea2b91008a0bde958c23d7d89591eeec689cf42c3a8e0127dd9451",
+      "station_id": "232",
+      "rows": 35064,
+      "source_signature": "b2b01e26307fb29c616b05aa0bd5ea2058da1c25c6ee7ec87b75236125c8e0e8"
+    },
+    {
+      "path": "stations/ASOS_235_20210101_20241231.parquet",
+      "size_bytes": 1485421,
+      "sha256": "961d64811351d203405ecb39249d89a358cf2a870424f7621171f1fc22855ef5",
+      "station_id": "235",
+      "rows": 35064,
+      "source_signature": "faccbdf02575fa7bc01fbe111a1860e69555c0d93c3ad1de568d5dca23ca2289"
+    },
+    {
+      "path": "stations/ASOS_236_20210101_20241231.parquet",
+      "size_bytes": 1459359,
+      "sha256": "64ad91ba33c50ba98360364c6c9104efd49d0d881a8c87e682c1c6f1994d3bb0",
+      "station_id": "236",
+      "rows": 35064,
+      "source_signature": "eb858cf65c6d65abacfc0177298577e62208c2e9e49a37536b10f15ccfe8ebe5"
+    },
+    {
+      "path": "stations/ASOS_238_20210101_20241231.parquet",
+      "size_bytes": 1464190,
+      "sha256": "0aa68eca9837cf065f529e3d2cd5b47cc6eda5a31ebe1ddb89f713c978358d28",
+      "station_id": "238",
+      "rows": 35064,
+      "source_signature": "d6513ff8c3699a977ba00f1abab529aa9863cb4ac6102a7c896dc05360582e77"
+    },
+    {
+      "path": "stations/ASOS_239_20210101_20241231.parquet",
+      "size_bytes": 1493259,
+      "sha256": "b6b7142db55820835702697b86a3874b5b34d6d2170df05136f015784cc9ef90",
+      "station_id": "239",
+      "rows": 35064,
+      "source_signature": "09da68ca85b8b18408a7ed58c76494ae20bc79e877e2b6cc28d62ecf356393fb"
+    },
+    {
+      "path": "stations/ASOS_243_20210101_20241231.parquet",
+      "size_bytes": 1485574,
+      "sha256": "7b976daf3b114e00990c8e19a6c1c6a3541e1a92a47ffad844a7d82e1c599a86",
+      "station_id": "243",
+      "rows": 35064,
+      "source_signature": "7ec53ed9e7d6a8a70c0e9baa7b79309c2a1c3064515f2f6b8df3de234604d360"
+    },
+    {
+      "path": "stations/ASOS_244_20210101_20241231.parquet",
+      "size_bytes": 1473584,
+      "sha256": "720e9170faa1c4fea843128736c8ef206e0300678e3bf840e46aea4a47af7b95",
+      "station_id": "244",
+      "rows": 35064,
+      "source_signature": "39bf90d60861d94fb4e6b080f346b3196ca3ff6ac7ee79f40a27a3965467c26e"
+    },
+    {
+      "path": "stations/ASOS_245_20210101_20241231.parquet",
+      "size_bytes": 1500752,
+      "sha256": "ac9a10668e7bab548bfb0fc24c3063ebc203db99cdc8a2e412949a71339bff21",
+      "station_id": "245",
+      "rows": 35064,
+      "source_signature": "e95dbb07ba5130297ddca44fccc654223d0e4162f221401b0ab01a286e23b3b6"
+    },
+    {
+      "path": "stations/ASOS_247_20210101_20241231.parquet",
+      "size_bytes": 1508716,
+      "sha256": "7db19bbb3a919f5d9d8be2e28e057f98910def1c21554411df98c3436abfe008",
+      "station_id": "247",
+      "rows": 35064,
+      "source_signature": "87bfc660f345b6da6c9d6ca2a8ac16c2f77d606ab0ec90b796b954036e30bbac"
+    },
+    {
+      "path": "stations/ASOS_248_20210101_20241231.parquet",
+      "size_bytes": 1488003,
+      "sha256": "a1c7e28f3d6d34d419b6b8440cfaeec886c6cc4eda6d4b75f46f0e25d9c870b7",
+      "station_id": "248",
+      "rows": 35064,
+      "source_signature": "5f7745356d2ec1be8d71c3401f95f19f26c1898880f1f23606c121fa21a60f1b"
+    },
+    {
+      "path": "stations/ASOS_251_20210101_20241231.parquet",
+      "size_bytes": 1659752,
+      "sha256": "7191ed7f7fc849add37ba8ad5e3402919ad35c0346adf7f2b126969e4c8deec4",
+      "station_id": "251",
+      "rows": 35064,
+      "source_signature": "0bd5d81dd05e57064c19bcdee0b992ee2fc0b60ebad9bb7f271921c816bb82e9"
+    },
+    {
+      "path": "stations/ASOS_252_20210101_20241231.parquet",
+      "size_bytes": 1671486,
+      "sha256": "ac2ba066c4666a0d80d4e4c8ba12daf3f7076d6ea4c85f35660958c088bee5f4",
+      "station_id": "252",
+      "rows": 35064,
+      "source_signature": "e7c20b87a398a274adfcf9a604a939243a9f463d1fc7c2d64acfa4930d41571d"
+    },
+    {
+      "path": "stations/ASOS_253_20210101_20241231.parquet",
+      "size_bytes": 1653532,
+      "sha256": "e58602c3bd5381a9ffa74cb676b2fba5888700684a8f2132b9ac60ea2439a531",
+      "station_id": "253",
+      "rows": 35064,
+      "source_signature": "bca874d488fd8474e192c4123fac49a192970eacd3b2b5439406fdd8b4c107b2"
+    },
+    {
+      "path": "stations/ASOS_254_20210101_20241231.parquet",
+      "size_bytes": 1674913,
+      "sha256": "65d180ff4a123538169cff7a209c54392b327bc6820eca897214153b3612b9bc",
+      "station_id": "254",
+      "rows": 35064,
+      "source_signature": "dcaf0870b57610ea2e925db8103af5beb102ce15a6ec4ee213fa6e898e324146"
+    },
+    {
+      "path": "stations/ASOS_255_20210101_20241231.parquet",
+      "size_bytes": 1638239,
+      "sha256": "82da4c51475062e80efa2a68eda11c9eb915882fb61753a55a2a3bf6c38ea415",
+      "station_id": "255",
+      "rows": 35064,
+      "source_signature": "625a048f3d6e8f56e8cfe6b042ac573e5f1d5ff8c8d54befbf7f9b9e0aa7d83a"
+    },
+    {
+      "path": "stations/ASOS_257_20210101_20241231.parquet",
+      "size_bytes": 1668529,
+      "sha256": "57f5062d413a1574a177d1067735b3a59e506c112b36f204f06e9a032f749e42",
+      "station_id": "257",
+      "rows": 35064,
+      "source_signature": "51fa8aa44f3d858b6cacb4c4689877f93358d7de07b9f3f9d4d7b26e0c238331"
+    },
+    {
+      "path": "stations/ASOS_258_20210101_20241231.parquet",
+      "size_bytes": 1665360,
+      "sha256": "5a695c8ce762bdb86426034b5bc865ea40f7c7e46e000091981fd771f37a6d4a",
+      "station_id": "258",
+      "rows": 35064,
+      "source_signature": "996b45acc8b483aa53b91e1647cf849202bc1c9cd7125c7a939a8ba9900a8dd2"
+    },
+    {
+      "path": "stations/ASOS_259_20210101_20241231.parquet",
+      "size_bytes": 1664383,
+      "sha256": "fed2afb3e1c9a929225fd8bd4fbde925a08f14dad923469139504c064d9cf948",
+      "station_id": "259",
+      "rows": 35064,
+      "source_signature": "c7379bdebb0184b353f9b5883dc1d38b83bfde7090edb3e9db8bacbe286e8101"
+    },
+    {
+      "path": "stations/ASOS_260_20210101_20241231.parquet",
+      "size_bytes": 1460583,
+      "sha256": "abf4697758ae00e0c77e2b25320bd1927a3019f6d7ce1700ac67c52662d18276",
+      "station_id": "260",
+      "rows": 35064,
+      "source_signature": "c4aeb694eb09e8dbfcfedf9afdabd49d2fadc1a13d9c73f25ae138df2b2980b1"
+    },
+    {
+      "path": "stations/ASOS_261_20210101_20241231.parquet",
+      "size_bytes": 1480891,
+      "sha256": "d332bd1ad8a1be0026f54f566e3a71538c84ba85f9c9397337bb35df009b1d84",
+      "station_id": "261",
+      "rows": 35064,
+      "source_signature": "61ecb4e0bc59ca412a973c71d9561fbc7b309aa3bb6b170e05e396654a42aa5d"
+    },
+    {
+      "path": "stations/ASOS_262_20210101_20241231.parquet",
+      "size_bytes": 1448608,
+      "sha256": "57ca076a8cc8945adaf6f7b5ba547e2489665d5f7e15e5489bdd3046972598ea",
+      "station_id": "262",
+      "rows": 35064,
+      "source_signature": "140c658a0f5a8dbec467d5c8ecfd1c01d01ce5e7535280e510573d47d41b38d7"
+    },
+    {
+      "path": "stations/ASOS_263_20210101_20241231.parquet",
+      "size_bytes": 1664262,
+      "sha256": "cd708addb8e87bd0cc4d8df525dc00e6bfd2e1edb66935fccc2dc91a1ce11eb4",
+      "station_id": "263",
+      "rows": 35064,
+      "source_signature": "eb9e5f327a6eae83f4a62e6c56b6bfc67eff1096fdf87b0053e378bbef95839e"
+    },
+    {
+      "path": "stations/ASOS_264_20210101_20241231.parquet",
+      "size_bytes": 1650626,
+      "sha256": "ae33344312d4ce2270841e4f646a18c174f492799a67e759331416b75f0fa87d",
+      "station_id": "264",
+      "rows": 35064,
+      "source_signature": "f04940b433581f3eb6588c5171b99c6fb6c33acd5b5e9d1757a29b2b9e4a1c28"
+    },
+    {
+      "path": "stations/ASOS_266_20210101_20241231.parquet",
+      "size_bytes": 1668118,
+      "sha256": "bd3e61d43594e380331170f0d2b3b1089e497d5a08561a679587094c6a25e095",
+      "station_id": "266",
+      "rows": 35064,
+      "source_signature": "1094afcc7ccdf5cfbadc4109a0b7e74670bb7b717280bb9d95206a43823d4789"
+    },
+    {
+      "path": "stations/ASOS_268_20210101_20241231.parquet",
+      "size_bytes": 1493110,
+      "sha256": "c895b132eec727a990fdc26271a8baf95560f8688c16717a372d12d400a16aa3",
+      "station_id": "268",
+      "rows": 35064,
+      "source_signature": "ab7b77e31c77e08bbb9c91f2f5c81fabd2595e1caa3398296ed4b325c95ca8c1"
+    },
+    {
+      "path": "stations/ASOS_271_20210101_20241231.parquet",
+      "size_bytes": 1461263,
+      "sha256": "803774ce8b99a18cb3efb25cd43de2642214d1b397d0cafc2f6d0292e05213e3",
+      "station_id": "271",
+      "rows": 35064,
+      "source_signature": "36aa7fa8e5ee6bf0a1f524717be29fb7062d371b2403558947ea2940b1a4e9bd"
+    },
+    {
+      "path": "stations/ASOS_272_20210101_20241231.parquet",
+      "size_bytes": 1486220,
+      "sha256": "3e225ddd2f8e5ca856b8230f83e783b3bb197059fa6010b869bdc2945bb579bf",
+      "station_id": "272",
+      "rows": 35064,
+      "source_signature": "989b5ab2acfc82b36f611eb57074ee8aa1a99f8ef5663a906d429abe04ab4f85"
+    },
+    {
+      "path": "stations/ASOS_273_20210101_20241231.parquet",
+      "size_bytes": 1489743,
+      "sha256": "cb0dab015b89bec541cc98d7e47e4af9e4e09371fc892a54497aeb9d0d1825e0",
+      "station_id": "273",
+      "rows": 35064,
+      "source_signature": "d27288ef9701601dc54fb81f9c8b296a8115499207f0bea61c6802203ecf73ed"
+    },
+    {
+      "path": "stations/ASOS_276_20210101_20241231.parquet",
+      "size_bytes": 1664353,
+      "sha256": "6014eb11a93d83a6932790695567957657669618d1e6b98d2d81625416736880",
+      "station_id": "276",
+      "rows": 35064,
+      "source_signature": "a4f5a044a3d48e3f84f8670ce9ed678bb8b92d05bb896cc206fdbea1f657f4a6"
+    },
+    {
+      "path": "stations/ASOS_277_20210101_20241231.parquet",
+      "size_bytes": 1480125,
+      "sha256": "d1f14b8ea59873915d3ee869bf9db22d7b432c124080add6033a0b5744c0340e",
+      "station_id": "277",
+      "rows": 35064,
+      "source_signature": "0a9a31f152ea7620eea6cf034ea94b86aedf0c5c5bc8b845a6f6883a5eb680d2"
+    },
+    {
+      "path": "stations/ASOS_278_20210101_20241231.parquet",
+      "size_bytes": 1443137,
+      "sha256": "9ebd35dccdeb4f2f9c549c41b56042a49b0674cc1da1d597cc165832322f2a98",
+      "station_id": "278",
+      "rows": 35064,
+      "source_signature": "e35f3412db61185a7db451467db2497a09c785ad512bf721f40763d91eafc36b"
+    },
+    {
+      "path": "stations/ASOS_279_20210101_20241231.parquet",
+      "size_bytes": 1434092,
+      "sha256": "9585261a94bad5eec2fd1f8d5ecec116d7fad88d2724ee548fbf3ea1d6cd2884",
+      "station_id": "279",
+      "rows": 35064,
+      "source_signature": "b7d476d88a51199ecc3f63f4aafc7baec6a3848f7aeaa5e39d4eeae3885b1901"
+    },
+    {
+      "path": "stations/ASOS_281_20210101_20241231.parquet",
+      "size_bytes": 1472913,
+      "sha256": "4dbae71fa45c1689fceaf4b406af7670bd10e79b945aac162671a39573b70804",
+      "station_id": "281",
+      "rows": 35064,
+      "source_signature": "47f300aba39055c2060ebc161fd86ef92e1606ed59b8144b8ce54893f24fcfea"
+    },
+    {
+      "path": "stations/ASOS_283_20210101_20241231.parquet",
+      "size_bytes": 1671129,
+      "sha256": "d1ad8dfc26d51f2a3d10ae2676cc485ec3f6c7e42f499e9adafd795161fa1b3f",
+      "station_id": "283",
+      "rows": 35064,
+      "source_signature": "fe0d91f18707aef44fa6e5840c15d00b0b6c2af39bd9ced9155d1e04df37730f"
+    },
+    {
+      "path": "stations/ASOS_284_20210101_20241231.parquet",
+      "size_bytes": 1475344,
+      "sha256": "d35bd6152869fae836be376cdce1c76dbe4727a7e2a7c198e824fdf0c023b632",
+      "station_id": "284",
+      "rows": 35064,
+      "source_signature": "926e875c62f31016177b2aa7a8549f4bc90f156197368cf9ddaab417c495944c"
+    },
+    {
+      "path": "stations/ASOS_285_20210101_20241231.parquet",
+      "size_bytes": 1432699,
+      "sha256": "8f3a9574f9665545e0e887d3aeecbbba018a836000966a5d6ff171decda6dedf",
+      "station_id": "285",
+      "rows": 35064,
+      "source_signature": "342e75040d210ecfc99802dda1407263ff0d369a0ff1fdf4cddb73ca1f370b9e"
+    },
+    {
+      "path": "stations/ASOS_288_20210101_20241231.parquet",
+      "size_bytes": 1456873,
+      "sha256": "4ef148161bd81ae3c53bc8e73c1a060660ca333a47b8717045ae6ad2499e9aae",
+      "station_id": "288",
+      "rows": 35064,
+      "source_signature": "ff1230d1da1cd9e91d8af6972d2f6da487808e2e2a1c5f8dc429c8bfae21f523"
+    },
+    {
+      "path": "stations/ASOS_289_20210101_20241231.parquet",
+      "size_bytes": 1487718,
+      "sha256": "92224c6a1883fc3439e63a7f0db0fb104a7c919634a5c02817444d1402a0fad4",
+      "station_id": "289",
+      "rows": 35064,
+      "source_signature": "0dc73651e2d8ca8de68d88e4c268c58529ce8f623317c3a8a6cbe784867c0615"
+    },
+    {
+      "path": "stations/ASOS_294_20210101_20241231.parquet",
+      "size_bytes": 1477999,
+      "sha256": "e1f0f4022b07355e2defb5f03c0f97f9b047ac0f6ee8d2e22d965059fb210acb",
+      "station_id": "294",
+      "rows": 35064,
+      "source_signature": "56d394aa191756725f02588080e31d60e3b7d1f0934e45f21185b45e82d803d1"
+    },
+    {
+      "path": "stations/ASOS_295_20210101_20241231.parquet",
+      "size_bytes": 1466051,
+      "sha256": "1803ffc927bfc0c1da994091ebec749dfc3e6180388901b33f57dc5b14518d5d",
+      "station_id": "295",
+      "rows": 35064,
+      "source_signature": "d466b8592119988c17b610de41282712311e7861a22613bf989288186bb762cf"
+    },
+    {
+      "path": "stations/ASOS_90_20210101_20241231.parquet",
+      "size_bytes": 1516157,
+      "sha256": "be95577c20353b8bde169e08ce535c4d6290289fa616304fe8f5c6ace5ca5269",
+      "station_id": "90",
+      "rows": 35064,
+      "source_signature": "9b4f5cc64efcc964da4682e8ffbf3f1726d7093d029bf393c70fe3bc75a05892"
+    },
+    {
+      "path": "stations/ASOS_93_20210101_20241231.parquet",
+      "size_bytes": 1624641,
+      "sha256": "78b7ee871f7589967372e7d63ba253d84f5e06889d538584c03c7aeaab9cf5ae",
+      "station_id": "93",
+      "rows": 35064,
+      "source_signature": "dfdf6abc41983830b93df5e05f7e395ebaf3f295f4bebe8f6931f6621fc8c363"
+    },
+    {
+      "path": "stations/ASOS_95_20210101_20241231.parquet",
+      "size_bytes": 1507036,
+      "sha256": "b8652298ce5856f2af8c053efe83e3159268c2b7ed33a0d13325c05ef1bf5f21",
+      "station_id": "95",
+      "rows": 35064,
+      "source_signature": "da943f3783aad35d91d421c80da005b7041b5128507acd1b0760432e43a79e4a"
+    },
+    {
+      "path": "stations/ASOS_98_20210101_20241231.parquet",
+      "size_bytes": 1522461,
+      "sha256": "923301f13b9a5493b11e9e965c2ead6302cc901fac2f4edbf1f02a44790379ef",
+      "station_id": "98",
+      "rows": 35064,
+      "source_signature": "f28c3d45dca42c0d933cd40b3959b9003d4c596710e8f4a731fffed18527ff22"
+    },
+    {
+      "path": "stations/ASOS_99_20210101_20241231.parquet",
+      "size_bytes": 1517339,
+      "sha256": "b0e799bb438608040fa7597847f7e4a8f265af20d75e6c1bea041f0a333976d7",
+      "station_id": "99",
+      "rows": 35064,
+      "source_signature": "ec3e7bca6e33a208bd8e8c9e9f5e1770a4b0c9b8fc230d3bccdc7f9885e40649"
+    },
+    {
+      "path": "verify_dataset.py",
+      "size_bytes": 4098,
+      "sha256": "d8b14ba9bde26b78d7bb87859f9f9c9cf9b5bb39e95bb10852829db5fd179524"
+    }
+  ]
+}

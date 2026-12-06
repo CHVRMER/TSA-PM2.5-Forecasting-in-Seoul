@@ -1,199 +1,106 @@
-test_calendar_blocks_use_local_date (final.test_scoring.EvaluationTests.test_calendar_blocks_use_local_date) ... ok
-test_comparison_reports_common_coverage (final.test_scoring.EvaluationTests.test_comparison_reports_common_coverage) ... ok
-test_duplicate_seeds_rejected_before_pairing (final.test_scoring.EvaluationTests.test_duplicate_seeds_rejected_before_pairing) ... ok
-test_no_predictions_reports_zero_coverage_and_missing_error (final.test_scoring.EvaluationTests.test_no_predictions_reports_zero_coverage_and_missing_error) ... ok
-test_perfect_reference_cannot_produce_false_retention (final.test_scoring.EvaluationTests.test_perfect_reference_cannot_produce_false_retention) ... ok
-test_score_keeps_seeds_separate_and_reports_station_equal (final.test_scoring.EvaluationTests.test_score_keeps_seeds_separate_and_reports_station_equal) ... ok
-test_shared_date_draw_preserves_cross_station_dependence (final.test_scoring.EvaluationTests.test_shared_date_draw_preserves_cross_station_dependence) ... ok
-test_sparse_site_does_not_silently_disappear_in_bootstrap (final.test_scoring.EvaluationTests.test_sparse_site_does_not_silently_disappear_in_bootstrap) ... ok
-test_station_equal_ratio_can_reverse_pooled_decision (final.test_scoring.EvaluationTests.test_station_equal_ratio_can_reverse_pooled_decision) ... ok
-test_storage_unit_does_not_collapse_year (final.test_scoring.EvaluationTests.test_storage_unit_does_not_collapse_year) ... ok
-test_too_few_blocks_cannot_pass_retention (final.test_scoring.EvaluationTests.test_too_few_blocks_cannot_pass_retention) ... ok
-test_truth_never_indexes_missing_origin_or_cross_year (final.test_scoring.EvaluationTests.test_truth_never_indexes_missing_origin_or_cross_year) ... ok
-test_truth_rejects_unknown_station_and_bad_horizon (final.test_scoring.EvaluationTests.test_truth_rejects_unknown_station_and_bad_horizon) ... ok
-test_variable_error_produces_noncollapsed_interval (final.test_scoring.EvaluationTests.test_variable_error_produces_noncollapsed_interval) ... ok
-test_cleaned_rain_and_quality_are_not_overwritten (final.test_met.MetTests.test_cleaned_rain_and_quality_are_not_overwritten) ... ok
-test_gdas_execution_is_explicitly_deferred (final.test_met.MetTests.test_gdas_execution_is_explicitly_deferred) ... ok
-test_historical_coordinates_change_donor_exclusion (final.test_met.MetTests.test_historical_coordinates_change_donor_exclusion) ... ok
-test_kst_is_not_shifted_twice (final.test_met.MetTests.test_kst_is_not_shifted_twice) ... ok
-test_legacy_qc_invalid_wind_and_rain_are_not_normalized (final.test_met.MetTests.test_legacy_qc_invalid_wind_and_rain_are_not_normalized) ... ok
-test_no_local_sensor_and_no_donors_returns_nan (final.test_met.MetTests.test_no_local_sensor_and_no_donors_returns_nan) ... ok
-test_unknown_wind_is_not_southerly_and_westerly_sign (final.test_met.MetTests.test_unknown_wind_is_not_southerly_and_westerly_sign) ... ok
-test_winter_interval_never_spreads_future_rain (final.test_met.MetTests.test_winter_interval_never_spreads_future_rain) ... ok
-test_backward_uses_station_equal_objective (final.test_protocol.OptimizerTests.test_backward_uses_station_equal_objective) ... ok
-test_masked_features_cannot_include_pooled_concentration_shortcuts (final.test_protocol.OptimizerTests.test_masked_features_cannot_include_pooled_concentration_shortcuts) ... ok
-test_rules_are_horizon_specific_and_have_global_fallback (final.test_protocol.OptimizerTests.test_rules_are_horizon_specific_and_have_global_fallback) ... ok
-test_selected_mae_can_differ_from_best_mae (final.test_protocol.OptimizerTests.test_selected_mae_can_differ_from_best_mae) ... ok
-test_2024_training_and_outer_training_overlap_rejected (final.test_protocol.ProtocolTests.test_2024_training_and_outer_training_overlap_rejected) ... ok
-test_cells_have_no_aggregate_or_group_diagnostic_shortcut (final.test_protocol.ProtocolTests.test_cells_have_no_aggregate_or_group_diagnostic_shortcut) ... ok
-test_early_stopping_metric_weights_stations_equally (final.test_protocol.ProtocolTests.test_early_stopping_metric_weights_stations_equally) ... ok
-test_internal_spatial_tables_exclude_final_and_inner_labels_and_donors (final.test_protocol.ProtocolTests.test_internal_spatial_tables_exclude_final_and_inner_labels_and_donors) ... ok
-test_internal_validation_is_required_and_disjoint (final.test_protocol.ProtocolTests.test_internal_validation_is_required_and_disjoint) ... ok
-test_json_round_keys_and_final_guard (final.test_protocol.ProtocolTests.test_json_round_keys_and_final_guard) ... ok
-test_nowind_removes_all_wind_and_selector_columns (final.test_protocol.ProtocolTests.test_nowind_removes_all_wind_and_selector_columns) ... ok
-test_outer_inference_does_not_require_labels (final.test_protocol.ProtocolTests.test_outer_inference_does_not_require_labels) ... ok
-test_outer_labels_do_not_choose_rounds_or_predictions (final.test_protocol.ProtocolTests.test_outer_labels_do_not_choose_rounds_or_predictions) ... ok
-test_valid_units_reused_corruption_and_code_changes_not_reused (final.test_protocol.ResumeTests.test_valid_units_reused_corruption_and_code_changes_not_reused) ... ok
-test_cache_recovers_missing_selection_and_reuses_complete (final.test_features_network.FeatureNetworkTests.test_cache_recovers_missing_selection_and_reuses_complete) ... ok
-test_cache_varies_with_parameters_and_rules (final.test_features_network.FeatureNetworkTests.test_cache_varies_with_parameters_and_rules) ... ok
-test_calm_and_upwind_score_direction (final.test_features_network.FeatureNetworkTests.test_calm_and_upwind_score_direction) ... ok
-test_calm_threshold_is_recomputed_from_components (final.test_features_network.FeatureNetworkTests.test_calm_threshold_is_recomputed_from_components) ... ok
-test_empty_nearest_wind_full (final.test_features_network.FeatureNetworkTests.test_empty_nearest_wind_full) ... ok
-test_foreign_comparison_insufficient_blocks_is_inconclusive (final.test_features_network.FeatureNetworkTests.test_foreign_comparison_insufficient_blocks_is_inconclusive) ... ok
-test_full_retains_all_allowed_donors (final.test_features_network.FeatureNetworkTests.test_full_retains_all_allowed_donors) ... ok
-test_full_virtual_group_and_selected_diagnostics (final.test_features_network.FeatureNetworkTests.test_full_virtual_group_and_selected_diagnostics) ... ok
-test_group_manifest_and_aggregation_threshold_in_cache (final.test_features_network.FeatureNetworkTests.test_group_manifest_and_aggregation_threshold_in_cache) ... ok
-test_missing_wind_falls_back_to_nearest (final.test_features_network.FeatureNetworkTests.test_missing_wind_falls_back_to_nearest) ... ok
-test_nearest_no_unselected_aggregate_shortcut (final.test_features_network.FeatureNetworkTests.test_nearest_no_unselected_aggregate_shortcut) ... ok
-test_network_passes_rounds_and_resumes_completed_unit (final.test_features_network.FeatureNetworkTests.test_network_passes_rounds_and_resumes_completed_unit) ... ok
-test_optimized_condition_fields_exist_before_selection (final.test_features_network.FeatureNetworkTests.test_optimized_condition_fields_exist_before_selection) ... ok
-test_target_and_cn_exclusion (final.test_features_network.FeatureNetworkTests.test_target_and_cn_exclusion) ... ok
-test_virtual_target_excluded_before_group_mean (final.test_features_network.FeatureNetworkTests.test_virtual_target_excluded_before_group_mean) ... ok
-test_all_primary_policies_share_representation (final.test_experiments_resume.ExperimentResumeTests.test_all_primary_policies_share_representation) ... ok
-test_changed_wind_parameters_cannot_reuse_validation (final.test_experiments_resume.ExperimentResumeTests.test_changed_wind_parameters_cannot_reuse_validation) ... ok
-test_corrupt_completed_prediction_rebuilds_only_that_unit (final.test_experiments_resume.ExperimentResumeTests.test_corrupt_completed_prediction_rebuilds_only_that_unit) ... ok
-test_final_without_matching_validation_fails (final.test_experiments_resume.ExperimentResumeTests.test_final_without_matching_validation_fails) ... ok
-test_horizon_specific_validation_final_and_resume (final.test_experiments_resume.ExperimentResumeTests.test_horizon_specific_validation_final_and_resume) ... ok
-test_2024_availability_cannot_change_cohort_or_targets (final.test_spatial_protocol.CohortTests.test_2024_availability_cannot_change_cohort_or_targets) ... ok
-test_empty_candidate_pool_is_reported (final.test_spatial_protocol.CohortTests.test_empty_candidate_pool_is_reported) ... ok
-test_sparse_network_is_not_geographic_island_and_not_excluded (final.test_spatial_protocol.CohortTests.test_sparse_network_is_not_geographic_island_and_not_excluded) ... ok
-test_target_allocation_caps_small_cohort_and_many_strata (final.test_spatial_protocol.CohortTests.test_target_allocation_caps_small_cohort_and_many_strata) ... ok
-test_both_models_support_empty_donors_and_final_scaler_years (final.test_spatial_protocol.GraphTests.test_both_models_support_empty_donors_and_final_scaler_years) ... ok
-test_full_variable_graph_width_pads_and_globals_exclude_donor_pm (final.test_spatial_protocol.GraphTests.test_full_variable_graph_width_pads_and_globals_exclude_donor_pm) ... ok
-test_missing_wind_graph_falls_back_to_distance (final.test_spatial_protocol.GraphTests.test_missing_wind_graph_falls_back_to_distance) ... ok
-test_no_labelled_graph_samples_has_clear_error (final.test_spatial_protocol.GraphTests.test_no_labelled_graph_samples_has_clear_error) ... ok
-test_scaler_missing_and_constant_channels_are_finite (final.test_spatial_protocol.GraphTests.test_scaler_missing_and_constant_channels_are_finite) ... ok
-test_wind_and_history_ablation_propagates (final.test_spatial_protocol.GraphTests.test_wind_and_history_ablation_propagates) ... ok
-test_real_lightgbm_optimization_validation_final_resume (final.test_pipeline_integration.ActualPipelineIntegration.test_real_lightgbm_optimization_validation_final_resume) ... C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+..................................................................C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
 C:\Users\kimjy\Desktop\Time Series Analysis\Project\Revised_Project\Model\LightGBM\Sensorless_Local_20261204\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
   var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
-C:\Users\kimjy\.codex\.chatgpt-projects\g-p-6ac1f926d2208191acea97fababe2a07\output\Main_Publish_20261206\final\features.py:294: RuntimeWarning: All-NaN slice encountered
+C:\Users\kimjy\.codex\worktrees\asos-pipeline-fixes\TSA\final\features.py:294: RuntimeWarning: All-NaN slice encountered
   f["nb_min"], f["nb_max"] = np.nanmin(V[0], 1), np.nanmax(V[0], 1)
-ok
-test_2024_data_can_be_removed_entirely (final.test_cohort.FileCohortTests.test_2024_data_can_be_removed_entirely) ... ok
-test_2024_values_metadata_new_sites_and_legacy_flags_do_not_change_cohort (final.test_cohort.FileCohortTests.test_2024_values_metadata_new_sites_and_legacy_flags_do_not_change_cohort) ... ok
-test_adding_coast_descriptors_does_not_redraw_frozen_targets (final.test_cohort.FileCohortTests.test_adding_coast_descriptors_does_not_redraw_frozen_targets) ... ok
-test_changed_pre2024_quality_requires_explicit_rebuild (final.test_cohort.FileCohortTests.test_changed_pre2024_quality_requires_explicit_rebuild) ... ok
-test_changed_selection_recipe_requires_explicit_rebuild (final.test_cohort.FileCohortTests.test_changed_selection_recipe_requires_explicit_rebuild) ... ok
-test_damaged_exported_target_csv_is_not_silently_reused (final.test_cohort.FileCohortTests.test_damaged_exported_target_csv_is_not_silently_reused) ... ok
-test_damaged_master_is_not_silently_reused (final.test_cohort.FileCohortTests.test_damaged_master_is_not_silently_reused) ... ok
-test_empty_pre2024_observations_keep_valid_schema (final.test_cohort.FileCohortTests.test_empty_pre2024_observations_keep_valid_schema) ... ok
-test_fast_master_guard_ignores_2024_reporting_and_is_called_by_loader (final.test_cohort.FileCohortTests.test_fast_master_guard_ignores_2024_reporting_and_is_called_by_loader) ... ok
-test_fast_master_guard_rejects_membership_coordinates_id_and_recipe_changes (final.test_cohort.FileCohortTests.test_fast_master_guard_rejects_membership_coordinates_id_and_recipe_changes) ... ok
-test_pre2024_duplicate_station_hour_is_rejected (final.test_cohort.FileCohortTests.test_pre2024_duplicate_station_hour_is_rejected) ... ok
-test_pre2024_metadata_duplicate_is_rejected_but_future_duplicate_ignored (final.test_cohort.FileCohortTests.test_pre2024_metadata_duplicate_is_rejected_but_future_duplicate_ignored) ... ok
-test_quality_counts_exact_hours_and_excludes_bad_qc_and_future (final.test_cohort.FileCohortTests.test_quality_counts_exact_hours_and_excludes_bad_qc_and_future) ... ok
-test_streamed_panel_handles_unselected_and_qc_invalid_cn_chunks (final.test_cohort.FileCohortTests.test_streamed_panel_handles_unselected_and_qc_invalid_cn_chunks) ... ok
-test_background_label_extension_is_not_network_disqualification (final.test_cohort.PureCohortTests.test_background_label_extension_is_not_network_disqualification) ... ok
-test_coordinate_noise_tolerance_and_record_difference (final.test_cohort.PureCohortTests.test_coordinate_noise_tolerance_and_record_difference) ... ok
-test_metadata_requires_prefiltering (final.test_cohort.PureCohortTests.test_metadata_requires_prefiltering) ... ok
-test_no_reference_coordinate_fallback_from_2024 (final.test_cohort.PureCohortTests.test_no_reference_coordinate_fallback_from_2024) ... ok
-test_roadside_or_unknown_network_is_not_selected (final.test_cohort.PureCohortTests.test_roadside_or_unknown_network_is_not_selected) ... ok
-test_target_sample_is_120_capped_and_order_independent (final.test_cohort.PureCohortTests.test_target_sample_is_120_capped_and_order_independent) ... ok
-test_training_and_development_quality_are_distinct_requirements (final.test_cohort.PureCohortTests.test_training_and_development_quality_are_distinct_requirements) ... ok
-test_legacy_disk_master_requires_regeneration_and_is_not_cached (final.test_publish_guards.MasterGuardTests.test_legacy_disk_master_requires_regeneration_and_is_not_cached) ... ok
-test_experiment_quick_and_subset_preserve_full_aggregate_and_resume (final.test_publish_guards.PartialOutputGuardTests.test_experiment_quick_and_subset_preserve_full_aggregate_and_resume) ... ok
-test_network_rejects_unknown_or_non_evaluation_targets_before_output (final.test_publish_guards.PartialOutputGuardTests.test_network_rejects_unknown_or_non_evaluation_targets_before_output) ... ok
-test_network_subset_preserves_full_aggregate_and_resume (final.test_publish_guards.PartialOutputGuardTests.test_network_subset_preserves_full_aggregate_and_resume) ... ok
-test_target_scope_is_independent_of_order_and_duplicate_keys (final.test_publish_guards.PartialOutputGuardTests.test_target_scope_is_independent_of_order_and_duplicate_keys) ... ok
-
+.......................................
 ----------------------------------------------------------------------
-Ran 93 tests in 25.555s
+Ran 105 tests in 71.214s
 
 OK
 completed B/wind_k8 round 1/1 h=(0,) seed=11 val: 0.0s

@@ -4,7 +4,7 @@
 
 ## Git Bash: 자료 연결
 
-저장소 루트에서 실행합니다. 아래 경로를 자신의 자료 위치로 바꾸십시오. 기존 Python 환경이 있으면 `PY`만 그 실행 파일로 지정해 재사용할 수 있습니다.
+저장소 루트에서 실행합니다. 저장소 경로와 별도로 준비한 PM 원자료의 `TSA_DATA`를 자신의 위치로 바꾸십시오. ASOS는 저장소에 포함되어 별도 다운로드나 외부 경로 설정이 필요하지 않습니다. 기존 Python 환경이 있으면 `PY`만 그 실행 파일로 지정해 재사용할 수 있습니다.
 
 ```bash
 cd "/c/path/to/TSA-PM2.5-Forecasting-in-Seoul"
@@ -14,12 +14,26 @@ python -m pip install -r requirements-local.txt
 PY="./.venv/Scripts/python.exe"
 
 export TSA_DATA="C:/path/to/Revised_Project"
-export TSA_ASOS="C:/path/to/ASOS_National_2021_2024_Training_20261205"
 export TSA_WORK="$(pwd -W)/work/asos_final_v3"
 export TSA_RESULTS="$(pwd -W)/results/asos_final_v3"
 ```
 
-Windows Python이 환경변수를 읽으므로 자료 경로는 `C:/...` 형식으로 지정합니다. Git Bash의 `$PWD` 대신 `pwd -W`로 Windows 작업 경로를 얻습니다. `TSA_ASOS`는 `stations/*.parquet`, `metadata_snapshot/stations.csv`가 있는 전처리 루트입니다. 96개 지점과 과거 좌표, QC 및 강수 가정 0 표시를 읽습니다. 기존 97개 CSV 자료용 분기도 남겨 두었지만 주 명령은 위 96개 전처리 결과를 사용합니다.
+Windows Python이 환경변수를 읽으므로 외부 자료 경로는 `C:/...` 형식으로 지정합니다. Git Bash의 `$PWD` 대신 `pwd -W`로 Windows 작업 경로를 얻습니다. **`TSA_DATA`로 연결하는 PM 원자료는 별도로 필요합니다.**
+
+ASOS 기본 경로는 저장소의 `datasets/asos_national_2021_2024/`입니다. `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 그대로 읽으므로 저장소 복제 후 `TSA_ASOS`를 설정하지 않아도 됩니다. 데이터는 지점별 35,064행·총 3,366,144행, KST 2021-01-01 00시–2024-12-31 23시이며 Parquet 용량은 약 148MB입니다. 과거 좌표·QC·강수 가정 0 표시를 보존합니다. [데이터 설명](../datasets/asos_national_2021_2024/README.md), [변수 사전](../datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](../datasets/asos_national_2021_2024/dataset_manifest.json)를 확인합니다.
+
+외부 ASOS 복사본이 필요한 경우에만 `TSA_ASOS`를 해당 전처리 루트로 지정합니다. `TSA_ASOS_META`는 기본 메타데이터 대신 사용할 CSV 경로이며 역시 선택 사항입니다. 설정한 환경변수는 저장소 기본 경로보다 우선합니다. 기본 제공 데이터를 쓰려면 이전 세션의 재정의 값을 해제합니다.
+
+```bash
+# 기본 제공 ASOS 사용: 기존 외부 경로 설정이 있을 때만 해제
+unset TSA_ASOS TSA_ASOS_META
+
+# 선택 사항: 외부 전처리 데이터/메타데이터를 사용할 때만 주석 해제
+# export TSA_ASOS="C:/path/to/asos_national_2021_2024"
+# export TSA_ASOS_META="C:/path/to/stations.csv"
+```
+
+기존 97개 CSV 자료용 분기는 호환용으로 남아 있지만 기본 주 실험은 저장소에 포함한 감사된 96지점 전처리 데이터를 사용합니다.
 
 ## 1. 입력 재생성
 
@@ -37,7 +51,7 @@ Windows Python이 환경변수를 읽으므로 자료 경로는 `C:/...` 형식�
 - 품질은 2021–2022년 80% 이상, 개발기간 가용률은 2021–2023년 75% 이상, 좌표 기록 비교는 2021–2023년의 고정 1m 허용오차입니다. 2024년 관측 비율·좌표는 선정에 사용하지 않습니다. 감사 완료 여부는 `cohort_protocol.json`에 기록됩니다.
 - 고정 명부는 원천의 2021–2023년 정보나 선정 기준이 달라지면 자동 재추출하지 않고 중단합니다. 검토 후 `final.cohort --rebuild`로만 새로 만들 수 있습니다. 평가 대상 CSV를 수동 수정한 경우에도 해시 검증으로 차단합니다.
 - 지형 자료를 확보한 경우 `s04_terrain`은 마스터 다음, 기상·특징 생성 전에 실행합니다. 현재 지형 다운로드는 필수가 아닙니다.
-- ASOS 전처리 결과는 다시 다운로드하거나 수정하지 않습니다. `prcp`는 직전 3시간 완전 누적입니다. ASOS에 없는 경계층 높이를 만들지 않습니다.
+- 버전관리하는 ASOS 전처리 데이터를 그대로 읽으며 런타임 단계에서 덮어쓰지 않습니다. ASOS 원시 다운로드 파일·PM 원자료·기상 보간 캐시·전체 모델 결과는 버전관리 대상이 아닙니다. `prcp`는 직전 3시간 완전 누적입니다. ASOS에 없는 경계층 높이를 만들지 않습니다.
 
 ## 2. 한 목표·한 seed 실행으로 시간·메모리 확인
 

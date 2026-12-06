@@ -5,7 +5,8 @@ wind is interpolated as u/v; all donors within 1 km of each target are excluded.
 QC, assumed-zero indicators and historical coordinates are retained. No missing/failed observations are
 silently relabelled dry, and no boundary-layer height is invented. GDAS1/HYSPLIT execution is deferred.
 
-TSA_ASOS: audited training directory; TSA_ASOS_META optionally overrides metadata_snapshot/stations.csv.
+Default: <repo>/datasets/asos_national_2021_2024 (independent of the working directory).
+TSA_ASOS overrides the data directory; TSA_ASOS_META optionally overrides metadata_snapshot/stations.csv.
 Outputs: met_at_station.parquet, met_asos_loso.csv (2023 only), met_asos_provenance.json.
 """
 import argparse
@@ -92,7 +93,19 @@ def gdas_at(points):
 
 
 # --------------------------------------------------------------------------------------- ASOS
+def _check_asos_file(path):
+    """Report absent files and unresolved Git LFS placeholders before parsing source data."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(f"ASOS input file not found: {path}; restore the dataset or set TSA_ASOS/TSA_ASOS_META")
+    with path.open("rb") as stream:
+        header = stream.read(128)
+    if header.lstrip().startswith(b"version https://git-lfs.github.com/spec/v1"):
+        raise ValueError(f"ASOS input is a Git LFS pointer, not data: {path}; fetch the actual file before running")
+
+
 def _read_csv(path):
+    _check_asos_file(path)
     for encoding in ("utf-8-sig", "cp949"):
         try:
             return pd.read_csv(path, encoding=encoding)
@@ -236,9 +249,37 @@ def _legacy_rain_intervals(obs):
 
 
 def load_asos(asos_dir=None, metadata_path=None, start=None, end=None):
+    """Load bundled audited Parquet or external legacy exports, preserving all observation rules.
+
+    Metadata precedence is an explicit argument, TSA_ASOS_META, the selected data directory's
+    snapshot, its legacy asos_stations.csv, then the configured metadata path for the default root.
+    """
     root = Path(asos_dir or C.RAW["asos"])
+    if not root.is_dir():
+        raise FileNotFoundError(f"ASOS data directory not found: {root}; restore datasets/asos_national_2021_2024 or set TSA_ASOS")
+    manifest = root / "dataset_manifest.json"
+    if manifest.is_file():
+        _check_asos_file(manifest)
+        entries = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        expected, seen = [], set()
+        root_abs = root.resolve()
+        for item in entries:
+            relative = item["path"]
+            path = (root / relative).resolve()
+            if path == root_abs or not path.is_relative_to(root_abs) or path in seen:
+                raise ValueError(f"Invalid or repeated ASOS manifest path: {relative}")
+            seen.add(path)
+            if relative.startswith("stations/") and relative.endswith(".parquet"):
+                expected.append(path)
+        missing = [str(f.relative_to(root_abs)) for f in expected if not f.is_file()]
+        if missing:
+            raise FileNotFoundError(f"ASOS station files missing from dataset manifest in {root}: {', '.join(missing)}; restore the complete dataset")
     localmeta = root / "metadata_snapshot" / "stations.csv"
-    mp = Path(metadata_path or os.environ.get("TSA_ASOS_META") or (localmeta if localmeta.exists() else C.RAW["asos_meta"]))
+    legacymeta = root / "asos_stations.csv"
+    defaultmeta = localmeta if localmeta.is_file() else legacymeta
+    if root == Path(C.RAW["asos"]) and not defaultmeta.is_file():
+        defaultmeta = C.RAW["asos_meta"]
+    mp = Path(metadata_path or os.environ.get("TSA_ASOS_META") or defaultmeta)
     if not mp.exists():
         raise FileNotFoundError(f"ASOS metadata not found: {mp}; set TSA_ASOS_META")
     rawmeta = _read_csv(mp)
@@ -251,6 +292,7 @@ def load_asos(asos_dir=None, metadata_path=None, start=None, end=None):
     files = sorted((root / "stations").glob("ASOS_*.parquet")) if (root / "stations").exists() else sorted(root.glob("asos_hourly_*.parquet"))
     frames = []
     for f in files:
+        _check_asos_file(f)
         import pyarrow.parquet as pq
         names = pq.read_schema(f).names
         cleaned = "temperature_c" in names

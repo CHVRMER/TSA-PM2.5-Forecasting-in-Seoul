@@ -28,10 +28,12 @@ Optimized-K의 우월성이나 국내 자료의 충분성을 미리 전제하지
 | 국내 원자료 | 에어코리아 도시대기·교외대기·국가배경 573곳의 2021–2024 시간별 PM₂.₅, 원본 보존 |
 | 국내 입력 후보 | **504곳**. 2021–2022년 품질 80% 이상 + 2021–2023년 가용률 75% 이상 + 과거 좌표 기록 안정성 |
 | 평가 지점 | **120곳**, 2021–2023년 정보로 권역×관측망 밀도 층화 추출 후 고정 |
-| 기상 | 감사·전처리한 **전국 ASOS 96곳**. 목표 1km 이내 ASOS 제외, 주변 유효 ASOS 보간 |
+| 기상 | 저장소에 포함한 [전국 ASOS 96곳 전처리 데이터](datasets/asos_national_2021_2024/README.md). 목표 1km 이내 ASOS 제외, 주변 유효 ASOS 보간 |
 | 국외 보완 입력 | 중국 21곳(랴오닝 14·산둥 5·지린 2), 3권역 평균과 0·6·12·24시간 이력 |
 | 보류 | GDAS1·HYSPLIT 신규 계산, ERA5 전환. 기존 서울 궤적은 보존 |
 | 선택적 확장 | DEM·토지피복·해안선, 지도 서비스·예측구간·지속 사건 경보 |
+
+**ASOS는 저장소를 복제하면 바로 사용할 수 있습니다.** 기본 경로는 `datasets/asos_national_2021_2024/`이며 별도 다운로드나 `TSA_ASOS` 설정이 필요하지 않습니다. `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 포함합니다. 지점별 35,064행, 총 3,366,144행으로 2021-01-01 00시부터 2024-12-31 23시까지의 KST 시간별 자료이며 Parquet 용량은 약 148MB입니다. [데이터 설명](datasets/asos_national_2021_2024/README.md), [변수 사전](datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](datasets/asos_national_2021_2024/dataset_manifest.json)를 함께 제공합니다. **PM 원자료는 별도로 준비해 `TSA_DATA`로 연결해야 합니다.**
 
 품질 플래그는 실제로 2021–2022년만 사용했음을 재현했습니다. 이전 좌표 플래그는 2024년까지 비교했으므로 교체했습니다. 새 좌표 비교는 2021–2023년과 고정 1m 허용오차를 사용합니다. **513 − 7 − 2 = 504곳**입니다. 연말 좌표 기록 차이는 실제 이전의 증거와 구분합니다.
 
@@ -95,7 +97,6 @@ source .venv/Scripts/activate
 python -m pip install -r requirements-local.txt
 
 export TSA_DATA="C:/path/to/Revised_Project"
-export TSA_ASOS="C:/path/to/ASOS_National_2021_2024_Training_20261205"
 export TSA_WORK="$(pwd -W)/work/asos_final_v3"
 export TSA_RESULTS="$(pwd -W)/results/asos_final_v3"
 
@@ -108,7 +109,7 @@ python -m final.experiments --model A --setting full --scheme loso --phase val -
 python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase val --seeds 11 --quick
 ```
 
-원자료는 저장소에 포함하지 않습니다. 상세 자료 경로·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
+위 명령은 저장소에 포함한 ASOS 전처리 데이터를 기본으로 읽습니다. 외부 ASOS 복사본이나 별도 메타데이터가 필요한 경우에만 `TSA_ASOS`·`TSA_ASOS_META`로 기본 경로를 재정의할 수 있습니다. PM 원자료와 원시 다운로드 파일은 저장소에 포함하지 않습니다. 상세 자료 경로·선택적 경로 재정의·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
 
 ## 문서와 기록
 
@@ -118,8 +119,9 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 | [AGENTS.md](AGENTS.md) | AI가 작업하기 전에 읽을 저장소 지침 |
 | [상세 실험 계획](final/PIPELINE.md) | 현재 주 실험의 연구 설계 |
 | [고정 명부](cohorts/pre2024-station-cohort-v1/README.md) | 504곳·120곳, 감사·선정 기준·해시 |
+| [ASOS 전처리 데이터](datasets/asos_national_2021_2024/README.md) | 기본 기상 입력, 변수 사전·파일·해시 명세 |
 | [가설 목록](docs/hypotheses.md) | 이전 가설·확장 분석 제안, 현재 실행 계약과 구분 |
 | [지도 서비스](docs/map-service/design.md) | 보존된 향후 확장 설계 |
 | [EDA](EDA/README.md), [legacy](legacy/README.md) | 이전 서울·국외 관측·역궤적 연구와 결과 |
 
-원자료·전체 학습 산출물은 외부 경로와 `work/`, `results/`에 보관합니다. 현재 고정 명부와 작은 감사·검증 기록만 코드와 함께 공유합니다.
+PM 원자료·원시 ASOS 다운로드 파일·전체 학습 산출물은 외부 경로와 `work/`, `results/`에 보관합니다. **감사된 ASOS 전처리 데이터 `datasets/asos_national_2021_2024/`는 버전관리 예외로 포함**하며 설명·변수 사전·manifest와 함께 공유합니다. 고정 명부와 감사·검증 기록도 코드와 함께 보존하고 런타임 캐시와 모델 산출물은 커밋하지 않습니다.

@@ -32,7 +32,7 @@
 | 에어코리아 | 2021–2024년 국내 573곳 원자료, PM₂.₅와 QC·메타데이터 |
 | 국내 입력 후보 | **504곳** — 새 고정 명부 사용 |
 | 국내 평가 대상 | **120곳** — 권역×밀도 층화, 시드 20261205 |
-| 전국 ASOS | **96곳** 감사·전처리 결과와 과거 좌표 |
+| 전국 ASOS | 저장소의 [96곳 전처리 데이터](../datasets/asos_national_2021_2024/README.md)와 과거 좌표 |
 | 중국 | 기존 서울 기준 600km 안 21곳: 랴오닝 14·산둥 5·지린 2 |
 | 보류 | GDAS1·HYSPLIT 신규 계산 및 ERA5 전환 |
 | 선택 확장 | DEM·토지피복·해안선. 확보하지 않은 변수는 사용했다고 쓰지 않음 |
@@ -74,7 +74,9 @@
 
 ## 5. ASOS 가공
 
-`TSA_ASOS`는 `stations/*.parquet`와 `metadata_snapshot/stations.csv`가 있는 96지점 전처리 루트를 가리킵니다. `final/s03_met.py`가 직접 읽습니다.
+기본 입력은 저장소의 `datasets/asos_national_2021_2024/`입니다. `final/s03_met.py`가 `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 직접 읽습니다. 저장소를 복제하면 ASOS를 별도로 다운로드하거나 외부 경로를 지정하지 않아도 됩니다. `TSA_ASOS`는 외부 전처리 루트, `TSA_ASOS_META`는 별도 메타데이터 CSV가 필요할 때만 사용하는 선택적 재정의입니다. **PM 원자료는 여전히 별도이며 `TSA_DATA`로 연결합니다.**
+
+기상 데이터는 KST 2021-01-01 00시–2024-12-31 23시, 지점별 35,064행·총 3,366,144행입니다. Parquet 용량은 약 148MB입니다. [데이터 설명](../datasets/asos_national_2021_2024/README.md), [변수 사전](../datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](../datasets/asos_national_2021_2024/dataset_manifest.json)를 함께 관리합니다.
 
 - 가까운 유효 ASOS 최대 5곳, 반경 100km를 기본 제안값으로 사용합니다. 2023년 ASOS-LOSO로 기상 보간을 점검합니다.
 - 목표 1km 이내 ASOS를 제외하고 과거 좌표를 반영합니다.
@@ -155,7 +157,7 @@ s08은 내부 미관측 개발 지점의 2023년 관측소 동일 가중 MAE로 
 실행 순서:
 
 ```text
-환경·원천 경로 연결
+환경·PM 원자료(TSA_DATA) 연결, 저장소 ASOS 기본 입력 확인
 → 고정 명부 검증(cohort) 및 panel/master 생성(s01_data)
 → ASOS 기상(s03_met)
 → 이웃 관계표(features --pairs)·누수 검사(checks)
@@ -190,5 +192,5 @@ Windows Git Bash의 환경변수에는 Python이 읽을 수 있는 `C:/...` 형�
 - 과거 문서의 469곳·ASOS 97곳·6폴드 결과·단일 폴드 13% 개선율을 새 결과로 복사하지 않습니다.
 - 명부를 바꾸면 버전·기준·추가/제외 대상과 결과 비교 범위를 기록하고 입력·실험 서명을 갱신합니다. 모델 seed와 명부 추출 seed를 혼동하지 않습니다.
 - 원자료·기존 결과·서울 HYSPLIT 산출물을 삭제하지 않습니다. 새 work/results 경로를 사용합니다.
-- 자격증명·API 키·실제 대용량 원자료·모델 체크포인트를 Git에 올리지 않습니다.
+- 자격증명·API 키·PM 원자료·원시 ASOS 다운로드 파일·런타임 캐시·모델 체크포인트를 Git에 올리지 않습니다. 감사된 ASOS 전처리 데이터 `datasets/asos_national_2021_2024/`는 명시적인 버전관리 예외입니다. 이 묶음의 Parquet·메타데이터·설명·변수 사전·manifest를 함께 보존하고 런타임 단계에서 재작성하지 않습니다.
 - 역사적 `docs/map-service/plan-phase1.md`의 도구·브랜치·커밋 작성자 지시는 현재 실행 지침이 아닙니다. 현재 사용자 요청과 이 계약을 기준으로 작업합니다.

@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "tests_run": 247,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "seconds": 198.047,
+  "modules": [
+    "test_scoring",
+    "test_met",
+    "test_protocol",
+    "test_features_network",
+    "test_experiments_resume",
+    "test_spatial_protocol",
+    "test_pipeline_integration",
+    "test_cohort",
+    "test_publish_guards",
+    "test_bundled_asos",
+    "test_memory_tables",
+    "test_memory_lifecycle",
+    "test_shared_cache",
+    "test_disk_guard",
+    "test_atomic_formats",
+    "test_runtime_compat",
+    "test_aux_disk_safety",
+    "test_graph_disk_safety",
+    "test_graph_resume",
+    "test_s08_cli",
+    "test_terrain_pairs",
+    "test_s08_launcher",
+    "test_graph_epoch_checkpoint",
+    "test_drive_backup",
+    "test_graph_backup_integration",
+    "test_graph_drive_roundtrip",
+    "test_dcrnn_vast_launcher",
+    "test_failure_report"
+  ],
+  "code_fingerprint": "3573f6f6928bc8543af9a8cb1391de5909dab639f57688e7a9193596894b6507",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "scope": "Real tiny CPU C/D and LightGBM fits; exact checkpoint resume and cross-directory offline Drive restore; failure/atomicity/identity/launcher and existing protocol regressions. No national training, no remote calls, no account authentication, no Vast GPU run.",
+  "date_kst": "2026-12-07",
+  "base_commit": "6abaf69f886828261be0ff71c7b63752836aef00",
+  "additional_full_pipeline_tests": {
+    "passed": true,
+    "tests": 4,
+    "scope": "all-120 policy dispatch, preparation exception reporting, fail-fast, sanitized child output"
+  },
+  "actual_remote_transfers": false,
+  "actual_vast_gpu_run": false,
+  "error_report_contract": {
+    "local": "TSA_RESULTS/reports/errors",
+    "drive": "TSA_DRIVE_REMOTE/error_reports",
+    "upload": "bounded JSON; download SHA256 verification; local upload status receipt",
+    "limits": [
+      "no guaranteed report after SIGKILL/OS OOM-killer/server loss",
+      "Drive failures stay local until retry",
+      "fully exhausted local disk may prevent diagnostic creation",
+      "64KiB diagnostic writes alone bypass the training 3GB floor"
+    ]
+  }
+}

@@ -117,3 +117,51 @@ Vast Stop은 인스턴스 디스크를 보존하지만 Destroy는 해당 디스�
 구현 검증은 작은 실제 CPU 학습의 연속/재개 비교와 가짜 rclone 백엔드의 업로드 실패·손상·복구 회귀로 수행합니다. 실제 Google Drive 인증·외부 업로드·Vast GPU 실행을 수행한 증거와 구분합니다. 실제 계정 연결과 작은 쓰기/복구 검사는 사용자의 Vast 환경에서 완료해야 합니다. 과거 검증 JSON이나 서울 실험 수치를 새 코드의 성능 증거로 바꾸지 않습니다.
 
 236개 회귀 검사의 환경·범위·제한은 [VALIDATION_DCRNN_DRIVE_20261207.json](VALIDATION_DCRNN_DRIVE_20261207.json)에 기록했습니다.
+
+
+## 전체 실행과 오류 보고서
+
+전체 평가 대상 120곳을 각각 가리는 LOSO 실행에는 다음 진입점을 사용합니다. 기본은
+Full·Nearest-K8·Wind-K8·Optimized-K8 순서, seed 11, h=0/3/6/12, 2023 validation입니다.
+
+```bash
+# Drive 연결과 환경변수 설정 후 최초 입력 준비까지 포함
+python -u -X utf8 scripts/run_dcrnn_pipeline.py --prepare
+
+# 입력 준비 완료 후 같은 전체 validation 재개 (완료 단위와 epoch 자동 재사용)
+python -u -X utf8 scripts/run_dcrnn_pipeline.py
+
+# 아직 s08 결과가 없으면 앞 세 정책만 먼저 수행
+python -u -X utf8 scripts/run_dcrnn_pipeline.py --settings full nearest_k8 wind_k8
+
+# validation 완료와 설정 확정 후 같은 전체 대상의 2024 재평가
+python -u -X utf8 scripts/run_dcrnn_pipeline.py --phase final
+```
+
+입력 준비 단계는 별도 Python 프로세스로 실행하여 누수 검사 등에서 사용한 메모리 객체가
+실제 모델 학습 입력에 남지 않게 합니다. 준비 단계 오류도 마지막 40줄의 정제된 출력과 함께
+기록합니다. Optimized-K에 필요한 세 s08 파일이 없으면 해당 정책에서 중단하며 이전 결과는 보존합니다.
+
+Python 예외가 발생하면 `$TSA_RESULTS/reports/errors/<UTC시각_UUID>.json`에 다음을 저장합니다.
+모델·정책·단계·평가 지점·지평·seed·epoch·batch·마지막 완료 epoch/체크포인트, 예외 종류·메시지·
+발생 파일/함수/줄 번호를 기록합니다. CUDA가 초기화된 경우 할당·예약 메모리도 기록합니다.
+변수 전체·소스 코드 줄·환경변수 전체·외부 명령 원문/출력은 담지 않습니다. 메시지의 URL과 알려진
+인증 정보 패턴을 제거합니다. 원래 오류는 보고서 저장이나 전송 실패로 덮어쓰지 않습니다.
+
+Drive가 설정되어 있으면 정기 5epoch 백업을 기다리지 않고 `<TSA_DRIVE_REMOTE>/error_reports/`에
+소형 오류 JSON을 즉시 복사하고 다운로드 SHA-256로 확인합니다. 각 전송 호출은 최대 30초이며
+업로드와 검증이 따로 수행됩니다. 보고서 옆 `.upload.json`에 verified/failed/not_configured를 남깁니다.
+보고서는 다음 정상 전체 결과 백업의 snapshots에도 포함됩니다.
+
+학습 중단의 원인이 3GB 디스크 보호인 경우에도 진단을 남길 수 있도록, **64KiB 이하 오류 보고서만**
+최소 실제 여유를 확인한 후 비상 저장·전송합니다. 학습 캐시와 모델 저장의 3GB 보호는 그대로입니다.
+디스크가 완전히 찼거나 Drive 인증/네트워크가 끊겼으면 원격 기록을 보장할 수 없습니다.
+로컬 보고서가 남았다면 연결을 고친 후 다음으로 미전송분을 재시도합니다.
+
+```bash
+python -u -X utf8 -m final.failure_report upload-pending
+```
+
+SIGKILL, OS OOM-killer, 서버 소멸·정전처럼 Python이 처리할 기회가 없는 종료는 즉시 오류 JSON을
+생성/전송할 수 없습니다. 이런 경우 마지막으로 게시 검증된 학습 백업을 복구합니다. Ctrl+C처럼
+Python이 받을 수 있는 중단은 보고서를 남기고 원래 중단을 전파합니다.

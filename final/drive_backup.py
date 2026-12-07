@@ -211,6 +211,25 @@ class DriveBackup:
             return self.backup("checkpoint epoch=" + str(epoch) + (" finished" if metadata.get("finished") else ""))
         return None
 
+    def backup_error_report(self, path):
+        """Small diagnostic upload independent of the training disk-space floor."""
+        path = Path(path)
+        relative = path.resolve().relative_to(self.results_root)
+        if (relative.parts[:2] != ("reports", "errors") or path.is_symlink()
+                or path.suffix != ".json" or path.stat().st_size > 64 * 1024):
+            raise DriveBackupError("Invalid bounded error report")
+        data = path.read_bytes()
+        remote = self.remote + "/error_reports/" + path.name
+        previous_timeout = self.timeout
+        self.timeout = min(self.timeout, 30)
+        try:
+            self._run(["copyto", str(path), remote, "--immutable", "--checksum", "--retries", "2"], "error report copy")
+            restored = self._run(["cat", remote, "--head", str(len(data) + 1)], "error report verification")
+        finally:
+            self.timeout = previous_timeout
+        if hashlib.sha256(restored).digest() != hashlib.sha256(data).digest() or path.read_bytes() != data:
+            raise DriveBackupError("Error report verification failed")
+
     def _remote_json(self, name):
         data = self._run(["cat", self.remote + "/" + name, "--head", str(MAX_JSON + 1)], "metadata download")
         if len(data) > MAX_JSON:

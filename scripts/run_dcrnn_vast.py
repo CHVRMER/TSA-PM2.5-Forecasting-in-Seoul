@@ -7,7 +7,7 @@ import sys
 sys.dont_write_bytecode = True
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--setting", choices=("full", "nearest_k8", "wind_k8", "optimized_k8"), default="nearest_k8")
     ap.add_argument("--phase", choices=("val", "final"), default="val")
@@ -45,10 +45,20 @@ def main(argv=None):
                   quick=a.quick, targets=None if a.all_targets else (a.targets or ["KR:111151"]),
                   resume=not a.no_resume)
     except (LowDiskSpace, DriveBackupError) as error:
+        from final.failure_report import report_failure
+        report_failure(error, {"stage": "launcher", "setting": a.setting, "phase": a.phase})
         print(f"STOPPED: {error}", flush=True)
         return 3
     print(score(out).round(3).to_string(index=False))
     return 0
+
+
+def main(argv=None):
+    repo = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(repo))
+    from final.failure_report import failure_scope
+    with failure_scope({"entrypoint": "run_dcrnn_vast", "stage": "launcher"}):
+        return _main(argv)
 
 
 if __name__ == "__main__":

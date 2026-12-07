@@ -31,6 +31,7 @@ class VastLauncherTests(unittest.TestCase):
         self.addCleanup(lambda: sys.path.__setitem__(slice(None), path))
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
+        self.stack.enter_context(patch("final.failure_report.report_failure"))
         self.stack.enter_context(patch.dict(os.environ, {"TSA_DRIVE_REMOTE": "gdrive:TSA/Test"}, clear=True))
         self.cuda = self.stack.enter_context(patch("torch.cuda.is_available", return_value=True))
         self.terrain = self.stack.enter_context(patch("final.s08_optimize.require_terrain_inputs"))

@@ -264,13 +264,18 @@ class Runner:
                 if on_checkpoint is not None:
                     on_checkpoint(saved_path, dict(epoch=start, finished=finished, restored=True))
                 print(f"{self.kind}: restored graph training after epoch {start}; finished={finished}", flush=True)
+        from final.failure_report import progress
         for ep in range(start, epochs) if not finished else ():
+            if checkpoint_dir is not None:
+                progress(epoch=ep + 1, batch=None)
             _check_disk_space()
             net.train()
             perm = rng.permutation(len(tr["hour"]))
             for b, i in enumerate(range(0, len(perm), bs)):
                 if max_batches and b >= max_batches:
                     break
+                if checkpoint_dir is not None:
+                    progress(batch=b + 1)
                 idx = perm[i:i + bs]
                 x, A, g, base = self.batch(tr, idx, True)
                 pred = net(x, A, g) + base[:, None]

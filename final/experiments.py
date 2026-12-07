@@ -140,7 +140,7 @@ def _run_lightgbm(store, held, phase, tr_sub, ev, cfg, seed, hs, selected, valid
     return p, details
 
 
-def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
+def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
         targets=None, resume=True, a_extended=False):
     ensure_disk_space(C.WORK)
     ensure_disk_space(C.RESULTS)
@@ -166,6 +166,9 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
     preds = []
     units = list(C.HORIZONS) if model == "B" or cfg["method"] == "optimized" else [None]
     for r, held in enumerate(rounds):
+        from final.failure_report import progress
+        if model in ("C", "D"):
+            progress(stage="feature_store", held=sorted(held), round=r + 1, total_rounds=len(rounds))
         tr_sub = F.train_targets(held)[:15] if quick else None
         for focus_h in units:
             store = store_for(cfg, horizon=focus_h)
@@ -178,6 +181,10 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                     preds.append(p)
                     print(f"reused {model}/{setting} round {r + 1}/{len(rounds)} h={hs} seed={seed} {phase}")
                     continue
+                from final.failure_report import progress
+                if model in ("C", "D"):
+                    progress(stage="evaluation_inputs", held=sorted(held), round=r + 1, total_rounds=len(rounds),
+                             horizons=list(hs), seed=seed, epoch=None, batch=None, last_completed_epoch=None)
                 started = time.perf_counter()
                 ensure_disk_space(C.WORK)
                 ensure_disk_space(C.RESULTS)
@@ -206,16 +213,22 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                     from final import model_cd as M
                     trs = tr_sub or F.train_targets(held)
                     graph_context = {**context, **unit, "phase": phase}
+                    def checkpoint_event(path, metadata):
+                        progress(last_completed_epoch=metadata["epoch"], last_checkpoint=str(path.relative_to(C.RESULTS)))
+                        if drive is not None:
+                            drive.on_checkpoint(path, metadata)
                     graph_persistence = dict(checkpoint_dir=C.RESULTS / "graph_training",
                                              resume=resume,
-                                             on_checkpoint=drive.on_checkpoint if drive else None)
+                                             on_checkpoint=checkpoint_event)
                     if phase == "val" and selected is None:
                         # Reuse exactly the same spatial split as B; no outer targets or future years.
                         manifest = D.internal_validation_manifest(held, tr_sub)
                         ex = manifest["excluded"]
+                        progress(stage="internal_validation_inputs")
                         tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
                         vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"])
                         tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
+                        progress(stage="internal_validation_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                         tune.fit(tt, vv, seed, epochs=2 if quick else 30, max_batches=20 if quick else 0,
                                  checkpoint_context={**graph_context, "stage": "internal_validation"},
                                  **graph_persistence)
@@ -226,13 +239,16 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                         gc.collect()
                     elif selected is None:
                         raise ValueError(f"No matching validated C/D epoch count: {validation_path}")
+                    progress(stage="outer_training_inputs")
                     tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"])
                     es = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
                                          (D.PHASE[phase][1],), cfg["drop"])
                     fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
+                    progress(stage="outer_training_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                     fitted.fit(tr, None, seed, epochs=int(selected["epochs"]), max_batches=20 if quick else 0,
                                checkpoint_context={**graph_context, "stage": "outer_refit"},
                                **graph_persistence)
+                    progress(stage="outer_prediction")
                     p = M.to_frame(es, fitted.predict(es), "C_gcngru" if model == "C" else "D_dcrnn")
                     details = {"validated": selected, "actual_epochs": fitted.epochs}
                     artifact = getattr(fitted, "checkpoint_path", None)
@@ -248,6 +264,8 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                 p = p.assign(setting=setting, scheme=scheme, phase=phase, scenario=scenario, seed=seed,
                              protocol_version=C.PIPELINE_VERSION)
                 details["seconds"] = round(time.perf_counter() - started, 3)
+                if model in ("C", "D"):
+                    progress(stage="save_completed_unit")
                 cache.save({**unit, "phase": phase}, p, details)
                 if drive is not None:
                     drive.backup("completed-experiment-unit")
@@ -262,6 +280,17 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
     if drive is not None:
         drive.backup("completed-experiment-run")
     return out
+
+
+def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
+        targets=None, resume=True, a_extended=False):
+    if model not in ("C", "D"):
+        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended)
+    from final.failure_report import failure_scope
+    context = dict(model=model, setting=setting, scheme=scheme, phase=phase, scenario=scenario,
+                   seeds=list(seeds), quick=quick, targets=targets, stage="startup")
+    with failure_scope(context):
+        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended)
 
 
 def time_inference(setting, n=5, horizon=0):

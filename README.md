@@ -176,3 +176,5 @@ DCRNN/GCN-GRU는 매 epoch 모델·optimizer·스케일러·난수·조기 종�
 | 9 | 고농도(≥36·≥76) 경보 평가: PR-AUC·F1·FAR, 2023에서 임계 조정 | `alerts` 결과 | 예정 |
 | 10 | **외부 기준선: O, Yoon & Park (2025, [AMT 18:1471](https://amt.copernicus.org/articles/18/1471/2025/))** 재현. GEMS L2 AOD + 기상 RF를 같은 LOSO 120곳·같은 낮 시간·공통 사례에서 비교(관측소 가스 입력 제외). IDW / AOD 모델 / B / B+AOD를 MAE 비율(2중 부트스트랩)·r·등급 일치율로 비교하고, 최근접 거리 구간별로 AOD의 추가 가치를 확인. 논문 수치(r 0.70)는 무작위 5-fold라 직접 비교하지 않음 | 외부 기준선 비교표 | 주 실험(B LOSO) 후, GEMS 자료 확보 필요 |
 | 11 | 지도 서비스(미측정 지점 추정 + 3·6·12시간 예측) | `docs/map-service/` | 최종 결과 후 |
+
+전체 120지점 DCRNN 실행은 `scripts/run_dcrnn_pipeline.py`를 사용합니다. 입력 준비·학습 오류는 `reports/errors/`에 기록하고 Drive `error_reports/`로 별도 검증 업로드합니다. 자세한 사용법은 [오류 보고·전체 실행 안내](final/DCRNN_DRIVE_RESUME_20261207.md)를 확인합니다.

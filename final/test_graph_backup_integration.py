@@ -61,7 +61,8 @@ class GraphBackupIntegrationTests(unittest.TestCase):
         for _, kwargs in self.calls:
             self.assertEqual(kwargs["checkpoint_dir"], C.RESULTS / "graph_training")
             self.assertTrue(kwargs["resume"])
-            self.assertEqual(kwargs["on_checkpoint"], self.drive.on_checkpoint)
+            kwargs["on_checkpoint"](C.RESULTS / "graph_training/test.pt", {"epoch": 1, "finished": False})
+            self.drive.on_checkpoint.assert_called_with(C.RESULTS / "graph_training/test.pt", {"epoch": 1, "finished": False})
             self.assertEqual(kwargs["checkpoint_context"]["held"], ["KR:T"])
         self.drive.preflight.assert_called_once()
         self.assertEqual([item.args[0] for item in self.drive.backup.call_args_list],
@@ -93,7 +94,8 @@ class GraphBackupIntegrationTests(unittest.TestCase):
         self.run_model(resume=False)
         for _, kwargs in self.calls:
             self.assertFalse(kwargs["resume"])
-            self.assertIsNone(kwargs["on_checkpoint"])
+            kwargs["on_checkpoint"](C.RESULTS / "graph_training/test.pt", {"epoch": 1, "finished": False})
+            self.drive.on_checkpoint.assert_not_called()
             self.assertEqual(kwargs["checkpoint_dir"], C.RESULTS / "graph_training")
         self.drive.preflight.assert_not_called()
 

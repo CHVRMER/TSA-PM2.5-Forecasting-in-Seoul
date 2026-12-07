@@ -122,7 +122,8 @@ def build():
     kr = frozen[np.isfinite(frozen.lon) & np.isfinite(frozen.lat)].copy()
     cn = china_stations()
     keys, pm = load_panel(kr, cn)
-    np.savez_compressed(C.work("panel.npz"), keys=np.array(keys), pm25=pm,
+    from final.runtime import atomic_npz
+    atomic_npz(C.work("panel.npz"), keys=np.array(keys), pm25=pm,
                         hours_utc=((C.HOURS - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(hours=1)).to_numpy())
 
     cm = pd.DataFrame({"station_key": cn.station_key.to_numpy(), "station_id": cn.station_id.to_numpy(),
@@ -206,7 +207,12 @@ def assign_targets(m):
 
 
 if __name__ == "__main__":
-    m = build()
-    print(m.groupby(["country", "is_input"]).size().to_string())
-    print("targets", int(m.is_target.sum()), "| per fold", m.target_fold.value_counts().sort_index().tolist())
-    print(m[m.is_target].groupby(["region_group", "density_tier"]).size().unstack(fill_value=0).to_string())
+    from final.runtime import LowDiskSpace
+    try:
+        m = build()
+        print(m.groupby(["country", "is_input"]).size().to_string())
+        print("targets", int(m.is_target.sum()), "| per fold", m.target_fold.value_counts().sort_index().tolist())
+        print(m[m.is_target].groupby(["region_group", "density_tier"]).size().unstack(fill_value=0).to_string())
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from final import config as C
+from final.runtime import atomic_parquet, atomic_csv, atomic_json
 
 GDAS_VARS = {"u10": "U10M", "v10": "V10M", "t2m": "T02M", "rh2m": "RH2M", "pblh": "PBLH", "psfc": "PRSS", "prcp": "TPP6"}
 GRID = dict(nx=360, ny=181, lon0=0.0, lat0=-90.0, d=1.0)      # GDAS1 lat-lon grid, point (1,1) at 0E 90S
@@ -402,7 +403,7 @@ def build_gdas(use_asos=True):
             est = est.stack().rename("r_" + v).reset_index().rename(columns={"level_1": "key"})
             g = g.merge(est, on=["key", "time_kst"], how="left")
             g["c_" + v] = g[v] + g["r_" + v].fillna(0.0)
-        asos_loso(res, site_xy).to_csv(C.work("met_asos_loso.csv"), index=False)
+        atomic_csv(C.work("met_asos_loso.csv"), asos_loso(res, site_xy), index=False)
     pre = "c_" if MET_MODE == "gdas+asos" else ""
     out = g[["key", "time_kst", "gdas_kind"]].rename(columns={"key": "station_key"})
     for v in VARS:
@@ -410,7 +411,7 @@ def build_gdas(use_asos=True):
     out = derive(out)
     out["sel_u"], out["sel_v"] = g["u10"].to_numpy(), g["v10"].to_numpy()             # selector wind: raw GDAS1
     out = derive(out, "sel_u", "sel_v", pre="sel_")
-    out.to_parquet(C.work("met_at_station.parquet"), index=False)
+    atomic_parquet(C.work("met_at_station.parquet"), out)
     return out
 
 
@@ -482,12 +483,10 @@ def build():
     pts = m[m.country.eq("KR")].rename(columns={"station_key": "key"})[["key", "lon", "lat"]]
     out = met_at_points(pts)
     dest = C.work("met_at_station.parquet")
-    temp = dest.with_suffix(".tmp.parquet")
-    out.to_parquet(temp, index=False)
-    os.replace(temp, dest)
+    atomic_parquet(dest, out)
     a = asos_at_origins()
-    asos_loso_only(a).to_csv(C.work("met_asos_loso.csv"), index=False)
-    C.work("met_asos_provenance.json").write_text(json.dumps({"mode": "asos", "source": str(C.RAW["asos"]), "rain_policy": "audited_conditional_zero_no_extra_fill", "prcp": "trailing_complete_3h_mm", "prcp6h": "trailing_complete_6h_mm", "target_exclusion_km": 1.0, "psfc": "station_pressure_hpa", "mslp": "sea_level_pressure_hpa", "pblh": "unavailable_not_invented"}, indent=2), encoding="utf-8")
+    atomic_csv(C.work("met_asos_loso.csv"), asos_loso_only(a), index=False)
+    atomic_json(C.work("met_asos_provenance.json"), {"mode": "asos", "source": str(C.RAW["asos"]), "rain_policy": "audited_conditional_zero_no_extra_fill", "prcp": "trailing_complete_3h_mm", "prcp6h": "trailing_complete_6h_mm", "target_exclusion_km": 1.0, "psfc": "station_pressure_hpa", "mslp": "sea_level_pressure_hpa", "pblh": "unavailable_not_invented"})
     return out
 
 
@@ -540,12 +539,17 @@ def asos_loso(res, site_xy):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--inventory")
-    ap.add_argument("--no-asos", action="store_true", help="GDAS1 modes only: skip the ASOS correction")
-    a = ap.parse_args()
-    if a.inventory:
-        for _ in read_arl(a.inventory, inventory=True):
-            pass
-    else:
-        print(build().describe().T.to_string())
+    from final.runtime import LowDiskSpace
+    try:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--inventory")
+        ap.add_argument("--no-asos", action="store_true", help="GDAS1 modes only: skip the ASOS correction")
+        a = ap.parse_args()
+        if a.inventory:
+            for _ in read_arl(a.inventory, inventory=True):
+                pass
+        else:
+            print(build().describe().T.to_string())
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

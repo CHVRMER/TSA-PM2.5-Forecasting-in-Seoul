@@ -24,3 +24,5 @@ venv/
 .env.*
 !.env.example
 /results/asos_final_*/
+
+/results/asos_one_site_*/

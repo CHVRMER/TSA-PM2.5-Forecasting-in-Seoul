@@ -124,6 +124,7 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 | [팀·AI 인수인계](docs/EXPERIMENT_HANDOFF.md) | 실행 계약, 단계별 파일, 확정/미확정 사항, 모델·통계·해석 제약 |
 | [AGENTS.md](AGENTS.md) | AI가 작업하기 전에 읽을 저장소 지침 |
 | [상세 실험 계획](final/PIPELINE.md) | 현재 주 실험의 연구 설계 |
+| [A–D 저장·자동 재개](final/ALL_MODEL_DISK_SAFETY_20261207.md) | 지평 공유 캐시, 3GB 보호, 기존 결과 호환과 검증 범위 |
 | [고정 명부](cohorts/pre2024-station-cohort-v1/README.md) | 504곳·120곳, 감사·선정 기준·해시 |
 | [ASOS 전처리 데이터](datasets/asos_national_2021_2024/README.md) | 기본 기상 입력, 변수 사전·파일·해시 명세 |
 | [가설 목록](docs/hypotheses.md) | 이전 가설·확장 분석 제안, 현재 실행 계약과 구분 |

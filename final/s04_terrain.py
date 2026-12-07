@@ -82,11 +82,12 @@ def build():
     if Path(C.RAW["coast"]).exists():
         cst = pd.read_csv(C.RAW["coast"])
         t["coast_km"] = [C.haversine(lo, la, cst.lon.to_numpy(), cst.lat.to_numpy()).min() for lo, la in zip(kr.lon, kr.lat)]
-    t.to_parquet(C.work("terrain_station.parquet"), index=False)
+    from final.runtime import atomic_parquet
+    atomic_parquet(C.work("terrain_station.parquet"), t)
     if "coast_km" in t:
         m["coastal"] = m.station_key.map(t.set_index("station_key").coast_km <= COASTAL_KM).astype("boolean")
         # Coast/terrain is a descriptor added after cohort freezing, not a reason to redraw targets.
-        m.to_parquet(C.work("stations_master.parquet"), index=False)
+        atomic_parquet(C.work("stations_master.parquet"), m)
     return t
 
 
@@ -97,4 +98,9 @@ def barrier(dem, lon1, lat1, lon2, lat2):
 
 
 if __name__ == "__main__":
-    print(build().describe().T.to_string())
+    from final.runtime import LowDiskSpace
+    try:
+        print(build().describe().T.to_string())
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

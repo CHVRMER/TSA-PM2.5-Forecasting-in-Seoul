@@ -36,16 +36,19 @@ class ExperimentResumeTests(unittest.TestCase):
         self.stack.enter_context(patch.object(D, "eval_table", return_value=self.ev))
         self.stack.enter_context(patch.object(D, "train_table", return_value=self.tr))
         self.stack.enter_context(patch.object(D, "model_columns", return_value=[]))
+        self.stack.enter_context(patch.object(D, "training_categories", return_value={}))
         self.stack.enter_context(patch.object(D, "internal_validation_tables", return_value=(self.tr, self.iv, {"validation_keys": ["KR:V"]})))
+        def select(tr, iv, cols, seed, **kw):
+            self.assertIs(tr, self.tr)
+            self.assertIs(iv, self.iv)
+            h = kw["horizons"][0]
+            kw["diagnostics"][str(h)] = {"mae_station_equal": 1., "role": "internal_2023_setting_selection"}
+            return {h: 37 + h}
+        self.stack.enter_context(patch.object(B, "select_rounds", side_effect=select))
         def fit(tr, ev, cols, seed, phase, **kw):
             h = kw["horizons"][0]
             self.seen.append((h, seed, phase, kw))
-            if phase == "val":
-                self.assertIs(kw["validation"], self.iv)
-                self.assertIs(kw["tuning_train"], self.tr)
-                kw["diagnostics"][str(h)] = {"mae_station_equal": 1., "role": "internal_2023_setting_selection"}
-            else:
-                self.assertEqual(kw["rounds"], {str(h): 37 + h})
+            self.assertEqual(kw["rounds"], {str(h): 37 + h})
             return ev[["station_key", "time_kst"]].assign(h=h, y_hat=10.), {h: 37 + h}
         self.stack.enter_context(patch.object(B, "fit_predict", side_effect=fit))
 

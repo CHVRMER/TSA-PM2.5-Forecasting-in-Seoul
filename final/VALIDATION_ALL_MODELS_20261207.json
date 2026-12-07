@@ -1,0 +1,161 @@
+{
+  "date_kst": "2026-12-07",
+  "passed": true,
+  "base_remote_commit": "f050240b0cc32b6c5651f7674ad805f4ea2b0bfe",
+  "reviewed_target_code": "59dc8e9359763043b21ffe4ba5d7b8e7023d7142230fd77a9d943337201acf38",
+  "core_suite": {
+    "passed": true,
+    "tests_run": 172,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "seconds": 422.11,
+    "modules": [
+      "test_scoring",
+      "test_met",
+      "test_protocol",
+      "test_features_network",
+      "test_experiments_resume",
+      "test_spatial_protocol",
+      "test_pipeline_integration",
+      "test_cohort",
+      "test_publish_guards",
+      "test_bundled_asos",
+      "test_memory_tables",
+      "test_memory_lifecycle",
+      "test_shared_cache",
+      "test_disk_guard",
+      "test_atomic_formats",
+      "test_runtime_compat",
+      "test_aux_disk_safety",
+      "test_graph_disk_safety",
+      "test_graph_resume"
+    ],
+    "scope": "Synthetic protocol checks, small real LightGBM and C/D CPU fits, actual bundled ASOS reads; no nationwide training"
+  },
+  "final_focused_suite": {
+    "passed": true,
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "test_features_network",
+      "test_runtime_compat",
+      "test_publish_guards"
+    ]
+  },
+  "real_sarima": {
+    "passed": true,
+    "same_forecast_array_exactly": true,
+    "samples": 120,
+    "forecast_origins": 6,
+    "horizons": [
+      0,
+      3,
+      6,
+      12
+    ],
+    "stations": 1,
+    "statsmodels_version": "0.15.0",
+    "scope": "small real SARIMA before/after guard fit, no production data/training"
+  },
+  "graph_equivalence": {
+    "passed": true,
+    "models": [
+      "C",
+      "D"
+    ],
+    "seeds": [
+      11,
+      22
+    ],
+    "device": "cpu",
+    "state_tensors_predictions_epochs_rng_equal": true,
+    "scope": "Small actual seeded fits, guarded versus guard-disabled; original module comparison also reported by independent reviewer"
+  },
+  "live_compatibility": {
+    "passed": true,
+    "reviewed_target_code": "59dc8e9359763043b21ffe4ba5d7b8e7023d7142230fd77a9d943337201acf38",
+    "contexts": 8,
+    "imported_completed_units": 22,
+    "validated_records_imported": 20,
+    "production_source_or_result_writes": false,
+    "feature_generation_calls": 0,
+    "model_fit_calls": 0,
+    "network_requests": 0,
+    "scope": "Temporary checkpoint copies; simulate same deployment path for feature signature, retain real prepared input identities. Actual active checkout is unchanged."
+  },
+  "existing_feature_cache_reads": [
+    {
+      "method": "full",
+      "k": 8,
+      "rows": 11688,
+      "sha256": "251b80354d666cf63b8726e35655cb228cd6bcecd6ee41bd3eaaa1d8a63ebf96"
+    },
+    {
+      "method": "nearest",
+      "k": 8,
+      "rows": 11688,
+      "sha256": "d71c7fd7d92bacfed26fdcb17016dd0760b8cc949628006fed9f7d5809604394"
+    },
+    {
+      "method": "wind",
+      "k": 8,
+      "rows": 11688,
+      "sha256": "be3d4617c7919dcbb908c82c75850666c247abefed92bfa4e8e6bfb826cc928a"
+    },
+    {
+      "method": "nearest",
+      "k": 16,
+      "rows": 11688,
+      "sha256": "771dd9077e4726df55c6e0953ba9c7bca9ed9a8547c8003965c461fb78027f51"
+    },
+    {
+      "method": "wind",
+      "k": 16,
+      "rows": 11688,
+      "sha256": "a6fe692a41705ad5563869b0ec60a9608cecc447a0f2064bd5ed6d0af155079d"
+    },
+    {
+      "method": "nearest",
+      "k": 32,
+      "rows": 11688,
+      "sha256": "daa2cc858ccb9f1bf37f8ace1b72212c2ab78abbfc3f9add5c86ffea31ffef9d"
+    }
+  ],
+  "production_data_or_source_modified": false,
+  "nationwide_training_executed": false,
+  "old_cache_deleted": false,
+  "scope": "All active final/ model pipelines and shared preparation/diagnostics; legacy archives are unchanged. No new model scores generated.",
+  "pre_integration_core_suite": {
+    "passed": true,
+    "tests_run": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "seconds": 234.125,
+    "modules": [
+      "test_scoring",
+      "test_met",
+      "test_protocol",
+      "test_features_network",
+      "test_experiments_resume",
+      "test_spatial_protocol",
+      "test_pipeline_integration",
+      "test_cohort",
+      "test_publish_guards",
+      "test_bundled_asos",
+      "test_memory_tables",
+      "test_memory_lifecycle",
+      "test_shared_cache",
+      "test_disk_guard",
+      "test_atomic_formats",
+      "test_runtime_compat",
+      "test_aux_disk_safety",
+      "test_graph_disk_safety",
+      "test_graph_resume"
+    ],
+    "scope": "Synthetic protocol checks, small real LightGBM and C/D CPU fits, actual bundled ASOS reads; no nationwide training"
+  },
+  "upstream_integration": "Preserved teammate f050240 scoring/bootstrap/grade-metric changes; reran the complete suite and actual saved-result compatibility on merged sources. No target selection, feature, fitted-model or seed change from this integration."
+}

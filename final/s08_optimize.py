@@ -20,7 +20,7 @@ from final import data as D
 from final import features as F
 from final.evaluate import calendar_blocks, station_equal_mean as station_equal_mae
 from final.model_b import PARAMS
-from final.runtime import RunCache
+from final.runtime import RunCache, DiskSpaceCallback, ensure_disk_space, atomic_parquet, atomic_json
 
 N_BOOT = 10
 GROUP_NAMES = [f"cell{j:02d}" for j in range(C.N_CELLS)]
@@ -55,7 +55,8 @@ def train_dropout(tr, cols, groups, seed, horizon=0, num_rounds=800):
     x = D.to_lgb(t, cols)
     for g, gc in groups.items():
         x.loc[rng.random(len(x)) < C.DROPOUT, gc] = np.nan
-    return lgb.train(dict(PARAMS, seed=seed), lgb.Dataset(x, t[y]), num_rounds)
+    return lgb.train(dict(PARAMS, seed=seed), lgb.Dataset(x, t[y]), num_rounds,
+                     callbacks=[DiskSpaceCallback()])
 
 
 def backward(b, x, y, groups, rows, stations=None):
@@ -65,6 +66,8 @@ def backward(b, x, y, groups, rows, stations=None):
     st = np.asarray(stations)[rows] if stations is not None else np.repeat("all", len(rows))
 
     def error(hide):
+        ensure_disk_space(C.WORK)
+        ensure_disk_space(C.RESULTS)
         yh = np.maximum(b.predict(masked(xr, groups, hide)), 0)
         return station_equal_mae(np.abs(yh - yr), st)
 
@@ -141,6 +144,8 @@ def run(n_targets=None, seed=C.SEED, horizons=None, n_boot=N_BOOT, num_rounds=80
         for level, level_keys in _levels(keys):
             items = [((), np.arange(len(vv)))] if not level_keys else vv.groupby(level_keys, observed=True, dropna=False).indices.items()
             for cond, idx in items:
+                ensure_disk_space(C.WORK)
+                ensure_disk_space(C.RESULTS)
                 idx = np.asarray(idx, dtype=int)
                 if level != "global" and (len(idx) < C.MIN_COND_ROWS or vv.iloc[idx].station_key.nunique() < 2):
                     continue             # explicit hierarchy: unseen / sparse cases use a coarser saved rule
@@ -148,6 +153,7 @@ def run(n_targets=None, seed=C.SEED, horizons=None, n_boot=N_BOOT, num_rounds=80
                 freq = pd.Series(0.0, index=list(groups))
                 blocks = np.unique(week[idx])
                 for _ in range(n_boot):
+                    ensure_disk_space(C.RESULTS)
                     sampled = rng.choice(blocks, len(blocks), replace=True)
                     bi = np.concatenate([idx[week[idx] == block] for block in sampled])
                     chosen, _, _ = backward(b, x, y, groups, bi, vv.station_key)
@@ -171,12 +177,12 @@ def run(n_targets=None, seed=C.SEED, horizons=None, n_boot=N_BOOT, num_rounds=80
     C.RESULTS.mkdir(parents=True, exist_ok=True)
     opt, shap = pd.DataFrame(rows_out), pd.concat(shap_out, ignore_index=True)
     # Resume protection uses a content fingerprint. Never load an old h=0-only rule for another horizon.
-    opt.to_parquet(C.RESULTS / "optimal_groups.parquet", index=False)
-    shap.to_parquet(C.RESULTS / "shap_groups.parquet", index=False)
-    (C.RESULTS / "optimization_manifest.json").write_text(json.dumps({**manifest, "pipeline_version": C.PIPELINE_VERSION,
+    atomic_parquet(C.RESULTS / "optimal_groups.parquet", opt)
+    atomic_parquet(C.RESULTS / "shap_groups.parquet", shap)
+    atomic_json(C.RESULTS / "optimization_manifest.json", {**manifest, "pipeline_version": C.PIPELINE_VERSION,
         "seed": seed, "horizons": sorted(opt.h.unique().tolist()), "n_boot": n_boot, "rounds": num_rounds,
         "objective": "station_equal_mae", "domestic_cells_only": True, "requires_actual_refit": True,
-        "note": "fixed-model masking is not evidence of accuracy after removing stations"}, indent=2), encoding="utf-8")
+        "note": "fixed-model masking is not evidence of accuracy after removing stations"})
     return opt, shap
 
 
@@ -219,11 +225,16 @@ def allowed_fn_from(opt, horizon=None):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--targets", type=int, help="development station cap for a smoke run")
-    ap.add_argument("--horizons", nargs="+", type=int, choices=list(C.HORIZONS))
-    ap.add_argument("--n-boot", type=int, default=N_BOOT)
-    ap.add_argument("--rounds", type=int, default=800)
-    a = ap.parse_args()
-    opt, _ = run(a.targets, horizons=a.horizons, n_boot=a.n_boot, num_rounds=a.rounds)
-    print(opt.groupby(["h", "rule_level"]).kept.mean().round(2).to_string())
+    from final.runtime import LowDiskSpace
+    try:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--targets", type=int, help="development station cap for a smoke run")
+        ap.add_argument("--horizons", nargs="+", type=int, choices=list(C.HORIZONS))
+        ap.add_argument("--n-boot", type=int, default=N_BOOT)
+        ap.add_argument("--rounds", type=int, default=800)
+        a = ap.parse_args()
+        opt, _ = run(a.targets, horizons=a.horizons, n_boot=a.n_boot, num_rounds=a.rounds)
+        print(opt.groupby(["h", "rule_level"]).kept.mean().round(2).to_string())
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

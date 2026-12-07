@@ -36,6 +36,7 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 - Report station-equal MAE, common cases/coverage, two-way (station × shared seven-day date-block) bootstrap uncertainty, AirKorea grade agreement, CSI/FAR/POD for >=36 and normalised MAE. Do not assume pandas integer timestamp units are nanoseconds.
 - SHAP explains model contributions; fixed-model masking screens candidates; retraining tests removed-input accuracy.
 - Keep completed-unit resume/fingerprints and validated round transfer. No silent final-round defaults or partial-result overwrite.
+- A–D share hshared feature tables for Full/Nearest/Wind; Optimized stays horizon/rule specific. Preserve the common disk guard (3e9 bytes + 64MiB + pending writes), guarded atomic output paths, and model loop checks. Read `final/ALL_MODEL_DISK_SAFETY_20261207.md` before changing checkpoint/cache logic. Exact-code legacy migration is opt-in through `resume_compatibility.json`; source edits invalidate its target fingerprint. Never weaken identity checks to reuse unknown results or update code underneath an active run.
 - Whole-country retraining is separate from a code check. Use small synthetic regressions for implementation verification and label the scope of every claimed result.
 
 ## Checks

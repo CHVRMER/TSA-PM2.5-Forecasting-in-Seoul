@@ -49,8 +49,10 @@ class PartialOutputGuardTests(unittest.TestCase):
         tr = pd.DataFrame({"station_key": ["KR:donor"], "y_h0": [10.]})
         self.stack.enter_context(patch.object(D, "train_table", return_value=tr))
         self.stack.enter_context(patch.object(D, "model_columns", return_value=[]))
+        self.stack.enter_context(patch.object(D, "training_categories", return_value={}))
         self.stack.enter_context(patch.object(D, "internal_validation_tables",
                                             return_value=(tr, tr, {"validation_keys": ["KR:inner"]})))
+        self.stack.enter_context(patch.object(B, "select_rounds", return_value={0: 3}))
         self.fit = self.stack.enter_context(patch.object(B, "fit_predict", side_effect=self.fit_predict))
 
     @staticmethod

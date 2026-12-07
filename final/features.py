@@ -61,6 +61,8 @@ def optional(name):
 
 def build_pairs():
     """Every KR station (as a possible target) x KR input stations within RADIUS_KM, itself excluded."""
+    from final.runtime import ensure_disk_space, atomic_parquet
+    ensure_disk_space(C.WORK)
     m = master()
     kr, inp = m[m.country.eq("KR")], m[m.country.eq("KR") & m.is_input]
     d = C.haversine(kr.lon.to_numpy()[:, None], kr.lat.to_numpy()[:, None], inp.lon.to_numpy()[None], inp.lat.to_numpy()[None])
@@ -79,7 +81,7 @@ def build_pairs():
         dem = Raster(C.RAW["dem"])
         xy = m.set_index("station_key")[["lon", "lat"]]
         p["barrier_m"] = [barrier(dem, *xy.loc[t], *xy.loc[n]) for t, n in zip(p.target, p.neighbor)]
-    p.sort_values(["target", "dist_km"]).to_parquet(C.work("pairs_kr.parquet"), index=False)
+    atomic_parquet(C.work("pairs_kr.parquet"), p.sort_values(["target", "dist_km"]))
     return p
 
 
@@ -383,7 +385,7 @@ def file_signature(path, hash_small=True):
     return [str(path.resolve()), stat.st_size, stat.st_mtime_ns]
 
 
-def inputs_fingerprint(optimized=False, extra=None):
+def inputs_fingerprint(optimized=False, extra=None, source_signature=None):
     files = [C.work(n) for n in CACHE_INPUTS]
     if optimized:
         files.append(C.RESULTS / "optimal_groups.parquet")
@@ -396,36 +398,57 @@ def inputs_fingerprint(optimized=False, extra=None):
     settings["origins_digest"] = hashlib.sha256(origin_array.tobytes()).hexdigest()
     settings["pipeline_version"] = getattr(C, "PIPELINE_VERSION", None)
     payload = {"version": CACHE_VERSION, "settings": settings, "inputs": [file_signature(f) for f in files],
-               "code": file_signature(__file__), "extra": extra}
+               "code": file_signature(__file__) if source_signature is None else source_signature, "extra": extra}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()[:20]
 
 
 def atomic_cache(path, frame, selection):
     """Interrupted writes never leave a completed-looking parquet/selection pair."""
+    # Local import avoids runtime -> features -> runtime import cycles.
+    from final.runtime import ensure_disk_space, guarded_binary_file
+
     path = Path(path)
     tmp = path.with_suffix(".parquet.tmp")
     stmp = path.with_suffix(".sel.npy.tmp")
-    frame.to_parquet(tmp, index=False)
-    with stmp.open("wb") as f:
-        np.save(f, selection.astype(np.int32))
+    selected = selection.astype(np.int32, copy=False)
+    # A single station table is small relative to the disk floor. Budget the
+    # uncompressed table plus the NPY before either temporary output is written.
+    reserve = int(frame.memory_usage(index=True, deep=True).sum()) + selected.nbytes + 1024 * 1024
+    ensure_disk_space(path, additional_bytes=reserve)
+    with guarded_binary_file(tmp, expected_bytes=reserve) as stream:
+        frame.to_parquet(stream, index=False)
+    ensure_disk_space(path, additional_bytes=selected.nbytes + 128)
+    with guarded_binary_file(stmp, expected_bytes=selected.nbytes + 128) as f:
+        np.save(f, selected)
+    ensure_disk_space(path)
     os.replace(stmp, path.with_suffix(".sel.npy"))
     os.replace(tmp, path)
+    ensure_disk_space(path)
 
 
 class FeatureStore:
     """Cache identity includes selector values, frozen rules, inputs, and feature code."""
 
     def __init__(self, method="nearest", k=C.K, allowed_fn=None, tag=None, horizon=None, cache_extra=None):
-        self.method, self.k, self.allowed_fn, self.horizon = method, k, allowed_fn, horizon
+        self.method, self.k, self.allowed_fn = method, k, allowed_fn
+        self.requested_horizon = horizon
+        # Full/Nearest/Wind features already contain every C.HORIZONS label and
+        # their donor selection does not depend on the forecast horizon. Store
+        # one exact table for all horizons. Optimized rules CAN depend on h.
+        self.horizon = horizon if method == "optimized" else None
         if method == "optimized" and allowed_fn is None:
             raise ValueError("optimized selection requires validation rules")
         rule = getattr(allowed_fn, "fingerprint", None)
         if method == "optimized" and rule is None:
             raise ValueError("optimized callback must expose its frozen-rule fingerprint")
-        hz = "all" if horizon is None else str(horizon)
-        extra = {"rule": rule, "horizon": horizon, "extra": cache_extra}
+        hz = ("all" if horizon is None else str(horizon)) if method == "optimized" else "shared"
+        extra = {"rule": rule, "horizon": self.horizon, "extra": cache_extra}
         self.fingerprint = inputs_fingerprint(method == "optimized", extra)
         self.dir = C.work(f"features/{tag or method}_k{k}_h{hz}_{self.fingerprint}")
+        from final.resume_compat import compatible_feature_dir
+        previous = compatible_feature_dir(method, k, extra, method == "optimized", tag, horizon)
+        if previous is not None:
+            self.dir = previous
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def exclusions(self, tkey, exclude):

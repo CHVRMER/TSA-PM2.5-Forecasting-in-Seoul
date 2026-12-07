@@ -1,0 +1,292 @@
+{
+  "date_kst": "2026-12-07",
+  "passed": true,
+  "scope": "Shared non-optimized feature cache, verified local deduplication, 3GB disk guard, audited completed-unit import; no nationwide fitting/download",
+  "cache": {
+    "before_bytes": 56996962837,
+    "after_bytes": 17559356378,
+    "duplicate_bytes_removed": 39437606459,
+    "files_hashed": 16798,
+    "conflicts": 0,
+    "shared_files": 5292,
+    "legacy_files_unlinked": 16798,
+    "retained_temporary_files": [
+      {
+        "path": "wind_k8_h3_2618478813d07b87c49a/KR_735142__9c8d13748ae807b3.parquet.tmp",
+        "reason": "unfinished_or_unknown"
+      }
+    ],
+    "free_bytes_before": 1141817344,
+    "free_bytes_after_maintenance": 40603705344,
+    "free_bytes_at_final_report": 40611643392,
+    "plan_sha256": "ca7e5396c16f529fdaa2fb18b6f721d9d6b8032e3d99c1a2afcad24f757617ae",
+    "receipt_sha256": "6ca291e83fc58353f041370e99e503dfbdfee6fed28e19e05bb162adcd0a0312",
+    "raw_data_and_model_results_modified": false,
+    "shared_groups": [
+      {
+        "method": "full",
+        "pair_count": 882,
+        "directory": "full_k8_hshared_a2f10533f01d7ff07d26"
+      },
+      {
+        "method": "nearest",
+        "pair_count": 882,
+        "directory": "nearest_k8_hshared_a2f10533f01d7ff07d26"
+      },
+      {
+        "method": "wind",
+        "pair_count": 882,
+        "directory": "wind_k8_hshared_a2f10533f01d7ff07d26"
+      }
+    ]
+  },
+  "disk_guard": {
+    "floor_bytes": 3000000000,
+    "margin_bytes": 67108864,
+    "budget_next_write": true,
+    "checkpoints": [
+      "experiment start/unit boundaries",
+      "JSON/Parquet/NumPy writes",
+      "between LightGBM trees"
+    ],
+    "limitation": "Not a system-wide disk reservation; an interrupted current model unit restarts, saved validated rounds and completed units are reused"
+  },
+  "core_tests": {
+    "passed": true,
+    "tests_run": 131,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "seconds": 117.958,
+    "modules": [
+      "final.test_scoring",
+      "final.test_met",
+      "final.test_protocol",
+      "final.test_features_network",
+      "final.test_experiments_resume",
+      "final.test_spatial_protocol",
+      "final.test_pipeline_integration",
+      "final.test_cohort",
+      "final.test_publish_guards",
+      "final.test_bundled_asos",
+      "final.test_memory_tables",
+      "final.test_memory_lifecycle",
+      "final.test_shared_cache",
+      "final.test_disk_guard"
+    ],
+    "scope": "Synthetic protocol regressions, small actual LightGBM/graph CPU fits and bundled ASOS reads; no nationwide training"
+  },
+  "maintenance_migration_tests": {
+    "tests_run": 16,
+    "passed": 15,
+    "skipped": 1,
+    "skip_reason": "Windows symbolic-link creation unavailable; actual NTFS hardlink maintenance succeeded"
+  },
+  "small_real_lightgbm_equivalence": {
+    "passed": true,
+    "cases": [
+      {
+        "seed": 11,
+        "h": 0,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 11,
+        "h": 3,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 22,
+        "h": 0,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 22,
+        "h": 3,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      }
+    ],
+    "original_code_read_only": true,
+    "scope": "Small real LightGBM fits; no nationwide model training"
+  },
+  "completed_unit_import": {
+    "status": "imported_verified",
+    "apply": true,
+    "contexts": 5,
+    "completed_units": 11,
+    "validated_records": 9,
+    "original_result_files_verified": 45,
+    "source_unchanged": true,
+    "snapshot_sha256": "b98de3f6046d18e4aa5288ea9656f9c86ad3c41b5787d92eb27262b735972e40",
+    "cache_receipt_sha256": "6ca291e83fc58353f041370e99e503dfbdfee6fed28e19e05bb162adcd0a0312",
+    "approved_code_sha256": "b3d159fa803375384b2ead4fb57557413bf7fd5a7b41502844aa557e21c1e81c",
+    "reviewed_changed_files": {
+      "experiments.py": "6e1b10af70c56c886627310cf9cc4148e85b5375cd2031ba43225faca656576b",
+      "features.py": "a9553a11445115a61b3e249b3f1f656e80d7d06b43c255364512a52e5d0b4e1c",
+      "model_b.py": "92a6b3fbd5440988b6f1d8a8cc30562afe49c244f8d5e2a5b09d6c60dab53c7f",
+      "runtime.py": "463b5b78a9d589b17c33aa5165c1bce7f5069ae566260c288a6990801c03a75c"
+    },
+    "numerical_feature_transforms_unchanged": true,
+    "runs": [
+      {
+        "source_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\1e6b7ec5d1e878d67ffb",
+        "destination_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\318d94ba87bfa9ac1a06",
+        "source_signature": "1e6b7ec5d1e878d67ffbe318faf366037cf120070dfd72705c41cfd02d7c568c",
+        "destination_signature": "318d94ba87bfa9ac1a06b98268d4e40b7b3d759c85d71db9e7c6d6a5bc4216f4"
+      },
+      {
+        "source_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\66e8d126a2328b48fb7f",
+        "destination_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\656402dbb7375c87a01e",
+        "source_signature": "66e8d126a2328b48fb7fc1e6cf450379fc1eed3f7953804f59beb76f2cb70145",
+        "destination_signature": "656402dbb7375c87a01e2963e5d9b4754adf6f12268f38a82ae3661cc84b7e66"
+      },
+      {
+        "source_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\87b9321302a6e2126aa6",
+        "destination_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\b70a595b5ca342a3ff72",
+        "source_signature": "87b9321302a6e2126aa655ab21e5291cf5d0f3b7aa548af8cee147bf22d291a9",
+        "destination_signature": "b70a595b5ca342a3ff72af7d3856ac4df169ecb43de03bb4a94b674849297411"
+      },
+      {
+        "source_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\bf6dcbd4b1675949a33a",
+        "destination_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\29263cc88192ed2fbfaa",
+        "source_signature": "bf6dcbd4b1675949a33a0293b6df9a329ea31e540f10b4c5ffadb03342472224",
+        "destination_signature": "29263cc88192ed2fbfaacd80d0f744b8bc003701d6f0b5408b2d418e9f4d72cc"
+      },
+      {
+        "source_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\c5d13f1e9c817f1f7b5c",
+        "destination_root": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\checkpoints\\594e3283a5be1d065653",
+        "source_signature": "c5d13f1e9c817f1f7b5c4e5d70cf58584c42ed96fc703327865fa675ffe6b408",
+        "destination_signature": "594e3283a5be1d06565314c007a13ce1737963fc9054a11c3c4b59e0dc2d168d"
+      }
+    ],
+    "model_training_performed": false,
+    "completed_at_utc": "2026-12-07T02:29:03.599738+00:00"
+  },
+  "actual_resume": {
+    "passed": true,
+    "completed_runs": [
+      {
+        "model": "B",
+        "setting": "nearest_k8",
+        "rows": 11680,
+        "horizons": [
+          0,
+          3,
+          6,
+          12
+        ]
+      },
+      {
+        "model": "B",
+        "setting": "full",
+        "rows": 11680,
+        "horizons": [
+          0,
+          3,
+          6,
+          12
+        ]
+      },
+      {
+        "model": "A",
+        "setting": "full",
+        "rows": 11680,
+        "horizons": [
+          0,
+          3,
+          6,
+          12
+        ]
+      },
+      {
+        "model": "A",
+        "setting": "nearest_k8",
+        "rows": 11680,
+        "horizons": [
+          0,
+          3,
+          6,
+          12
+        ]
+      }
+    ],
+    "wind_h0_reused_pending": [
+      {
+        "held": [
+          "KR:111151"
+        ],
+        "h": 3,
+        "phase": "val"
+      }
+    ],
+    "shared_cache_reads": [
+      {
+        "method": "full",
+        "directory": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\work\\asos_final_v3_20261206\\features\\full_k8_hshared_a2f10533f01d7ff07d26",
+        "rows": 11688,
+        "horizons_reused": [
+          0,
+          3,
+          6,
+          12
+        ]
+      },
+      {
+        "method": "nearest",
+        "directory": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\work\\asos_final_v3_20261206\\features\\nearest_k8_hshared_a2f10533f01d7ff07d26",
+        "rows": 11688,
+        "horizons_reused": [
+          0,
+          3,
+          6,
+          12
+        ]
+      },
+      {
+        "method": "wind",
+        "directory": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\work\\asos_final_v3_20261206\\features\\wind_k8_hshared_a2f10533f01d7ff07d26",
+        "rows": 11688,
+        "horizons_reused": [
+          0,
+          3,
+          6,
+          12
+        ]
+      }
+    ],
+    "original_results_unchanged": 45,
+    "aggregate_files_not_rewritten": [
+      "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\predictions\\B__nearest_k8__loso__val__loso_h0-3-6-12__targets-c11a7005542e.parquet",
+      "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\predictions\\B__full__loso__val__loso_h0-3-6-12__targets-c11a7005542e.parquet",
+      "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\predictions\\A__full__loso__val__loso_h0-3-6-12__targets-c11a7005542e.parquet",
+      "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\results\\asos_one_site_20261206\\predictions\\A__nearest_k8__loso__val__loso_h0-3-6-12__targets-c11a7005542e.parquet"
+    ],
+    "model_fit_calls": 0,
+    "feature_generation_calls": 0,
+    "network_requests": 0
+  },
+  "python_syntax_files": 37,
+  "preserved_scientific_contract": [
+    "float64 feature values and null masks",
+    "feature formulas and donor selections",
+    "all horizon labels",
+    "valid training rows and time splits",
+    "LightGBM parameters, seeds and validated rounds",
+    "Optimized horizon-specific rule/cache separation"
+  ],
+  "evidence_directory": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Shared_Cache_Fix_20261207",
+  "not_run": [
+    "remaining Wind-K8 h3/h6/h12 full-scale fits",
+    "2024 final fits",
+    "ERA5 downloads",
+    "Git commit or push"
+  ]
+}

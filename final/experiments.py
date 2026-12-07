@@ -6,6 +6,7 @@ Primary B comparisons share one 32-cell representation. *_slots is an optional s
 Internal unseen development stations' 2023 labels choose rounds; outer target labels are not consulted.
 """
 import argparse
+import gc
 import json
 import re
 import time
@@ -16,7 +17,7 @@ import pandas as pd
 from final import config as C
 from final import data as D
 from final import features as F
-from final.runtime import RunCache, atomic_json, atomic_parquet, digest
+from final.runtime import RunCache, atomic_json, atomic_parquet, digest, ensure_disk_space, LowDiskSpace
 
 COND_COLS = ["season", "wind_sector", "density_tier", "region_group", "coastal", "nearest_valid_km", "n_selected"]
 
@@ -60,11 +61,89 @@ def out_path(model, setting, scheme, phase, scenario, quick=False, targets=None)
 
 
 def _validation_path(cache, unit):
-    return cache.root / ("validation_" + digest(unit) + ".json")
+    return cache.validation_path(unit)
+
+
+def _read_validation(path, model, hs, phase):
+    if not path.exists():
+        return None
+    try:
+        selected = json.loads(path.read_text(encoding="utf-8"))
+        if model == "B":
+            from final.model_b import rounds_for
+            for h in hs:
+                rounds_for(selected["rounds"], h)
+        elif model in ("C", "D"):
+            value = selected["epochs"]
+            if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+                raise ValueError("invalid graph epoch count")
+        return selected
+    except (OSError, ValueError, KeyError, TypeError):
+        if phase == "val":
+            print(f"invalid validation record; selecting again: {path.name}", flush=True)
+            return None
+        raise ValueError(f"Invalid validation record: {path}; run matching val again") from None
+
+
+def _run_lightgbm(store, held, phase, tr_sub, ev, cfg, seed, hs, selected, validation_path, quick,
+                  validation_identity=None):
+    """Tune, free tuning data, then assemble outer training data; return only small predictions."""
+    from final import model_b as B
+
+    ensure_disk_space(C.WORK)
+    ensure_disk_space(C.RESULTS)
+    if phase != "val" and selected is None:
+        raise ValueError(f"No matching validation checkpoint: {validation_path}; run this configuration in val first")
+    print(f"reading B category metadata h={hs} seed={seed} {phase}", flush=True)
+    schema = []
+    categories = D.training_categories(store, held, phase, tr_sub, schema_out=schema)
+    cols = D.model_columns(pd.DataFrame(columns=schema) if schema else ev, cfg["drop"], cfg["rep"])
+    absent = [c for c in cols if c not in ev]
+    if absent:
+        ev = ev.reindex(columns=[*ev.columns, *absent])
+    if phase == "val" and selected is None:
+        print(f"preparing B internal validation h={hs} seed={seed}", flush=True)
+        # Preserve the original categorical universe even though outer numeric rows
+        # are deliberately not kept alive during tuning.
+        tuning, iv, manifest = D.internal_validation_tables(store, held, tr_sub, columns=cols, horizons=hs,
+                                                           label_horizon=hs[0] if len(hs) == 1 else None)
+        if set(held) & (set(tuning.station_key) | set(iv.station_key)):
+            raise ValueError("Outer target labels must not enter internal tuning")
+        categories = B.category_levels((ev, iv), cols, categories)
+        validation_scores = {}
+        print(f"tuning B h={hs}: train_rows={len(tuning)} validation_rows={len(iv)} features={len(cols)}", flush=True)
+        used = B.select_rounds(tuning, iv, cols, seed, max_rounds=200 if quick else 2000,
+                               horizons=hs, diagnostics=validation_scores, categories=categories)
+        selected = {"rounds": {str(h): int(v) for h, v in used.items()},
+                    "internal_validation": manifest, "selection_scores": validation_scores,
+                    "category_levels": categories}
+        if validation_identity is not None:
+            selected["identity"] = validation_identity
+        atomic_json(validation_path, selected)
+        del tuning, iv
+        gc.collect()
+    elif phase == "val" and selected is not None:
+        categories = B.category_levels((ev,), cols, selected.get("category_levels", categories))
+        print(f"reused B validation rounds h={hs} seed={seed}", flush=True)
+    elif selected is None:
+        raise ValueError(f"No matching validation checkpoint: {validation_path}; run this configuration in val first")
+    print(f"preparing B outer training h={hs} seed={seed} {phase}", flush=True)
+    tr = D.train_table(store, held, phase, tr_sub, columns=cols, horizons=hs,
+                       label_horizon=hs[0] if len(hs) == 1 else None)
+    print(f"fitting B h={hs}: train_rows={len(tr)} features={len(cols)} {phase}", flush=True)
+    p, used = B.fit_predict(tr, ev, cols, seed, phase, rounds=selected["rounds"],
+                            horizons=hs, categories=categories)
+    details = {"validated": selected, "actual_rounds": used, "representation": cfg["rep"]}
+    del tr
+    gc.collect()
+    p["model"] = "B_lgbm"
+    return p, details
 
 
 def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
         targets=None, resume=True, a_extended=False):
+    ensure_disk_space(C.WORK)
+    ensure_disk_space(C.RESULTS)
     cfg = parse(setting)
     rounds = D.rounds(scheme)
     if targets is not None:
@@ -95,10 +174,12 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                     print(f"reused {model}/{setting} round {r + 1}/{len(rounds)} h={hs} seed={seed} {phase}")
                     continue
                 started = time.perf_counter()
+                ensure_disk_space(C.WORK)
+                ensure_disk_space(C.RESULTS)
                 ev = D.eval_table(store, held, phase, scenario)
                 cond = ev[["station_key", "time_kst", *[c for c in COND_COLS if c in ev]]]
                 validation_path = _validation_path(cache, unit)
-                selected = json.loads(validation_path.read_text(encoding="utf-8")) if validation_path.exists() else None
+                selected = _read_validation(validation_path, model, hs, phase)
                 details = {}
                 if model == "A":
                     from final import model_a as A
@@ -114,29 +195,14 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                             p.append(A.sarima_idw(ev, sel, fc))
                     p = pd.concat(p, ignore_index=True)
                 elif model == "B":
-                    from final import model_b as B
-                    tr = D.train_table(store, held, phase, tr_sub)
-                    cols = D.model_columns(tr, cfg["drop"], cfg["rep"])
-                    if phase == "val":
-                        tuning, iv, manifest = D.internal_validation_tables(store, held, tr_sub)
-                        validation_scores = {}
-                        p, used = B.fit_predict(tr, ev, cols, seed, phase, max_rounds=200 if quick else 2000,
-                                               validation=iv, tuning_train=tuning, horizons=hs, diagnostics=validation_scores)
-                        selected = {"rounds": {str(h): int(v) for h, v in used.items()},
-                                    "internal_validation": manifest, "selection_scores": validation_scores}
-                        atomic_json(validation_path, selected)
-                    else:
-                        if selected is None:
-                            raise ValueError(f"No matching validation checkpoint: {validation_path}; run this configuration in val first")
-                        p, used = B.fit_predict(tr, ev, cols, seed, phase, rounds=selected["rounds"], horizons=hs)
-                    details = {"validated": selected, "actual_rounds": used, "representation": cfg["rep"]}
-                    p["model"] = "B_lgbm"
+                    p, details = _run_lightgbm(store, held, phase, tr_sub, ev, cfg, seed, hs,
+                                               selected, validation_path, quick)
                 elif model in ("C", "D"):
                     from final import model_cd as M
                     trs = tr_sub or F.train_targets(held)
-                    if phase == "val":
+                    if phase == "val" and selected is None:
                         # Reuse exactly the same spatial split as B; no outer targets or future years.
-                        _, _, manifest = D.internal_validation_tables(store, held, tr_sub)
+                        manifest = D.internal_validation_manifest(held, tr_sub)
                         ex = manifest["excluded"]
                         tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
                         vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"])
@@ -145,6 +211,8 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                         selected = {"epochs": tune.epochs, "internal_validation": manifest,
                                     "note": "joint multi-horizon stopping criterion"}
                         atomic_json(validation_path, selected)
+                        del tune, tt, vv
+                        gc.collect()
                     elif selected is None:
                         raise ValueError(f"No matching validated C/D epoch count: {validation_path}")
                     tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"])
@@ -157,12 +225,19 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                 else:
                     raise ValueError(model)
                 p = p[p.h.isin(hs)].merge(cond, on=["station_key", "time_kst"], how="left", validate="many_to_one")
+                # Category-compressed assembly must not make fresh vs resumed Parquet
+                # outputs disagree on the station key's string dtype.
+                p["station_key"] = p.station_key.astype("string")
                 p = p.assign(setting=setting, scheme=scheme, phase=phase, scenario=scenario, seed=seed,
                              protocol_version=C.PIPELINE_VERSION)
                 details["seconds"] = round(time.perf_counter() - started, 3)
                 cache.save({**unit, "phase": phase}, p, details)
                 preds.append(p)
                 print(f"completed {model}/{setting} round {r + 1}/{len(rounds)} h={hs} seed={seed} {phase}: {details['seconds']:.1f}s")
+                del ev, cond
+                if model in ("C", "D"):
+                    del fitted, tr, es
+                gc.collect()
     out = pd.concat(preds, ignore_index=True)
     atomic_parquet(out_path(model, setting, scheme, phase, scenario, quick=quick, targets=targets), out)
     return out
@@ -194,7 +269,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.phase == "final":
         print("2024 re-evaluation: freeze all settings on internal 2023 validation before running final.")
-    out = run(a.model, a.setting, a.scheme, a.phase, a.scenario, tuple(a.seeds), a.quick,
-              targets=a.targets, resume=not a.no_resume, a_extended=a.a_extended)
+    try:
+        out = run(a.model, a.setting, a.scheme, a.phase, a.scenario, tuple(a.seeds), a.quick,
+                  targets=a.targets, resume=not a.no_resume, a_extended=a.a_extended)
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)
     from final.evaluate import score
     print(score(out).round(3).to_string(index=False))

@@ -31,6 +31,7 @@ from final import data as D
 from final import features as F
 from final.experiments import parse, store_for
 from final.model_b import PARAMS
+from final.runtime import DiskSpaceCallback, atomic_csv, atomic_parquet
 
 
 SECTOR_FROM = {"N": 0.0, "E": 90.0, "S": 180.0, "W": 270.0}              # s03_met.derive sector centres
@@ -67,12 +68,17 @@ def upwind_test(imp):
 
 def slot_contributions(b, ev, cols, k):
     """[rows x k] contribution of each slot (sum over its columns) and the row-wise total of the other features."""
+    check = DiskSpaceCallback()
+    check(None)
     contrib = b.predict(D.to_lgb(ev, cols), pred_contrib=True)[:, :-1]
+    check(None)
     ci = {c: i for i, c in enumerate(cols)}
     return np.column_stack([contrib[:, [ci[c] for c in cols if c.startswith(f"slot{s}_")]].sum(1) for s in range(k)])
 
 
 def run(setting="nearest_k8_slots", scheme="loso", phase="val", h=0, top=5, quick=False, seed=11):
+    check = DiskSpaceCallback()
+    check(None)
     cfg = parse(setting)
     assert cfg["rep"] == "slots", "station importance needs a slot setting (nearest/wind/optimized)"
     store = store_for(cfg, horizon=h)
@@ -81,12 +87,15 @@ def run(setting="nearest_k8_slots", scheme="loso", phase="val", h=0, top=5, quic
     o = C.origins()
     imp, rem = [], []
     for held in D.rounds(scheme)[: 1 if quick else None]:
+        check(None)
         trs = F.train_targets(held)[:15] if quick else None
         tr = D.train_table(store, held, phase, trs)
         cols = D.model_columns(tr, cfg["drop"], cfg["rep"])
         t = tr[np.isfinite(tr[f"y_h{h}"])]
-        b = lgb.train(dict(PARAMS, seed=seed), lgb.Dataset(D.to_lgb(t, cols), t[f"y_h{h}"]), 200 if quick else 800)
+        b = lgb.train(dict(PARAMS, seed=seed), lgb.Dataset(D.to_lgb(t, cols), t[f"y_h{h}"]), 200 if quick else 800,
+                      callbacks=[check])
         for k in held[:1] if quick else held:
+            check(None)
             ex = D.eval_exclusion(k, "loso")
             ev = D.eval_table(store, [k], phase, "loso")
             S = store.selection(k, ex)[o.get_indexer(pd.DatetimeIndex(ev.time_kst))]      # [rows x K] panel cols
@@ -114,6 +123,7 @@ def run(setting="nearest_k8_slots", scheme="loso", phase="val", h=0, top=5, quic
             base = np.abs(b.predict(D.to_lgb(ev, cols)) - y)[ok].mean()
             overall = long.groupby("neighbor").shap.apply(lambda s: s.abs().mean()).sort_values(ascending=False)
             for n in overall.index[:top]:
+                check(None)
                 f = store.get(k, exclude=tuple(ex) + (n,))
                 f = f[f.split.eq(D.PHASE[phase][1])]
                 mae = np.abs(b.predict(D.to_lgb(f, cols)) - f[f"y_h{h}"].to_numpy())[np.isfinite(f[f"y_h{h}"])].mean()
@@ -121,21 +131,26 @@ def run(setting="nearest_k8_slots", scheme="loso", phase="val", h=0, top=5, quic
                             "delta_mae": mae - base, "dist_km": pk.dist_km.get(n), "bearing_deg": pk.bearing_deg.get(n)})
     C.RESULTS.mkdir(parents=True, exist_ok=True)
     imp, rem = pd.concat(imp, ignore_index=True), pd.DataFrame(rem)
-    imp.to_parquet(C.RESULTS / f"importance_by_station__{setting}__{scheme}.parquet", index=False)
+    atomic_parquet(C.RESULTS / f"importance_by_station__{setting}__{scheme}.parquet", imp)
     if "wind_rel" in imp:
-        upwind_test(imp).to_csv(C.RESULTS / f"upwind_test__{setting}__{scheme}.csv", index=False)
-    rem.to_parquet(C.RESULTS / f"removal_check__{setting}__{scheme}.parquet", index=False)
+        atomic_csv(C.RESULTS / f"upwind_test__{setting}__{scheme}.csv", upwind_test(imp), index=False)
+    atomic_parquet(C.RESULTS / f"removal_check__{setting}__{scheme}.parquet", rem)
     return imp, rem
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--setting", default="nearest_k8_slots")
-    ap.add_argument("--scheme", default="loso")
-    ap.add_argument("--phase", default="val")
-    ap.add_argument("--h", type=int, default=0)
-    ap.add_argument("--top", type=int, default=5)
-    ap.add_argument("--quick", action="store_true")
-    a = ap.parse_args()
-    imp, rem = run(a.setting, a.scheme, a.phase, a.h, a.top, a.quick)
-    print(rem.round(3).to_string(index=False))
+    from final.runtime import LowDiskSpace
+    try:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--setting", default="nearest_k8_slots")
+        ap.add_argument("--scheme", default="loso")
+        ap.add_argument("--phase", default="val")
+        ap.add_argument("--h", type=int, default=0)
+        ap.add_argument("--top", type=int, default=5)
+        ap.add_argument("--quick", action="store_true")
+        a = ap.parse_args()
+        imp, rem = run(a.setting, a.scheme, a.phase, a.h, a.top, a.quick)
+        print(rem.round(3).to_string(index=False))
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

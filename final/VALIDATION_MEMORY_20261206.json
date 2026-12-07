@@ -1,0 +1,142 @@
+{
+  "date_kst": "2026-12-06",
+  "passed": true,
+  "scope": "Memory repair and completed h0 preservation; no full remaining-horizon model fitting",
+  "core_tests": {
+    "passed": 118,
+    "seconds": 128.107,
+    "modules": [
+      "final.test_scoring",
+      "final.test_met",
+      "final.test_protocol",
+      "final.test_features_network",
+      "final.test_experiments_resume",
+      "final.test_spatial_protocol",
+      "final.test_pipeline_integration",
+      "final.test_cohort",
+      "final.test_publish_guards",
+      "final.test_bundled_asos",
+      "final.test_memory_tables",
+      "final.test_memory_lifecycle"
+    ]
+  },
+  "python_syntax_files": 35,
+  "migration_fixture_tests": {
+    "passed": 8,
+    "scope": "dry-run/no write, copy identity, idempotence, tamper and disallowed-code rejection"
+  },
+  "small_actual_lightgbm_equivalence": {
+    "passed": true,
+    "cases": [
+      {
+        "seed": 11,
+        "h": 0,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 11,
+        "h": 3,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 22,
+        "h": 0,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      },
+      {
+        "seed": 22,
+        "h": 3,
+        "validation_rounds": 12,
+        "validation_predictions_bitwise_equal": true,
+        "final_predictions_bitwise_equal": true
+      }
+    ],
+    "original_code_read_only": true,
+    "scope": "Small real LightGBM fits; no nationwide model training"
+  },
+  "real_cached_table_sample": {
+    "station_files": 3,
+    "all_year_rows_before_concat": 35064,
+    "selected_train_rows": 17520,
+    "model_columns": 214,
+    "old_train_table_bytes": 42869914,
+    "new_projected_train_table_bytes": 29346839,
+    "same_values_and_null_masks": true,
+    "numeric_dtypes_unchanged": true,
+    "source_files_modified": false
+  },
+  "completed_unit_preserved": {
+    "target": "KR:111151",
+    "h": 0,
+    "seed": 11,
+    "phase": "val",
+    "rows": 2920,
+    "validated_rounds": 1180,
+    "prediction_sha256": "053474474347b496d3affe6a72472529300e2066b026b61ecbc5ec54d3f374d6",
+    "old_checkpoint_namespace": "23896f10db994a53a362",
+    "new_checkpoint_namespace": "1e6b7ec5d1e878d67ffb",
+    "source_unchanged": true,
+    "feature_fingerprint": "746f584caa3c076ddf6d",
+    "actual_experiment_resume_probe": "h0 reused, stopped deliberately at h3 before training"
+  },
+  "protocol_unchanged": {
+    "finite_training_samples": true,
+    "float64_values": true,
+    "horizons": [
+      0,
+      3,
+      6,
+      12
+    ],
+    "seed": 11,
+    "station_selection": true,
+    "train_validation_test_splits": true,
+    "loss_and_metrics": true
+  },
+  "not_run": [
+    "remaining full-scale h3/h6/h12 model fits",
+    "new 2024 performance estimates"
+  ],
+  "actual_full_scale_memory_check": {
+    "status": "incomplete",
+    "scope": "503-site cached training table assembly and attempted transition toward LightGBM Dataset.construct; no model fit",
+    "date_kst": "2026-12-07",
+    "last_observed_stage": "training_table_assembled",
+    "station_count": 503,
+    "table_rows": 2801089,
+    "table_columns": 219,
+    "feature_columns": 214,
+    "table_bytes_observed": 4694651084,
+    "table_assembly_confirmed_from_console": true,
+    "dataset_construct_completion_verified": false,
+    "construct_call_entry_directly_observed": false,
+    "final_process_memory_report_available": false,
+    "termination_reason": "unknown; command session is no longer active and the child process did not produce its final report",
+    "last_preconcat_observed_memory": {
+      "cache_reads": 1000,
+      "available_physical_gib": 1.2040672302246094,
+      "available_commit_gib": 14.653030395507812,
+      "process_working_set_gib": 2.3949356079101562,
+      "process_peak_working_set_gib": 2.908954620361328,
+      "process_private_gib": 5.0599822998046875,
+      "process_peak_commit_gib": 5.077735900878906
+    },
+    "peak_memory_after_full_concat_unknown": true,
+    "model_fit_calls": 0,
+    "network_requests": 0,
+    "source_write_operations": 0,
+    "rerun_performed": false,
+    "note": "This is a retrospective incomplete-run record based on observed tool output. It is not the child process success report and must not be presented as a successful full Dataset.construct verification."
+  },
+  "not_run_or_not_completed": [
+    "remaining full-scale h3/h6/h12 model fits",
+    "new 2024 performance estimates",
+    "full Dataset.construct completion and final peak memory not verified"
+  ]
+}

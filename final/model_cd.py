@@ -24,14 +24,24 @@ NB_DROP = 0.2            # (val)
 HID = 32
 
 
+def _check_disk_space():
+    # Even in-memory graph training can grow the OS page file. Check both
+    # runtime destinations at bounded work boundaries without touching RNGs.
+    from final.runtime import ensure_disk_space
+    ensure_disk_space(C.WORK)
+    ensure_disk_space(C.RESULTS)
+
+
 # ------------------------------------------------------------------------------------------ data
 def build_samples(store, targets, exclude, splits, drop_groups=()):
     """Arrays for all (target, origin) rows in `splits` with at least one label: node columns, labels, globals."""
+    _check_disk_space()
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
     o = C.origins()
     rows = []
     for t in targets:
+        _check_disk_space()
         f = store.get(t, exclude=exclude(t))
         S = store.selection(t, exclude=exclude(t))
         if S is None or np.ndim(S) != 2 or len(S) != len(f):
@@ -43,6 +53,7 @@ def build_samples(store, targets, exclude, splits, drop_groups=()):
             rows.append((t, f[keep], S[keep]))
     if not rows:
         raise ValueError(f"no labelled graph samples for targets={list(targets)} in splits={tuple(splits)}")
+    _check_disk_space()
     # PM histories already enter as graph nodes. Do not duplicate full-pool/cell
     # concentrations in the global head, where unselected donors could re-enter.
     gcols = [c for c in D.model_columns(rows[0][1], drop_groups, representation="cells")
@@ -155,6 +166,7 @@ class DCRNN(nn.Module):
 # ------------------------------------------------------------------------------------------ training
 class Runner:
     def __init__(self, kind, graph="distance", device=None):
+        _check_disk_space()
         self.kind, self.graph = kind, graph
         self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         keys, pm = F.panel()
@@ -164,6 +176,7 @@ class Runner:
         self.pm = torch.tensor(np.log1p(pm), dtype=torch.float32, device=self.dev)
 
     def batch(self, s, idx, train):
+        _check_disk_space()
         nodes = torch.as_tensor(s["nodes"][idx], device=self.dev).long()
         hour = torch.as_tensor(s["hour"][idx], device=self.dev).long()
         hrs = hour[:, None] - torch.arange(C.WINDOW - 1, -1, -1, device=self.dev)[None]
@@ -190,6 +203,7 @@ class Runner:
         return x, A, g, base
 
     def fit(self, tr, va, seed, epochs=30, bs=256, patience=5, max_batches=0):
+        _check_disk_space()
         if not len(tr["hour"]) or epochs < 1:
             raise ValueError("graph training requires nonempty samples and at least one epoch")
         torch.manual_seed(seed)
@@ -207,6 +221,7 @@ class Runner:
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)
         best, state, bad, best_ep = np.inf, None, 0, 0
         for ep in range(epochs):
+            _check_disk_space()
             net.train()
             perm = rng.permutation(len(tr["hour"]))
             for b, i in enumerate(range(0, len(perm), bs)):
@@ -224,6 +239,7 @@ class Runner:
                 loss.backward()
                 nn.utils.clip_grad_norm_(net.parameters(), 5.0)
                 opt.step()
+            _check_disk_space()
             self.net = net
             val = self.score(va) if va is not None else -ep
             if val < best - 1e-4:
@@ -240,6 +256,7 @@ class Runner:
 
     @torch.no_grad()
     def predict(self, s, bs=1024):
+        _check_disk_space()
         self.net.eval()
         if not len(s["hour"]):
             return np.empty((0, len(C.HORIZONS)))
@@ -248,10 +265,12 @@ class Runner:
             idx = np.arange(i, min(i + bs, len(s["hour"])))
             x, A, g, base = self.batch(s, idx, False)
             out.append((self.net(x, A, g) + base[:, None]).cpu().numpy())
+        _check_disk_space()
         z = np.concatenate(out)
         return np.clip(np.expm1(z * self.sc.sd + self.sc.mu), 0, None)
 
     def score(self, s):
+        _check_disk_space()
         from final.evaluate import station_equal_mean
         p = self.predict(s)
         errs = np.abs(p - s["y"])

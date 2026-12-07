@@ -26,6 +26,7 @@ from final import data as D
 from final import features as F
 from final.experiments import COND_COLS, parse, store_for
 from final.model_b import PARAMS
+from final.runtime import DiskSpaceCallback, atomic_bytes, atomic_csv, atomic_parquet
 
 QUANTILES = (0.1, 0.25, 0.5, 0.75, 0.9)
 ALPHA = 0.2                                     # 80 % interval from the 0.1 / 0.9 models, conformally widened
@@ -38,6 +39,8 @@ GRID_REACH_KM = 30.0                            # grid points farther than this 
 def make_grid(km=5.0):
     """Regular grid over the KR station hull; points with no input station within GRID_REACH_KM are dropped
     (a coarse land proxy - replace with a land mask when a coastline polygon is available)."""
+    check = DiskSpaceCallback()
+    check(None)
     m = F.master()
     kin = m[m.country.eq("KR") & m.is_input]
     lat = np.arange(kin.lat.min(), kin.lat.max(), km / 110.57)
@@ -47,26 +50,38 @@ def make_grid(km=5.0):
     d = C.haversine(LO[:, None], LA[:, None], kin.lon.to_numpy()[None], kin.lat.to_numpy()[None]).min(1)
     g = pd.DataFrame({"key": [f"G{i:06d}" for i in range(len(LO))], "lon": LO, "lat": LA, "nearest_km": d})
     g = g[g.nearest_km <= GRID_REACH_KM].reset_index(drop=True)
-    g.to_parquet(C.work("grid.parquet"), index=False)
+    atomic_parquet(C.work("grid.parquet"), g)
     return g
 
 
 # ------------------------------------------------------------------------------------------ intervals
 def fit_quantiles(tr, cols, seed, rounds=500):
+    check = DiskSpaceCallback()
+    check(None)
     models = {}
     for h in C.HORIZONS:
+        check(None)
         t = tr[np.isfinite(tr[f"y_h{h}"])]
         x = D.to_lgb(t, cols)
         for q in QUANTILES:
-            models[(h, q)] = lgb.train(dict(PARAMS, objective="quantile", alpha=q, seed=seed), lgb.Dataset(x, t[f"y_h{h}"]), rounds)
+            check(None)
+            models[(h, q)] = lgb.train(dict(PARAMS, objective="quantile", alpha=q, seed=seed),
+                                      lgb.Dataset(x, t[f"y_h{h}"]), rounds, callbacks=[check])
+    check(None)
     return models
 
 
 def predict_quantiles(models, ev, cols):
+    check = DiskSpaceCallback()
+    check(None)
     x = D.to_lgb(ev, cols)
     out = []
     for h in C.HORIZONS:
-        q = np.column_stack([models[(h, q)].predict(x) for q in QUANTILES])
+        predictions = []
+        for q in QUANTILES:
+            check(None)
+            predictions.append(models[(h, q)].predict(x))
+        q = np.column_stack(predictions)
         q = np.maximum.accumulate(np.clip(q, 0, None), axis=1)                  # no quantile crossing
         out.append(pd.DataFrame({"station_key": ev.station_key.to_numpy(), "time_kst": ev.time_kst.to_numpy(), "h": h,
                                  **{f"q{int(a * 100):02d}": q[:, j] for j, a in enumerate(QUANTILES)}}))
@@ -98,10 +113,13 @@ def apply_conformal(p, table):
 def run_intervals(setting, scheme, phase, scenario, seed=11, quick=False):
     """Quantile LightGBM per round; in phase 'final' the conformal table comes from the matching 'val' run."""
     from final.evaluate import truth
+    check = DiskSpaceCallback()
+    check(None)
     cfg = parse(setting)
     store = store_for(cfg)
     preds = []
     for held in D.rounds(scheme)[: 1 if quick else None]:
+        check(None)
         trs = F.train_targets(held)[:15] if quick else None
         tr = D.train_table(store, held, phase, trs)
         cols = D.model_columns(tr, cfg["drop"], cfg["rep"])
@@ -114,11 +132,11 @@ def run_intervals(setting, scheme, phase, scenario, seed=11, quick=False):
     name.parent.mkdir(parents=True, exist_ok=True)
     if phase == "val":
         table = conformal_table(p)
-        table.to_csv(f"{name}__conformal.csv", index=False)
+        atomic_csv(f"{name}__conformal.csv", table, index=False)
     else:
         table = pd.read_csv(f"{name}__conformal.csv")
     p = apply_conformal(p, table)
-    p.assign(setting=setting, scheme=scheme, scenario=scenario, phase=phase).to_parquet(f"{name}__{phase}.parquet", index=False)
+    atomic_parquet(f"{name}__{phase}.parquet", p.assign(setting=setting, scheme=scheme, scenario=scenario, phase=phase))
     return p
 
 
@@ -172,6 +190,8 @@ def location_descriptor(df):
 
 def aoa(setting="nearest_k8", n_grid=None):
     """Dissimilarity index (Meyer & Pebesma 2021) of grid points against training stations, importance-weighted."""
+    check = DiskSpaceCallback()
+    check(None)
     cfg = parse(setting)
     store = store_for(cfg)
     held = F.master().station_key[F.master().is_target].tolist()
@@ -179,7 +199,8 @@ def aoa(setting="nearest_k8", n_grid=None):
     tr = D.train_table(store, held, "val")
     cols = D.model_columns(tr, cfg["drop"], cfg["rep"])
     t = tr[np.isfinite(tr.y_h0)]
-    b = lgb.train(dict(PARAMS, seed=11), lgb.Dataset(D.to_lgb(t, cols), t.y_h0), 300)
+    b = lgb.train(dict(PARAMS, seed=11), lgb.Dataset(D.to_lgb(t, cols), t.y_h0), 300, callbacks=[check])
+    check(None)
     imp = pd.Series(b.feature_importance("gain"), cols)
     X = location_descriptor(tr)
     feats = [c for c in X.columns if c in imp.index and imp[c] > 0]
@@ -195,6 +216,7 @@ def aoa(setting="nearest_k8", n_grid=None):
     g = g.iloc[:n_grid] if n_grid else g
     rows = []
     for _, r in g.iterrows():
+        check(None)
         f, _ = F.location_table(r.key, r.lon, r.lat, F.point_candidates(r.lon, r.lat), F.point_static(r.lon, r.lat),
                                 cfg["method"], cfg["k"])
         f = f[f.split.eq("train")]
@@ -202,30 +224,36 @@ def aoa(setting="nearest_k8", n_grid=None):
         di = np.sqrt(((x - Z) ** 2).sum(-1)).min() / dbar
         rows.append((r.key, di, di <= thr))
     out = g.merge(pd.DataFrame(rows, columns=["key", "di", "inside_aoa"]), on="key")
-    out.to_parquet(C.RESULTS / "aoa_grid.parquet", index=False)
+    atomic_parquet(C.RESULTS / "aoa_grid.parquet", out)
     return out, thr
 
 
 # ------------------------------------------------------------------------------------------ grid inference
 def train_full(setting, seed=11):
     """Quantile models on every KR input station, 2021-23 (nothing held out) - for maps only, never for scores."""
+    check = DiskSpaceCallback()
+    check(None)
     cfg = parse(setting)
     store = store_for(cfg)
     tr = D.train_table(store, (), "final")
     cols = D.model_columns(tr, cfg["drop"], cfg["rep"])
     models = fit_quantiles(tr, cols, seed)
     path = C.work(f"grid_models_{setting}.pkl")
-    path.write_bytes(pickle.dumps((models, cols)))
+    check(None)
+    atomic_bytes(path, pickle.dumps((models, cols)))
     return path
 
 
 def predict_grid(setting, day):
+    check = DiskSpaceCallback()
+    check(None)
     cfg = parse(setting)
     models, cols = pickle.loads(C.work(f"grid_models_{setting}.pkl").read_bytes())
     g = pd.read_parquet(C.work("grid.parquet"))
     conf = C.RESULTS / "intervals" / f"B_quantile__{setting}__fold__matched__conformal.csv"
     out = []
     for _, r in g.iterrows():
+        check(None)
         f, _ = F.location_table(r.key, r.lon, r.lat, F.point_candidates(r.lon, r.lat), F.point_static(r.lon, r.lat),
                                 cfg["method"], cfg["k"])
         f = f[pd.DatetimeIndex(f.time_kst).normalize() == pd.Timestamp(day, tz=C.TZ)]
@@ -234,7 +262,7 @@ def predict_grid(setting, day):
     p = pd.concat(out, ignore_index=True)
     if conf.exists():
         p = apply_conformal(p, pd.read_csv(conf))
-    p.to_parquet(C.RESULTS / f"grid_{setting}_{day}.parquet", index=False)
+    atomic_parquet(C.RESULTS / f"grid_{setting}_{day}.parquet", p)
     return p
 
 
@@ -253,27 +281,32 @@ def report():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["grid", "intervals", "aoa", "train-grid", "predict-grid", "report"])
-    ap.add_argument("--km", type=float, default=5.0)
-    ap.add_argument("--setting", default="nearest_k8")
-    ap.add_argument("--scheme", default="fold")
-    ap.add_argument("--scenario", default="matched")
-    ap.add_argument("--phase", default="val")
-    ap.add_argument("--day")
-    ap.add_argument("--quick", action="store_true")
-    a = ap.parse_args()
-    if a.cmd == "grid":
-        g = make_grid(a.km)
-        print(len(g), "grid points; nearest-station km quantiles:", g.nearest_km.quantile([.1, .5, .9]).round(1).tolist())
-    elif a.cmd == "intervals":
-        print(reliability(run_intervals(a.setting, a.scheme, a.phase, a.scenario, quick=a.quick)).round(3).to_string(index=False))
-    elif a.cmd == "aoa":
-        out, thr = aoa(a.setting)
-        print(f"threshold {thr:.3f}; inside AOA {out.inside_aoa.mean():.1%}")
-    elif a.cmd == "train-grid":
-        print(train_full(a.setting))
-    elif a.cmd == "predict-grid":
-        print(predict_grid(a.setting, a.day).describe().T.round(2).to_string())
-    else:
-        report()
+    from final.runtime import LowDiskSpace
+    try:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd", choices=["grid", "intervals", "aoa", "train-grid", "predict-grid", "report"])
+        ap.add_argument("--km", type=float, default=5.0)
+        ap.add_argument("--setting", default="nearest_k8")
+        ap.add_argument("--scheme", default="fold")
+        ap.add_argument("--scenario", default="matched")
+        ap.add_argument("--phase", default="val")
+        ap.add_argument("--day")
+        ap.add_argument("--quick", action="store_true")
+        a = ap.parse_args()
+        if a.cmd == "grid":
+            g = make_grid(a.km)
+            print(len(g), "grid points; nearest-station km quantiles:", g.nearest_km.quantile([.1, .5, .9]).round(1).tolist())
+        elif a.cmd == "intervals":
+            print(reliability(run_intervals(a.setting, a.scheme, a.phase, a.scenario, quick=a.quick)).round(3).to_string(index=False))
+        elif a.cmd == "aoa":
+            out, thr = aoa(a.setting)
+            print(f"threshold {thr:.3f}; inside AOA {out.inside_aoa.mean():.1%}")
+        elif a.cmd == "train-grid":
+            print(train_full(a.setting))
+        elif a.cmd == "predict-grid":
+            print(predict_grid(a.setting, a.day).describe().T.round(2).to_string())
+        else:
+            report()
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

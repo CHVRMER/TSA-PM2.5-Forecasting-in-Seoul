@@ -14,17 +14,26 @@ from scipy.optimize import curve_fit
 
 from final import config as C
 from final import features as F
+from final.runtime import DiskSpaceCallback, atomic_numpy, ensure_disk_space
 
 
 def idw_persist(ev, setting_full=False):
+    check = DiskSpaceCallback()
+    check(None)
     base = ev["idw_all_l0" if setting_full else "idw_k_l0"].to_numpy()
-    return pd.concat([pd.DataFrame({"station_key": ev.station_key.to_numpy(), "time_kst": ev.time_kst.to_numpy(),
-                                    "h": h, "y_hat": base, "model": "A_idw" if h == 0 else "A_persist"})
-                      for h in C.HORIZONS], ignore_index=True)
+    out = []
+    for h in C.HORIZONS:
+        check(None)
+        out.append(pd.DataFrame({"station_key": ev.station_key.to_numpy(), "time_kst": ev.time_kst.to_numpy(),
+                                 "h": h, "y_hat": base, "model": "A_idw" if h == 0 else "A_persist"}))
+    check(None)
+    return pd.concat(out, ignore_index=True)
 
 
 # ------------------------------------------------------------------------------------------ kriging
 def fit_correlogram(stations, season, phase="val"):
+    check = DiskSpaceCallback()
+    check(None)
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
     hrs = (C.HOURS.year <= (2023 if phase == "final" else 2022)) & (C.HOURS.year >= 2021) & (C.season_of(C.HOURS.month) == season)
@@ -32,20 +41,33 @@ def fit_correlogram(stations, season, phase="val"):
     p = p[p.target.isin(stations) & p.neighbor.isin(stations)]
     p = p.sample(min(4000, len(p)), random_state=C.SEED)
     X = pm[hrs]
-    r = [pd.Series(X[:, col[a]]).corr(pd.Series(X[:, col[b]])) for a, b in zip(p.target, p.neighbor)]
+    r = []
+    for i, (a, b) in enumerate(zip(p.target, p.neighbor)):
+        if i % 128 == 0:
+            check(None)
+        r.append(pd.Series(X[:, col[a]]).corr(pd.Series(X[:, col[b]])))
     ok = np.isfinite(r)
-    (n, rng), _ = curve_fit(lambda d, n, r_: (1 - n) * np.exp(-d / r_), p.dist_km.to_numpy()[ok], np.array(r)[ok],
+
+    def correlogram(d, n, r_):
+        check(None)
+        return (1 - n) * np.exp(-d / r_)
+
+    (n, rng), _ = curve_fit(correlogram, p.dist_km.to_numpy()[ok], np.array(r)[ok],
                             p0=(0.1, 50.0), bounds=([0, 1], [0.99, 2000]))
+    check(None)
     return n, rng
 
 
 def kriging(ev, sel, correl):
     """sel: dict target -> selection matrix [all origins x K] of panel columns aligned with F.C.origins()."""
+    check = DiskSpaceCallback()
+    check(None)
     keys, pm = F.panel()
     xy = F.master().set_index("station_key").loc[keys, ["lon", "lat"]].to_numpy()
     o = C.origins()
     out = []
     for tkey, e in ev.groupby("station_key"):
+        check(None)
         rows = o.get_indexer(pd.DatetimeIndex(e.time_kst))
         S = sel[tkey][rows]                                            # [n x K]
         has = S >= 0
@@ -69,6 +91,7 @@ def kriging(ev, sel, correl):
         A[:, k, k] = np.where(has.any(1), 0.0, 1.0)
         b = np.concatenate([c0, np.ones((len(e), 1))], 1)
         lam = np.linalg.solve(A, b[..., None])[..., 0][:, :k]
+        check(None)
         est = np.where(has.any(1), (lam * np.nan_to_num(v)).sum(1), np.nan)
         out.append(pd.DataFrame({"station_key": tkey, "time_kst": e.time_kst.to_numpy(), "h": 0, "y_hat": np.clip(est, 0, None),
                                  "model": "A_kriging"}))
@@ -79,7 +102,10 @@ def kriging(ev, sel, correl):
 def sarima_forecasts(stations, cache=None, phase="val"):
     """Per station: [origins x len(HORIZONS)] forecasts (h = 0 entry is the filtered level)."""
     import statsmodels.api as sm
+    check = DiskSpaceCallback()
+    check(None)
     cache = cache or C.work(f"sarima_{phase}_{F.inputs_fingerprint()}")
+    ensure_disk_space(cache)
     cache.mkdir(exist_ok=True, parents=True)
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
@@ -87,38 +113,59 @@ def sarima_forecasts(stations, cache=None, phase="val"):
     fit_rows = np.isin(C.HOURS.year, (2021, 2022, 2023) if phase == "final" else (2021, 2022))
     out = {}
     for s in stations:
+        check(None)
+        ensure_disk_space(cache)
         path = cache / f"{s.replace(':', '_')}.npy"
         if path.exists():
-            out[s] = np.load(path)
-            continue
+            try:
+                saved = np.load(path, allow_pickle=False)
+                if (isinstance(saved, np.ndarray) and saved.shape == (len(oi), len(C.HORIZONS))
+                        and saved.dtype.kind in "fiu"):
+                    out[s] = saved
+                    continue
+                if hasattr(saved, "close"):
+                    saved.close()  # An unexpected NPZ file must not hold the replacement open on Windows.
+            except (OSError, ValueError, EOFError):
+                pass  # Interrupted/invalid derived forecasts are safely regenerated.
         y = np.log1p(pm[:, col[s]].astype(float))
         mod = sm.tsa.SARIMAX(y[fit_rows], order=(1, 0, 1), seasonal_order=(1, 0, 1, 24), trend="c")
-        res = mod.fit(disp=False, maxiter=50)
+        # statsmodels forwards this observational callback to its default L-BFGS
+        # optimizer; it checks space without changing parameters or random state.
+        res = mod.fit(disp=False, maxiter=50, callback=check)
+        check(None)
         full = res.apply(y)
+        check(None)
         fr = full.filter_results
         a = fr.filtered_state[:, oi]                                   # [states x origins]
         T, Z = fr.transition[..., 0], fr.design[0, :, 0]
         c = fr.state_intercept[:, 0]
         f = np.zeros((len(oi), len(C.HORIZONS)))
         for j, h in enumerate(C.HORIZONS):
+            check(None)
             ah = a.copy()
             for _ in range(h):
+                check(None)
                 ah = T @ ah + c[:, None]
             f[:, j] = np.expm1(Z @ ah + fr.obs_intercept[0, 0])
-        np.save(path, f)
+        atomic_numpy(path, f)
         out[s] = f
+    check(None)
     return out
 
 
 def sarima_idw(ev, sel, fc):
+    check = DiskSpaceCallback()
+    check(None)
     keys, _ = F.panel()
     o = C.origins()
     xy = F.master().set_index("station_key").loc[keys, ["lon", "lat"]].to_numpy(float)
     allf = np.full((len(keys) + 1, len(o), len(C.HORIZONS)), np.nan)        # last row = empty slot
     for s, f in fc.items():
+        check(None)
         allf[keys.index(s)] = f
     out = []
     for tkey, e in ev.groupby("station_key"):
+        check(None)
         rows = o.get_indexer(pd.DatetimeIndex(e.time_kst))
         S = sel[tkey][rows]
         has = S >= 0
@@ -127,6 +174,7 @@ def sarima_idw(ev, sel, fc):
         D = C.haversine(t_xy[0], t_xy[1], xy[np.where(has, S, 0), 0], xy[np.where(has, S, 0), 1])
         w = np.where(has, 1 / np.maximum(D, 0.1) ** C.IDW_POWER, 0.0)
         for j, h in enumerate(C.HORIZONS):
+            check(None)
             if h == 0:
                 continue
             V = allf[Sc, rows[:, None], j]

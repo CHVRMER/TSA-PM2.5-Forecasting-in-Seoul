@@ -53,35 +53,133 @@ def internal_validation_keys(held_out=(), candidates=None):
     return sorted(rng.choice(available, n, replace=False).tolist())
 
 
-def internal_validation_tables(store, held_out=(), train_subset=None):
-    """Return tuning-train (2021-22), unseen-station validation (2023), and a provenance manifest.
-
-    All final targets are excluded even if the current outer round is LOSO. Thus the common settings are
-    never tuned on another round's final target. Final outer refitting may subsequently use all sites except s.
-    """
+def internal_validation_manifest(held_out=(), train_subset=None):
+    """The same deterministic split, without allocating tabular data for graph models."""
     m = F.master()
     final_targets = set(m.loc[m.is_target, "station_key"])
     candidates = sorted(set(train_subset or F.train_targets(held_out)) - final_targets - set(held_out))
     inner = internal_validation_keys(held_out, candidates)
     excluded = sorted(final_targets | set(held_out) | set(inner))
     train_keys = sorted(set(candidates) - set(inner))
-    tr = train_table(store, excluded, "val", train_keys)
-    parts = [store.get(k, exclude=excluded) for k in inner]
-    va = pd.concat(parts, ignore_index=True)
-    va = va[va.split.eq("validation")].reset_index(drop=True)
+    return {"train_keys": train_keys, "validation_keys": inner, "excluded": excluded,
+            "train_years": [2021, 2022], "validation_year": 2023}
+
+
+def internal_validation_tables(store, held_out=(), train_subset=None, *, columns=None, horizons=None,
+                               label_horizon=None):
+    """Return tuning-train, unseen-station validation and the unchanged split manifest."""
+    manifest = internal_validation_manifest(held_out, train_subset)
+    train_keys, inner, excluded = (manifest[k] for k in ("train_keys", "validation_keys", "excluded"))
+    tr = train_table(store, excluded, "val", train_keys, columns=columns, horizons=horizons,
+                     label_horizon=label_horizon)
+    va = station_table(store, inner, ("validation",), lambda key: excluded,
+                       columns=columns, horizons=horizons)
     if tr.empty or va.empty:
         raise ValueError("Internal training/validation table is empty")
-    manifest = {"train_keys": train_keys, "validation_keys": inner, "excluded": excluded,
-                "train_years": [2021, 2022], "validation_year": 2023}
-    return tr.reset_index(drop=True), va, manifest
+    return tr, va, manifest
 
 
-def train_table(store, held_out, phase, train_subset=None):
+def _project_columns(frame, columns=None, horizons=None):
+    """Preserve source order, identifiers and requested labels without changing their values."""
+    if columns is None:
+        keep = set(frame.columns)
+    else:
+        requested = list(columns)
+        keep = set(requested) | set(ID_COLS)
+        keep.update(c for c in frame if re.fullmatch(r"y_h\d+", c))
+    if horizons is not None:
+        labels = {f"y_h{int(h)}" for h in horizons}
+        keep = {c for c in keep if not re.fullmatch(r"y_h\d+", c) or c in labels}
+    present = [c for c in frame.columns if c in keep]
+    # A station with no valid weather can lack d3_* columns entirely. The old
+    # all-station concat supplied NaN through its column union; retain that rule.
+    return present + [c for c in (columns or ()) if c in keep and c not in frame]
+
+
+def station_table(store, keys, splits, exclusions, *, columns=None, horizons=None, scenario=None,
+                  label_horizon=None):
+    """Filter each station BEFORE concatenation; never materialize unwanted years globally.
+
+    Float data retain their exact dtype and values. Repeated text metadata are stored as
+    categoricals with common categories across station slices, so concat cannot expand
+    them back to millions of Python string references. Only requested model columns and
+    horizons need be materialized by callers; feature-cache files remain untouched.
+    """
+    parts, levels = [], {}
+    for key in keys:
+        from final.runtime import ensure_disk_space
+        ensure_disk_space(C.WORK)
+        frame = store.get(key, exclude=exclusions(key))
+        names = _project_columns(frame, columns, horizons)
+        present = [c for c in names if c in frame]
+        mask = frame.split.isin(splits)
+        if label_horizon is not None:
+            mask &= np.isfinite(frame[f"y_h{int(label_horizon)}"])
+        part = frame.loc[mask, present].reset_index(drop=True)
+        for col in names:
+            if col not in part:
+                part[col] = np.nan
+        del frame
+        if scenario is not None:
+            part["scenario"] = scenario
+        for col in part:
+            dtype = part[col].dtype
+            if (isinstance(dtype, pd.CategoricalDtype) or pd.api.types.is_object_dtype(dtype)
+                    or pd.api.types.is_string_dtype(dtype)):
+                # Codes are an in-memory representation only; their numerical values are
+                # never model inputs. Missing values stay missing, not string "nan".
+                part[col] = part[col].astype("category")
+                values = levels.setdefault(col, {})
+                for value in part[col].cat.categories:
+                    values.setdefault(value, None)
+        parts.append(part)
+    if not parts:
+        raise ValueError("No station tables to assemble")
+    for col, values in levels.items():
+        dtype = pd.CategoricalDtype(list(values))
+        for part in parts:
+            if col in part:
+                part[col] = part[col].astype(dtype)
+    ensure_disk_space(C.WORK)
+    return pd.concat(parts, ignore_index=True)
+
+
+def train_table(store, held_out, phase, train_subset=None, *, columns=None, horizons=None,
+                label_horizon=None):
     splits, _ = PHASE[phase]
     keys = train_subset or F.train_targets(held_out)
-    parts = [store.get(k, exclude=held_out) for k in keys]
-    df = pd.concat(parts, ignore_index=True)
-    return df[df.split.isin(splits)]
+    return station_table(store, keys, splits, lambda key: held_out, columns=columns, horizons=horizons,
+                         label_horizon=label_horizon)
+
+
+def training_categories(store, held_out, phase, train_subset=None, *, columns=None, schema_out=None):
+    """Find exact outer-training category levels without retaining a combined table.
+
+    The LightGBM tuning/refitting stages can use the same category universe even
+    when their large tables are assembled sequentially rather than simultaneously.
+    Optional schema_out receives the original first-appearance column union,
+    including empty station frames, exactly as the previous concat assembled it.
+    """
+    splits, _ = PHASE[phase]
+    keys = train_subset or F.train_targets(held_out)
+    requested = set(CAT_COLS if columns is None else set(columns) & set(CAT_COLS))
+    values = {}
+    seen = set(schema_out) if schema_out is not None else None
+    for key in keys:
+        from final.runtime import ensure_disk_space
+        ensure_disk_space(C.WORK)
+        frame = store.get(key, exclude=held_out)
+        if schema_out is not None:
+            for col in frame:
+                if col not in seen:
+                    schema_out.append(col)
+                    seen.add(col)
+        mask = frame.split.isin(splits)
+        for col in requested & set(frame.columns):
+            levels = frame.loc[mask, col].dropna().astype(str).unique()
+            values.setdefault(col, set()).update(levels)
+        del frame
+    return {col: sorted(levels) for col, levels in values.items()}
 
 
 def eval_exclusion(k, scenario):
@@ -118,13 +216,10 @@ def eval_exclusion(k, scenario):
     return tuple(set(d.index[d <= r]) | {k})
 
 
-def eval_table(store, targets, phase, scenario="loso"):
+def eval_table(store, targets, phase, scenario="loso", *, columns=None, horizons=None):
     _, split = PHASE[phase]
-    parts = []
-    for k in targets:
-        f = store.get(k, exclude=eval_exclusion(k, scenario))
-        parts.append(f[f.split.eq(split)].assign(scenario=scenario))
-    return pd.concat(parts, ignore_index=True)
+    return station_table(store, targets, (split,), lambda key: eval_exclusion(key, scenario),
+                         columns=columns, horizons=horizons, scenario=scenario)
 
 
 def model_columns(df, drop_groups=(), representation="slots"):
@@ -144,7 +239,9 @@ def model_columns(df, drop_groups=(), representation="slots"):
 
 
 def to_lgb(df, cols):
-    x = df[cols].copy()
+    # Category/bool normalization below replaces whole columns; no numeric buffer
+    # is mutated in place. Avoid a second deep copy of millions of float64 rows.
+    x = df.loc[:, cols].copy(deep=False)
     for c in CAT_COLS:
         if c in x:
             x[c] = x[c].astype("category")

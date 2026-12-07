@@ -36,6 +36,7 @@ from final import config as C
 from final import data as D
 from final import features as F
 from final.experiments import parse, scope_suffix
+from final.runtime import atomic_json, atomic_parquet, ensure_disk_space, LowDiskSpace
 
 MAX_MEMBERS = 8
 MIN_VALID_SHARE = 0.7
@@ -82,7 +83,7 @@ def make_groups(diameter=20.0):
                 rows += [dict(group_id=f"V:{gid:04d}", member=k, medoid=med.station_key, lon=med.lon, lat=med.lat,
                               n_members=len(g), network=net) for k in g.station_key]
     gr = pd.DataFrame(rows)
-    gr.to_parquet(C.work(f"groups_d{diameter:g}.parquet"), index=False)
+    atomic_parquet(C.work(f"groups_d{diameter:g}.parquet"), gr)
     return gr
 
 
@@ -252,16 +253,15 @@ def store_for_network(network, cfg, horizon=None):
 
 # ------------------------------------------------------------------------------------------ run + compare
 def _atomic_json(path, value):
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(value, sort_keys=True, indent=2, default=str), encoding="utf-8")
-    os.replace(tmp, path)
+    atomic_json(path, value)
 
 
 def _network_identity(network, setting, held, h, seed, store):
     from final import model_b as B
+    from final import experiments as E
     payload = {"network": network, "setting": setting, "held": sorted(held), "h": int(h), "seed": seed,
                "features": store.fingerprint, "predictor": B.PARAMS,
-               "code": [F.file_signature(p) for p in (B.__file__, D.__file__, __file__)]}
+               "code": [F.file_signature(p) for p in (B.__file__, D.__file__, E.__file__, __file__)]}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()[:24]
 
 
@@ -276,6 +276,9 @@ def out_path(network, setting, scheme, phase, foreign, targets=None):
 def run(network, setting, scheme, phase, foreign, targets=None, seed=11):
     """Complete-unit resume; val tunes only on INTERNAL unseen stations, final requires its saved rounds."""
     from final import model_b as B
+    from final.experiments import _run_lightgbm
+    ensure_disk_space(C.WORK)
+    ensure_disk_space(C.RESULTS)
     if phase not in ("val", "final"):
         raise ValueError(phase)
     cfg = parse(setting)
@@ -299,48 +302,54 @@ def run(network, setting, scheme, phase, foreign, targets=None, seed=11):
     for h in C.HORIZONS:
         store = store_for_network(network, cfg, horizon=h)
         for held in rounds:
+            ensure_disk_space(C.WORK)
+            ensure_disk_space(C.RESULTS)
             identity = _network_identity(network, setting + ("__cn" if foreign else "__kr"), held, h, seed, store)
             path = units / f"{identity}__{phase}.parquet"
             done = path.with_suffix(".complete.json")
             rounds_path = units / f"{identity}__rounds.json"
             if path.exists() and done.exists():
-                metadata = json.loads(done.read_text(encoding="utf-8"))
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-                if metadata.get("sha256") == digest:
-                    preds.append(pd.read_parquet(path))
-                    continue
-            fixed_rounds, tune_tr, validation = None, None, None
-            if phase == "val":
-                tune_tr, validation, manifest = D.internal_validation_tables(store, held)
-            else:
-                if not rounds_path.exists():
-                    raise ValueError(f"missing validation rounds for network unit {identity}; run matching val first")
-                saved = json.loads(rounds_path.read_text(encoding="utf-8"))
-                if saved.get("identity") != identity:
-                    raise ValueError("validation fingerprint mismatch")
-                fixed_rounds = saved["rounds"]
-            tr = D.train_table(store, held, phase)
+                try:
+                    metadata = json.loads(done.read_text(encoding="utf-8"))
+                    if not isinstance(metadata, dict):
+                        raise ValueError("network completion record must be an object")
+                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    saved_frame = pd.read_parquet(path)
+                    if (metadata.get("identity") == identity and metadata.get("sha256") == digest
+                            and type(metadata.get("rows")) is int and metadata["rows"] == len(saved_frame)
+                            and set(saved_frame.h) == {h} and set(saved_frame.seed) == {seed}
+                            and set(saved_frame.station_key) == set(held)
+                            and not saved_frame.duplicated(["station_key", "time_kst", "h"]).any()):
+                        preds.append(saved_frame)
+                        continue
+                except (OSError, ValueError, KeyError, EOFError):
+                    pass
+            selected = None
+            if rounds_path.exists():
+                try:
+                    record = json.loads(rounds_path.read_text(encoding="utf-8"))
+                    if (not isinstance(record, dict) or not isinstance(record.get("rounds"), dict)
+                            or not record["rounds"] or any(type(v) is not int or v < 1 for v in record["rounds"].values())):
+                        raise ValueError("invalid network validation rounds")
+                    B.rounds_for(record["rounds"], h)
+                    if record.get("identity") == identity:
+                        selected = record
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+            if phase == "final" and selected is None:
+                raise ValueError(f"missing validation rounds for network unit {identity}; run matching val first")
             ev = D.eval_table(store, held, phase, "loso")
-            cols = D.model_columns(tr, drop, cfg["rep"])
-            diagnostics = {}
-            p, used = B.fit_predict(tr, ev, cols, seed, phase, rounds=fixed_rounds,
-                                    validation=validation, tuning_train=tune_tr, horizons=(h,), diagnostics=diagnostics)
-            if phase == "val":
-                _atomic_json(rounds_path, {"identity": identity, "rounds": {str(k): int(v) for k, v in used.items()},
-                                           "internal_validation": manifest, "selection_scores": diagnostics})
+            p, _ = _run_lightgbm(store, held, phase, None, ev, {**cfg, "drop": drop}, seed,
+                                  (h,), selected, rounds_path, False, validation_identity=identity)
             keep = ["station_key", "time_kst"] + [c for c in ("season", "wind_sector", "density_tier", "nearest_valid_km", "n_selected") if c in ev]
             p = p.merge(ev[keep], on=["station_key", "time_kst"], validate="many_to_one").assign(seed=seed)
-            tmp = path.with_suffix(".parquet.tmp")
-            p.to_parquet(tmp, index=False)
-            os.replace(tmp, path)
+            atomic_parquet(path, p)
             _atomic_json(done, {"identity": identity, "rows": len(p), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
             preds.append(p)
     out = pd.concat(preds, ignore_index=True).assign(model="B_lgbm", setting=setting, network=network,
                                                      foreign=foreign, scheme=scheme, phase=phase)
     output = out_path(network, setting, scheme, phase, foreign, targets=targets)
-    tmp = output.with_suffix(".parquet.tmp")
-    out.to_parquet(tmp, index=False)
-    os.replace(tmp, output)
+    atomic_parquet(output, out)
     return out
 
 
@@ -386,28 +395,33 @@ def compare_foreign(kr, krcn, n_boot=1000, seed=C.SEED):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["groups", "subset", "run", "compare"])
-    ap.add_argument("--diameter", type=float, default=20.0)
-    ap.add_argument("--n", type=int, default=60)
-    ap.add_argument("--rep", type=int, default=0)
-    ap.add_argument("--network", default="full")
-    ap.add_argument("--setting", default="nearest_k8")
-    ap.add_argument("--scheme", default="loso", choices=["loso", "fold"])
-    ap.add_argument("--phase", default="val")
-    ap.add_argument("--targets", nargs="+")
-    a = ap.parse_args()
-    if a.cmd == "groups":
-        g = make_groups(a.diameter)
-        s = g.drop_duplicates("group_id")
-        print(f"{len(g)} stations -> {len(s)} virtual stations; mean members {s.n_members.mean():.2f}; "
-              f"singletons {int((s.n_members == 1).sum())}")
-    elif a.cmd == "subset":
-        print(balanced_subset(a.n, a.rep))
-    elif a.cmd == "run":
-        for fg in (False, True):
-            run(a.network, a.setting, a.scheme, a.phase, fg, a.targets)
-    else:
-        kr = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, False, targets=a.targets))
-        cn = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, True, targets=a.targets))
-        print(compare_foreign(kr, cn).round(3).to_string(index=False))
+    from final.runtime import LowDiskSpace
+    try:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd", choices=["groups", "subset", "run", "compare"])
+        ap.add_argument("--diameter", type=float, default=20.0)
+        ap.add_argument("--n", type=int, default=60)
+        ap.add_argument("--rep", type=int, default=0)
+        ap.add_argument("--network", default="full")
+        ap.add_argument("--setting", default="nearest_k8")
+        ap.add_argument("--scheme", default="loso", choices=["loso", "fold"])
+        ap.add_argument("--phase", default="val")
+        ap.add_argument("--targets", nargs="+")
+        a = ap.parse_args()
+        if a.cmd == "groups":
+            g = make_groups(a.diameter)
+            s = g.drop_duplicates("group_id")
+            print(f"{len(g)} stations -> {len(s)} virtual stations; mean members {s.n_members.mean():.2f}; "
+                  f"singletons {int((s.n_members == 1).sum())}")
+        elif a.cmd == "subset":
+            print(balanced_subset(a.n, a.rep))
+        elif a.cmd == "run":
+            for fg in (False, True):
+                run(a.network, a.setting, a.scheme, a.phase, fg, a.targets)
+        else:
+            kr = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, False, targets=a.targets))
+            cn = pd.read_parquet(out_path(a.network, a.setting, a.scheme, a.phase, True, targets=a.targets))
+            print(compare_foreign(kr, cn).round(3).to_string(index=False))
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

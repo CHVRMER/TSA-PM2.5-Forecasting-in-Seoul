@@ -12,3 +12,6 @@
 # Bundled PM and station-static data are hashed byte-for-byte.
 /datasets/pm25_2021_2024/** -text
 /datasets/station_static/** -text
+
+# Stable runtime source fingerprints across Windows and Linux.
+/final/*.py text eol=lf

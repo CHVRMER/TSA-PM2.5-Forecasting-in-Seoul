@@ -272,9 +272,8 @@ def load_or_build(output=None, rebuild=False, pm_path=None, metadata_path=None):
               "evaluation_targets_kr.csv": master[master.is_target],
               "exclusions.csv": master[~master.is_input]}
     for name, frame in frames.items():
-        temp = output / (name + ".tmp")
-        frame.to_csv(temp, index=False, encoding="utf-8-sig")
-        temp.replace(output / name)
+        from final.runtime import atomic_csv
+        atomic_csv(output / name, frame, index=False, encoding="utf-8-sig")
     table = master[master.is_input].groupby("region_group").size()
     target_table = master[master.is_target].groupby("region_group").size()
     manifest = {"cohort_id": cohort_id, "selection_source_signature": signature, "recipe": recipe(),
@@ -295,9 +294,14 @@ def load_or_build(output=None, rebuild=False, pm_path=None, metadata_path=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--rebuild", action="store_true", help="explicitly replace a frozen cohort after reviewing pre-2024 changes")
-    args = parser.parse_args()
-    _, info = load_or_build(args.output, args.rebuild)
-    print(json.dumps({k: info[k] for k in ("cohort_id", "n_inventory", "n_train_quality_eligible", "n_coordinate_differences_pre2024", "n_inputs_kr", "n_evaluation_targets_kr", "input_regions", "target_regions")}, ensure_ascii=False, indent=2))
+    from final.runtime import LowDiskSpace
+    try:
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--output", type=Path)
+        parser.add_argument("--rebuild", action="store_true", help="explicitly replace a frozen cohort after reviewing pre-2024 changes")
+        args = parser.parse_args()
+        _, info = load_or_build(args.output, args.rebuild)
+        print(json.dumps({k: info[k] for k in ("cohort_id", "n_inventory", "n_train_quality_eligible", "n_coordinate_differences_pre2024", "n_inputs_kr", "n_evaluation_targets_kr", "input_regions", "target_regions")}, ensure_ascii=False, indent=2))
+    except LowDiskSpace as error:
+        print(f"STOPPED: {error}")
+        raise SystemExit(3)

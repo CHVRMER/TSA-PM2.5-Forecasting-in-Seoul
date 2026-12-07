@@ -139,7 +139,7 @@ class FeatureNetworkTests(unittest.TestCase):
         allowed.fingerprint = "two"
         y = F.FeatureStore("optimized", 2, allowed, horizon=0).dir
         self.assertNotEqual(x, y)
-        self.assertNotEqual(F.FeatureStore("nearest", horizon=0).dir, F.FeatureStore("nearest", horizon=12).dir)
+        self.assertEqual(F.FeatureStore("nearest", horizon=0).dir, F.FeatureStore("nearest", horizon=12).dir)
 
     def test_cache_recovers_missing_selection_and_reuses_complete(self):
         store = F.FeatureStore("nearest", 1)
@@ -208,6 +208,7 @@ class FeatureNetworkTests(unittest.TestCase):
             fingerprint = "test-store"
         ev = pd.DataFrame({"station_key": ["KR:T"], "time_kst": self.origins[:1]})
         tr = pd.DataFrame({"station_key": ["KR:A"], "year": [2021], "y_h0": [10.]})
+        iv = ev.assign(station_key="KR:inner", y_h0=10.)
         seen = []
         def fit(tr, ev, cols, seed, phase, **kw):
             seen.append((phase, kw))
@@ -215,15 +216,24 @@ class FeatureNetworkTests(unittest.TestCase):
         with patch.object(C, "HORIZONS", (0,)), patch.object(N, "store_for_network", return_value=FakeStore()), \
              patch.object(D, "rounds", return_value=[["KR:T"]]), patch.object(D, "train_table", return_value=tr), \
              patch.object(D, "eval_table", return_value=ev), patch.object(D, "model_columns", return_value=[]), \
-             patch.object(D, "internal_validation_tables", return_value=(tr, ev, {"test": True})), \
+             patch.object(D, "training_categories", return_value={}), \
+             patch.object(D, "internal_validation_tables", return_value=(tr, iv, {"test": True})), \
+             patch.object(B, "select_rounds", return_value={0: 37}) as tune, \
              patch.object(B, "fit_predict", side_effect=fit):
             N.run("full", "nearest_k8", "loso", "val", False)
             N.run("full", "nearest_k8", "loso", "val", False)
             self.assertEqual(len(seen), 1)
-            self.assertIsNotNone(seen[0][1]["validation"])
+            self.assertEqual(seen[0][1]["rounds"], {"0": 37})
+            self.assertEqual(tune.call_count, 1)
+            complete = next((C.RESULTS / "network" / "units").glob("*.complete.json"))
+            for bad in ("{invalid", "null", "[]"):
+                complete.write_text(bad)
+                N.run("full", "nearest_k8", "loso", "val", False)
+            self.assertEqual(len(seen), 4)
+            self.assertEqual(tune.call_count, 1)
             N.run("full", "nearest_k8", "loso", "final", False)
-            self.assertEqual(len(seen), 2)
-            self.assertEqual(seen[1][1]["rounds"], {"0": 37})
+            self.assertEqual(len(seen), 5)
+            self.assertEqual(seen[-1][1]["rounds"], {"0": 37})
 
 
 if __name__ == "__main__":

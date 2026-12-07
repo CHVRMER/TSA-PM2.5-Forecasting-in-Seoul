@@ -1,8 +1,10 @@
 """Common scoring and paired, station-equal comparisons.
 
 Primary MAE: mean of individual stations' MAEs, not the mean of all rows.
-Paired uncertainty: resample the SAME fixed seven-KST-day blocks for every station,
-then recompute each station's MAE and average stations with equal weight. Comparisons
+Paired uncertainty (default, stations=True): each replicate resamples the evaluated
+stations with replacement AND the same fixed seven-KST-day blocks for every drawn station,
+then recomputes station MAEs and averages them with equal weight. The interval therefore
+covers both "which dates" and "which unmonitored sites"; stations=False keeps dates only. Comparisons
 with too few blocks, a perfect reference, or too few valid resamples are inconclusive.
 Pass a single seed/configuration or an explicitly computed seed ensemble to compare();
 duplicate (station, origin, horizon) rows are rejected rather than Cartesian-joined.
@@ -113,14 +115,15 @@ def paired_frame(a, b):
 
 
 def bootstrap_ratio(frame, error_a="ea", error_b="eb", n_boot=1000, seed=C.SEED,
-                    min_blocks=5, tolerance=None):
+                    min_blocks=5, tolerance=None, stations=True):
     """Station-equal MAE(a)/MAE(b), paired across common seven-day blocks.
 
     Blocks are drawn once per replicate and reused for ALL stations. Each replicate
     retains the same station population; if a sparse station has no sampled rows
     that replicate is discarded. A CI needs at least 90% valid replicates and at
     least 20 replicates. kept_within_tol=None means no decision was possible.
-    This samples dates conditional on the evaluated station cohort, not new sites.
+    stations=True also redraws the station cohort (two-way bootstrap), so the CI
+    reflects generalisation to other sites; stations=False conditions on this cohort.
     """
     if not isinstance(n_boot, (int, np.integer)) or n_boot < 1:
         raise ValueError("n_boot must be a positive integer")
@@ -138,30 +141,34 @@ def bootstrap_ratio(frame, error_a="ea", error_b="eb", n_boot=1000, seed=C.SEED,
     ratio = ma / mb if mb > 0 else (np.inf if ma > 0 else np.nan)
     result = dict(mae_a=ma, mae_b=mb, mae_ratio=ratio, ci_lo=np.nan, ci_hi=np.nan,
                   n=len(d), n_stations=d.station_key.nunique(), n_blocks=d.blk.nunique(),
-                  n_boot_valid=0, kept_within_tol=None, status="insufficient_blocks")
+                  n_boot_valid=0, kept_within_tol=None, status="insufficient_blocks",
+                  ci_scope="stations+dates" if stations else "dates")
     if result["n_blocks"] < min_blocks:
         return result
     if not np.isfinite(ratio):
         result["status"] = "undefined_reference_ratio"
         return result
-    stations = pd.Index(sorted(d.station_key.unique()))
+    sites = pd.Index(sorted(d.station_key.unique()))
     blocks = pd.Index(sorted(d.blk.unique()))
     agg = d.groupby(["blk", "station_key"], observed=True).agg(
         sa=(error_a, "sum"), sb=(error_b, "sum"), n=(error_a, "size"))
-    index = pd.MultiIndex.from_product([blocks, stations], names=["blk", "station_key"])
+    index = pd.MultiIndex.from_product([blocks, sites], names=["blk", "station_key"])
     agg = agg.reindex(index, fill_value=0)
-    sa = agg.sa.to_numpy().reshape(len(blocks), len(stations))
-    sb = agg.sb.to_numpy().reshape(len(blocks), len(stations))
-    count = agg.n.to_numpy().reshape(len(blocks), len(stations))
+    sa = agg.sa.to_numpy().reshape(len(blocks), len(sites))
+    sb = agg.sb.to_numpy().reshape(len(blocks), len(sites))
+    count = agg.n.to_numpy().reshape(len(blocks), len(sites))
     rng = np.random.default_rng(seed)
     boot = []
     for _ in range(n_boot):
         weights = np.bincount(rng.integers(0, len(blocks), len(blocks)), minlength=len(blocks))
+        sw = (np.bincount(rng.integers(0, len(sites), len(sites)), minlength=len(sites))
+              if stations else np.ones(len(sites), dtype=np.int64))
         ns = weights @ count
-        if (ns == 0).any():
+        if (ns[sw > 0] == 0).any():
             continue
-        a = np.mean((weights @ sa) / ns)
-        b = np.mean((weights @ sb) / ns)
+        use = sw > 0
+        a = np.average((weights @ sa)[use] / ns[use], weights=sw[use])
+        b = np.average((weights @ sb)[use] / ns[use], weights=sw[use])
         if b > 0 and np.isfinite(a / b):
             boot.append(a / b)
     result["n_boot_valid"] = len(boot)
@@ -182,6 +189,9 @@ def score(pred, by=()):
 
     MAE, RMSE and MBE have explicit station-equal versions. rmse/mbe/r2 retain
     historical pooled definitions, so existing consumers keep their semantics.
+    Map-facing metrics: grade_acc_station_equal (AirKorea 4-grade agreement, C.GRADE_BREAKS),
+    nmae_station_equal (station MAE / station mean concentration, then equal-weighted),
+    and pooled csi/far/pod for y >= C.BAD_PM25 (rare events: counts pooled over stations).
     """
     p = pred.assign(y=truth(pred))
     ok = np.isfinite(p[["y", "y_hat"]].to_numpy(dtype=float)).all(1)
@@ -197,23 +207,34 @@ def score(pred, by=()):
         out = requested.to_frame().reset_index()
         out["n"], out["coverage"] = 0, 0.0
         out["n_stations"] = 0
-        for metric in ("rmse", "mbe", "r2", "mae_station_equal", "rmse_station_equal", "mbe_station_equal"):
+        for metric in ("rmse", "mbe", "r2", "mae_station_equal", "rmse_station_equal", "mbe_station_equal",
+                       "nmae_station_equal", "grade_acc_station_equal", "csi_bad", "far_bad", "pod_bad"):
             out[metric] = np.nan
         return out
     p["e"] = p.y_hat - p.y
     p["ae"], p["se"] = p.e.abs(), p.e ** 2
+    p["grade_hit"] = np.digitize(p.y_hat, C.GRADE_BREAKS) == np.digitize(p.y, C.GRADE_BREAKS)
+    obs, fc = p.y >= C.BAD_PM25, p.y_hat >= C.BAD_PM25
+    p["hit"], p["miss"], p["false_alarm"] = obs & fc, obs & ~fc, ~obs & fc
     st = p.groupby(keys + ["station_key"], dropna=False, observed=True).agg(
-        mae=("ae", "mean"), mse=("se", "mean"), mbe=("e", "mean"))
+        mae=("ae", "mean"), mse=("se", "mean"), mbe=("e", "mean"), ymean=("y", "mean"), grade_acc=("grade_hit", "mean"))
+    st["nmae"] = st.mae / st.ymean.where(st.ymean > 0)
     st["rmse"] = np.sqrt(st.mse)
     p["dev2"] = (p.y - p.groupby(keys, dropna=False, observed=True).y.transform("mean")) ** 2
     out = p.groupby(keys, dropna=False, observed=True).agg(
-        se=("se", "sum"), mbe=("e", "mean"), dev2=("dev2", "sum"), n=("e", "size"))
+        se=("se", "sum"), mbe=("e", "mean"), dev2=("dev2", "sum"), n=("e", "size"),
+        hit=("hit", "sum"), miss=("miss", "sum"), false_alarm=("false_alarm", "sum"))
     out["rmse"] = np.sqrt(out.se / out.n)
     out["r2"] = 1 - out.se / out.dev2.where(out.dev2 > 0)
-    for name in ("mae", "rmse", "mbe"):
+    tp, fn, fp = out.hit, out.miss, out.false_alarm
+    out["csi_bad"] = tp / (tp + fn + fp).where(tp + fn + fp > 0)
+    out["far_bad"] = fp / (tp + fp).where(tp + fp > 0)
+    out["pod_bad"] = tp / (tp + fn).where(tp + fn > 0)
+    out["n_bad_obs"] = tp + fn
+    for name in ("mae", "rmse", "mbe", "nmae", "grade_acc"):
         out[f"{name}_station_equal"] = st.groupby(level=list(range(len(keys))), dropna=False, observed=True)[name].mean()
     out["n_stations"] = st.groupby(level=list(range(len(keys))), dropna=False, observed=True).size()
-    out = out.drop(columns=["se", "dev2"]).join(requested, how="outer")
+    out = out.drop(columns=["se", "dev2", "hit", "miss", "false_alarm"]).join(requested, how="outer")
     out["n"] = out.n.fillna(0).astype(int)
     out["n_stations"] = out.n_stations.fillna(0).astype(int)
     out["coverage"] = out.n / out.n_requested

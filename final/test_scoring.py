@@ -66,7 +66,7 @@ class EvaluationTests(unittest.TestCase):
             t = pd.Timestamp("2024-01-01", tz="Asia/Seoul") + pd.Timedelta(days=7 * block)
             vals = (0.1, 1.9) if block % 2 else (1.9, 0.1)
             rows.extend(dict(station_key=s, time_kst=t, ea=a, eb=1.0) for s, a in zip(("s1", "s2"), vals))
-        r = E.bootstrap_ratio(pd.DataFrame(rows), n_boot=100, seed=17)
+        r = E.bootstrap_ratio(pd.DataFrame(rows), n_boot=100, seed=17, stations=False)
         self.assertAlmostEqual(r["ci_lo"], 1.0)
         self.assertAlmostEqual(r["ci_hi"], 1.0)
 
@@ -143,6 +143,39 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue((r.mae_station_equal == 5.0).all())
         self.assertTrue((r.n_stations == 2).all())
         self.assertTrue((r.coverage == 1).all())
+
+
+    def test_two_way_bootstrap_widens_interval_for_heterogeneous_sites(self):
+        rows = []
+        for block in range(24):
+            t = pd.Timestamp("2024-01-01", tz="Asia/Seoul") + pd.Timedelta(days=7 * block)
+            for i in range(10):                      # site-level gains differ, dates do not matter
+                rows.append(dict(station_key=f"s{i}", time_kst=t, ea=0.5 + 0.1 * i, eb=1.0))
+        f = pd.DataFrame(rows)
+        dates_only = E.bootstrap_ratio(f, n_boot=200, seed=5, stations=False)
+        two_way = E.bootstrap_ratio(f, n_boot=200, seed=5)
+        self.assertAlmostEqual(dates_only["ci_hi"] - dates_only["ci_lo"], 0.0)
+        self.assertGreater(two_way["ci_hi"] - two_way["ci_lo"], 0.1)
+        self.assertEqual(two_way["ci_scope"], "stations+dates")
+        self.assertLess(two_way["ci_lo"], two_way["mae_ratio"])
+        self.assertGreater(two_way["ci_hi"], two_way["mae_ratio"])
+
+    def test_score_reports_grade_agreement_event_skill_and_normalised_mae(self):
+        dates = pd.date_range("2024-01-01", periods=4, freq="D", tz="Asia/Seoul")
+        p = pd.DataFrame({"station_key": ["a", "a", "b", "b"], "time_kst": dates, "h": 0,
+                          "y_hat": [10.0, 40.0, 40.0, 20.0]})
+        y = np.array([12.0, 50.0, 30.0, 80.0])      # grades: good/bad/moderate/very bad
+        with patch.object(E, "truth", return_value=y):
+            r = E.score(p).iloc[0]
+        # a: both grades right; b: neither -> station-equal agreement 0.5
+        self.assertAlmostEqual(r.grade_acc_station_equal, 0.5)
+        # >=36 events: hit (a2), miss (b2), false alarm (b1)
+        self.assertAlmostEqual(r.csi_bad, 1 / 3)
+        self.assertAlmostEqual(r.far_bad, 0.5)
+        self.assertAlmostEqual(r.pod_bad, 0.5)
+        self.assertEqual(r.n_bad_obs, 2)
+        # a: MAE 6 / mean 31; b: MAE 35 / mean 55
+        self.assertAlmostEqual(r.nmae_station_equal, (6 / 31 + 35 / 55) / 2)
 
 
 if __name__ == "__main__":

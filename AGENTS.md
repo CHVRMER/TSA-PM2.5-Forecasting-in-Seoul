@@ -33,7 +33,7 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 - Retain only selected donors in all concentration aggregates. Removing a donor must remove its indirect mean/max/group paths too.
 - Blank QC does not imply normal rain. Use audited conditional zeros and missing/quality indicators; `prcp` is a complete trailing 3-hour total.
 - Wind selection uses origin-time ASOS interpolation. West-to-east component is +u. No future wind or back-trajectory input.
-- Report station-equal MAE, common cases/coverage, shared seven-day date-block uncertainty. Do not assume pandas integer timestamp units are nanoseconds.
+- Report station-equal MAE, common cases/coverage, two-way (station × shared seven-day date-block) bootstrap uncertainty, AirKorea grade agreement, CSI/FAR/POD for >=36 and normalised MAE. Do not assume pandas integer timestamp units are nanoseconds.
 - SHAP explains model contributions; fixed-model masking screens candidates; retraining tests removed-input accuracy.
 - Keep completed-unit resume/fingerprints and validated round transfer. No silent final-round defaults or partial-result overwrite.
 - Whole-country retraining is separate from a code check. Use small synthetic regressions for implementation verification and label the scope of every claimed result.

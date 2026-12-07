@@ -74,6 +74,8 @@ PRIMARY_REPRESENTATION = "cells"                         # identical encoding fo
 
 # ---- optimisation -------------------------------------------------------------------------------------
 DROPOUT = 0.3                                             # (val) group dropout during training
+GRADE_BREAKS = (16, 36, 76)                               # AirKorea PM2.5 grades: good < 16 <= moderate < 36 <= bad < 76 <= very bad
+BAD_PM25 = 36                                             # "bad or worse" event for CSI / FAR / POD
 KEEP_TOL = 0.05                                           # keep the smallest group set within +5 % of the best MAE
 MIN_COND_ROWS = 2000                                      # smaller condition cells fall back to season x wind
 

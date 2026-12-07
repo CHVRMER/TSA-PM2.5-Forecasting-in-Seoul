@@ -30,6 +30,11 @@ def approved_sources():
             if (not _HEX.fullmatch(record["code"]) or not _HEX.fullmatch(source["sha256"])
                     or type(source["size"]) is not int or source["size"] < 0):
                 return []
+            if "models" in record:
+                models = record["models"]
+                if (not isinstance(models, list) or not models
+                        or any(model not in ("A", "B", "C", "D") for model in models)):
+                    return []
             accepted.append(record)
         return accepted
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -46,6 +51,8 @@ def _matching_roots(cache):
     from final import features as F, runtime as R
     sources = approved_sources()
     for record in sources:
+        if "models" in record and cache.context.get("model") not in record["models"]:
+            continue
         expected = {**cache.context, "code": record["code"],
                     "features": F.inputs_fingerprint(cache.context.get("method") == "optimized",
                                                        source_signature=legacy_feature_signature(record))}

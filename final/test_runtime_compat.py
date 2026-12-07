@@ -59,6 +59,19 @@ class RuntimeCompatibilityTests(unittest.TestCase):
         info.update(metadata_changes)
         R.atomic_json(self.old_metadata, info)
 
+    def test_model_scoped_approval_keeps_baselines_but_excludes_old_graph_predictions(self):
+        from types import SimpleNamespace
+        self.registry["source_codes"][0]["models"] = ["A", "B"]
+        self.write_registry()
+        self.assertIsNotNone(self.cache.load(self.unit))
+        with patch.object(F, "inputs_fingerprint", side_effect=AssertionError("graph import forbidden")):
+            self.assertEqual(list(RC._matching_roots(SimpleNamespace(context={"model": "D"}))), [])
+
+    def test_invalid_model_allowlist_is_rejected(self):
+        self.registry["source_codes"][0]["models"] = []
+        self.write_registry()
+        self.assertEqual(RC.approved_sources(), [])
+
     def test_exact_allowlist_import_is_byte_identical_and_source_is_unchanged(self):
         before = {p.name: p.read_bytes() for p in self.old_root.iterdir()}
         frame, details = self.cache.load(self.unit)

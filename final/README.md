@@ -232,3 +232,18 @@ python -u -X utf8 -m final.failure_report upload-pending
 SIGKILL, OS OOM-killer, 서버 소멸·정전처럼 Python이 처리할 기회가 없는 종료는 즉시 오류 JSON을
 생성/전송할 수 없습니다. 이런 경우 마지막으로 게시 검증된 학습 백업을 복구합니다. Ctrl+C처럼
 Python이 받을 수 있는 중단은 보고서를 남기고 원래 중단을 전파합니다.
+
+
+## DCRNN 관측소별 기상 특징 열 오류와 K64·K32 연속 실행
+
+2026-12-07 Vast 실행에서 확인한 `d3_t2m`·`d3_psfc`·`d3_mslp` 누락 KeyError는 관측소별 전역 특징 열을 정렬하여 처리합니다. 누락은 NaN으로 유지하고, validation/test는 해당 학습 자료의 열 순서를 사용합니다. 원시 자료와 `features.py`의 생성 규칙을 바꾸거나 기존 대형 캐시를 삭제하지 않습니다. 기존 서버에서 수정 적용 후 `--prepare` 없이 다시 진행합니다. 원인·적용 범위·검증 한계는 [수정 안내](DCRNN_SCHEMA_FIX_20261207.md)를 따릅니다.
+
+```bash
+# 전체 120곳, seed 11; K64 validation/test → K32 validation/test
+# Full은 한 번, Optimized 보류; 기존 서버에서는 --prepare 없이 재개
+python -u -X utf8 scripts/run_dcrnn_sequence.py --ks 64 32
+```
+
+반경 50km에서 최대 64곳을 선택합니다. 유효 후보가 부족하면 있는 관측소만 사용하며 반경을 자동으로 넓히지 않습니다. Local-Full(50km)은 K 상한 없이 해당 후보 전체를 유지합니다. K8과 K64 결과는 설정명으로 분리합니다.
+
+각 K의 validation/test 완료 후 분석용 ZIP을 Drive의 `exports/k64/`·`exports/k32/`에 직접 게시하고 다운로드 검증을 마친 뒤 다음 K를 시작합니다. ZIP에는 예측 결과·metrics.csv·manifest가 들어 있으므로 K32 진행 중에도 K64 결과만 내려받아 공유할 수 있습니다.

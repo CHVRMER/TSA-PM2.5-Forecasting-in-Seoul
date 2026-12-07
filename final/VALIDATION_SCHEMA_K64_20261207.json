@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "tests_run": 266,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "seconds": 203.157,
+  "modules": [
+    "test_scoring",
+    "test_met",
+    "test_protocol",
+    "test_features_network",
+    "test_experiments_resume",
+    "test_spatial_protocol",
+    "test_pipeline_integration",
+    "test_cohort",
+    "test_publish_guards",
+    "test_bundled_asos",
+    "test_memory_tables",
+    "test_memory_lifecycle",
+    "test_shared_cache",
+    "test_disk_guard",
+    "test_atomic_formats",
+    "test_runtime_compat",
+    "test_aux_disk_safety",
+    "test_graph_disk_safety",
+    "test_graph_resume",
+    "test_s08_cli",
+    "test_terrain_pairs",
+    "test_s08_launcher",
+    "test_graph_epoch_checkpoint",
+    "test_drive_backup",
+    "test_graph_backup_integration",
+    "test_graph_drive_roundtrip",
+    "test_dcrnn_vast_launcher",
+    "test_failure_report",
+    "test_full_dcrnn_pipeline",
+    "test_graph_feature_schema",
+    "test_dcrnn_k64"
+  ],
+  "code_fingerprint": "afb032b79f3fd9bb3c55268199f3c4da3e611c69364a52f8f32f9dda30a72ce4",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "scope": "Real tiny CPU C/D and LightGBM fits; exact checkpoint resume and cross-directory offline Drive restore; failure/atomicity/identity/launcher and existing protocol regressions. No national training, no remote calls, no account authentication, no Vast GPU run.",
+  "date_kst": "2026-12-07",
+  "base_commit": "5c16dabfc5cc834c81b555a57eb3f4a02f173f0b",
+  "additional_code_patch_safety_tests": {
+    "passed": true,
+    "tests": 10,
+    "scope": "base and per-file identity; payload hash/AST; allowlist/traversal; active training refusal; rollback and original backups"
+  },
+  "additional_sequence_dispatch_tests": {
+    "passed": true,
+    "tests": 11,
+    "scope": "K64 validation/final then verified result export then K32 validation/final; Full once per phase; all120 defaults; fail-fast; resume dispatch; prepare once; invalid K refusal"
+  },
+  "additional_result_export_tests": {
+    "passed": true,
+    "tests": 9,
+    "scope": "small real Parquet predictions, observation companions, metrics/manifest, deterministic ZIP, isolated fake Drive, hash/check verification, disk/upload/scope failures"
+  },
+  "external_command_reference": {
+    "rclone_hash": "sha256",
+    "hashsum": "https://rclone.org/commands/rclone_hashsum/",
+    "download_check": "https://rclone.org/commands/rclone_check/"
+  },
+  "actual_remote_transfers": false,
+  "actual_vast_gpu_run": false,
+  "changes": {
+    "graph_schema": "sorted union of training-only numeric global fields; station-missing fields NaN; evaluation uses training order",
+    "k64": "explicit full/nearest_k64/wind_k64 launch; radius remains 50km; use available donors and -1-pad",
+    "cache": "features.py unchanged; prepared inputs and feature caches remain eligible for reuse",
+    "checkpoints": "schema changes are not automatically compatible with old learned C/D states",
+    "old_report": "internal_validation_inputs before the first training epoch"
+  }
+}

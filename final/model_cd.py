@@ -34,8 +34,39 @@ def _check_disk_space():
 
 
 # ------------------------------------------------------------------------------------------ data
-def build_samples(store, targets, exclude, splits, drop_groups=()):
-    """Arrays for all (target, origin) rows in `splits` with at least one label: node columns, labels, globals."""
+def _global_candidates(frame, drop_groups=()):
+    return [c for c in D.model_columns(frame, drop_groups, representation="cells")
+            if not re.match(r"^(slot\d+_|cell\d+_|idw_|nb_|group_)", c)]
+
+
+def _global_array(frame, columns):
+    aligned = frame.reindex(columns=columns)
+    # Plain object columns containing pd.NA do not honor DataFrame.to_numpy's
+    # na_value during mixed-block conversion. Normalize just those columns.
+    for c in columns:
+        if aligned[c].dtype.kind in "OUS":
+            aligned[c] = pd.to_numeric(aligned[c], errors="raise")
+    return aligned.to_numpy(dtype=float, na_value=np.nan)
+
+
+def _check_global_schema(samples, expected=None, width=None):
+    values = np.asarray(samples["g"])
+    names = samples.get("gcols")
+    if values.ndim != 2 or (width is not None and values.shape[1] != width):
+        raise ValueError("Graph global feature width does not match training")
+    if names is not None and (len(names) != values.shape[1] or len(names) != len(set(names))):
+        raise ValueError("Invalid graph global feature names/width")
+    if expected is not None and (names is None or list(names) != list(expected)):
+        raise ValueError("Graph global feature order does not match training")
+
+
+def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None):
+    """Build graph samples; infer global schema only from training frames.
+
+    With ``gcols`` supplied, preserve the training schema/order and ignore extra
+    evaluation-only columns. A missing station column is missing data (NaN), not
+    a zero measurement. Existing feature caches are read without rewriting them.
+    """
     _check_disk_space()
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
@@ -55,18 +86,31 @@ def build_samples(store, targets, exclude, splits, drop_groups=()):
     if not rows:
         raise ValueError(f"no labelled graph samples for targets={list(targets)} in splits={tuple(splits)}")
     _check_disk_space()
-    # PM histories already enter as graph nodes. Do not duplicate full-pool/cell
-    # concentrations in the global head, where unselected donors could re-enter.
-    gcols = [c for c in D.model_columns(rows[0][1], drop_groups, representation="cells")
-             if not re.match(r"^(slot\d+_|cell\d+_|idw_|nb_|group_)", c)]
-    gcols = [c for c in gcols if rows[0][1][c].dtype.kind in "fiub"]
+    # PM histories enter through graph nodes, never through a global shortcut.
+    if gcols is None:
+        numeric = set()
+        for _, frame, _ in rows:
+            for c in _global_candidates(frame, drop_groups):
+                column = frame[c]
+                if (pd.api.types.is_numeric_dtype(column.dtype)
+                        or pd.api.types.is_bool_dtype(column.dtype)
+                        or (column.dtype.kind == "O" and column.isna().all() and c not in D.CAT_COLS)):
+                    numeric.add(c)
+        gcols = sorted(numeric)
+    else:
+        gcols = list(gcols)
+        if len(gcols) != len(set(gcols)) or set(gcols) - set(_global_candidates(pd.DataFrame(columns=gcols), drop_groups)):
+            raise ValueError("Invalid or duplicate graph global feature schema")
     width = max(S.shape[1] for _, _, S in rows)
     nodes = np.concatenate([np.c_[np.full(len(S), col[t]),
                             np.pad(S, ((0, 0), (0, width - S.shape[1])), constant_values=-1)]
                             for t, _, S in rows]).astype(np.int64)
     hour = np.concatenate([C.HOURS.get_indexer(pd.DatetimeIndex(f.time_kst)) for _, f, _ in rows])
     y = np.concatenate([f[[f"y_h{h}" for h in C.HORIZONS]].to_numpy(float) for _, f, _ in rows])
-    g = np.concatenate([f[gcols].to_numpy(float) for _, f, _ in rows])
+    try:
+        g = np.concatenate([_global_array(f, gcols) for _, f, _ in rows])
+    except (TypeError, ValueError) as error:
+        raise ValueError("Graph global features must be numeric or missing") from error
     wind = np.concatenate([np.radians(f["wd"].to_numpy(float)) if "wd" in f and "wind" not in drop_groups
                            else np.full(len(f), np.nan) for _, f, _ in rows])
     meta = pd.concat([f[["station_key", "time_kst"]] for _, f, _ in rows], ignore_index=True)
@@ -209,6 +253,9 @@ class Runner:
         if not len(tr["hour"]) or epochs < 1 or bs < 1 or patience < 1 or max_batches < 0:
             raise ValueError("graph training requires nonempty samples, positive epochs/batch/patience and nonnegative max_batches")
         self.gcols = tr.get("gcols")
+        _check_global_schema(tr)
+        if va is not None:
+            _check_global_schema(va, self.gcols, tr["g"].shape[1])
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
         keys, pm = F.panel()
@@ -362,8 +409,7 @@ class Runner:
     def predict(self, s, bs=1024):
         _check_disk_space()
         self.net.eval()
-        if getattr(self, "gcols", None) is not None and list(s.get("gcols", [])) != list(self.gcols):
-            raise ValueError("Graph global feature order does not match training")
+        _check_global_schema(s, getattr(self, "gcols", None), len(self.sc.gmu))
         if not len(s["hour"]):
             return np.empty((0, len(C.HORIZONS)))
         out = []

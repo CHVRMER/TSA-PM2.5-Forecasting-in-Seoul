@@ -2,6 +2,7 @@
 import argparse
 from collections import deque
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -27,11 +28,17 @@ def prepare_step(module, extra=()):
         raise RuntimeError(f"Preparation step {module} failed (exit {code}); see sanitized output_tail")
 
 
+def setting_name(value):
+    if value == "full" or re.fullmatch(r"(?:nearest|wind|optimized)_k[1-9][0-9]*", value):
+        return value
+    raise argparse.ArgumentTypeError("Use full, nearest_k<N>, wind_k<N> or optimized_k<N> with positive K")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prepare", action="store_true", help="first run only: prepare inputs before validation")
     ap.add_argument("--phase", choices=("val", "final"), default="val")
-    ap.add_argument("--settings", nargs="+", choices=("full", "nearest_k8", "wind_k8", "optimized_k8"),
+    ap.add_argument("--settings", nargs="+", type=setting_name,
                     default=["full", "nearest_k8", "wind_k8", "optimized_k8"])
     ap.add_argument("--targets", nargs="+", help="optional explicit subset; default is all 120 LOSO targets")
     args = ap.parse_args(argv)
@@ -59,7 +66,7 @@ def main(argv=None):
         from scripts.run_dcrnn_vast import main as train
         for setting in args.settings:
             progress(stage="training", setting=setting, module=None, output_tail=[])
-            if setting == "optimized_k8":
+            if setting.startswith("optimized_k"):
                 for name in ("optimal_groups.parquet", "optimization_manifest.json", "shap_groups.parquet"):
                     if not (C.RESULTS / name).is_file():
                         raise ValueError("Missing s08 file in TSA_RESULTS: " + name)

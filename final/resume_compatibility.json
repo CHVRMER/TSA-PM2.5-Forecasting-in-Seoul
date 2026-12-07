@@ -1,13 +1,17 @@
 {
   "schema_version": 1,
-  "target_code": "3573f6f6928bc8543af9a8cb1391de5909dab639f57688e7a9193596894b6507",
+  "target_code": "afb032b79f3fd9bb3c55268199f3c4da3e611c69364a52f8f32f9dda30a72ce4",
   "source_codes": [
     {
       "code": "0fc0cc1cc3b771224ecf6885107383c344927172f804f097c17290a236acf8db",
       "feature_source": {
         "size": 25402,
         "sha256": "a9553a11445115a61b3e249b3f1f656e80d7d06b43c255364512a52e5d0b4e1c"
-      }
+      },
+      "models": [
+        "A",
+        "B"
+      ]
     }
   ]
 }

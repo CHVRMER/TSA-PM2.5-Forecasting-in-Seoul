@@ -45,6 +45,14 @@ class FullPipelineTests(unittest.TestCase):
             self.assertIn("--all-targets", call.args[0])
             self.assertNotIn("--quick", call.args[0])
 
+    def test_explicit_k64_runs_all_targets_without_optimized_or_s08(self):
+        for path in C.RESULTS.iterdir():
+            path.unlink()
+        self.assertEqual(self.module.main(["--settings", "full", "nearest_k64", "wind_k64"]), 0)
+        self.assertEqual(self.train.call_count, 3)
+        self.assertEqual([call.args[0][1] for call in self.train.call_args_list], ["full", "nearest_k64", "wind_k64"])
+        self.assertTrue(all("--all-targets" in call.args[0] for call in self.train.call_args_list))
+
     def test_preparation_failure_reports_error_and_stops_before_training(self):
         with patch.object(self.module, "prepare_step", side_effect=RuntimeError("failed preprocessing")):
             with self.assertRaises(RuntimeError):

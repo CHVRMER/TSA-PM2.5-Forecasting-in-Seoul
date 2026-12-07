@@ -1,15 +1,22 @@
 """Single-GPU Vast entrypoint with required Drive backup unless explicitly local-only."""
 import argparse
 import os
+import re
 from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
 
 
+def setting_name(value):
+    if value == "full" or re.fullmatch(r"(?:nearest|wind|optimized)_k[1-9][0-9]*", value):
+        return value
+    raise argparse.ArgumentTypeError("Use full, nearest_k<N>, wind_k<N> or optimized_k<N> with positive K")
+
+
 def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--setting", choices=("full", "nearest_k8", "wind_k8", "optimized_k8"), default="nearest_k8")
+    ap.add_argument("--setting", type=setting_name, default="nearest_k8")
     ap.add_argument("--phase", choices=("val", "final"), default="val")
     scope = ap.add_mutually_exclusive_group()
     scope.add_argument("--targets", nargs="+")

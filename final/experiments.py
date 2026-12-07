@@ -226,7 +226,7 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                         ex = manifest["excluded"]
                         progress(stage="internal_validation_inputs")
                         tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
-                        vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"])
+                        vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"], gcols=tt.get("gcols"))
                         tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
                         progress(stage="internal_validation_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                         tune.fit(tt, vv, seed, epochs=2 if quick else 30, max_batches=20 if quick else 0,
@@ -242,7 +242,7 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                     progress(stage="outer_training_inputs")
                     tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"])
                     es = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
-                                         (D.PHASE[phase][1],), cfg["drop"])
+                                         (D.PHASE[phase][1],), cfg["drop"], gcols=tr.get("gcols"))
                     fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
                     progress(stage="outer_training_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                     fitted.fit(tr, None, seed, epochs=int(selected["epochs"]), max_batches=20 if quick else 0,

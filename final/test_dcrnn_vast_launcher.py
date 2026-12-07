@@ -49,6 +49,13 @@ class VastLauncherTests(unittest.TestCase):
         self.assertEqual(Path(os.environ["TSA_WORK"]), self.repo / "work/asos_final_terrain_v1")
         self.assertEqual(Path(os.environ["TSA_RESULTS"]), self.repo / "results/asos_final_terrain_v1")
 
+    def test_explicit_k64_is_forwarded_without_altering_model_or_seed(self):
+        for setting in ("nearest_k64", "wind_k64"):
+            self.invoke(("--all-targets", "--setting", setting))
+            self.assertEqual(self.run.call_args.args, ("D", setting))
+            self.assertEqual(self.run.call_args.kwargs["seeds"], (11,))
+            self.assertIsNone(self.run.call_args.kwargs["targets"])
+
     def test_missing_drive_is_rejected_before_gpu_or_training(self):
         os.environ.pop("TSA_DRIVE_REMOTE")
         with redirect_stdout(io.StringIO()), patch("sys.stderr", new=io.StringIO()):

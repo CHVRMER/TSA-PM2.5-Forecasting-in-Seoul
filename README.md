@@ -101,19 +101,24 @@ python -m venv .venv
 source .venv/Scripts/activate
 python -m pip install -r requirements-local.txt
 
-# export TSA_DATA="C:/path/to/Revised_Project"   # 저장소 밖 PM 사본을 쓸 때만
-export TSA_WORK="$(pwd -W)/work/asos_final_v3"
-export TSA_RESULTS="$(pwd -W)/results/asos_final_v3"
+unset TSA_DATA TSA_ASOS TSA_ASOS_META TSA_COHORT TSA_DEM TSA_LC TSA_COAST
+export TSA_WORK="$(pwd -W)/work/asos_final_terrain_v1"
+export TSA_RESULTS="$(pwd -W)/results/asos_final_terrain_v1"
+export TSA_HORIZONS="0,3,6,12"
 
 python -m final.cohort
 python -m final.s01_data
-python -m final.s03_met
 python -m final.s04_terrain
+python -m final.s03_met
 python -m final.features --pairs
 python -m final.checks
 python -m final.experiments --model A --setting full --scheme loso --phase val --quick
 python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase val --seeds 11 --quick
 ```
+
+현재 팀 공통 실험은 **저장소 지형·토지피복·해안 거리와 `coastal`을 포함**합니다. 과거 중랑구 지형 미포함 캐시·결과는 보존하고 새 `asos_final_terrain_v1` 경로와 섞지 않습니다.
+
+입력 준비 후 `python scripts/run_s08_seed11.py`로 공통 선택기를 실행합니다. 모델 seed 11 하나·h=0/3/6/12·800회이며, 시간 절감을 위해 선택 안정성 재표집만 0회로 둡니다. 기본 규칙 선별과 SHAP은 유지합니다. 이 선택적 진단은 최종 성능 신뢰구간의 부트스트랩과 다릅니다. 기존 B 실험 완료를 기다리지 않고 s08을 한 번 실행해 A–D에 규칙을 공유할 수 있습니다. 상세 설명과 재개·팀원 전달 파일은 [실행 README](final/README.md)를 따릅니다.
 
 위 명령은 저장소에 포함한 ASOS 전처리 데이터를 기본으로 읽습니다. 외부 ASOS 복사본이나 별도 메타데이터가 필요한 경우에만 `TSA_ASOS`·`TSA_ASOS_META`로 기본 경로를 재정의할 수 있습니다. PM·ASOS 가공 자료와 측정소별 지형 표는 저장소에 포함하고, 원시 다운로드 파일(DEM·WorldCover 타일 등)은 포함하지 않습니다. 상세 자료 경로·선택적 경로 재정의·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
 
@@ -135,7 +140,7 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 
 ## 데이터 내역
 
-저장소만 clone하면 주 파이프라인(s01 → s03 → s04 → features → experiments)에 필요한 입력이 모두 있습니다. 외부 경로는 다른 사본을 쓸 때만 환경변수로 바꿉니다.
+저장소만 clone하면 주 파이프라인(s01 → s04 → s03 → features → experiments)에 필요한 입력이 모두 있습니다. 외부 경로는 다른 사본을 쓸 때만 환경변수로 바꿉니다.
 
 | 데이터 | 위치 | 기간·규모 | 출처 | 상태 |
 |---|---|---|---|---|
@@ -157,7 +162,8 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 
 | 순서 | 할 일 | 산출물 | 상태 |
 |---|---|---|---|
-| 1 | 저장소 데이터만으로 캐시 재생성: `cohort → s01 → s03 → s04 → features --pairs → checks` | `work/asos_final_v3/` | ✅ 완료, 누수 검사 통과 (pairs 약 13분) |
+| 1 | 저장소 데이터만으로 캐시 재생성(이전 실행 기록): `cohort → s01 → s03 → s04 → features --pairs → checks` | `work/asos_final_v3/` | ✅ 완료, 누수 검사 통과 (pairs 약 13분) |
+| 1a | 현재 지형 포함 주 실험의 새 경로 준비: `cohort → s01 → s04 → s03 → features --pairs → checks` | `work/asos_final_terrain_v1/` | 새 실행에서 준비 필요. 이전 경로를 덮어쓰지 않음 |
 | 2 | 한 목표·한 seed quick 실행으로 시간 측정, LOSO 전체 비용 추정 | 실행 시간표 | 예정 |
 | 3 | 내부 2023 holdout으로 A 기준선·Full·Nearest·Wind의 설정(K·반경·λ·약풍) 확정 | `validation_*.json` | 예정 |
 | 4 | s08 조건별 칸 선별 → Optimized-K 재학습·비교 | `optimal_groups.parquet` | 예정 |

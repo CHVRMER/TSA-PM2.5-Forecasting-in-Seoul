@@ -13,12 +13,16 @@ source .venv/Scripts/activate
 python -m pip install -r requirements-local.txt
 PY="./.venv/Scripts/python.exe"
 
-# export TSA_DATA="C:/path/to/Revised_Project"   # 저장소 밖 PM 사본을 쓸 때만
-export TSA_WORK="$(pwd -W)/work/asos_final_v3"
-export TSA_RESULTS="$(pwd -W)/results/asos_final_v3"
+# 팀 공통 주 실험은 저장소에 포함한 데이터·지형 표를 사용합니다.
+unset TSA_DATA TSA_ASOS TSA_ASOS_META TSA_COHORT TSA_DEM TSA_LC TSA_COAST
+export TSA_WORK="$(pwd -W)/work/asos_final_terrain_v1"
+export TSA_RESULTS="$(pwd -W)/results/asos_final_terrain_v1"
+export TSA_HORIZONS="0,3,6,12"
 ```
 
-Windows Python이 환경변수를 읽으므로 외부 자료 경로는 `C:/...` 형식으로 지정합니다. Git Bash의 `$PWD` 대신 `pwd -W`로 Windows 작업 경로를 얻습니다. `TSA_DATA`는 다른 PM 사본을 쓸 때만 지정합니다.
+Windows Python이 환경변수를 읽으므로 외부 자료 경로는 `C:/...` 형식으로 지정합니다. Git Bash의 `$PWD` 대신 `pwd -W`로 Windows 작업 경로를 얻습니다. 현재 팀 공통 실행은 위의 지형 포함 경로를 사용합니다. 외부 자료 재정의는 별도 진단에만 사용하고 설정·출처를 기록합니다.
+
+**기존 `asos_one_site_20261206`의 중랑구 결과는 지형 미포함 실험입니다.** 새 지형 포함 입력과 같은 실험으로 합치지 않습니다. 기존 `work/asos_final_v3_20261206`·결과·체크포인트를 그대로 보존하고, 새 경로에 입력과 결과를 생성합니다. 같은 반경 50km·고정 명부를 유지하더라도 지형 입력이 바뀌었으므로 새 비교 실험입니다.
 
 ASOS 기본 경로는 저장소의 `datasets/asos_national_2021_2024/`입니다. `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 그대로 읽으므로 저장소 복제 후 `TSA_ASOS`를 설정하지 않아도 됩니다. 데이터는 지점별 35,064행·총 3,366,144행, KST 2021-01-01 00시–2024-12-31 23시이며 Parquet 용량은 약 148MB입니다. 과거 좌표·QC·강수 가정 0 표시를 보존합니다. [데이터 설명](../datasets/asos_national_2021_2024/README.md), [변수 사전](../datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](../datasets/asos_national_2021_2024/dataset_manifest.json)를 확인합니다.
 
@@ -52,6 +56,7 @@ unset TSA_ASOS TSA_ASOS_META
 - 품질은 2021–2022년 80% 이상, 개발기간 가용률은 2021–2023년 75% 이상, 좌표 기록 비교는 2021–2023년의 고정 1m 허용오차입니다. 2024년 관측 비율·좌표는 선정에 사용하지 않습니다. 감사 완료 여부는 `cohort_protocol.json`에 기록됩니다.
 - 고정 명부는 원천의 2021–2023년 정보나 선정 기준이 달라지면 자동 재추출하지 않고 중단합니다. 검토 후 `final.cohort --rebuild`로만 새로 만들 수 있습니다. 평가 대상 CSV를 수동 수정한 경우에도 해시 검증으로 차단합니다.
 - `s04_terrain`은 마스터 다음, 기상·특징 생성 전에 실행합니다. 원시 DEM·WorldCover 없이도 [`datasets/station_static/`](../datasets/station_static/README.md)의 측정소별 표와 해안선으로 지형 열과 `coastal`을 채웁니다.
+- 관측소 사이 고도차는 저장소의 고도 표로 계산할 수 있습니다. 두 관측소 사이의 산·능선 장벽(`barrier_m`)은 경로의 원시 DEM이 있어야 계산하며, 래스터가 없으면 결측으로 둡니다. 이를 장벽이 없다는 0으로 바꾸지 않습니다.
 - 버전관리하는 ASOS 전처리 데이터를 그대로 읽으며 런타임 단계에서 덮어쓰지 않습니다. ASOS·DEM 원시 다운로드 파일·기상 보간 캐시·전체 모델 결과는 버전관리 대상이 아닙니다. `prcp`는 직전 3시간 완전 누적입니다. ASOS에 없는 경계층 높이를 만들지 않습니다.
 
 ## 2. 한 목표·한 seed 실행으로 시간·메모리 확인
@@ -83,13 +88,32 @@ done
 ## 4. Optimized-K 후보 생성과 실제 재학습
 
 ```bash
-"$PY" -X utf8 -m final.s08_optimize
+# 입력 재생성(cohort → s01 → s04 → s03 → pairs → checks)을 먼저 완료합니다.
+# 지형 포함·모델 seed 11 하나·h=0/3/6/12·800회·선택 안정성 재표집 0회
+"$PY" -u -X utf8 scripts/run_s08_seed11.py
+
+# 동일한 설정을 직접 지정하는 방법
+# "$PY" -u -X utf8 -m final.s08_optimize --seed 11 --n-boot 0 --rounds 800 --horizons 0 3 6 12 --require-terrain
+
+# 생성된 공통 규칙을 각각의 모델에 적용합니다.
+"$PY" -X utf8 -m final.experiments --model A --setting optimized_k8 --scheme loso --phase val
 "$PY" -X utf8 -m final.experiments --model B --setting optimized_k8 --scheme loso --phase val --seeds 11
 ```
 
-s08은 최종 평가 대상과 별개인 내부 지점의 2023년으로 h별 허용 칸을 고릅니다. 계절별 모델을 따로 학습하지 않습니다. SHAP은 설명용이고, 고정 모델의 칸 가리기는 후보 선별입니다. 실제 Optimized-K 특징을 만들어 재학습한 결과로 성능을 확인해야 합니다.
+s08은 2021–2022년 내부 학습 자료로 별도의 LightGBM 선택기를 학습하고, 최종 평가 대상과 별개인 내부 지점의 2023년으로 h별 허용 칸을 고릅니다. **B의 Full·Nearest·Wind 실험이 먼저 완료될 필요는 없습니다.** 한 담당자가 공통 규칙을 만들고 A–D에 전달하면 됩니다. A Optimized-K는 이 공통 규칙을 A에 적용한 결과이며 A 전용 최적화가 아닙니다. A의 `--a-extended`는 크리깅·SARIMA+IDW 추가 비교이며 기본 A는 IDW·공간 지속입니다. 계절별 모델을 따로 학습하지 않습니다. SHAP은 설명용이고 고정 모델의 칸 가리기는 후보 선별입니다. 실제 선택 관측소로 재구성한 입력에서 모델을 재학습·평가해야 성능을 확인할 수 있습니다.
 
-중단 후 s08을 같은 명령으로 다시 실행하면 완료된 지평은 재사용합니다. 한 지평 안에서 중단되면 그 지평의 선별을 다시 시작합니다. 기본 실험도 목표 회차×지평×seed×단계의 완료 단위를 재사용합니다. 데이터·설정·코드·규칙이 달라졌거나 파일이 손상되면 이전 완료로 취급하지 않습니다.
+공용 실행 파일은 저장소 안에 있어 개인 `.codex` 경로나 특정 사용자의 가상환경을 요구하지 않습니다. 저장소 기본 지형 9개 열과 국내 입력·평가 지점의 `coastal`이 준비되지 않으면 학습 전에 중단합니다. 이전 세션의 `TSA_WORK`를 자동으로 덮어쓰지 않으므로 위의 새 경로를 명시하십시오. 고도·주변 기복·경사·도시/녹지 비율·해안 거리와 `coastal`을 포함하며, 목표 PM·기상 실측을 새로 입력하는 것은 아닙니다.
+
+중단 후 s08을 같은 명령으로 다시 실행하면 완료된 지평은 재사용합니다. 한 지평 안에서 중단되면 그 지평의 선별을 다시 시작합니다. `seed=11`은 선택기 모델·드롭아웃 시드이며 관측소 분할용 `C.SEED`는 변경하지 않습니다.
+
+선택 안정성 재표집은 **필수 학습 단계가 아닌 추가 진단**입니다. 학습된 선택기 모델을 고정하고 2023년의 7일 날짜 블록을 모든 관측소에 공통으로 다시 뽑아 칸 선택을 반복합니다. 매번 어떤 칸이 남는지 `keep_freq`로 기록해 날짜 구성이 바뀌어도 선택이 비슷한지 봅니다. 현재 기본값 0회에서도 원래의 후진 제거·규칙 선별·SHAP 계산은 수행하며 `keep_freq`는 결측입니다. 최종 성능 차이의 신뢰구간을 계산하는 `evaluate.py`의 측정소×날짜 재표집과는 다른 절차이므로, 이 옵션으로 최종 평가 신뢰구간을 끄지 않습니다. 필요할 때 별도 결과 경로에서 10회 진단을 추가할 수 있습니다.
+
+```bash
+TSA_RESULTS="${TSA_RESULTS}_stability10" "$PY" -u -X utf8 -m final.s08_optimize \
+  --seed 11 --n-boot 10 --rounds 800 --horizons 0 3 6 12 --require-terrain
+```
+
+완료 후 `$TSA_RESULTS`의 `optimal_groups.parquet`·`optimization_manifest.json`·`shap_groups.parquet` 세 파일을 함께 공유합니다. 팀원은 같은 버전·명부·지형 포함 입력·지평을 준비하고 공통 규칙을 사용합니다. 캐시와 모델 전체를 Git에 올릴 필요는 없습니다. 기본 실험도 목표 회차×지평×seed×단계의 완료 단위를 재사용합니다. 데이터·설정·코드·규칙이 달라졌거나 파일이 손상되면 이전 완료로 취급하지 않습니다.
 
 ## 5. 설정을 고정한 뒤 2024년 재평가
 
@@ -114,7 +138,7 @@ done
 
 모델 실행은 대상 드라이브에 **3,000,000,000바이트 + 64MiB 여유 + 예정 쓰기량**이 남는지 검사합니다. 캐시·체크포인트의 실제 쓰기 청크 전후, LightGBM 반복, A의 작업·SARIMA 최적화 반복, C/D의 epoch·학습/예측 batch 경계에서도 검사하며, 부족하면 `STOPPED:` 메시지와 함께 중단합니다. 다른 프로그램의 디스크 사용량을 예약하거나 막는 기능은 아닙니다.
 
-공간 확보 후에는 동일한 `TSA_WORK`·`TSA_RESULTS`·지평·코드·설정으로 같은 실험 명령을 다시 실행합니다. 완료된 유효 단위는 재사용하고, 중단된 학습 단위는 다시 시작합니다. 임의로 `.tmp`·캐시·체크포인트를 지우거나 준비 명령을 다시 실행하지 않습니다. 진행 중인 Wind-K16/32 실행이 끝난 뒤 코드를 업데이트하십시오. 기존 경로·입력·설정을 유지하면 검토된 이전 코드의 완료 단위와 hshared 캐시도 재사용합니다. 코드 지문이나 입력이 승인 범위와 다르면 안전하게 새 실행으로 분리합니다.
+공간 확보 후에는 동일한 `TSA_WORK`·`TSA_RESULTS`·지평·코드·설정으로 같은 실험 명령을 다시 실행합니다. 완료된 유효 단위는 재사용하고, 중단된 학습 단위는 다시 시작합니다. 임의로 `.tmp`·캐시·체크포인트를 지우거나 완료된 준비 명령을 다시 실행하지 않습니다. 새 지형 포함 주 실험은 새 `asos_final_terrain_v1` 경로에 입력을 준비합니다. 과거 지형 미포함 경로에서 `s04_terrain`을 실행해 원래 입력을 덮어쓰지 마십시오. 기존 경로·입력·설정을 그대로 사용하는 별도 과거 실험에서는 검토된 이전 코드의 완료 단위와 hshared 캐시를 재사용할 수 있습니다. 코드 지문이나 입력이 승인 범위와 다르면 안전하게 새 실행으로 분리합니다.
 
 위 평가 예시는 기본 지평의 전체 Nearest-K 결과 한 파일을 읽습니다. quick/부분 실행/여러 단계를 와일드카드로 한꺼번에 섞지 마십시오. 비교 함수에는 seed 하나씩 또는 명시적으로 seed 평균 예측을 전달합니다. 여러 seed를 그대로 조인하면 중복 오류로 차단됩니다. 관측소 동일 가중 MAE, 측정소×날짜 블록 2중 부트스트랩 신뢰구간, 추정 가능률, 등급 일치율·≥36 CSI/FAR/POD·정규화 MAE를 함께 보고합니다.
 
@@ -138,4 +162,4 @@ A의 추가 SARIMA·크리깅은 `--a-extended`를 붙입니다. C/D는 PyTorch�
 
 ## 코드 확인과 실험 결과의 구분
 
-이번 수정은 합성 회귀·실제 소형 LightGBM·C/D CPU 학습·96지점 ASOS 소기간 읽기로 확인합니다. 전국 전체 재학습, 새 2024년 성능 수치, 최종 K·반경·λ 선정은 실행하지 않았습니다. 검증 기록은 `VALIDATION_20261206.json`에 남깁니다.
+이번 수정은 합성 회귀·실제 소형 LightGBM·C/D CPU 학습·96지점 ASOS 소기간 읽기로 확인합니다. 전국 전체 재학습, 새 2024년 성능 수치, 최종 K·반경·λ 선정은 실행하지 않았습니다. 기존 검증 기록은 `VALIDATION_20261206.json`, 지형 포함 공용 s08 설정의 회귀·준비 검증은 [VALIDATION_S08_TERRAIN_20261207.json](VALIDATION_S08_TERRAIN_20261207.json)에 남깁니다.

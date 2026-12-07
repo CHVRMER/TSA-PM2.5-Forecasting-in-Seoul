@@ -15,3 +15,4 @@
 
 # Stable runtime source fingerprints across Windows and Linux.
 /final/*.py text eol=lf
+/scripts/*.py text eol=lf

@@ -77,10 +77,14 @@ def build_pairs():
     if terr is not None and "elev" in terr:
         z = terr.set_index("station_key").elev
         p["dz_m"] = p.neighbor.map(z).to_numpy() - p.target.map(z).to_numpy()
-        from final.s04_terrain import Raster, barrier
-        dem = Raster(C.RAW["dem"])
-        xy = m.set_index("station_key")[["lon", "lat"]]
-        p["barrier_m"] = [barrier(dem, *xy.loc[t], *xy.loc[n]) for t, n in zip(p.target, p.neighbor)]
+        # Point elevations support an end-point difference, not the terrain
+        # between stations. Keep that unknown when only bundled point data exist.
+        p["barrier_m"] = np.nan
+        if any(Path(C.RAW["dem"]).glob("*.tif")):
+            from final.s04_terrain import Raster, barrier
+            dem = Raster(C.RAW["dem"])
+            xy = m.set_index("station_key")[["lon", "lat"]]
+            p["barrier_m"] = [barrier(dem, *xy.loc[t], *xy.loc[n]) for t, n in zip(p.target, p.neighbor)]
     atomic_parquet(C.work("pairs_kr.parquet"), p.sort_values(["target", "dist_km"]))
     return p
 

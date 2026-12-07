@@ -1,0 +1,70 @@
+{
+  "date_kst": "2026-12-07",
+  "base_commit": "53be610a53d96f418fd2d63e10424ba2c4e0d836",
+  "code_fingerprint": "8be17c0cf0ee7bd7d89eaaec9d15eaaf0508e0dfec4b760a655fab96b52f52ff",
+  "scope": "Shared selector CLI/launcher, bundled-terrain preparation and regression verification; no nationwide training or new performance scores.",
+  "defaults": {
+    "model_seed": 11,
+    "selection_stability_repetitions": 0,
+    "horizons": [
+      0,
+      3,
+      6,
+      12
+    ],
+    "rounds": 800,
+    "require_terrain": true,
+    "work": "work/asos_final_terrain_v1",
+    "results": "results/asos_final_terrain_v1"
+  },
+  "verification": {
+    "passed": true,
+    "core_regressions": {
+      "passed_tests": 188,
+      "includes": "small real LightGBM and C/D CPU fits, ASOS, cache/resume, disk guards, CLI, terrain"
+    },
+    "portable_launcher": {
+      "passed_tests": 4,
+      "seconds": 0.066,
+      "fixture": "Copy the actual launcher to a temporary clone to check portable paths, explicit environment preservation and terrain/horizon failures without training."
+    },
+    "initial_combined_run": {
+      "tests_run": 192,
+      "failures": 0,
+      "error_records": 6,
+      "affected_methods": 4,
+      "cause": "The launcher test fixture tried to chdir to an external worktree blocked by the tool filesystem policy. Other 188 tests passed. The fixture was changed to a temporary clone and its four methods then passed. Production source did not change after the 188-test pass."
+    },
+    "terrain_preparation": {
+      "passed": true,
+      "frozen_master_rows": 589,
+      "domestic_terrain_rows": 568,
+      "domestic_input_stations": 504,
+      "evaluation_stations": 120,
+      "coastal_domestic": 235,
+      "pair_rows": 29883,
+      "bundled_values_match": true,
+      "no_raw_dem_required": true,
+      "barrier_all_missing": true,
+      "point_elevation_differences_match": true,
+      "require_terrain_preflight": "passed",
+      "scope": "Real 589-row master copied to a temporary folder; bundled 568-site terrain, coastline and complete relation table. PM/met rebuilding and training were not executed.",
+      "source_master_and_bundles_unchanged": true
+    },
+    "python_ast_files": [
+      "final/features.py",
+      "final/s08_optimize.py",
+      "final/test_s08_cli.py",
+      "final/test_s08_launcher.py",
+      "final/test_terrain_pairs.py",
+      "scripts/run_s08_seed11.py"
+    ],
+    "relative_markdown_links_checked": 55
+  },
+  "integrity": {
+    "prior_no_terrain_work_and_results": "Preserved; never prepare terrain in the old namespace.",
+    "raw_datasets_and_frozen_cohort": "Not modified by these code changes.",
+    "no_raw_dem": "Endpoint elevation differences use bundled station elevations; interstation terrain barrier remains missing, not zero.",
+    "resume_compatibility": "Reviewed exact old code only; terrain changes input identities and cannot reuse no-terrain scores as the same experiment."
+  }
+}

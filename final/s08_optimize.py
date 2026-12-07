@@ -22,7 +22,12 @@ from final.evaluate import calendar_blocks, station_equal_mean as station_equal_
 from final.model_b import PARAMS
 from final.runtime import RunCache, DiskSpaceCallback, ensure_disk_space, atomic_parquet, atomic_json
 
-N_BOOT = 10
+DEFAULT_MODEL_SEED = 11
+# Optional date-block selection-stability repetitions. Zero keeps the ordinary
+# backward selection and SHAP calculation, without estimating keep frequencies.
+N_BOOT = 0
+TERRAIN_COLUMNS = ("elev", "relief_1km", "relief_5km", "slope_deg", "urban_1km",
+                   "green_1km", "urban_3km", "green_3km", "coast_km")
 GROUP_NAMES = [f"cell{j:02d}" for j in range(C.N_CELLS)]
 
 
@@ -95,7 +100,7 @@ def _levels(keys):
     return levels
 
 
-def run(n_targets=None, seed=C.SEED, horizons=None, n_boot=N_BOOT, num_rounds=800):
+def run(n_targets=None, seed=DEFAULT_MODEL_SEED, horizons=None, n_boot=N_BOOT, num_rounds=800):
     store = F.FeatureStore("full")
     held = F.master().station_key[F.master().is_target].tolist()
     candidates = F.train_targets(held)
@@ -224,17 +229,73 @@ def allowed_fn_from(opt, horizon=None):
     return fn
 
 
-if __name__ == "__main__":
+def require_terrain_inputs():
+    """Read-only preflight for the shared terrain-inclusive run.
+
+    Source-only/ablation callers may still use run() directly. This check refuses
+    an old no-terrain work directory instead of altering it in place.
+    """
+    terrain_path = C.WORK / "terrain_station.parquet"
+    master_path = C.WORK / "stations_master.parquet"
+    if not terrain_path.is_file() or not master_path.is_file():
+        raise ValueError("Terrain-inclusive s08 requires terrain_station.parquet and stations_master.parquet "
+                         "in TSA_WORK. Prepare the GitHub bundled terrain in a NEW work/results directory; "
+                         "do not overwrite the old no-terrain experiment.")
+    terrain = pd.read_parquet(terrain_path)
+    master = pd.read_parquet(master_path)
+    required_terrain = {"station_key", *TERRAIN_COLUMNS}
+    required_master = {"station_key", "country", "is_input", "is_target", "coastal"}
+    if not required_terrain <= set(terrain):
+        raise ValueError("Incomplete terrain columns: " + ", ".join(sorted(required_terrain - set(terrain))))
+    if not required_master <= set(master):
+        raise ValueError("Incomplete station master columns: " + ", ".join(sorted(required_master - set(master))))
+    if terrain.station_key.isna().any() or terrain.station_key.duplicated().any():
+        raise ValueError("Terrain station_key must be nonmissing and unique")
+    if master.station_key.isna().any() or master.station_key.duplicated().any():
+        raise ValueError("Station master station_key must be nonmissing and unique")
+    needed = master.loc[master.country.eq("KR") &
+                        (master.is_input.fillna(False) | master.is_target.fillna(False))].copy()
+    if needed.empty:
+        raise ValueError("No domestic input/evaluation stations in the terrain-inclusive master")
+    keys = needed.station_key.astype(str)
+    terrain = terrain.set_index(terrain.station_key.astype(str))
+    missing = sorted(set(keys) - set(terrain.index))
+    if missing:
+        raise ValueError("Missing terrain rows for domestic input/evaluation stations: " + ", ".join(missing[:5]))
+    values = terrain.loc[keys, list(TERRAIN_COLUMNS)].apply(pd.to_numeric, errors="coerce")
+    if not np.isfinite(values.to_numpy(dtype=float)).all():
+        raise ValueError("Domestic input/evaluation terrain values must all be finite; regenerate terrain "
+                         "from the GitHub bundle in the NEW work directory")
+    if needed.coastal.isna().any():
+        raise ValueError("Domestic input/evaluation coastal flags are missing; run s04_terrain in the NEW "
+                         "work directory before terrain-inclusive s08")
+
+
+def main(argv=None):
     from final.runtime import LowDiskSpace
     try:
         ap = argparse.ArgumentParser()
         ap.add_argument("--targets", type=int, help="development station cap for a smoke run")
+        ap.add_argument("--seed", type=int, default=DEFAULT_MODEL_SEED,
+                        help="model/dropout seed (separate from the frozen station-split seed)")
         ap.add_argument("--horizons", nargs="+", type=int, choices=list(C.HORIZONS))
-        ap.add_argument("--n-boot", type=int, default=N_BOOT)
+        ap.add_argument("--n-boot", type=int, default=N_BOOT,
+                        help="optional date-block selection-stability repetitions; 0 keeps selection/SHAP")
         ap.add_argument("--rounds", type=int, default=800)
-        a = ap.parse_args()
-        opt, _ = run(a.targets, horizons=a.horizons, n_boot=a.n_boot, num_rounds=a.rounds)
+        ap.add_argument("--require-terrain", action="store_true",
+                        help="refuse old/incomplete no-terrain prepared inputs before training")
+        a = ap.parse_args(argv)
+        if a.n_boot < 0 or a.rounds < 1 or (a.targets is not None and a.targets < 1):
+            ap.error("--n-boot must be nonnegative; --rounds and --targets must be positive")
+        if a.require_terrain:
+            require_terrain_inputs()
+        opt, _ = run(a.targets, seed=a.seed, horizons=a.horizons, n_boot=a.n_boot, num_rounds=a.rounds)
         print(opt.groupby(["h", "rule_level"]).kept.mean().round(2).to_string())
     except LowDiskSpace as error:
         print(f"STOPPED: {error}")
-        raise SystemExit(3)
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

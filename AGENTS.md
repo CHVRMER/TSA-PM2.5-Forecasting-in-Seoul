@@ -23,6 +23,8 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 - IDW(h=0) and spatial persistence(h>0) are simple baselines. Full/Nearest/Wind/Optimized are selection policies.
 - Primary B uses the same 32-cell representation for all policies. `_slots` is a separate representation/diagnostic experiment.
 - Chinese 21-site inputs remain a controlled supplement, not HYSPLIT output or a proven causal source contribution.
+- The primary run includes the bundled nine static terrain/land-cover/coast fields and `coastal`. Use new `work/asos_final_terrain_v1` and `results/asos_final_terrain_v1` namespaces. Preserve prior Jungnang runs without terrain and never combine those scores with terrain-enabled runs. Prepare `cohort → s01_data → s04_terrain → s03_met → pairs → checks`; terrain does not redraw targets.
+- Shared selector launcher: `python scripts/run_s08_seed11.py`, model seed 11, h=0/3/6/12, 800 rounds, selection-stability resampling 0. The launcher requires prepared terrain and coastal descriptors. Optional fixed-model seven-day selection resampling is separate from final performance confidence intervals. Do not change the fixed spatial-split `C.SEED` to change the model seed. s08 is a separate LightGBM surrogate and does not require prior B experiment outputs; A–D consume the common rules, which are not model-specific optima.
 
 ## Data and experiment integrity
 

@@ -59,7 +59,7 @@ def verify(root, full=False):
             valid = (
                 len(frame) == item["rows"]
                 and list(zip(table.column_names, map(str, table.schema.types))) == expected_schema
-                and pd.DatetimeIndex(frame["time_kst"]).equals(calendar)
+                and pd.DatetimeIndex(frame["time_kst"]).as_unit("ns").equals(calendar.as_unit("ns"))
                 and frame["station_id"].eq(item["station_id"]).all()
             )
             if not valid:

@@ -1,0 +1,156 @@
+{
+ "dataset_id": "pm25-kr-cn-2021-2024-v1",
+ "copied_from": "team data_v5 (2026-11-08 build)",
+ "files": [
+  {
+   "path": "Dataset/China/china_48stations_context_buffer.parquet",
+   "bytes": 43418,
+   "sha256": "b8f0beb9ddd3cb988ae55bd3ba1d52585b459eba40ba848560f7542dfd5dfa16"
+  },
+  {
+   "path": "Dataset/China/china_48stations_hourly_2021_2024_kst.parquet",
+   "bytes": 17879256,
+   "sha256": "deac609b362b19bbf06f08440708ab1ef16bdeb671d087837e476835db2a96c9"
+  },
+  {
+   "path": "Dataset/China/README.md",
+   "bytes": 2870,
+   "sha256": "039af9d33017ec4bd4675e4a73b520d38abad73ae8586288960dd52c0fb4862c"
+  },
+  {
+   "path": "Dataset/China/source_registry.csv",
+   "bytes": 793208,
+   "sha256": "d9a62bf320c49b052012f41b669e9302f4731ad8e3e73bd8d72de87c3195a810"
+  },
+  {
+   "path": "Dataset/China/station_metadata_candidates.csv",
+   "bytes": 12064,
+   "sha256": "7761d7feb4ed05ded4cce32b8a7d44b2d5bc2c053c91ba8c4278207b6c198de6"
+  },
+  {
+   "path": "Dataset/China/value_flag_dictionary.csv",
+   "bytes": 217,
+   "sha256": "580f5e5feefe6d19a280c9590222d018b12c677ec554eec0121d173efc12e8b5"
+  },
+  {
+   "path": "Dataset/China_Border_Proxy/china_border_cities_context_buffer.parquet",
+   "bytes": 9948,
+   "sha256": "cd33c235a1faebb6d8213b9f3c4955b4798ae14360410d5f66b53c43cc73b3cb"
+  },
+  {
+   "path": "Dataset/China_Border_Proxy/china_border_cities_hourly_2021_2024_kst.parquet",
+   "bytes": 1576833,
+   "sha256": "163bfdc7db0291e9b66f22c617663b8e69de50ded843b06b802a7e8adea56120"
+  },
+  {
+   "path": "Dataset/China_Border_Proxy/README.md",
+   "bytes": 2042,
+   "sha256": "f23c978f447113db889fe618f35b92fdb504d6065f0da942c72cfec2b5f45d3c"
+  },
+  {
+   "path": "Dataset/China_Border_Proxy/source_registry.csv",
+   "bytes": 214299,
+   "sha256": "6d08cad6761b25097f33da3184aa72470359e634afb617dac3b0ddb4e43bbe33"
+  },
+  {
+   "path": "Dataset/China_Border_Proxy/station_metadata.csv",
+   "bytes": 3221,
+   "sha256": "3c906fca623e2aa5da7818c15254f11d2bf4a0157589e639b0d4f1b7697c1eff"
+  },
+  {
+   "path": "Dataset/China_East/china_east_cities_context_buffer.parquet",
+   "bytes": 13467,
+   "sha256": "7e445b773dec59798de5dba71f8fc8e4b7ac343eb90e00f364f5138c54da7e1f"
+  },
+  {
+   "path": "Dataset/China_East/china_east_cities_hourly_2021_2024_kst.parquet",
+   "bytes": 2909398,
+   "sha256": "78d52cf4db247814d0b051720702e94c2bc91816f9f85600f5e9fd68a11c093e"
+  },
+  {
+   "path": "Dataset/China_East/china_east_cities_quality.csv",
+   "bytes": 6740,
+   "sha256": "70add57d04b3ca6bea77acd8230b255333c639b6f4ad3ead6d0f0e825081c23f"
+  },
+  {
+   "path": "Dataset/China_East/selected_stations_1107.csv",
+   "bytes": 7848,
+   "sha256": "0ca2fb1b7a7de38219c9ab1218be77adb65f9cce160ae71f89cdc81c55d8257b"
+  },
+  {
+   "path": "Dataset/China_East/source_registry.csv",
+   "bytes": 214299,
+   "sha256": "6d08cad6761b25097f33da3184aa72470359e634afb617dac3b0ddb4e43bbe33"
+  },
+  {
+   "path": "Dataset/China_East/station_metadata.csv",
+   "bytes": 6697,
+   "sha256": "c1bae8149a550af023041d22bfafcc9bfcb2a30d7d1cfc0606d43751e11ab993"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/build_summary.json",
+   "bytes": 1342,
+   "sha256": "245ec45e86e611759bc88c27993d8a22d7ad170d851b39a974d807db33c6f055"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/korea_national_pm25_context_buffer.parquet",
+   "bytes": 50693,
+   "sha256": "2d33af072ba57b2610780bf41be644219b05e3df1d36f02ca626d9d0dab62a5d"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/korea_national_pm25_hourly_2021_2024_kst.parquet",
+   "bytes": 18716296,
+   "sha256": "580f762c362dd62540f74dd8955b38a4c8e7e37c51fd0df5a4df299c7d05e764"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/README.md",
+   "bytes": 5051,
+   "sha256": "023b9aeb79a43e3a23ad3047fa55ececf89ef9a45ea50d13745d30ba25997374"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/source_registry.csv",
+   "bytes": 14014,
+   "sha256": "5c5bf45077cb47ae2277db003195cff8fb24c851676338bf821a965689845b24"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/sources.json",
+   "bytes": 25981,
+   "sha256": "4f677c3bbc86f50dcebbb11dc5f737b80af010b7a0470f7864ccb60d476ef097"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/station_metadata_yearly.csv",
+   "bytes": 962714,
+   "sha256": "4d14dfe89372c274c2518dcd8ff438b77766b39ba0099635ca41080d201651a9"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/station_registry.csv",
+   "bytes": 191094,
+   "sha256": "2a3b972fa0995d8026ceab55516af8e4682290977595fbdf1df8e59b12e15e88"
+  },
+  {
+   "path": "Dataset/Korea_National_2021_2024/station_source_metadata.parquet",
+   "bytes": 48334,
+   "sha256": "f49fec8c8ff2906e1aaa54aab663190eb4b7190e71c3d677ed98742d3802bb35"
+  },
+  {
+   "path": "Model/Common/Regional_Experiments_20261107/README.txt",
+   "bytes": 9311,
+   "sha256": "62608294fca7e782794567db109e2b05bb8b71f6dc0cf0f88acaa01003e35a95"
+  },
+  {
+   "path": "Model/Common/Regional_Experiments_20261107/regions.json",
+   "bytes": 16230,
+   "sha256": "d8b41283c0e0d2a52d55f3574ba5e47485d86cfa8161c946c9b4ec85cc9db0a5"
+  },
+  {
+   "path": "Model/Common/Regional_Experiments_20261107/source_manifest.json",
+   "bytes": 4602,
+   "sha256": "321388bcb706fa82a569035ecb71b66fea5c991f0e1143683b40cacf616ec860"
+  },
+  {
+   "path": "Model/Common/Regional_Experiments_20261107/station_registry.csv",
+   "bytes": 205371,
+   "sha256": "252dba7aed4ed7fa695752b016984862505ab68a9f7fc02e8f06a7a4af7a9c1e"
+  }
+ ]
+}

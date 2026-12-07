@@ -15,7 +15,7 @@ Use Python by default and show Windows execution commands in Git Bash form. Writ
 - Target has neither PM₂.₅ nor weather sensors. Coordinates are known.
 - Primary tasks: h=0 estimation and h=3/6/12 forecasting, using data at or before t only.
 - Hourly PM/ASOS source data; three-hourly origins for compute. Verification timestamps must remain in the origin's year; no 2025 labels.
-- National ASOS: audited 96-site processed dataset committed at `datasets/asos_national_2021_2024/` and used by default after cloning. No ASOS download or external-path setup is required. `TSA_ASOS`/`TSA_ASOS_META` remain optional overrides. PM source data must still be provided separately through `TSA_DATA`. GDAS1/HYSPLIT/ERA5 are deferred for the main pipeline.
+- National ASOS: audited 96-site processed dataset committed at `datasets/asos_national_2021_2024/` and used by default after cloning. No ASOS download or external-path setup is required. `TSA_ASOS`/`TSA_ASOS_META` remain optional overrides. PM source data (Korea 573 + China) is bundled at `datasets/pm25_2021_2024/` and is the default `TSA_DATA`; per-station terrain/coast features are bundled at `datasets/station_static/`. GDAS1/HYSPLIT/ERA5 are deferred for the main pipeline.
 - Frozen domestic input cohort: 504. Frozen evaluation locations: 120, selected from pre-2024 information.
 - Primary evaluation: LOSO, not simultaneous removal of all 120 targets or spatial-block 5-fold.
 - Common settings/selection rules/round counts use internal unseen development stations' 2023 validation; final targets' labels do not select settings.

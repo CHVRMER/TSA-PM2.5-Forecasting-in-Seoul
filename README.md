@@ -25,15 +25,16 @@ Optimized-K의 우월성이나 국내 자료의 충분성을 미리 전제하지
 
 | 항목 | 현재 기준 |
 |---|---|
-| 국내 원자료 | 에어코리아 도시대기·교외대기·국가배경 573곳의 2021–2024 시간별 PM₂.₅, 원본 보존 |
+| 국내 원자료 | 에어코리아 도시대기·교외대기·국가배경 573곳의 2021–2024 시간별 PM₂.₅, 원본 보존. 저장소의 [`datasets/pm25_2021_2024/`](datasets/pm25_2021_2024/README.md)에 포함 |
 | 국내 입력 후보 | **504곳**. 2021–2022년 품질 80% 이상 + 2021–2023년 가용률 75% 이상 + 과거 좌표 기록 안정성 |
 | 평가 지점 | **120곳**, 2021–2023년 정보로 권역×관측망 밀도 층화 추출 후 고정 |
 | 기상 | 저장소에 포함한 [전국 ASOS 96곳 전처리 데이터](datasets/asos_national_2021_2024/README.md). 목표 1km 이내 ASOS 제외, 주변 유효 ASOS 보간 |
 | 국외 보완 입력 | 중국 21곳(랴오닝 14·산둥 5·지린 2), 3권역 평균과 0·6·12·24시간 이력 |
 | 보류 | GDAS1·HYSPLIT 신규 계산, ERA5 전환. 기존 서울 궤적은 보존 |
-| 선택적 확장 | DEM·토지피복·해안선, 지도 서비스·예측구간·지속 사건 경보 |
+| 정적 지형 | 해안선·DEM·토지피복으로 계산한 측정소별 고도·기복·경사·도시/녹지 비율·해안 거리, [`datasets/station_static/`](datasets/station_static/README.md) |
+| 선택적 확장 | 지도 서비스·예측구간·지속 사건 경보 |
 
-**ASOS는 저장소를 복제하면 바로 사용할 수 있습니다.** 기본 경로는 `datasets/asos_national_2021_2024/`이며 별도 다운로드나 `TSA_ASOS` 설정이 필요하지 않습니다. `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 포함합니다. 지점별 35,064행, 총 3,366,144행으로 2021-01-01 00시부터 2024-12-31 23시까지의 KST 시간별 자료이며 Parquet 용량은 약 148MB입니다. [데이터 설명](datasets/asos_national_2021_2024/README.md), [변수 사전](datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](datasets/asos_national_2021_2024/dataset_manifest.json)를 함께 제공합니다. **PM 원자료는 별도로 준비해 `TSA_DATA`로 연결해야 합니다.**
+**ASOS는 저장소를 복제하면 바로 사용할 수 있습니다.** 기본 경로는 `datasets/asos_national_2021_2024/`이며 별도 다운로드나 `TSA_ASOS` 설정이 필요하지 않습니다. `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 포함합니다. 지점별 35,064행, 총 3,366,144행으로 2021-01-01 00시부터 2024-12-31 23시까지의 KST 시간별 자료이며 Parquet 용량은 약 148MB입니다. [데이터 설명](datasets/asos_national_2021_2024/README.md), [변수 사전](datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](datasets/asos_national_2021_2024/dataset_manifest.json)를 함께 제공합니다. **PM 원자료(국내 573곳·중국 원천 3종)도 `datasets/pm25_2021_2024/`에 포함되어 있어 `TSA_DATA` 없이 실행됩니다.** 다른 사본을 쓸 때만 `TSA_DATA`로 바꿉니다.
 
 품질 플래그는 실제로 2021–2022년만 사용했음을 재현했습니다. 이전 좌표 플래그는 2024년까지 비교했으므로 교체했습니다. 새 좌표 비교는 2021–2023년과 고정 1m 허용오차를 사용합니다. **513 − 7 − 2 = 504곳**입니다. 연말 좌표 기록 차이는 실제 이전의 증거와 구분합니다.
 
@@ -96,20 +97,21 @@ python -m venv .venv
 source .venv/Scripts/activate
 python -m pip install -r requirements-local.txt
 
-export TSA_DATA="C:/path/to/Revised_Project"
+# export TSA_DATA="C:/path/to/Revised_Project"   # 저장소 밖 PM 사본을 쓸 때만
 export TSA_WORK="$(pwd -W)/work/asos_final_v3"
 export TSA_RESULTS="$(pwd -W)/results/asos_final_v3"
 
 python -m final.cohort
 python -m final.s01_data
 python -m final.s03_met
+python -m final.s04_terrain
 python -m final.features --pairs
 python -m final.checks
 python -m final.experiments --model A --setting full --scheme loso --phase val --quick
 python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase val --seeds 11 --quick
 ```
 
-위 명령은 저장소에 포함한 ASOS 전처리 데이터를 기본으로 읽습니다. 외부 ASOS 복사본이나 별도 메타데이터가 필요한 경우에만 `TSA_ASOS`·`TSA_ASOS_META`로 기본 경로를 재정의할 수 있습니다. PM 원자료와 원시 다운로드 파일은 저장소에 포함하지 않습니다. 상세 자료 경로·선택적 경로 재정의·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
+위 명령은 저장소에 포함한 ASOS 전처리 데이터를 기본으로 읽습니다. 외부 ASOS 복사본이나 별도 메타데이터가 필요한 경우에만 `TSA_ASOS`·`TSA_ASOS_META`로 기본 경로를 재정의할 수 있습니다. PM·ASOS 가공 자료와 측정소별 지형 표는 저장소에 포함하고, 원시 다운로드 파일(DEM·WorldCover 타일 등)은 포함하지 않습니다. 상세 자료 경로·선택적 경로 재정의·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
 
 ## 문서와 기록
 
@@ -124,4 +126,39 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 | [지도 서비스](docs/map-service/design.md) | 보존된 향후 확장 설계 |
 | [EDA](EDA/README.md), [legacy](legacy/README.md) | 이전 서울·국외 관측·역궤적 연구와 결과 |
 
-PM 원자료·원시 ASOS 다운로드 파일·전체 학습 산출물은 외부 경로와 `work/`, `results/`에 보관합니다. **감사된 ASOS 전처리 데이터 `datasets/asos_national_2021_2024/`는 버전관리 예외로 포함**하며 설명·변수 사전·manifest와 함께 공유합니다. 고정 명부와 감사·검증 기록도 코드와 함께 보존하고 런타임 캐시와 모델 산출물은 커밋하지 않습니다.
+원시 다운로드 파일·전체 학습 산출물은 외부 경로와 `work/`, `results/`에 보관합니다. **가공된 PM·ASOS·정적 지형 데이터(`datasets/`)는 버전관리 예외로 포함**하며 설명·변수 사전·manifest와 함께 공유합니다. 고정 명부와 감사·검증 기록도 코드와 함께 보존하고 런타임 캐시와 모델 산출물은 커밋하지 않습니다.
+
+## 데이터 내역
+
+저장소만 clone하면 주 파이프라인(s01 → s03 → s04 → features → experiments)에 필요한 입력이 모두 있습니다. 외부 경로는 다른 사본을 쓸 때만 환경변수로 바꿉니다.
+
+| 데이터 | 위치 | 기간·규모 | 출처 | 상태 |
+|---|---|---|---|---|
+| 국내 PM₂.₅ | [`datasets/pm25_2021_2024/`](datasets/pm25_2021_2024/README.md) | 573곳, 2021–2024 시간별 19.4M행 | 에어코리아 확정자료 | ✅ 포함 |
+| 중국 PM₂.₅ | 같은 폴더 `Dataset/China*` | 후보 91곳 → 사용 21곳(3권역) | CNEMC 공개자료(quotsoft.net 아카이브) | ✅ 포함, 재배포 조건 확인 필요 |
+| 고정 명부 | [`cohorts/pre2024-station-cohort-v1/`](cohorts/pre2024-station-cohort-v1/README.md) | 국내 입력 504곳 · 평가 120곳 | 2024 이전 정보로 고정 | ✅ 포함 |
+| 전국 ASOS | [`datasets/asos_national_2021_2024/`](datasets/asos_national_2021_2024/README.md) | 96곳, 3,366,144행, 183열 | 기상청 ASOS 시간자료 | ✅ 포함 |
+| 해안선 | [`datasets/station_static/`](datasets/station_static/README.md) | 한반도 주변 점 목록 | Natural Earth 10m(퍼블릭 도메인) | ✅ 포함 |
+| 지형·토지피복 | 같은 폴더 `terrain_station_kr.parquet` | 국내 568곳 고도·기복·경사·도시/녹지·해안 거리 | Copernicus DEM GLO-30, ESA WorldCover 2021 | ✅ 측정소별 표 포함 (원시 타일은 외부) |
+| 서울 역궤적·GDAS1 | `legacy/`, `EDA/` | 서울 중심 과거 연구 | NOAA HYSPLIT | 보존만, 주 실험 미사용 |
+| ERA5·전국 역궤적 | — | — | — | 보류 |
+
+**결측과 이상치 처리 요약**
+- PM₂.₅: 결측 대체 없음. 품질 플래그 0만 사용. 0은 정상값, 큰 값은 삭제하지 않고 검토 표시만 합니다.
+- ASOS: QC 거절값만 NaN. 강수는 조건부 0만 인정하므로 3시간 원점에서 `prcp` 결측이 약 17.5%(겨울 11%, 여름 22%)입니다. 목표 위치 기상은 주변 ASOS(최대 5곳, 100 km)를 보간합니다.
+- 지형: 원시 타일 없이 실행하면 `s04_terrain`이 저장소의 측정소별 표를 사용합니다.
+
+## 앞으로의 계획
+
+| 순서 | 할 일 | 산출물 | 상태 |
+|---|---|---|---|
+| 1 | 저장소 데이터만으로 캐시 재생성: `cohort → s01 → s03 → s04 → features --pairs → checks` | `work/asos_final_v3/` | 진행 중 (s01 확인) |
+| 2 | 한 목표·한 seed quick 실행으로 시간 측정, LOSO 전체 비용 추정 | 실행 시간표 | 예정 |
+| 3 | 내부 2023 holdout으로 A 기준선·Full·Nearest·Wind의 설정(K·반경·λ·약풍) 확정 | `validation_*.json` | 예정 |
+| 4 | s08 조건별 칸 선별 → Optimized-K 재학습·비교 | `optimal_groups.parquet` | 예정 |
+| 5 | B(LightGBM) LOSO 120곳 × seed 3, C·D 보완 비교 — Kaggle GPU에서 실행 | 예측 parquet, 관측소 동일 가중 MAE | 예정 |
+| 6 | 국내만 vs 국내+중국 비열등성(95% CI 상한 ≤ 1.05), 희소망·압축 실험 | `network.py` 결과 | 예정 |
+| 7 | 지형·토지피복·해안 피처의 기여 확인(제거 재학습, SHAP) | 피처 기여 표 | 예정 |
+| 8 | 2021–2023 재학습 → 2024 한 번 평가 | 최종 성능표 | 설정 확정 후 |
+| 9 | 고농도(≥36·≥76) 경보 평가: PR-AUC·F1·FAR, 2023에서 임계 조정 | `alerts` 결과 | 예정 |
+| 10 | 지도 서비스(미측정 지점 추정 + 3·6·12시간 예측) | `docs/map-service/` | 최종 결과 후 |

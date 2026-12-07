@@ -9,3 +9,6 @@
 /datasets/asos_national_2021_2024/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Official metadata snapshots are preserved verbatim, including source-page whitespace.
 /datasets/asos_national_2021_2024/metadata_snapshot/** -whitespace
+# Bundled PM and station-static data are hashed byte-for-byte.
+/datasets/pm25_2021_2024/** -text
+/datasets/station_static/** -text

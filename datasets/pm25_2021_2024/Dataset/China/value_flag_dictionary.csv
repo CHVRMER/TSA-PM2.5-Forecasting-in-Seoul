@@ -1,0 +1,9 @@
+﻿flag,meaning,value_is_null
+0,observed_numeric,0
+1,source_blank,1
+2,hour_type_row_absent,1
+3,station_column_absent,1
+4,station_column_ambiguous,1
+5,negative_value,1
+6,nonnumeric_value,1
+7,nonfinite_value,1

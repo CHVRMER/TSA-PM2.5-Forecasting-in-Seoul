@@ -74,7 +74,7 @@
 
 ## 5. ASOS 가공
 
-기본 입력은 저장소의 `datasets/asos_national_2021_2024/`입니다. `final/s03_met.py`가 `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 직접 읽습니다. 저장소를 복제하면 ASOS를 별도로 다운로드하거나 외부 경로를 지정하지 않아도 됩니다. `TSA_ASOS`는 외부 전처리 루트, `TSA_ASOS_META`는 별도 메타데이터 CSV가 필요할 때만 사용하는 선택적 재정의입니다. **PM 원자료는 여전히 별도이며 `TSA_DATA`로 연결합니다.**
+기본 입력은 저장소의 `datasets/asos_national_2021_2024/`입니다. `final/s03_met.py`가 `stations/ASOS_*.parquet` 96개와 `metadata_snapshot/stations.csv` 등을 직접 읽습니다. 저장소를 복제하면 ASOS를 별도로 다운로드하거나 외부 경로를 지정하지 않아도 됩니다. `TSA_ASOS`는 외부 전처리 루트, `TSA_ASOS_META`는 별도 메타데이터 CSV가 필요할 때만 사용하는 선택적 재정의입니다. **PM 원자료도 `datasets/pm25_2021_2024/`에 포함되어 `TSA_DATA`의 기본값입니다.** 측정소별 지형·해안 표는 `datasets/station_static/`에 있습니다.
 
 기상 데이터는 KST 2021-01-01 00시–2024-12-31 23시, 지점별 35,064행·총 3,366,144행입니다. Parquet 용량은 약 148MB입니다. [데이터 설명](../datasets/asos_national_2021_2024/README.md), [변수 사전](../datasets/asos_national_2021_2024/DATA_DICTIONARY.md), [파일·해시 명세](../datasets/asos_national_2021_2024/dataset_manifest.json)를 함께 관리합니다.
 
@@ -157,7 +157,7 @@ s08은 내부 미관측 개발 지점의 2023년 관측소 동일 가중 MAE로 
 실행 순서:
 
 ```text
-환경·PM 원자료(TSA_DATA) 연결, 저장소 ASOS 기본 입력 확인
+환경 준비, 저장소 PM·ASOS·지형 기본 입력 확인
 → 고정 명부 검증(cohort) 및 panel/master 생성(s01_data)
 → ASOS 기상(s03_met)
 → 이웃 관계표(features --pairs)·누수 검사(checks)

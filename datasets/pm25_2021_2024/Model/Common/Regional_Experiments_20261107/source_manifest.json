@@ -1,0 +1,100 @@
+{
+  "schema_version": "regional-pm25-inputs-v1.0.0",
+  "status": "passed",
+  "built_utc": "2026-11-07T09:04:29.975988+00:00",
+  "sources": {
+    "station_registry": {
+      "path_relative_to_project": "Dataset/Trajectory_Matching_National_v4/station_registry.csv",
+      "bytes": 250199,
+      "sha256": "f8a4b54fdd25990d9f6696e83ebeae1a56b6b3b796e5943403082f08d45893dc"
+    },
+    "japan_balanced_registry": {
+      "path_relative_to_project": "Dataset/Origin_Features_2021_2024_v3/japan_balanced_stations.csv",
+      "bytes": 3038,
+      "sha256": "1cfcbc867156425765f333c424b7e179af15e58417a407c2486b81b30696f4f4"
+    },
+    "v3_dictionary": {
+      "path_relative_to_project": "Dataset/Origin_Features_2021_2024_v3/feature_dictionary.csv",
+      "bytes": 3874804,
+      "sha256": "c463f3cdaa195c093fb50a8463eacd82f3b961513562a5966be7cdc26f128732"
+    },
+    "v3_feature_sets": {
+      "path_relative_to_project": "Dataset/Origin_Features_2021_2024_v3/feature_sets.json",
+      "bytes": 1690591,
+      "sha256": "eb2cc622582ec28791c93ce1e600a0de2d751f6bf9893ebc77ec01f34b9f130f"
+    },
+    "national_dictionary": {
+      "path_relative_to_project": "Dataset/National_Station_History_2021_2024/feature_dictionary.csv",
+      "bytes": 3780384,
+      "sha256": "f7b5b510b8db45e0c59341740423faeb803895533c75c8e850cdce1bca0ad641"
+    },
+    "national_feature_sets": {
+      "path_relative_to_project": "Dataset/National_Station_History_2021_2024/feature_sets.json",
+      "bytes": 869654,
+      "sha256": "d9bbd3d91fe5106252ee08734288b5359b5d794ec05684c5514ad2f9fb06db8a"
+    },
+    "v3": {
+      "path_relative_to_project": "Dataset/Origin_Features_2021_2024_v3/origin_features_2021_2024_kst.parquet",
+      "bytes": 194937923,
+      "sha256": "fd0c9c3c746b41a07956c3612218d6596170b6ca6f17b547884dc3de9e6ae1ec"
+    },
+    "national": {
+      "path_relative_to_project": "Dataset/National_Station_History_2021_2024/national_additional_station_history.parquet",
+      "bytes": 91872456,
+      "sha256": "ff0ebc9e35e61217f21b2e7d18a2f9d6bb080f65be5b0e116e358093893bdd18"
+    },
+    "grid": {
+      "path_relative_to_project": "Dataset/Evaluation_Contract_20261107/evaluation_grid.parquet",
+      "bytes": 1417013,
+      "sha256": "6a7dac480d621745a8211b85ba4138a90953ad2a2ff5d417ee0a1aaf348e13db"
+    }
+  },
+  "files": {
+    "Dataset/Trajectory_Matching_National_v4/station_registry.csv": {
+      "sha256": "f8a4b54fdd25990d9f6696e83ebeae1a56b6b3b796e5943403082f08d45893dc",
+      "bytes": 250199
+    },
+    "Dataset/Origin_Features_2021_2024_v3/japan_balanced_stations.csv": {
+      "sha256": "1cfcbc867156425765f333c424b7e179af15e58417a407c2486b81b30696f4f4",
+      "bytes": 3038
+    },
+    "Dataset/Origin_Features_2021_2024_v3/feature_dictionary.csv": {
+      "sha256": "c463f3cdaa195c093fb50a8463eacd82f3b961513562a5966be7cdc26f128732",
+      "bytes": 3874804
+    },
+    "Dataset/Origin_Features_2021_2024_v3/feature_sets.json": {
+      "sha256": "eb2cc622582ec28791c93ce1e600a0de2d751f6bf9893ebc77ec01f34b9f130f",
+      "bytes": 1690591
+    },
+    "Dataset/National_Station_History_2021_2024/feature_dictionary.csv": {
+      "sha256": "f7b5b510b8db45e0c59341740423faeb803895533c75c8e850cdce1bca0ad641",
+      "bytes": 3780384
+    },
+    "Dataset/National_Station_History_2021_2024/feature_sets.json": {
+      "sha256": "d9bbd3d91fe5106252ee08734288b5359b5d794ec05684c5514ad2f9fb06db8a",
+      "bytes": 869654
+    },
+    "Dataset/Origin_Features_2021_2024_v3/origin_features_2021_2024_kst.parquet": {
+      "sha256": "fd0c9c3c746b41a07956c3612218d6596170b6ca6f17b547884dc3de9e6ae1ec",
+      "bytes": 194937923
+    },
+    "Dataset/National_Station_History_2021_2024/national_additional_station_history.parquet": {
+      "sha256": "ff0ebc9e35e61217f21b2e7d18a2f9d6bb080f65be5b0e116e358093893bdd18",
+      "bytes": 91872456
+    },
+    "Dataset/Evaluation_Contract_20261107/evaluation_grid.parquet": {
+      "sha256": "6a7dac480d621745a8211b85ba4138a90953ad2a2ff5d417ee0a1aaf348e13db",
+      "bytes": 1417013
+    }
+  },
+  "builder_sha256": "fdf41e9e585381eeb30cd29f2bc4069943d1697795f3a4771ab7f3b11b93a8d4",
+  "builder_file": "Codes/build_experiment_configs.py",
+  "external_series": 600,
+  "conditions": 26,
+  "feature_registry_rows": 9670,
+  "all_stations_assigned_once": true,
+  "all_station_stats_present_exactly_once": true,
+  "all_requested_columns_exist_in_parquet_schema": true,
+  "excluded_region_information_absent_in_feature_allowlists": true,
+  "core70_station9600_partition_complete": true
+}

@@ -1,7 +1,8 @@
 """Step 5-3: static terrain / land-cover features per station, coastal flag, and final target sampling.
 
 Needs rasterio and GeoTIFF tiles: Copernicus DEM 30 m (RAW['dem']) and ESA WorldCover 10 m (RAW['landcover']);
-coastline as a CSV of lon,lat points (RAW['coast']). Missing sources are skipped and their columns stay NaN.
+coastline as a CSV of lon,lat points (RAW['coast']). Without rasters, columns come from the bundled
+datasets/station_static/terrain_station_kr.parquet; otherwise missing sources stay NaN.
 Run after s01_data: it adds coastal descriptors while preserving the frozen target IDs and folds.
 
 Outputs (WORK): terrain_station.parquet, stations_master.parquet (updated)
@@ -75,6 +76,9 @@ def build():
             frac = [(np.isin(c := lc.sample(*disc(lo, la, km, 25)), URBAN).mean(), np.isin(c, GREEN).mean())
                     for lo, la in zip(kr.lon, kr.lat)]
             t[[f"urban_{km:g}km", f"green_{km:g}km"]] = frac
+    bundled = C.STATIC / "terrain_station_kr.parquet"   # same build() output, made once from the rasters
+    if bundled.exists() and len(t.columns) == 1:
+        t = t.merge(pd.read_parquet(bundled).drop(columns="coast_km", errors="ignore"), on="station_key", how="left")
     if Path(C.RAW["coast"]).exists():
         cst = pd.read_csv(C.RAW["coast"])
         t["coast_km"] = [C.haversine(lo, la, cst.lon.to_numpy(), cst.lat.to_numpy()).min() for lo, la in zip(kr.lon, kr.lat)]

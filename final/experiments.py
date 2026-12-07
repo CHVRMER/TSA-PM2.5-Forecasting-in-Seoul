@@ -261,7 +261,7 @@ if __name__ == "__main__":
     ap.add_argument("--scheme", default="loso", choices=["loso", "fold"])
     ap.add_argument("--phase", default="val", choices=["val", "final"])
     ap.add_argument("--scenario", default="loso")
-    ap.add_argument("--seeds", nargs="+", type=int, default=[11, 22, 33])
+    ap.add_argument("--seeds", nargs="+", type=int, default=[11])
     ap.add_argument("--targets", nargs="+")
     ap.add_argument("--quick", action="store_true", help="one LOSO round, 15 training sites, capped iterations")
     ap.add_argument("--no-resume", action="store_true")

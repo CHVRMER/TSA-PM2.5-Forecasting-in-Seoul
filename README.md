@@ -161,7 +161,7 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 | 2 | 한 목표·한 seed quick 실행으로 시간 측정, LOSO 전체 비용 추정 | 실행 시간표 | 예정 |
 | 3 | 내부 2023 holdout으로 A 기준선·Full·Nearest·Wind의 설정(K·반경·λ·약풍) 확정 | `validation_*.json` | 예정 |
 | 4 | s08 조건별 칸 선별 → Optimized-K 재학습·비교 | `optimal_groups.parquet` | 예정 |
-| 5 | B(LightGBM) LOSO 120곳 × seed 3, C·D 보완 비교 — Kaggle GPU에서 실행 | 예측 parquet, 관측소 동일 가중 MAE | 예정 |
+| 5 | B(LightGBM) LOSO 120곳 × seed 1(11), C·D 보완 비교 — Kaggle GPU에서 실행 | 예측 parquet, 관측소 동일 가중 MAE | 예정 |
 | 6 | 국내만 vs 국내+중국 비열등성(95% CI 상한 ≤ 1.05), 희소망·압축 실험 | `network.py` 결과 | 예정 |
 | 7 | 지형·토지피복·해안 피처의 기여 확인(제거 재학습, SHAP) | 피처 기여 표 | 예정 |
 | 8 | 2021–2023 재학습 → 2024 한 번 평가 | 최종 성능표 | 설정 확정 후 |

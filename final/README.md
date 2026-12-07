@@ -72,7 +72,7 @@ unset TSA_ASOS TSA_ASOS_META
 
 # 같은 LightGBM, 같은 칸형 입력에서 관측소 선택만 비교
 for SETTING in full nearest_k8 wind_k8; do
-  "$PY" -X utf8 -m final.experiments --model B --setting "$SETTING" --scheme loso --phase val --seeds 11 22 33
+  "$PY" -X utf8 -m final.experiments --model B --setting "$SETTING" --scheme loso --phase val --seeds 11
 done
 ```
 
@@ -84,7 +84,7 @@ done
 
 ```bash
 "$PY" -X utf8 -m final.s08_optimize
-"$PY" -X utf8 -m final.experiments --model B --setting optimized_k8 --scheme loso --phase val --seeds 11 22 33
+"$PY" -X utf8 -m final.experiments --model B --setting optimized_k8 --scheme loso --phase val --seeds 11
 ```
 
 s08은 최종 평가 대상과 별개인 내부 지점의 2023년으로 h별 허용 칸을 고릅니다. 계절별 모델을 따로 학습하지 않습니다. SHAP은 설명용이고, 고정 모델의 칸 가리기는 후보 선별입니다. 실제 Optimized-K 특징을 만들어 재학습한 결과로 성능을 확인해야 합니다.
@@ -96,7 +96,7 @@ s08은 최종 평가 대상과 별개인 내부 지점의 2023년으로 h별 허
 ```bash
 "$PY" -X utf8 -m final.experiments --model A --setting full --scheme loso --phase final
 for SETTING in full nearest_k8 wind_k8 optimized_k8; do
-  "$PY" -X utf8 -m final.experiments --model B --setting "$SETTING" --scheme loso --phase final --seeds 11 22 33
+  "$PY" -X utf8 -m final.experiments --model B --setting "$SETTING" --scheme loso --phase final --seeds 11
 done
 
 "$PY" -X utf8 -m final.evaluate "$TSA_RESULTS/predictions/B__nearest_k8__loso__final__loso_h0-3-6-12.parquet" --by season wind_sector

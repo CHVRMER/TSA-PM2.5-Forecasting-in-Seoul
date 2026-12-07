@@ -12,6 +12,7 @@ Output = IDW base of the neighbours at t (log space) + learned correction, for e
 import numpy as np
 import pandas as pd
 import re
+import warnings
 import torch
 from torch import nn
 
@@ -202,10 +203,12 @@ class Runner:
         base = torch.where(w.sum(1) > 0, (base - self.sc.mu) / self.sc.sd, torch.zeros_like(base))
         return x, A, g, base
 
-    def fit(self, tr, va, seed, epochs=30, bs=256, patience=5, max_batches=0):
+    def fit(self, tr, va, seed, epochs=30, bs=256, patience=5, max_batches=0,
+            checkpoint_dir=None, checkpoint_context=None, resume=True, on_checkpoint=None):
         _check_disk_space()
-        if not len(tr["hour"]) or epochs < 1:
-            raise ValueError("graph training requires nonempty samples and at least one epoch")
+        if not len(tr["hour"]) or epochs < 1 or bs < 1 or patience < 1 or max_batches < 0:
+            raise ValueError("graph training requires nonempty samples, positive epochs/batch/patience and nonnegative max_batches")
+        self.gcols = tr.get("gcols")
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
         keys, pm = F.panel()
@@ -220,7 +223,48 @@ class Runner:
         opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)
         best, state, bad, best_ep = np.inf, None, 0, 0
-        for ep in range(epochs):
+        start, store, restored, finished = 0, None, False, False
+        if checkpoint_dir is not None:
+            from final.graph_checkpoint import (EpochStore, capture_rng, content_hash, environment,
+                                               restore_rng, samples_hash)
+            from final.runtime import code_fingerprint
+            identity = {"schema": "graph-fit-v1", "code": code_fingerprint(),
+                        "model": self._checkpoint_model_config(),
+                        "software": {"torch": str(torch.__version__).split("+", 1)[0],
+                                     "numpy": np.__version__, "pandas": pd.__version__},
+                        "context": checkpoint_context or {},
+                        "params": dict(seed=int(seed), epochs=int(epochs), bs=int(bs),
+                                       patience=int(patience), max_batches=int(max_batches)),
+                        "train": samples_hash(tr), "validation": samples_hash(va),
+                        "panel": content_hash(pm), "keys": list(keys),
+                        "xy": content_hash(self.xy), "hours": content_hash(C.HOURS.astype(str).to_numpy())}
+            store = EpochStore(checkpoint_dir, identity)
+            self.checkpoint_identity = store.signature
+            if not resume:
+                store.start_fresh()
+            saved, saved_path = store.load() if resume else (None, None)
+            if saved is not None:
+                if saved.get("environment") != environment(self.dev):
+                    warnings.warn("Restoring graph training on different hardware/thread/backend settings; "
+                                  "model and optimizer resume, but bitwise reproducibility is not guaranteed.", RuntimeWarning)
+                net.load_state_dict(saved["model"])
+                opt.load_state_dict(saved["optimizer"])
+                for item in opt.state.values():
+                    for key, value in item.items():
+                        if torch.is_tensor(value) and key != "step":
+                            item[key] = value.to(self.dev)
+                self._restore_scaler(saved["scaler"])
+                self.scaler_years = tuple(saved["scaler_years"])
+                best, bad, best_ep = saved["best"], saved["bad"], saved["best_ep"]
+                state = {key: value.to(self.dev) for key, value in saved["best_model"].items()}
+                start, finished, restored = saved["epoch"], saved["finished"], True
+                restore_rng(saved["rng"], rng, self.dev)
+                self.checkpoint_path = saved_path
+                self.completed_epochs = start
+                if on_checkpoint is not None:
+                    on_checkpoint(saved_path, dict(epoch=start, finished=finished, restored=True))
+                print(f"{self.kind}: restored graph training after epoch {start}; finished={finished}", flush=True)
+        for ep in range(start, epochs) if not finished else ():
             _check_disk_space()
             net.train()
             perm = rng.permutation(len(tr["hour"]))
@@ -246,18 +290,75 @@ class Runner:
                 best, bad, best_ep, state = val, 0, ep, {k: v.detach().clone() for k, v in net.state_dict().items()}
             else:
                 bad += 1
-                if bad >= patience:
-                    break
+            finished = bad >= patience or ep + 1 >= epochs
+            if store is not None:
+                payload = {"model": net.state_dict(), "optimizer": opt.state_dict(),
+                           "best_model": state, "best": best, "bad": bad, "best_ep": best_ep,
+                           "epoch": ep + 1, "finished": finished,
+                           "scaler": dict(mu=self.sc.mu, sd=self.sc.sd, gmu=self.sc.gmu, gsd=self.sc.gsd),
+                           "scaler_years": list(self.scaler_years), "rng": capture_rng(rng, self.dev),
+                           "environment": environment(self.dev)}
+                self.checkpoint_path = store.save(payload)
+                self.completed_epochs = ep + 1
+                if on_checkpoint is not None:
+                    on_checkpoint(self.checkpoint_path, dict(epoch=ep + 1, finished=finished, restored=False))
+            if finished:
+                break
         if state is None:
             raise FloatingPointError("no finite graph validation score; check labels and input availability")
         net.load_state_dict(state)
         self.net, self.epochs = net, best_ep + 1          # best epoch count: what phase "final" reuses
+        self.gcols = tr.get("gcols")
         return self
+
+    def _checkpoint_model_config(self):
+        return dict(kind=self.kind, graph=self.graph, hid=HID, sigma_km=SIGMA_KM,
+                    neighbor_dropout=NB_DROP, window=C.WINDOW, horizons=list(C.HORIZONS))
+
+    def _restore_scaler(self, saved):
+        self.sc = Scaler()
+        self.sc.mu, self.sc.sd = saved["mu"], saved["sd"]
+        self.sc.gmu, self.sc.gsd = saved["gmu"].cpu().numpy(), saved["gsd"].cpu().numpy()
+
+    @classmethod
+    def load_checkpoint(cls, path, device=None):
+        """Load the best model for inference; prepared panel/master must match.
+
+        An in-progress checkpoint may be used for best-so-far inference. To
+        continue optimization use fit() with the original data and arguments.
+        """
+        from final.graph_checkpoint import content_hash, load_checkpoint_file
+        from final.runtime import code_fingerprint
+        payload = load_checkpoint_file(path)
+        identity = payload["identity"]
+        if identity["code"] != code_fingerprint():
+            raise ValueError("Inference checkpoint code version mismatch")
+        config = identity["model"]
+        runner = cls(config["kind"], config["graph"], device=device)
+        if runner._checkpoint_model_config() != config:
+            raise ValueError("Inference graph model configuration mismatch")
+        keys, pm = F.panel()
+        if (identity["keys"] != list(keys) or identity["panel"] != content_hash(pm)
+                or identity["xy"] != content_hash(runner.xy)
+                or identity["hours"] != content_hash(C.HOURS.astype(str).to_numpy())):
+            raise ValueError("Inference panel/master/time-axis does not match the checkpoint")
+        runner._restore_scaler(payload["scaler"])
+        runner.scaler_years = tuple(payload["scaler_years"])
+        runner.net = (GCNGRU if runner.kind == "C" else DCRNN)(len(runner.sc.gmu)).to(runner.dev)
+        runner.net.load_state_dict(payload["best_model"])
+        runner.net.eval()
+        runner.epochs = payload["best_ep"] + 1
+        runner.completed_epochs = payload["epoch"]
+        runner.gcols = identity["train"].get("gcols")
+        runner.checkpoint_path = path
+        return runner
 
     @torch.no_grad()
     def predict(self, s, bs=1024):
         _check_disk_space()
         self.net.eval()
+        if getattr(self, "gcols", None) is not None and list(s.get("gcols", [])) != list(self.gcols):
+            raise ValueError("Graph global feature order does not match training")
         if not len(s["hour"]):
             return np.empty((0, len(C.HORIZONS)))
         out = []

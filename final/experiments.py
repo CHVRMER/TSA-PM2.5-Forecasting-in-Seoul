@@ -145,6 +145,11 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
     ensure_disk_space(C.WORK)
     ensure_disk_space(C.RESULTS)
     cfg = parse(setting)
+    # Only graph training opts into Drive. A/B/s08 remain unchanged.
+    from final.drive_backup import DriveBackup
+    drive = DriveBackup.from_env(C.RESULTS) if model in ("C", "D") else None
+    if drive is not None:
+        drive.preflight()  # fail before expensive feature assembly or training
     rounds = D.rounds(scheme)
     if targets is not None:
         target_set = set(targets)
@@ -200,6 +205,10 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                 elif model in ("C", "D"):
                     from final import model_cd as M
                     trs = tr_sub or F.train_targets(held)
+                    graph_context = {**context, **unit, "phase": phase}
+                    graph_persistence = dict(checkpoint_dir=C.RESULTS / "graph_training",
+                                             resume=resume,
+                                             on_checkpoint=drive.on_checkpoint if drive else None)
                     if phase == "val" and selected is None:
                         # Reuse exactly the same spatial split as B; no outer targets or future years.
                         manifest = D.internal_validation_manifest(held, tr_sub)
@@ -207,7 +216,9 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                         tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
                         vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"])
                         tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
-                        tune.fit(tt, vv, seed, epochs=2 if quick else 30, max_batches=20 if quick else 0)
+                        tune.fit(tt, vv, seed, epochs=2 if quick else 30, max_batches=20 if quick else 0,
+                                 checkpoint_context={**graph_context, "stage": "internal_validation"},
+                                 **graph_persistence)
                         selected = {"epochs": tune.epochs, "internal_validation": manifest,
                                     "note": "joint multi-horizon stopping criterion"}
                         atomic_json(validation_path, selected)
@@ -219,9 +230,15 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                     es = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
                                          (D.PHASE[phase][1],), cfg["drop"])
                     fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
-                    fitted.fit(tr, None, seed, epochs=int(selected["epochs"]), max_batches=20 if quick else 0)
+                    fitted.fit(tr, None, seed, epochs=int(selected["epochs"]), max_batches=20 if quick else 0,
+                               checkpoint_context={**graph_context, "stage": "outer_refit"},
+                               **graph_persistence)
                     p = M.to_frame(es, fitted.predict(es), "C_gcngru" if model == "C" else "D_dcrnn")
                     details = {"validated": selected, "actual_epochs": fitted.epochs}
+                    artifact = getattr(fitted, "checkpoint_path", None)
+                    if artifact is not None:
+                        details["training_checkpoint"] = str(artifact.relative_to(C.RESULTS))
+                        details["training_identity"] = fitted.checkpoint_identity
                 else:
                     raise ValueError(model)
                 p = p[p.h.isin(hs)].merge(cond, on=["station_key", "time_kst"], how="left", validate="many_to_one")
@@ -232,6 +249,8 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                              protocol_version=C.PIPELINE_VERSION)
                 details["seconds"] = round(time.perf_counter() - started, 3)
                 cache.save({**unit, "phase": phase}, p, details)
+                if drive is not None:
+                    drive.backup("completed-experiment-unit")
                 preds.append(p)
                 print(f"completed {model}/{setting} round {r + 1}/{len(rounds)} h={hs} seed={seed} {phase}: {details['seconds']:.1f}s")
                 del ev, cond
@@ -240,6 +259,8 @@ def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,)
                 gc.collect()
     out = pd.concat(preds, ignore_index=True)
     atomic_parquet(out_path(model, setting, scheme, phase, scenario, quick=quick, targets=targets), out)
+    if drive is not None:
+        drive.backup("completed-experiment-run")
     return out
 
 
@@ -269,10 +290,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.phase == "final":
         print("2024 re-evaluation: freeze all settings on internal 2023 validation before running final.")
+    from final.drive_backup import DriveBackupError
     try:
         out = run(a.model, a.setting, a.scheme, a.phase, a.scenario, tuple(a.seeds), a.quick,
                   targets=a.targets, resume=not a.no_resume, a_extended=a.a_extended)
-    except LowDiskSpace as error:
+    except (LowDiskSpace, DriveBackupError) as error:
         print(f"STOPPED: {error}")
         raise SystemExit(3)
     from final.evaluate import score

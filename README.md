@@ -122,6 +122,8 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 
 위 명령은 저장소에 포함한 ASOS 전처리 데이터를 기본으로 읽습니다. 외부 ASOS 복사본이나 별도 메타데이터가 필요한 경우에만 `TSA_ASOS`·`TSA_ASOS_META`로 기본 경로를 재정의할 수 있습니다. PM·ASOS 가공 자료와 측정소별 지형 표는 저장소에 포함하고, 원시 다운로드 파일(DEM·WorldCover 타일 등)은 포함하지 않습니다. 상세 자료 경로·선택적 경로 재정의·validation/final·자동 재개·보완 실험은 [실행 README](final/README.md)를 따릅니다. quick·수동 대상 부분 실행은 전체 실행 결과와 파일명을 분리합니다. C/D와 추가 진단 도구에는 `requirements.txt`의 선택 의존성이 필요합니다.
 
+DCRNN/GCN-GRU는 매 epoch 모델·optimizer·스케일러·난수·조기 종료 상태를 저장해 마지막 완료 epoch부터 이어갑니다. Vast 본 실행은 `python scripts/run_dcrnn_vast.py`를 사용하며, 기본적으로 CUDA와 `TSA_DRIVE_REMOTE`를 요구합니다. Google Drive 백업은 첫 epoch·5 epoch마다·종료 시 복사/검증하고 실패하면 로컬 저장본을 보존한 채 중단합니다. 설정과 새 서버 복구는 [DCRNN Drive 저장·복구 안내](final/DCRNN_DRIVE_RESUME_20261207.md)를 따릅니다.
+
 ## 문서와 기록
 
 | 경로 | 용도 |

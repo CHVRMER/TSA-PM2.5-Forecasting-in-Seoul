@@ -126,7 +126,7 @@ done
 "$PY" -X utf8 -m final.evaluate "$TSA_RESULTS/predictions/B__nearest_k8__loso__final__loso_h0-3-6-12.parquet" --by season wind_sector
 ```
 
-동일 명령 재실행은 자동 재개입니다. 완료 여부는 시간·서명·SHA를 검증합니다. `--no-resume`는 모델 완료 예측 재사용만 끕니다. 특징 캐시는 여전히 설정 서명으로 안전하게 재사용합니다. 검증 학습 횟수가 없는 final은 임의 기본값으로 실행하지 않습니다.
+동일 명령 재실행은 자동 재개입니다. 완료 여부는 시간·서명·SHA를 검증합니다. C/D의 실험 실행은 완료 예측과 별도로 매 epoch의 학습 상태도 저장하고, 유효한 마지막 완료 epoch 다음부터 이어갑니다. `--no-resume`는 완료 예측과 C/D 학습 상태 재사용을 끕니다. 특징 캐시는 여전히 설정 서명으로 안전하게 재사용합니다. 검증 학습 횟수가 없는 final은 임의 기본값으로 실행하지 않습니다. DCRNN의 학습 저장·Drive 백업·다른 서버 복구는 [운영 안내](DCRNN_DRIVE_RESUME_20261207.md)를 따릅니다.
 
 2026-12-06의 실제 중랑구 실행에서 발생한 표 조립 메모리 오류는 [메모리 수정·재개 기록](MEMORY_FIX_20261206.md)을 참고합니다. 입력 준비는 최초 한 번 수행하고, 모델 재개 때 다시 생성하지 않습니다.
 
@@ -138,9 +138,30 @@ done
 
 모델 실행은 대상 드라이브에 **3,000,000,000바이트 + 64MiB 여유 + 예정 쓰기량**이 남는지 검사합니다. 캐시·체크포인트의 실제 쓰기 청크 전후, LightGBM 반복, A의 작업·SARIMA 최적화 반복, C/D의 epoch·학습/예측 batch 경계에서도 검사하며, 부족하면 `STOPPED:` 메시지와 함께 중단합니다. 다른 프로그램의 디스크 사용량을 예약하거나 막는 기능은 아닙니다.
 
-공간 확보 후에는 동일한 `TSA_WORK`·`TSA_RESULTS`·지평·코드·설정으로 같은 실험 명령을 다시 실행합니다. 완료된 유효 단위는 재사용하고, 중단된 학습 단위는 다시 시작합니다. 임의로 `.tmp`·캐시·체크포인트를 지우거나 완료된 준비 명령을 다시 실행하지 않습니다. 새 지형 포함 주 실험은 새 `asos_final_terrain_v1` 경로에 입력을 준비합니다. 과거 지형 미포함 경로에서 `s04_terrain`을 실행해 원래 입력을 덮어쓰지 마십시오. 기존 경로·입력·설정을 그대로 사용하는 별도 과거 실험에서는 검토된 이전 코드의 완료 단위와 hshared 캐시를 재사용할 수 있습니다. 코드 지문이나 입력이 승인 범위와 다르면 안전하게 새 실행으로 분리합니다.
+공간 확보 후에는 동일한 `TSA_WORK`·`TSA_RESULTS`·지평·코드·설정으로 같은 실험 명령을 다시 실행합니다. 완료된 유효 단위는 재사용합니다. A/B와 s08의 미완료 학습 단위는 다시 시작하지만, 새 C/D 학습 체크포인트가 있으면 마지막 완료 epoch 다음부터 이어갑니다. batch 도중의 상태는 저장하지 않으므로 진행 중이던 epoch는 다시 수행합니다. 임의로 `.tmp`·캐시·체크포인트를 지우거나 완료된 준비 명령을 다시 실행하지 않습니다. 새 지형 포함 주 실험은 새 `asos_final_terrain_v1` 경로에 입력을 준비합니다. 과거 지형 미포함 경로에서 `s04_terrain`을 실행해 원래 입력을 덮어쓰지 마십시오. 기존 경로·입력·설정을 그대로 사용하는 별도 과거 실험에서는 검토된 이전 코드의 완료 단위와 hshared 캐시를 재사용할 수 있습니다. 코드 지문이나 입력이 승인 범위와 다르면 안전하게 새 실행으로 분리합니다.
 
 위 평가 예시는 기본 지평의 전체 Nearest-K 결과 한 파일을 읽습니다. quick/부분 실행/여러 단계를 와일드카드로 한꺼번에 섞지 마십시오. 비교 함수에는 seed 하나씩 또는 명시적으로 seed 평균 예측을 전달합니다. 여러 seed를 그대로 조인하면 중복 오류로 차단됩니다. 관측소 동일 가중 MAE, 측정소×날짜 블록 2중 부트스트랩 신뢰구간, 추정 가능률, 등급 일치율·≥36 CSI/FAR/POD·정규화 MAE를 함께 보고합니다.
+
+## Vast DCRNN 학습 저장과 Google Drive 백업
+
+C/D의 학습 상태는 `$TSA_RESULTS/graph_training/`에 저장합니다. 모델·optimizer·현재/최적 상태·조기 종료 상태·스케일러·난수 상태를 포함하며, 내부 학습 횟수 선택과 외부 재학습을 서로 다른 문맥으로 구분합니다. 학습을 마친 모델도 이 저장본에 남기며, 완료 예측 JSON의 `details.training_checkpoint`에서 외부 재학습 모델의 상대경로를 확인합니다. 추론 재사용은 `Runner.load_checkpoint(path, device=...)`로 최적 모델과 스케일러를 읽는 방식입니다. 데이터와 모델 설정이 같을 때만 복구하며, 변경된 조건의 저장본을 강제로 읽지 않습니다.
+
+Drive 백업은 기본적으로 꺼져 있습니다. Vast 장시간 실행에서는 외부 rclone 인증을 준비한 뒤 새 실험 전용 목적지를 지정합니다. 아래 명령은 **Vast 서버 Bash** 기준이며, Windows 경로와 `pwd -W`를 사용하지 않습니다.
+
+```bash
+export TSA_WORK="$PWD/work/asos_final_terrain_v1"
+export TSA_RESULTS="$PWD/results/asos_final_terrain_v1"
+export TSA_HORIZONS="0,3,6,12"
+export RCLONE_CONFIG="$HOME/.config/rclone/tsa-vast.conf"
+export TSA_DRIVE_REMOTE="gdrive:Colab_Notebooks/TSA/Result/DCRNN/ASOS_Terrain_v1"
+export TSA_DRIVE_EVERY_EPOCHS=5
+
+python -u -X utf8 scripts/run_dcrnn_vast.py --quick
+```
+
+코드는 백업 연결을 검증하고, 첫 epoch·5의 배수 epoch·학습 종료와 완료 실험 결과를 Drive에 복사·검증합니다. 백업이 실패하면 학습을 중단하고 로컬 저장본을 보존합니다. 직접 `final.experiments`를 실행할 때 `TSA_DRIVE_REMOTE`가 없으면 로컬 저장만 합니다. 위 공용 Vast 실행 파일은 `--local-only`를 명시한 경우 외에는 Drive 목적지가 없으면 시작을 거부합니다. Drive 인증 파일이나 토큰은 Git·업로드 ZIP·결과 폴더에 넣지 않습니다.
+
+Drive에 마지막으로 업로드·검증된 저장본이 외부 복구 지점입니다. 인스턴스가 사라지면 그 이후 로컬에서 수행한 epoch는 되살릴 수 없습니다. 복구는 [운영 안내](DCRNN_DRIVE_RESUME_20261207.md)의 새 빈 결과 폴더 절차를 사용합니다. 백업이 있다고 작업용 디스크가 불필요해지는 것은 아닙니다. 실제 Drive 인증·전송과 Vast GPU 실행은 사용자 환경에서 별도 확인해야 합니다.
 
 ## 보완 실험
 

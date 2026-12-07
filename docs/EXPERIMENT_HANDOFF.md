@@ -153,7 +153,11 @@ s08은 별도의 LightGBM 대리 선택기이므로 기존 B Full·Nearest·Wind
 
 ## 10. 자동 재개와 실행 단계
 
-기본 모델 완료 단위는 목표 회차×지평×seed×단계입니다. 완전한 예측과 메타데이터를 원자적으로 저장하고 SHA로 확인합니다. 중단된 단위는 처음부터 재시작하며 완료 단위는 재사용합니다. 학습 iteration 중간 상태를 재개하는 방식은 아닙니다. s08은 완료 지평 단위로 재개합니다.
+기본 모델 완료 단위는 목표 회차×지평×seed×단계입니다. 완전한 예측과 메타데이터를 원자적으로 저장하고 SHA로 확인합니다. A/B와 s08의 미완료 학습 단위는 처음부터 재시작하며 완료 단위는 재사용합니다. s08은 완료 지평 단위로 재개합니다.
+
+C/D 실험은 별도로 `$TSA_RESULTS/graph_training/`에 매 epoch의 학습 상태를 저장합니다. 모델·optimizer·현재/최적 모델·스케일러·조기 종료·난수 상태와 학습 문맥을 보존하고, 유효한 마지막 완료 epoch 다음부터 이어갑니다. 진행 중이던 batch나 epoch의 부분 연산은 다시 수행합니다. 내부 학습 횟수 선택과 외부 val/final 재학습의 저장본은 섞지 않습니다. 학습 종료 후 추론에 필요한 모델 저장본도 남깁니다.
+
+Vast Drive 백업은 외부 rclone 인증과 `TSA_DRIVE_REMOTE`를 명시해야 활성화됩니다. 기본 `TSA_DRIVE_EVERY_EPOCHS=5`이며 첫 epoch·간격 epoch·학습/실험 완료에 복사와 검증을 합니다. 인증이나 업로드 검증이 실패하면 로컬 저장본을 보존하고 중단합니다. 원격의 마지막 검증 완료 세대만 새 빈 폴더로 복구합니다. 경로와 무관한 입력 내용/학습 문맥 검증은 graph 학습 저장본에 적용되며, 기존 완료 예측 RunCache의 경로 기반 서명을 느슨하게 만들지는 않습니다. PyTorch 공개 버전과 NumPy·pandas 버전은 학습 identity에 포함하므로 재개 서버에서도 맞춥니다. GPU·운영체제·스레드·CUDA/backend 변경은 감사 경고 대상으로 bit 단위 재현을 보장하지 않습니다. 새 경로에서는 `val`을 재실행해 검증 epoch metadata를 다시 만든 뒤 `final`을 수행할 수 있습니다. 외부 재학습 모델은 완료 예측 JSON의 `details.training_checkpoint`에 상대경로를 남기며 `Runner.load_checkpoint`로 최적 모델·스케일러를 읽습니다. [운영 안내](../final/DCRNN_DRIVE_RESUME_20261207.md)를 확인합니다.
 
 캐시는 λ·약풍·IDW 지수·K·반경·규칙·그룹 구성·데이터·코드에 따라 분리합니다. Full·Nearest·Wind의 동일 표는 A–D 모두 hshared로 공유하며, Optimized는 지평별 선택 규칙이 달라 h별로 구분합니다. final에서 일치하는 validation 학습 횟수가 없으면 중단합니다. 기존 10% 추가 규칙은 `int(rounds×1.1)`이며 37회는 40회입니다.
 

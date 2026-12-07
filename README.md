@@ -152,7 +152,7 @@ python -m final.experiments --model B --setting nearest_k8 --scheme loso --phase
 
 | 순서 | 할 일 | 산출물 | 상태 |
 |---|---|---|---|
-| 1 | 저장소 데이터만으로 캐시 재생성: `cohort → s01 → s03 → s04 → features --pairs → checks` | `work/asos_final_v3/` | 진행 중 (s01 확인) |
+| 1 | 저장소 데이터만으로 캐시 재생성: `cohort → s01 → s03 → s04 → features --pairs → checks` | `work/asos_final_v3/` | ✅ 완료, 누수 검사 통과 (pairs 약 13분) |
 | 2 | 한 목표·한 seed quick 실행으로 시간 측정, LOSO 전체 비용 추정 | 실행 시간표 | 예정 |
 | 3 | 내부 2023 holdout으로 A 기준선·Full·Nearest·Wind의 설정(K·반경·λ·약풍) 확정 | `validation_*.json` | 예정 |
 | 4 | s08 조건별 칸 선별 → Optimized-K 재학습·비교 | `optimal_groups.parquet` | 예정 |

@@ -38,10 +38,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prepare", action="store_true", help="first run only: prepare inputs before validation")
     ap.add_argument("--phase", choices=("val", "final"), default="val")
+    ap.add_argument("--scheme", choices=("loso", "common"), default="loso")
     ap.add_argument("--settings", nargs="+", type=setting_name,
                     default=["full", "nearest_k8", "wind_k8", "optimized_k8"])
     ap.add_argument("--targets", nargs="+", help="optional explicit subset; default is all 120 LOSO targets")
     args = ap.parse_args(argv)
+    if args.scheme == "common":
+        if not args.targets or len(set(args.targets)) != 12 or len(args.targets) != 12:
+            ap.error("common requires twelve explicit --targets")
     root = Path(__file__).resolve().parents[1]
     os.chdir(root)
     sys.path.insert(0, str(root))
@@ -71,6 +75,8 @@ def main(argv=None):
                     if not (C.RESULTS / name).is_file():
                         raise ValueError("Missing s08 file in TSA_RESULTS: " + name)
             command = ["--setting", setting, "--phase", args.phase]
+            if args.scheme != "loso":
+                command += ["--scheme", args.scheme]
             command += ["--targets", *args.targets] if args.targets else ["--all-targets"]
             code = train(command)
             if code:

@@ -34,6 +34,10 @@ def rounds(scheme):
     t = m[m.is_target]
     if scheme == "loso":
         return [[k] for k in t.station_key]
+    if scheme == "common":
+        # experiments.py intersects this single round with twelve explicit targets.
+        # Training removes all of them; evaluation still uses scenario='loso'.
+        return [t.station_key.tolist()]
     return [t.station_key[t.target_fold.eq(f)].tolist() for f in range(C.N_TARGET_FOLDS)]
 
 

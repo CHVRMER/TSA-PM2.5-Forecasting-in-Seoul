@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_code": "afb032b79f3fd9bb3c55268199f3c4da3e611c69364a52f8f32f9dda30a72ce4",
+  "target_code": "a304103a34d8a5d242499506a6a6cad6a3f976dcbf81f70faf8dee46ff56c276",
   "source_codes": [
     {
       "code": "0fc0cc1cc3b771224ecf6885107383c344927172f804f097c17290a236acf8db",
@@ -12,6 +12,36 @@
         "A",
         "B"
       ]
+    },
+    {
+      "code": "afb032b79f3fd9bb3c55268199f3c4da3e611c69364a52f8f32f9dda30a72ce4",
+      "feature_source": {
+        "size": 25537,
+        "sha256": "6784f91a84c1a7ef657127daac7cd441cafe2e13c5c3a1e9a7591423a2b4a64d"
+      },
+      "models": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "graph_fit_compatible": true,
+      "review": "Internal stopping choice caching only; graph mathematics, fit defaults, scaler and RNG unchanged. Exact non-code graph identity required."
+    },
+    {
+      "code": "7fb3d922068b4af1448c36f0c5cd98cf9096305205217ea385373538ad66eab0",
+      "feature_source": {
+        "size": 25537,
+        "sha256": "6784f91a84c1a7ef657127daac7cd441cafe2e13c5c3a1e9a7591423a2b4a64d"
+      },
+      "models": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "graph_fit_compatible": true,
+      "review": "Adds common DCRNN mode; legacy LOSO mathematics unchanged. Common and LOSO identities/schemes/exclusion sets must never be substituted."
     }
   ]
 }

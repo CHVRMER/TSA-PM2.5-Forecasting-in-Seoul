@@ -383,7 +383,8 @@ class Runner:
         from final.runtime import code_fingerprint
         payload = load_checkpoint_file(path)
         identity = payload["identity"]
-        if identity["code"] != code_fingerprint():
+        from final.resume_compat import compatible_graph_codes
+        if identity["code"] not in compatible_graph_codes(identity["model"]["kind"]):
             raise ValueError("Inference checkpoint code version mismatch")
         config = identity["model"]
         runner = cls(config["kind"], config["graph"], device=device)

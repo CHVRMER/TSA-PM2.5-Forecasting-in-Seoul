@@ -1,0 +1,53 @@
+{
+  "schema": "tsa-fixed-evaluation-subset-v1",
+  "subset_id": "common12-gangdong-20261208",
+  "date_kst": "2026-12-08",
+  "parent_cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+  "parent_frozen_target_count": 120,
+  "domestic_input_candidates": 504,
+  "n_targets": 12,
+  "station_keys": [
+    "KR:111274",
+    "KR:823632",
+    "KR:131416",
+    "KR:633463",
+    "KR:534463",
+    "KR:632441",
+    "KR:632491",
+    "KR:735117",
+    "KR:336491",
+    "KR:422141",
+    "KR:221253",
+    "KR:339122"
+  ],
+  "selection": "purposeful coverage of region x density x coastal/inland; static metadata only",
+  "prediction_performance_used": false,
+  "year_2024_used_for_selection": false,
+  "region_counts": {
+    "강원": 2,
+    "수도권": 3,
+    "영남": 2,
+    "제주": 1,
+    "충청": 2,
+    "호남": 2
+  },
+  "density_counts": {
+    "밀집": 4,
+    "보통": 3,
+    "희소": 5
+  },
+  "shore_counts": {
+    "내륙": 6,
+    "해안": 6
+  },
+  "csv": {
+    "path": "evaluation_targets_12.csv",
+    "sha256": "32832625a7c1e349ed5e73d00f7560ae131db1c68f671068525e6b1773bed871"
+  },
+  "sources": {
+    "cohorts/pre2024-station-cohort-v1/evaluation_targets_kr.csv": "902636b322f7d278c39512d0da472a7870938f2ed7a52744e5f4341cb59c6cda",
+    "cohorts/pre2024-station-cohort-v1/input_candidates_kr.csv": "2f8ce8adfd58e01fcd8d71f530a0d6c4fc9483b70373511bcc27d07d5afbc5bd",
+    "datasets/station_static/terrain_station_kr.parquet": "7016b64565e816ad7a43eef9c24561c1da331bf2f8102dd047c0f6bfec249d01"
+  },
+  "parent_artifacts_modified": false
+}

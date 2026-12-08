@@ -18,6 +18,7 @@ def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--setting", type=setting_name, default="nearest_k8")
     ap.add_argument("--phase", choices=("val", "final"), default="val")
+    ap.add_argument("--scheme", choices=("loso", "common"), default="loso")
     scope = ap.add_mutually_exclusive_group()
     scope.add_argument("--targets", nargs="+")
     scope.add_argument("--all-targets", action="store_true", help="explicitly run all 120 frozen evaluation targets")
@@ -25,6 +26,8 @@ def _main(argv=None):
     ap.add_argument("--local-only", action="store_true", help="explicitly disable Drive for this process")
     ap.add_argument("--no-resume", action="store_true", help="start training again; preserve older snapshots")
     a = ap.parse_args(argv)
+    if a.scheme == "common" and (a.all_targets or not a.targets or len(a.targets) != 12 or len(set(a.targets)) != 12):
+        ap.error("common requires twelve explicit --targets, not --all-targets")
     repo = Path(__file__).resolve().parents[1]
     os.chdir(repo)
     sys.path.insert(0, str(repo))
@@ -48,7 +51,7 @@ def _main(argv=None):
     try:
         require_terrain_inputs()
         print("DCRNN: seed=11; h=0,3,6,12; epoch checkpoints=on; Drive=" + ("off (explicit)" if a.local_only else "required"), flush=True)
-        out = run("D", a.setting, scheme="loso", phase=a.phase, scenario="loso", seeds=(11,),
+        out = run("D", a.setting, scheme=a.scheme, phase=a.phase, scenario="loso", seeds=(11,),
                   quick=a.quick, targets=None if a.all_targets else (a.targets or ["KR:111151"]),
                   resume=not a.no_resume)
     except (LowDiskSpace, DriveBackupError) as error:

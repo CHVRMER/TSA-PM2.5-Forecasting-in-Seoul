@@ -147,7 +147,8 @@ class EpochStore:
         if not active.is_file():
             if list(self.root.glob('epoch_*.json')):
                 raise ValueError('Missing active graph checkpoint session; restore a verified backup')
-            return None, None
+            from final.resume_compat import import_graph_fit
+            return import_graph_fit(self)
         try:
             marker = json.loads(active.read_text(encoding='utf-8'))
             if marker['schema'] != SCHEMA or marker['identity'] != self.signature:

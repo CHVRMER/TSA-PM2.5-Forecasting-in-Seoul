@@ -16,3 +16,9 @@
 # Stable runtime source fingerprints across Windows and Linux.
 /final/*.py text eol=lf
 /scripts/*.py text eol=lf
+
+# Versioned evaluation subset hashes must survive checkout unchanged.
+/cohorts/evaluation-subsets/common12-gangdong-20261208/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Bash launchers must also work after Windows checkout.
+/scripts/*.sh text eol=lf

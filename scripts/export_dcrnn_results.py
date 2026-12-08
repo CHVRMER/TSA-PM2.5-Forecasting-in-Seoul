@@ -37,9 +37,9 @@ def _info(name):
     return info
 
 
-def _prediction_files(k, include_full, targets):
+def _prediction_files(k, include_full, targets, scheme="loso"):
     settings = (["full"] if include_full else []) + [f"nearest_k{k}", f"wind_k{k}"]
-    files = [(setting, phase, E.out_path("D", setting, "loso", phase, "loso", targets=targets))
+    files = [(setting, phase, E.out_path("D", setting, scheme, phase, "loso", targets=targets))
              for phase in ("val", "final") for setting in settings]
     missing = [path.name for _, _, path in files if not path.is_file() or path.is_symlink()]
     if missing:
@@ -47,7 +47,7 @@ def _prediction_files(k, include_full, targets):
     return files
 
 
-def _metrics(path, setting, phase, targets):
+def _metrics(path, setting, phase, targets, scheme="loso"):
     pred = pd.read_parquet(path)
     required = ["station_key", "time_kst", "h", "y_hat", "setting", "phase", "seed"]
     if any(name not in pred for name in required) or pred.empty:
@@ -57,6 +57,9 @@ def _metrics(path, setting, phase, targets):
         raise ValueError("Prediction scope/seed/horizons do not match export: " + path.name)
     if targets is not None and set(pred.station_key) != set(targets):
         raise ValueError("Prediction target scope does not match export: " + path.name)
+    if scheme == "common" and ("scheme" not in pred or "scenario" not in pred
+                               or set(pred.scheme) != {"common"} or set(pred.scenario) != {"loso"}):
+        raise ValueError("Common export requires common training and target-only evaluation")
     return V.score(pred)
 
 
@@ -83,7 +86,7 @@ def _stream_observations(archive, path, expected, stage):
         raise ValueError("Prediction changed while attaching observations: " + path.name)
 
 
-def export_results(k, include_full=True, targets=None):
+def export_results(k, include_full=True, targets=None, scheme="loso"):
     """Require complete seed-11 LOSO val/final files; return only after verified Drive upload.
 
     Source predictions and all input/cache/checkpoint files are preserved. ZIP members
@@ -91,6 +94,11 @@ def export_results(k, include_full=True, targets=None):
     """
     if isinstance(k, bool) or not isinstance(k, int) or k < 1:
         raise ValueError("K must be a positive integer")
+    if scheme not in ("loso", "common"):
+        raise ValueError("Unsupported export scheme")
+    if scheme == "common":
+        from final.common_protocol import validate_targets
+        targets = validate_targets(targets)
     if targets is not None:
         if isinstance(targets, str) or not targets or any(not isinstance(t, str) or not t for t in targets):
             raise ValueError("targets must be a nonempty sequence of station keys, or None")
@@ -98,21 +106,25 @@ def export_results(k, include_full=True, targets=None):
     drive = DriveBackup.from_env(C.RESULTS)
     if drive is None:
         raise ValueError("Set TSA_DRIVE_REMOTE before exporting completed DCRNN results")
-    files = _prediction_files(k, include_full, targets)
+    files = _prediction_files(k, include_full, targets, scheme)
     source_files, scores = [], []
     for setting, phase, path in files:
         source_files.append({"path": path.name, "bytes": path.stat().st_size, "sha256": file_hash(path),
                              "observations_member": "observations/" + path.name})
-        scores.append(_metrics(path, setting, phase, targets))
+        scores.append(_metrics(path, setting, phase, targets, scheme))
     metrics = pd.concat(scores, ignore_index=True).to_csv(index=False, lineterminator="\n").encode("utf-8")
     manifest = {
         "schema": "tsa-dcrnn-result-export-v1", "model": "D", "k": k, "seed": 11,
         "include_full": bool(include_full), "full_label": "Local-Full(50km)",
-        "horizons": list(C.HORIZONS), "targets": targets, "scheme": "loso", "scenario": "loso",
+        "horizons": list(C.HORIZONS), "targets": targets, "scheme": scheme, "scenario": "loso",
         "phases": ["val", "final"], "runtime_code_fingerprint": code_fingerprint(),
         "source_files": source_files,
         "metrics": {"path": "metrics.csv", "bytes": len(metrics), "sha256": hashlib.sha256(metrics).hexdigest()},
     }
+    if scheme == "common":
+        from final.common_protocol import DESIGN
+        manifest.update(experiment_design=DESIGN, training_excluded_targets=targets,
+                        evaluation_exclusion="current_target_only")
     metadata = _json_bytes(manifest)
     directory = C.RESULTS / "reports" / "result_exports"
     stage = directory / (".export-" + uuid.uuid4().hex + ".zip")
@@ -132,7 +144,8 @@ def export_results(k, include_full=True, targets=None):
             if archive.testzip() is not None:
                 raise ValueError("Result export ZIP integrity verification failed")
         sha = file_hash(stage)
-        path = directory / f"DCRNN_K{k}_{sha[:12]}.zip"
+        prefix = "DCRNN_Common12" if scheme == "common" else "DCRNN"
+        path = directory / f"{prefix}_K{k}_{sha[:12]}.zip"
         ensure_disk_space(path)
         if path.exists():
             if path.is_symlink() or file_hash(path) != sha:
@@ -140,7 +153,7 @@ def export_results(k, include_full=True, targets=None):
             stage.unlink()
         else:
             os.replace(stage, path)
-        remote_dir = drive.remote + f"/exports/k{k}"
+        remote_dir = drive.remote + (f"/exports/common/k{k}" if scheme == "common" else f"/exports/k{k}")
         remote = remote_dir + "/" + path.name
         drive._copy(path, remote_dir, "result export copy")
         drive._run(["check", str(directory), remote_dir, "--include", path.name, "--one-way", "--download"],
@@ -167,8 +180,9 @@ def main(argv=None):
     parser.add_argument("--k", type=int, required=True)
     parser.add_argument("--exclude-full", action="store_true")
     parser.add_argument("--targets", nargs="+")
+    parser.add_argument("--scheme", choices=("loso", "common"), default="loso")
     args = parser.parse_args(argv)
-    print(json.dumps(export_results(args.k, include_full=not args.exclude_full, targets=args.targets),
+    print(json.dumps(export_results(args.k, include_full=not args.exclude_full, targets=args.targets, scheme=args.scheme),
                      ensure_ascii=False, indent=2))
     return 0
 

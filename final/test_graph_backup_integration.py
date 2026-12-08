@@ -66,7 +66,7 @@ class GraphBackupIntegrationTests(unittest.TestCase):
             self.assertEqual(kwargs["checkpoint_context"]["held"], ["KR:T"])
         self.drive.preflight.assert_called_once()
         self.assertEqual([item.args[0] for item in self.drive.backup.call_args_list],
-                         ["completed-experiment-unit", "completed-experiment-run"])
+                         ["shared-graph-epoch-selection", "completed-experiment-unit", "completed-experiment-run"])
         self.assertEqual(result.y_hat.tolist(), [9.])
 
     def test_preflight_failure_precedes_expensive_input_assembly(self):
@@ -79,7 +79,10 @@ class GraphBackupIntegrationTests(unittest.TestCase):
 
     def test_backup_failure_preserves_completed_unit_for_retry(self):
         from final.drive_backup import DriveBackupError
-        self.drive.backup.side_effect = DriveBackupError("failed upload")
+        def fail_unit(reason):
+            if reason == "completed-experiment-unit":
+                raise DriveBackupError("failed upload")
+        self.drive.backup.side_effect = fail_unit
         with self.assertRaises(DriveBackupError):
             self.run_model()
         self.assertEqual(len(self.calls), 2)
@@ -88,6 +91,17 @@ class GraphBackupIntegrationTests(unittest.TestCase):
         result = self.run_model()
         self.assertEqual(len(self.calls), 2, "Completed training must not repeat after upload failure")
         self.assertEqual(result.y_hat.tolist(), [9.])
+
+    def test_shared_selection_upload_failure_stops_before_outer_fit_and_keeps_choice(self):
+        from final.drive_backup import DriveBackupError
+        self.drive.backup.side_effect = DriveBackupError("selection backup failed")
+        with self.assertRaisesRegex(DriveBackupError, "selection backup failed"):
+            self.run_model()
+        self.assertEqual(len(self.calls), 1)
+        self.assertTrue(list((C.RESULTS / "checkpoints/shared_graph_epochs").glob("*.json")))
+        self.drive.backup.side_effect = None
+        self.run_model()
+        self.assertEqual(len(self.calls), 2, "Saved stopping choice must avoid a second tuning fit")
 
     def test_local_only_keeps_epoch_checkpoints_and_no_resume_is_forwarded(self):
         self.factory.return_value = None

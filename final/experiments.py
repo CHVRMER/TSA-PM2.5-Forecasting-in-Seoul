@@ -142,6 +142,11 @@ def _run_lightgbm(store, held, phase, tr_sub, ev, cfg, seed, hs, selected, valid
 
 def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
         targets=None, resume=True, a_extended=False):
+    if scheme == "common":
+        from final.common_protocol import validate_targets
+        targets = validate_targets(targets)
+        if model != "D" or scenario != "loso":
+            raise ValueError("Common mode is DCRNN-only and evaluates one missing target at a time")
     ensure_disk_space(C.WORK)
     ensure_disk_space(C.RESULTS)
     cfg = parse(setting)
@@ -162,6 +167,11 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
         raise ValueError("No evaluation targets")
     context = {"model": model, "setting": setting, "method": cfg["method"], "scheme": scheme,
                "scenario": scenario, "horizons": C.HORIZONS, "quick": quick, "a_extended": a_extended}
+    if scheme == "common":
+        from final.common_protocol import DESIGN
+        context.update(experiment_design=DESIGN, common_targets=targets,
+                       training_exclusion="all_common_targets", evaluation_exclusion="current_target_only")
+        print(f"DCRNN COMMON: {len(targets)} training-held-out sites; one fit per setting/phase; evaluation hides only current target", flush=True)
     cache = RunCache(context, resume=resume)
     preds = []
     units = list(C.HORIZONS) if model == "B" or cfg["method"] == "optimized" else [None]
@@ -211,6 +221,7 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                                                selected, validation_path, quick)
                 elif model in ("C", "D"):
                     from final import model_cd as M
+                    from final.shared_graph_epochs import SharedGraphEpochSelection, fit_parameters
                     trs = tr_sub or F.train_targets(held)
                     graph_context = {**context, **unit, "phase": phase}
                     def checkpoint_event(path, metadata):
@@ -220,18 +231,28 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                     graph_persistence = dict(checkpoint_dir=C.RESULTS / "graph_training",
                                              resume=resume,
                                              on_checkpoint=checkpoint_event)
+                    shared = None
+                    tuned_now = False
+                    if phase == "val":
+                        manifest = D.internal_validation_manifest(held, tr_sub)
+                        graph_mode = "wind" if "_windgraph" in setting else "distance"
+                        model_config = dict(kind=model, graph=graph_mode, hid=M.HID, sigma_km=M.SIGMA_KM,
+                                            neighbor_dropout=M.NB_DROP, window=C.WINDOW, horizons=list(C.HORIZONS))
+                        shared = SharedGraphEpochSelection(cache, manifest, model_config, seed, hs, quick, resume)
+                        if selected is None:
+                            selected = shared.load() or shared.import_existing(hs)
                     if phase == "val" and selected is None:
                         # Reuse exactly the same spatial split as B; no outer targets or future years.
-                        manifest = D.internal_validation_manifest(held, tr_sub)
                         ex = manifest["excluded"]
                         progress(stage="internal_validation_inputs")
                         tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
                         vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"], gcols=tt.get("gcols"))
                         tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
                         progress(stage="internal_validation_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
-                        tune.fit(tt, vv, seed, epochs=2 if quick else 30, max_batches=20 if quick else 0,
+                        tune.fit(tt, vv, seed, **fit_parameters(quick),
                                  checkpoint_context={**graph_context, "stage": "internal_validation"},
                                  **graph_persistence)
+                        tuned_now = True
                         selected = {"epochs": tune.epochs, "internal_validation": manifest,
                                     "note": "joint multi-horizon stopping criterion"}
                         atomic_json(validation_path, selected)
@@ -239,13 +260,22 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                         gc.collect()
                     elif selected is None:
                         raise ValueError(f"No matching validated C/D epoch count: {validation_path}")
+                    if shared is not None:
+                        # Keep each outer target's record independent for final/refit resume.
+                        # Pre-existing target-specific choices are never overwritten by a shared choice.
+                        atomic_json(validation_path, selected)
+                        if (tuned_now or shared.load() is not None
+                                or shared.legacy_fit_matches(selected, unit, cache.context)):
+                            shared.save(selected, dict(kind="current-per-target-validation", unit=unit))
+                        if shared.published and drive is not None:
+                            drive.backup("shared-graph-epoch-selection")
                     progress(stage="outer_training_inputs")
                     tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"])
                     es = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
                                          (D.PHASE[phase][1],), cfg["drop"], gcols=tr.get("gcols"))
                     fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
                     progress(stage="outer_training_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
-                    fitted.fit(tr, None, seed, epochs=int(selected["epochs"]), max_batches=20 if quick else 0,
+                    fitted.fit(tr, None, seed, **dict(fit_parameters(quick), epochs=int(selected["epochs"])),
                                checkpoint_context={**graph_context, "stage": "outer_refit"},
                                **graph_persistence)
                     progress(stage="outer_prediction")
@@ -308,7 +338,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=["A", "B", "C", "D"])
     ap.add_argument("--setting", required=True)
-    ap.add_argument("--scheme", default="loso", choices=["loso", "fold"])
+    ap.add_argument("--scheme", default="loso", choices=["loso", "fold", "common"])
     ap.add_argument("--phase", default="val", choices=["val", "final"])
     ap.add_argument("--scenario", default="loso")
     ap.add_argument("--seeds", nargs="+", type=int, default=[11])

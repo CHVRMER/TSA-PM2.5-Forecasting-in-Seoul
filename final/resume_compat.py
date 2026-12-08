@@ -35,6 +35,8 @@ def approved_sources():
                 if (not isinstance(models, list) or not models
                         or any(model not in ("A", "B", "C", "D") for model in models)):
                     return []
+            if "graph_fit_compatible" in record and type(record["graph_fit_compatible"]) is not bool:
+                return []
             accepted.append(record)
         return accepted
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -203,3 +205,51 @@ def compatible_feature_dir(method, k, extra, optimized=False, tag=None, horizon=
         if directory.is_dir():
             return directory
     return None
+
+
+def compatible_graph_codes(kind):
+    """Exact reviewed source digests only; A/B-only approvals never admit graph states."""
+    from final import runtime as R
+    codes = {R.code_fingerprint()}
+    if kind not in ("C", "D"):
+        return codes
+    for record in approved_sources():
+        if record.get("graph_fit_compatible") is True and kind in record.get("models", ()):
+            codes.add(record["code"])
+    return codes
+
+
+def import_graph_fit(store):
+    """Copy a reviewed old fit to a new identity; keep original epoch bytes intact.
+
+    Only the explicitly approved CODE field may differ. Tensor/sample hashes,
+    held-out target, internal/outer role, phase, model, seed, all fit parameters,
+    software, panel, coordinates and time axis must match exactly.
+    """
+    from final import config as C, runtime as R
+    from final.graph_checkpoint import EpochStore, load_checkpoint_file
+    identity = store.identity
+    if identity.get("code") != R.code_fingerprint():
+        return None, None
+    kind = identity.get("model", {}).get("kind")
+    for code in sorted(compatible_graph_codes(kind) - {identity["code"]}):
+        legacy_identity = dict(identity, code=code)
+        legacy_root = store.root.parent / R.digest(legacy_identity)
+        if not legacy_root.is_dir():
+            continue
+        legacy = EpochStore(store.root.parent, legacy_identity)
+        payload, source = legacy.load()
+        if payload is None:
+            continue
+        if payload["identity"] != legacy_identity:
+            raise ValueError("Reviewed graph checkpoint still requires exact fit identity")
+        path = store.save(dict(payload, migration_from=dict(code=code, identity=legacy.signature,
+                                                            file=source.name)))
+        restored = load_checkpoint_file(path, store.signature)
+        audit = C.RESULTS / "reports" / "checkpoint_migrations" / (store.signature + ".json")
+        R.atomic_json(audit, dict(schema="reviewed-graph-fit-migration-v1", source_identity=legacy.signature,
+                                  source_sha256=R.file_hash(source), target_identity=store.signature,
+                                  target_sha256=R.file_hash(path), target_code=identity["code"]))
+        print("imported reviewed graph checkpoint; completed epoch=" + str(restored["epoch"]), flush=True)
+        return restored, path
+    return None, None

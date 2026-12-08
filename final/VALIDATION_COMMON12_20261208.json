@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "tests_run": 131,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 96.157,
+  "modules": [
+    "test_common_dcrnn",
+    "test_common_export",
+    "test_shared_graph_epochs",
+    "test_graph_epoch_checkpoint",
+    "test_graph_resume",
+    "test_graph_backup_integration",
+    "test_runtime_compat",
+    "test_experiments_resume",
+    "test_graph_drive_roundtrip",
+    "test_graph_feature_schema",
+    "test_drive_backup",
+    "test_dcrnn_sequence",
+    "test_full_dcrnn_pipeline",
+    "test_dcrnn_vast_launcher",
+    "test_dcrnn_result_export"
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "cuda_available_for_validation": false
+  },
+  "checks": [
+    "one common model per setting/phase for twelve explicit held-out targets",
+    "all twelve excluded from training labels and graph donor nodes",
+    "evaluation masks only current target and allows other eleven",
+    "changing all held-out concentrations leaves learned weights and scaler exactly unchanged",
+    "common outer-epoch interruption resumes without repeating internal fit; matches continuous CPU predictions",
+    "common and LOSO result namespaces separated",
+    "K64 validation/final/export verification precede K32",
+    "patience=5 and multi-horizon outputs unchanged",
+    "offline Drive backup/restore/failure regressions",
+    "common export manifest and names distinguish training scope and target-only evaluation"
+  ],
+  "patch_installer_safety_tests": {
+    "tests_run": 10,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "actual_vast_gpu_or_google_drive": false,
+  "source_runtime_sha256": "a304103a34d8a5d242499506a6a6cad6a3f976dcbf81f70faf8dee46ff56c276",
+  "experiment_status": {
+    "nationwide_loso_completed": false,
+    "completed_loso_vs_common_performance_comparison": false,
+    "note": "Implementation validation only; no nationwide accuracy experiment is included."
+  },
+  "publication_subset_checks": {
+    "status": "passed",
+    "module": "final.test_evaluation_subset",
+    "tests_run": 4,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.457,
+    "checks": [
+      "code/CSV twelve keys match frozen parent120",
+      "region/density/coast coverage",
+      "station metadata and terrain match source bytes",
+      "source/CSV hashes and no-2024-selection provenance"
+    ]
+  }
+}

@@ -26,3 +26,6 @@ venv/
 /results/asos_final_*/
 
 /results/asos_one_site_*/
+
+# Common DCRNN checkpoints, predictions and backups are generated locally.
+/results/asos_common*/

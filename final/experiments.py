@@ -145,8 +145,8 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
     if scheme == "common":
         from final.common_protocol import validate_targets
         targets = validate_targets(targets)
-        if model != "D" or scenario != "loso":
-            raise ValueError("Common mode is DCRNN-only and evaluates one missing target at a time")
+        if scenario != "loso":
+            raise ValueError("Common mode evaluates one missing target at a time (scenario='loso')")
     ensure_disk_space(C.WORK)
     ensure_disk_space(C.RESULTS)
     cfg = parse(setting)
@@ -171,7 +171,7 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
         from final.common_protocol import DESIGN
         context.update(experiment_design=DESIGN, common_targets=targets,
                        training_exclusion="all_common_targets", evaluation_exclusion="current_target_only")
-        print(f"DCRNN COMMON: {len(targets)} training-held-out sites; one fit per setting/phase; evaluation hides only current target", flush=True)
+        print(f"{model} COMMON: {len(targets)} training-held-out sites; one fit per setting/phase; evaluation hides only current target", flush=True)
     if model in ("C", "D"):
         from final import model_cd as M
         # Device arithmetic can differ: do not resume CPU results as an MPS/CUDA run.

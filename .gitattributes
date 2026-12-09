@@ -22,3 +22,6 @@
 
 # Bash launchers must also work after Windows checkout.
 /scripts/*.sh text eol=lf
+
+# Byte-exact LightGBM handoff evidence and checkpoint archives.
+/handoff/lightgbm_20261210/** -text

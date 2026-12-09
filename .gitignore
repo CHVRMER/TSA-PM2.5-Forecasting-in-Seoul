@@ -29,3 +29,7 @@ venv/
 
 # Common DCRNN checkpoints, predictions and backups are generated locally.
 /results/asos_common*/
+
+# Portable handoff runtime outputs and large release downloads.
+/results/asos_lightgbm_*/
+/handoff-downloads/

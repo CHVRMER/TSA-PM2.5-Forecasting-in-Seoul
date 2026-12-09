@@ -107,6 +107,26 @@ class GraphTests(unittest.TestCase):
         self.assertNotIn("u10", s["gcols"])
         self.assertTrue(s["current_only"])
 
+    def test_coastal_globals_do_not_depend_on_fresh_or_parquet_bool_dtype(self):
+        M = self.M
+        hours, frames, selects, store = self.samples_fixture()
+        for f in frames.values():
+            f["coastal"] = pd.Series([True, False], dtype=object)
+        with patch.object(M.C, "HOURS", hours), patch.object(M.F, "panel", return_value=(["KR:0", "KR:1", "KR:2"], np.ones((10, 3)))):
+            fresh = M.build_samples(store, list(frames), lambda t: (), ("train",))
+            for f in frames.values():
+                f["coastal"] = f.coastal.astype(bool)
+            cached = M.build_samples(store, list(frames), lambda t: (), ("train",))
+        self.assertIn("coastal", fresh["gcols"])
+        self.assertEqual(fresh["gcols"], cached["gcols"])
+        np.testing.assert_array_equal(fresh["g"], cached["g"])
+
+    def test_global_alignment_uses_training_names_and_missing_values(self):
+        s = {"gcols": ["extra", "wind", "elev"], "g": np.array([[99., 2., 10.], [98., 3., 20.]])}
+        aligned = self.M._global_values(s, np.array([1, 0]), ("elev", "absent", "wind"))
+        np.testing.assert_array_equal(aligned[:, [0, 2]], [[20., 3.], [10., 2.]])
+        self.assertTrue(np.isnan(aligned[:, 1]).all())
+
     def test_no_labelled_graph_samples_has_clear_error(self):
         M = self.M
         hours, frames, selects, store = self.samples_fixture()

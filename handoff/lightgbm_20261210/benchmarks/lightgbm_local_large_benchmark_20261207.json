@@ -1,0 +1,84 @@
+{
+  "scope": "bounded CPU benchmark on real station subset, not full LOSO training",
+  "hardware": "Apple M3, 8-core CPU, 24 GiB unified memory",
+  "lightgbm": "4.7.0",
+  "setting": "nearest_k8_cells",
+  "horizon": 0,
+  "trials": [
+    {
+      "stations": 216,
+      "rows": 1205436,
+      "threads": 8,
+      "rounds": 150,
+      "total_seconds": 11.977450250007678,
+      "initialization_and_first_round_seconds": 3.171997500001453,
+      "mean_round_seconds_after_10": 0.05847180635239527,
+      "first_40_round_mean_seconds": 0.06444076562474947,
+      "last_40_round_mean_seconds": 0.05171375104982871
+    }
+  ],
+  "features": 287,
+  "target": "KR:111151",
+  "preparation_seconds": 124.10045949998312,
+  "counts": {
+    "0": {
+      "tuning_train": 1709769,
+      "tuning_validation": 213342,
+      "outer_train": 2802052,
+      "final_refit": 4201559
+    },
+    "3": {
+      "tuning_train": 1709181,
+      "tuning_validation": 213267,
+      "outer_train": 2801089,
+      "final_refit": 4200104
+    },
+    "6": {
+      "tuning_train": 1708588,
+      "tuning_validation": 213191,
+      "outer_train": 2800113,
+      "final_refit": 4198638
+    },
+    "12": {
+      "tuning_train": 1707413,
+      "tuning_validation": 213039,
+      "outer_train": 2798177,
+      "final_refit": 4195717
+    }
+  },
+  "peak_process_rss_gib": 6.555206298828125,
+  "projection": {
+    "assumptions": {
+      "selected_rounds_each_horizon": 500,
+      "tuning_patience_extra_rounds": 100,
+      "final_round_multiplier": 1.1,
+      "horizons": [
+        0,
+        3,
+        6,
+        12
+      ],
+      "policies": 1,
+      "phases": "internal tuning + outer 2021-22 fit + final 2021-23 refit",
+      "parallel_jobs": 1
+    },
+    "linear_training_only_minutes_one_target_one_seed": 15.31156282213745,
+    "planning_minutes_one_target_one_seed": [
+      20,
+      45
+    ],
+    "planning_hours_120_targets_one_seed": [
+      40,
+      90
+    ],
+    "planning_hours_120_targets_three_seeds": [
+      120,
+      270
+    ],
+    "limits": [
+      "Full 4.2-million-row model and all 120 LOSO locations were not run.",
+      "Planning range allows for validation, assembly and moderate slowdown; it is not a measured full-run duration.",
+      "Thermal throttling, swapping, cold caches, policy and selected rounds can materially change time."
+    ]
+  }
+}

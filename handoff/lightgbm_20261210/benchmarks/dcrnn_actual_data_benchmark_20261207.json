@@ -1,0 +1,217 @@
+{
+  "scope": "actual bundled data, bounded quick LOSO val/final; full national training not run",
+  "setting": "nearest_k8",
+  "seed": 11,
+  "fits": [
+    {
+      "train_rows": 57881,
+      "validation_rows": 8722,
+      "global_features": 59,
+      "nodes": 9,
+      "kwargs": {
+        "epochs": 2,
+        "max_batches": 20
+      },
+      "selected_epochs": 2,
+      "seconds": 6.95872816600604,
+      "device": "mps",
+      "sample_array_bytes": 34265552
+    },
+    {
+      "train_rows": 87014,
+      "validation_rows": 0,
+      "global_features": 59,
+      "nodes": 9,
+      "kwargs": {
+        "epochs": 2,
+        "max_batches": 20
+      },
+      "selected_epochs": 2,
+      "seconds": 3.3561420000041835,
+      "device": "mps",
+      "sample_array_bytes": 51512288
+    },
+    {
+      "train_rows": 130301,
+      "validation_rows": 0,
+      "global_features": 59,
+      "nodes": 9,
+      "kwargs": {
+        "epochs": 2,
+        "max_batches": 20
+      },
+      "selected_epochs": 2,
+      "seconds": 3.492670374980662,
+      "device": "mps",
+      "sample_array_bytes": 77138192
+    }
+  ],
+  "phases": [
+    {
+      "phase": "val",
+      "seconds": 12.389294624968898,
+      "prediction_rows": 11660,
+      "predictions_finite": true,
+      "target_years": [
+        2023
+      ]
+    },
+    {
+      "phase": "final",
+      "seconds": 4.852976875030436,
+      "prediction_rows": 11688,
+      "predictions_finite": true,
+      "target_years": [
+        2024
+      ]
+    }
+  ],
+  "torch": "2.15.0",
+  "device": "mps",
+  "window": 48,
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "batch_size": 256,
+  "dtype": "float32",
+  "work": "<REPO>/work/final",
+  "results": "<REPO>/results/final",
+  "target": "KR:111151",
+  "global_features": 59,
+  "target_pm_masked": true,
+  "training_timing": {
+    "measured_steps": 600,
+    "mean_batch_seconds": 0.08704890764250497,
+    "median_batch_seconds": 0.08771085398620926,
+    "first_100_mean_seconds": 0.08722939044935629,
+    "last_100_mean_seconds": 0.08805266705865505,
+    "p10_seconds": 0.08019647951005027,
+    "p90_seconds": 0.09198567441198975
+  },
+  "inference_timing": {
+    "rows": 130301,
+    "batch_size": 1024,
+    "seconds": [
+      19.853721000021324,
+      19.763445666001644
+    ],
+    "mean_seconds_per_row": 0.00015202172917331012
+  },
+  "actual_full_round_label_counts": {
+    "tuning_train": 1751829,
+    "tuning_validation": 218181,
+    "outer_train": 2870005,
+    "final_refit": 4303227,
+    "target_validation": 2915,
+    "target_test": 2922,
+    "tuning_stations": 307,
+    "internal_validation_stations": 77,
+    "outer_stations": 503
+  },
+  "projections": [
+    {
+      "selected_epochs": 5,
+      "tuning_epochs_including_patience": 10,
+      "one_target_val_hours": 3.1025776192282826,
+      "one_target_final_hours": 2.032473581901441,
+      "one_target_both_hours": 5.135051201129724,
+      "120_targets_one_seed_both_days": 25.675256005648617,
+      "120_targets_three_seeds_both_days": 77.02576801694586
+    },
+    {
+      "selected_epochs": 10,
+      "tuning_epochs_including_patience": 15,
+      "one_target_val_hours": 5.3315168975313245,
+      "one_target_final_hours": 4.064823772832702,
+      "one_target_both_hours": 9.396340670364026,
+      "120_targets_one_seed_both_days": 46.98170335182014,
+      "120_targets_three_seeds_both_days": 140.9451100554604
+    },
+    {
+      "selected_epochs": 15,
+      "tuning_epochs_including_patience": 20,
+      "one_target_val_hours": 7.560456175834363,
+      "one_target_final_hours": 6.097173963763965,
+      "one_target_both_hours": 13.657630139598329,
+      "120_targets_one_seed_both_days": 68.28815069799164,
+      "120_targets_three_seeds_both_days": 204.8644520939749
+    },
+    {
+      "selected_epochs": 30,
+      "tuning_epochs_including_patience": 30,
+      "one_target_val_hours": 13.373758765190619,
+      "one_target_final_hours": 12.19422453655775,
+      "one_target_both_hours": 25.567983301748367,
+      "120_targets_one_seed_both_days": 127.83991650874184,
+      "120_targets_three_seeds_both_days": 383.5197495262255
+    }
+  ],
+  "projection_limitations": [
+    "Measured on quick-data batches with the actual architecture and real globals.",
+    "Selected epochs are scenarios, not convergence estimates from quick stopping.",
+    "One representative target counts scaled to 120; other targets can differ.",
+    "Excludes full cold-cache assembly, full sample-array assembly and serialization.",
+    "No full 503-station memory fit or multi-hour sustained benchmark.",
+    "One selection policy; separate policies and settings multiply work."
+  ],
+  "status": "passed",
+  "peak_process_rss_bytes": 1827143680,
+  "mps_driver_bytes": 1159413760,
+  "git_diff_stat": " final/README.md                |  8 +++++++\n final/experiments.py           |  7 +++++-\n final/features.py              | 13 +++++++----\n final/model_cd.py              | 49 ++++++++++++++++++++++++++++++++++++------\n final/test_spatial_protocol.py | 20 +++++++++++++++++\n 5 files changed, 86 insertions(+), 11 deletions(-)\n",
+  "results_artifacts_relocated_to": "<WORKSPACE>/work/dcrnn_real_results_20261207/final",
+  "results_relocation_note": "Only newly created quick benchmark results moved outside the checkout; original recorded run paths above are retained as provenance.",
+  "preparation": {
+    "ASOS_interpolation": {
+      "seconds": 56.859748667047825,
+      "rows": 6638784
+    },
+    "terrain": {
+      "seconds": 0.4181860840180889,
+      "rows": 568
+    },
+    "neighbor_pairs": {
+      "seconds": 0.0730967500130646,
+      "rows": 29883,
+      "raw_dem_available": false,
+      "barrier_m_missing": true
+    }
+  },
+  "verification": {
+    "torch_and_graph_regressions": 29,
+    "other_core_regressions": 85,
+    "total_passed": 114,
+    "C_MPS_forward_backward": "passed, shape [4,4], finite",
+    "pip_check": "passed",
+    "git_diff_check": "passed",
+    "test_process_note": "PyTorch and LightGBM tests passed in separate processes. A combined run hit duplicate libomp initialization in this environment; no unsafe duplicate-runtime override was used."
+  },
+  "hardware": {
+    "chip": "Apple M3",
+    "unified_memory_gib": 24,
+    "cpu_cores": 8,
+    "macos": "15.1",
+    "disk_free_gib": 17.94849395751953
+  },
+  "code_changes": [
+    "CUDA -> Apple MPS -> CPU selection with TSA_TORCH_DEVICE override",
+    "float32 specified before MPS transfer",
+    "device-separated C/D checkpoints",
+    "consistent coastal global feature dtype and name-based graph input alignment",
+    "retain bundled point terrain and leave unavailable inter-site DEM barriers missing"
+  ],
+  "git_commit": "a4d1b701df2fd1180e0bacced55c2fab8abb015c",
+  "source_sha256": {
+    "final/model_cd.py": "05dc297ab1f2e7c1e16133d4e142f5258f2a6911df699ac50bda3d3a6daeb48c",
+    "final/features.py": "e45715e759cf633b5c6b55cda040980257bba65302d0b461b3f6ddbeda1b37c6",
+    "final/experiments.py": "fd3b1411f9331deca81fb95ed2e0d5a1582c3a5279cd054dfd83872852bed7b0",
+    "final/test_spatial_protocol.py": "03b3b190118d69d578325efaea16c8759479cced663af33adc98b0a624c8d7ba",
+    "final/test_torch_device.py": "f68c7ece8c96f7ce12346dbd6a87004a3e7be19456f693230c3eb6e5d6006614",
+    "final/test_pair_terrain.py": "c6c8a33250d373f61f7da9874790cdcdd8fcb0f1b42310f6465e0face7297efd",
+    "final/README.md": "dece49cc55bc62377b89f020e5cda61971736feb570b13d7b436bad94bae09fc"
+  },
+  "environment": "<WORKSPACE>/work/dcrnn-check-venv",
+  "source_changes_pushed": false
+}

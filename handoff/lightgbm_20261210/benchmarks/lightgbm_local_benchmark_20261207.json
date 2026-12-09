@@ -1,0 +1,61 @@
+{
+  "scope": "bounded CPU benchmark on real station subset, not full LOSO training",
+  "hardware": "Apple M3, 8-core CPU, 24 GiB unified memory",
+  "lightgbm": "4.7.0",
+  "setting": "nearest_k8_cells",
+  "horizon": 0,
+  "trials": [
+    {
+      "stations": 18,
+      "rows": 100479,
+      "threads": 8,
+      "rounds": 150,
+      "total_seconds": 3.068759084038902,
+      "initialization_and_first_round_seconds": 0.7614275000523776,
+      "mean_round_seconds_after_10": 0.015271947841853466,
+      "first_40_round_mean_seconds": 0.017238824999367353,
+      "last_40_round_mean_seconds": 0.013358971875277348
+    },
+    {
+      "stations": 72,
+      "rows": 399895,
+      "threads": 8,
+      "rounds": 150,
+      "total_seconds": 6.696498083008919,
+      "initialization_and_first_round_seconds": 1.5640393330249935,
+      "mean_round_seconds_after_10": 0.03466959921567761,
+      "first_40_round_mean_seconds": 0.02987067709909752,
+      "last_40_round_mean_seconds": 0.027929648949066178
+    }
+  ],
+  "features": 287,
+  "target": "KR:111151",
+  "preparation_seconds": 48.80290937499376,
+  "counts": {
+    "0": {
+      "tuning_train": 1709769,
+      "tuning_validation": 213342,
+      "outer_train": 2802052,
+      "final_refit": 4201559
+    },
+    "3": {
+      "tuning_train": 1709181,
+      "tuning_validation": 213267,
+      "outer_train": 2801089,
+      "final_refit": 4200104
+    },
+    "6": {
+      "tuning_train": 1708588,
+      "tuning_validation": 213191,
+      "outer_train": 2800113,
+      "final_refit": 4198638
+    },
+    "12": {
+      "tuning_train": 1707413,
+      "tuning_validation": 213039,
+      "outer_train": 2798177,
+      "final_refit": 4195717
+    }
+  },
+  "peak_process_rss_gib": 4.8210601806640625
+}

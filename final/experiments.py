@@ -172,6 +172,10 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
         context.update(experiment_design=DESIGN, common_targets=targets,
                        training_exclusion="all_common_targets", evaluation_exclusion="current_target_only")
         print(f"DCRNN COMMON: {len(targets)} training-held-out sites; one fit per setting/phase; evaluation hides only current target", flush=True)
+    if model in ("C", "D"):
+        from final import model_cd as M
+        # Device arithmetic can differ: do not resume CPU results as an MPS/CUDA run.
+        context["torch_device"] = M.select_device()
     cache = RunCache(context, resume=resume)
     preds = []
     units = list(C.HORIZONS) if model == "B" or cfg["method"] == "optimized" else [None]
@@ -280,7 +284,8 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                                **graph_persistence)
                     progress(stage="outer_prediction")
                     p = M.to_frame(es, fitted.predict(es), "C_gcngru" if model == "C" else "D_dcrnn")
-                    details = {"validated": selected, "actual_epochs": fitted.epochs}
+                    details = {"validated": selected, "actual_epochs": fitted.epochs,
+                               "torch_device": context["torch_device"]}
                     artifact = getattr(fitted, "checkpoint_path", None)
                     if artifact is not None:
                         details["training_checkpoint"] = str(artifact.relative_to(C.RESULTS))

@@ -1,0 +1,20 @@
+{
+  "scope": "CPU/offline regression tests and an actual local relocation restore of the shared archives; no Linux server/GPU/Drive training claimed",
+  "core_tests": {
+    "run": 102,
+    "skipped": 8,
+    "passed": 94
+  },
+  "torch_cpu_tests": {
+    "run": 48,
+    "passed": 48
+  },
+  "portable_restore": {
+    "completed_units": 162,
+    "validated_round_records": 33,
+    "all_original_RunCache_load_checks_passed": true,
+    "prepared_input_byte_hashes_verified": true,
+    "source_signature_guards_enabled": true
+  },
+  "source_runtime_fingerprint": "548db3d6a06be37d256ab83fea86a58877108640d01065cff985733bf9c23b56"
+}

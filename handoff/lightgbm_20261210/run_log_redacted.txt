@@ -1,0 +1,382 @@
+Log: <REPO>/results/asos_final_terrain_v1/logs/lightgbm_val_20261209_221556.log
+Stage=val; seed=11; horizons=0,3,6,12; K order=64,32,16; LOSO=120 sites
+WORK=<REPO>/work/asos_final_terrain_v1
+RESULTS=<REPO>/results/asos_final_terrain_v1
+
+COMMAND: <REPO>/.venv/bin/python -c import\ numpy\,\ pandas\,\ pyarrow\,\ scipy\,\ lightgbm\;\ print\(\"LightGBM\"\,\ lightgbm.__version__\)
+LightGBM 4.7.0
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.cohort
+{
+  "cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+  "n_inventory": 568,
+  "n_train_quality_eligible": 513,
+  "n_coordinate_differences_pre2024": 8,
+  "n_inputs_kr": 504,
+  "n_evaluation_targets_kr": 120,
+  "input_regions": {
+    "Capital": 162,
+    "Chungcheong": 81,
+    "Gangwon": 28,
+    "Honam": 83,
+    "Jeju": 9,
+    "Yeongnam": 141
+  },
+  "target_regions": {
+    "Capital": 39,
+    "Chungcheong": 20,
+    "Gangwon": 7,
+    "Honam": 19,
+    "Jeju": 2,
+    "Yeongnam": 33
+  }
+}
+
+COMMAND: <REPO>/.venv/bin/python -c from\ final.s08_optimize\ import\ require_terrain_inputs\;\ require_terrain_inputs\(\)\;\ print\(\"Terrain\ inputs\ verified\"\)
+Terrain inputs verified
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.checks
+{'target_leak': [], 'future_leak': [], 'round_leak': []}
+all checks passed
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 scripts/run_s08_seed11.py
+Shared s08: terrain required; model seed=11; h=0,3,6,12; rounds=800; stability resampling=0
+h=0: reused completed screening checkpoint
+h=3: reused completed screening checkpoint
+h=6: reused completed screening checkpoint
+h=12: reused completed screening checkpoint
+h   rule_level
+0   global         0.44
+    primary        0.32
+    season         0.44
+    season_wind    0.45
+3   global         0.31
+    primary        0.24
+    season         0.31
+    season_wind    0.28
+6   global         0.22
+    primary        0.18
+    season         0.22
+    season_wind    0.19
+12  global         0.06
+    primary        0.08
+    season         0.08
+    season_wind    0.07
+S08 COMPLETE — share optimal_groups.parquet, optimization_manifest.json and shap_groups.parquet.
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.experiments --model A --setting full --scheme loso --phase val --seeds 11 --quick
+reused A/full round 1/1 h=(0, 3, 6, 12) seed=0 val
+    model setting scheme phase scenario  seed  h    mbe    n   rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+    A_idw    full   loso   val     loso     0  0 -0.438 2890  3.061 0.957    0.776    0.071    0.825        331              2.195               3.061             -0.438               0.110                    0.891           1         2920     0.990
+A_persist    full   loso   val     loso     0  3 -0.423 2889  6.115 0.829    0.621    0.187    0.724        330              4.025               6.115             -0.423               0.202                    0.809           1         2920     0.989
+A_persist    full   loso   val     loso     0  6 -0.412 2888  8.866 0.640    0.488    0.304    0.620        329              5.682               8.866             -0.412               0.285                    0.738           1         2920     0.989
+A_persist    full   loso   val     loso     0 12 -0.379 2886 12.052 0.334    0.366    0.432    0.508        327              7.845              12.052             -0.379               0.393                    0.650           1         2920     0.988
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.experiments --model B --setting nearest_k64 --scheme loso --phase val --seeds 11 --quick
+reused B/nearest_k64 round 1/1 h=(0,) seed=11 val
+reused B/nearest_k64 round 1/1 h=(3,) seed=11 val
+reused B/nearest_k64 round 1/1 h=(6,) seed=11 val
+reused B/nearest_k64 round 1/1 h=(12,) seed=11 val
+ model     setting scheme phase scenario  seed  h    mbe    n   rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+B_lgbm nearest_k64   loso   val     loso    11  0 -0.852 2890  3.438 0.946    0.744    0.034    0.764        331              2.341               3.438             -0.852               0.117                    0.887           1         2920     0.990
+B_lgbm nearest_k64   loso   val     loso    11  3 -0.877 2889  5.672 0.853    0.662    0.124    0.730        330              3.748               5.672             -0.877               0.188                    0.835           1         2920     0.989
+B_lgbm nearest_k64   loso   val     loso    11  6 -0.780 2888  8.155 0.696    0.515    0.247    0.620        329              5.309               8.155             -0.780               0.266                    0.758           1         2920     0.989
+B_lgbm nearest_k64   loso   val     loso    11 12 -0.816 2886 10.464 0.498    0.357    0.353    0.443        327              7.068              10.464             -0.816               0.355                    0.667           1         2920     0.988
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.experiments --model B --setting nearest_k64 --scheme loso --phase final --seeds 11 --quick
+2024 re-evaluation: freeze all settings on internal 2023 validation before running final.
+reused B/nearest_k64 round 1/1 h=(0,) seed=11 final
+reused B/nearest_k64 round 1/1 h=(3,) seed=11 final
+reused B/nearest_k64 round 1/1 h=(6,) seed=11 final
+reused B/nearest_k64 round 1/1 h=(12,) seed=11 final
+ model     setting scheme phase scenario  seed  h    mbe    n  rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+B_lgbm nearest_k64   loso final     loso    11  0 -0.932 2889 3.086 0.938    0.672    0.063    0.704        233              2.215               3.086             -0.932               0.127                    0.886           1         2928     0.987
+B_lgbm nearest_k64   loso final     loso    11  3 -0.714 2888 5.224 0.821    0.491    0.198    0.558        233              3.489               5.224             -0.714               0.201                    0.826           1         2928     0.986
+B_lgbm nearest_k64   loso final     loso    11  6 -0.358 2887 7.240 0.656    0.376    0.333    0.464        233              4.793               7.240             -0.358               0.275                    0.772           1         2928     0.986
+B_lgbm nearest_k64   loso final     loso    11 12 -0.194 2885 9.112 0.456    0.235    0.469    0.296        233              6.325               9.112             -0.194               0.363                    0.686           1         2928     0.985
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.experiments --model A --setting full --scheme loso --phase val --seeds 11
+reused A/full round 1/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 2/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 3/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 4/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 5/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 6/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 7/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 8/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 9/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 10/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 11/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 12/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 13/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 14/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 15/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 16/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 17/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 18/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 19/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 20/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 21/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 22/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 23/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 24/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 25/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 26/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 27/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 28/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 29/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 30/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 31/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 32/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 33/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 34/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 35/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 36/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 37/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 38/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 39/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 40/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 41/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 42/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 43/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 44/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 45/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 46/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 47/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 48/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 49/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 50/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 51/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 52/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 53/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 54/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 55/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 56/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 57/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 58/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 59/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 60/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 61/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 62/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 63/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 64/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 65/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 66/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 67/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 68/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 69/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 70/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 71/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 72/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 73/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 74/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 75/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 76/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 77/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 78/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 79/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 80/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 81/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 82/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 83/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 84/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 85/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 86/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 87/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 88/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 89/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 90/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 91/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 92/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 93/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 94/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 95/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 96/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 97/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 98/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 99/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 100/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 101/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 102/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 103/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 104/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 105/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 106/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 107/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 108/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 109/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 110/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 111/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 112/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 113/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 114/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 115/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 116/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 117/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 118/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 119/120 h=(0, 3, 6, 12) seed=0 val
+reused A/full round 120/120 h=(0, 3, 6, 12) seed=0 val
+    model setting scheme phase scenario  seed  h   mbe      n   rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+    A_idw    full   loso   val     loso     0  0 0.117 329255  5.818 0.839    0.633    0.177    0.733      32694              4.099               5.677              0.123               0.229                    0.811         118       350400     0.940
+A_persist    full   loso   val     loso     0  3 0.110 329140  8.029 0.694    0.510    0.284    0.638      32641              5.401               7.925              0.115               0.299                    0.751         118       350400     0.939
+A_persist    full   loso   val     loso     0  6 0.115 329026 10.152 0.510    0.411    0.383    0.551      32580              6.689              10.036              0.121               0.368                    0.696         118       350400     0.939
+A_persist    full   loso   val     loso     0 12 0.133 328797 12.474 0.259    0.314    0.495    0.454      32435              8.234              12.308              0.138               0.452                    0.632         118       350400     0.938
+
+COMMAND: <REPO>/.venv/bin/python -u -X utf8 -m final.experiments --model B --setting full --scheme loso --phase val --seeds 11
+reused B/full round 1/120 h=(0,) seed=11 val
+reused B/full round 1/120 h=(3,) seed=11 val
+reused B/full round 1/120 h=(6,) seed=11 val
+reused B/full round 1/120 h=(12,) seed=11 val
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802051 features=287 val
+completed B/full round 2/120 h=(0,) seed=11 val: 314.9s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801088 features=287 val
+completed B/full round 2/120 h=(3,) seed=11 val: 424.3s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800112 features=287 val
+completed B/full round 2/120 h=(6,) seed=11 val: 253.4s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798176 features=287 val
+completed B/full round 2/120 h=(12,) seed=11 val: 145.8s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802091 features=287 val
+completed B/full round 3/120 h=(0,) seed=11 val: 416.3s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801128 features=287 val
+completed B/full round 3/120 h=(3,) seed=11 val: 464.5s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800152 features=287 val
+completed B/full round 3/120 h=(6,) seed=11 val: 283.1s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798216 features=287 val
+completed B/full round 3/120 h=(12,) seed=11 val: 148.2s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802061 features=287 val
+completed B/full round 4/120 h=(0,) seed=11 val: 433.1s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801098 features=287 val
+completed B/full round 4/120 h=(3,) seed=11 val: 493.4s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800122 features=287 val
+completed B/full round 4/120 h=(6,) seed=11 val: 277.2s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798186 features=287 val
+completed B/full round 4/120 h=(12,) seed=11 val: 149.4s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802140 features=287 val
+completed B/full round 5/120 h=(0,) seed=11 val: 435.7s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801177 features=287 val
+completed B/full round 5/120 h=(3,) seed=11 val: 467.4s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800201 features=287 val
+completed B/full round 5/120 h=(6,) seed=11 val: 280.6s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798265 features=287 val
+completed B/full round 5/120 h=(12,) seed=11 val: 197.6s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802104 features=287 val
+completed B/full round 6/120 h=(0,) seed=11 val: 419.5s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801141 features=287 val
+completed B/full round 6/120 h=(3,) seed=11 val: 499.4s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800165 features=287 val
+completed B/full round 6/120 h=(6,) seed=11 val: 270.5s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798229 features=287 val
+completed B/full round 6/120 h=(12,) seed=11 val: 153.6s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802060 features=287 val
+completed B/full round 7/120 h=(0,) seed=11 val: 429.5s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287
+preparing B outer training h=(3,) seed=11 val
+fitting B h=(3,): train_rows=2801097 features=287 val
+completed B/full round 7/120 h=(3,) seed=11 val: 549.2s
+reading B category metadata h=(6,) seed=11 val
+preparing B internal validation h=(6,) seed=11
+tuning B h=(6,): train_rows=1708588 validation_rows=224840 features=287
+preparing B outer training h=(6,) seed=11 val
+fitting B h=(6,): train_rows=2800121 features=287 val
+completed B/full round 7/120 h=(6,) seed=11 val: 277.2s
+reading B category metadata h=(12,) seed=11 val
+preparing B internal validation h=(12,) seed=11
+tuning B h=(12,): train_rows=1707413 validation_rows=224840 features=287
+preparing B outer training h=(12,) seed=11 val
+fitting B h=(12,): train_rows=2798185 features=287 val
+completed B/full round 7/120 h=(12,) seed=11 val: 157.7s
+reading B category metadata h=(0,) seed=11 val
+preparing B internal validation h=(0,) seed=11
+tuning B h=(0,): train_rows=1709769 validation_rows=224840 features=287
+preparing B outer training h=(0,) seed=11 val
+fitting B h=(0,): train_rows=2802395 features=287 val
+completed B/full round 8/120 h=(0,) seed=11 val: 468.4s
+reading B category metadata h=(3,) seed=11 val
+preparing B internal validation h=(3,) seed=11
+tuning B h=(3,): train_rows=1709181 validation_rows=224840 features=287

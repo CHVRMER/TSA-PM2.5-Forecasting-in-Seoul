@@ -1,0 +1,74 @@
+{
+  "scope": "Short synthetic network-only forward/backward benchmark; not full national model training",
+  "device": "mps",
+  "torch": "2.15.0",
+  "batch_size": 256,
+  "window": 48,
+  "globals": 59,
+  "trials": [
+    {
+      "model": "C",
+      "k": 8,
+      "mean_seconds": 0.039718729193555194,
+      "median_seconds": 0.03538870846386999,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "D",
+      "k": 8,
+      "mean_seconds": 0.16029197720054073,
+      "median_seconds": 0.1446761044790037,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "C",
+      "k": 16,
+      "mean_seconds": 0.048085783355054444,
+      "median_seconds": 0.0448758130078204,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "D",
+      "k": 16,
+      "mean_seconds": 0.144760987511836,
+      "median_seconds": 0.1330673965276219,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "C",
+      "k": 32,
+      "mean_seconds": 0.10203675614611711,
+      "median_seconds": 0.09637777099851519,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "D",
+      "k": 32,
+      "mean_seconds": 0.2945527437987039,
+      "median_seconds": 0.28305618700687774,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "C",
+      "k": 64,
+      "mean_seconds": 0.2579529876500601,
+      "median_seconds": 0.22573881249991246,
+      "steps": 20,
+      "finite_loss": true
+    },
+    {
+      "model": "D",
+      "k": 64,
+      "mean_seconds": 0.5786388645967235,
+      "median_seconds": 0.5275575834675692,
+      "steps": 20,
+      "finite_loss": true
+    }
+  ]
+}

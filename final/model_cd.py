@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import re
 import warnings
+import os
 import torch
 from torch import nn
 
@@ -23,6 +24,25 @@ from final import features as F
 SIGMA_KM = 10.0          # (val)
 NB_DROP = 0.2            # (val)
 HID = 32
+
+
+def select_device(device=None):
+    """Explicit argument/env override, then CUDA -> Apple MPS -> CPU."""
+    requested = device or os.environ.get("TSA_TORCH_DEVICE")
+    if requested:
+        selected = torch.device(requested)
+        if selected.type not in ("cpu", "cuda", "mps"):
+            raise ValueError("TSA_TORCH_DEVICE must be cpu, cuda or mps")
+        if selected.type == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError("CUDA was requested but is unavailable")
+        if selected.type == "mps" and not torch.backends.mps.is_available():
+            raise RuntimeError("Apple MPS was requested but is unavailable")
+        return str(selected)
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
 
 
 def _check_disk_space():
@@ -94,6 +114,9 @@ def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None
                 column = frame[c]
                 if (pd.api.types.is_numeric_dtype(column.dtype)
                         or pd.api.types.is_bool_dtype(column.dtype)
+                        # Fresh coastal metadata can be object(bool); cached tables infer bool.
+                        or (c == "coastal" and column.notna().any()
+                            and pd.api.types.is_bool_dtype(column.dropna().infer_objects().dtype))
                         or (column.dtype.kind == "O" and column.isna().all() and c not in D.CAT_COLS)):
                     numeric.add(c)
         gcols = sorted(numeric)
@@ -134,6 +157,19 @@ class Scaler:
         self.gsd = np.sqrt(variance)
         self.gsd = np.where(np.isfinite(self.gsd) & (self.gsd > 1e-8), self.gsd, 1.0)
         return self
+
+
+def _global_values(samples, idx, columns=()):
+    """Align evaluation globals to the fitted schema; absent channels stay missing."""
+    values = samples["g"][idx]
+    if not columns or tuple(samples.get("gcols", ())) == tuple(columns):
+        return values
+    source = {c: i for i, c in enumerate(samples.get("gcols", ()))}
+    aligned = np.full((len(idx), len(columns)), np.nan)
+    for j, c in enumerate(columns):
+        if c in source:
+            aligned[:, j] = values[:, source[c]]
+    return aligned
 
 
 # ------------------------------------------------------------------------------------------ models
@@ -213,7 +249,7 @@ class Runner:
     def __init__(self, kind, graph="distance", device=None):
         _check_disk_space()
         self.kind, self.graph = kind, graph
-        self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.dev = select_device(device)
         keys, pm = F.panel()
         xy = F.master().set_index("station_key").loc[keys, ["lon", "lat"]].to_numpy(float)
         self.xy = torch.tensor(np.c_[xy[:, 0] * 111.32 * np.cos(np.radians(36)), xy[:, 1] * 110.57], dtype=torch.float32,
@@ -237,10 +273,10 @@ class Runner:
         x = torch.stack([z, ok.float()], -1)
         xy = self.xy[nodes.clamp(min=0)]
         xy = torch.where((nodes >= 0)[..., None], xy, xy[:, :1] + 1e4)         # empty slot -> far away
-        wind_to = torch.as_tensor(s["wind"][idx], device=self.dev).float() + np.pi
+        wind_to = torch.as_tensor(s["wind"][idx], dtype=torch.float32, device=self.dev) + np.pi
         A = adjacency(xy, wind_to, self.graph)
-        glob = (s["g"][idx] - self.sc.gmu) / self.sc.gsd
-        g = torch.as_tensor(np.nan_to_num(glob, nan=0.0, posinf=0.0, neginf=0.0), device=self.dev).float()
+        glob = (_global_values(s, idx, getattr(self, "gcols", ())) - self.sc.gmu) / self.sc.gsd
+        g = torch.as_tensor(np.nan_to_num(glob, nan=0.0, posinf=0.0, neginf=0.0), dtype=torch.float32, device=self.dev)
         d0 = torch.cdist(xy[:, :1], xy)[:, 0, 1:]                              # target -> neighbours
         w = torch.where(ok[:, -1, 1:], 1 / d0.clamp(min=0.1) ** 2, torch.zeros_like(d0))
         base = (w * torch.nan_to_num(v[:, -1, 1:])).sum(1) / w.sum(1).clamp(min=1e-9)
@@ -266,6 +302,7 @@ class Runner:
         train_time = np.isin(C.HOURS.year, train_years)
         self.scaler_years = tuple(int(y) for y in train_years)
         self.sc = Scaler().fit(np.log1p(pm[train_time][:, trs]), tr["g"])
+        self.gcols = tuple(tr.get("gcols", ()))
         net = (GCNGRU if self.kind == "C" else DCRNN)(tr["g"].shape[1]).to(self.dev)
         opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)

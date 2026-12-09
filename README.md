@@ -1,5 +1,7 @@
 # 센서가 없는 지점의 PM₂.₅ 추정·예측
 
+**LightGBM 완료 기록과 서버 재개:** [2026-12-10 인수인계](handoff/lightgbm_20261210/README.md). s08·A 검증 완료, B Local-Full 부분 완료 기록과 입력 복원 방법을 제공합니다.
+
 현재 DCRNN 주 실험은 **강동구 포함 12개 미학습 지점에 대한 공통 모델 평가**입니다. 기존 전국 LOSO 전체 실행은 미완료이며 완료 성능 비교는 없습니다. [세 가지 확정 변경](docs/EXPERIMENT_CHANGES_20261208.md)에서 **12곳 선정·내부 검증 효율화·공통 모델 전환**의 근거와 코드를 확인하십시오. 새 실행은 `scripts/run_dcrnn_common_sequence.py`이며 기존 LOSO/A·B·C 기본 진입점과 구분합니다.
 
 

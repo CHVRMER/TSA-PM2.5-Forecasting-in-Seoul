@@ -1,5 +1,7 @@
 # ASOS 기반 미관측 지점 추정·예측
 
+**LightGBM 완료 기록과 서버 재개:** [2026-12-10 인수인계](../handoff/lightgbm_20261210/README.md). s08·A 검증 완료, B Local-Full 부분 완료 기록과 입력 복원 방법을 제공합니다.
+
 ## 현재 DCRNN 주 실행 — 12곳 공통 모델
 
 [세 가지 변경 요약](../docs/EXPERIMENT_CHANGES_20261208.md), [평가 12곳](../docs/EVALUATION_TARGETS_12_20261208.md), [효율화](../docs/DCRNN_EFFICIENCY_20261208.md), [공통 모델 전환 이유](../docs/DCRNN_COMMON_MODEL_20261208.md)를 먼저 확인합니다. 기존 전국 LOSO 전체 실행은 미완료이며 정확도 우열은 아직 판단하지 않습니다.
@@ -25,6 +27,14 @@ bash scripts/run_common12_gangdong.sh
 두 실행을 동시에 돌리지 않습니다. 공통 모델은 12곳을 학습에서 제외하고 평가 시 목표 한 곳만 제외합니다. 완료 epoch/optimizer/Drive 재개는 같은 공통 프로토콜 안에서 사용합니다. 기존 LOSO 가중치를 공통 모델에 이어 쓰지 않습니다. 결과 폴더가 사라졌다면 공통 모델 전용 Drive snapshot을 새 빈 결과 경로로 복원한 뒤 입력을 준비합니다. 자세한 저장/복구는 [공통 계약](COMMON_DCRNN_20261208.md)과 [Drive 안내](DCRNN_DRIVE_RESUME_20261207.md)를 따릅니다.
 
 이하의 A/B/C 및 기존 LOSO 예시는 해당 진입점의 동작을 보존한 참고입니다. 다른 모델과 직접 비교할 때에는 12곳 학습 제외/평가 입력 규칙을 동일하게 맞추어야 합니다.
+
+C/D의 PyTorch 장치는 CUDA → Apple MPS → CPU 순서로 자동 선택합니다.
+Apple Silicon Mac에서는 PyTorch가 설치된 환경에서 `export TSA_TORCH_DEVICE=mps`로
+GPU 사용을 명시할 수 있고, `export TSA_TORCH_DEVICE=cpu`로 CPU를 강제할 수 있습니다.
+명시한 GPU를 사용할 수 없으면 오류로 중단합니다. C/D의 완료 체크포인트는 장치별로
+구분하므로 CPU·MPS·CUDA 결과를 서로의 실행으로 재사용하지 않습니다.
+원시 DEM 타일이 없는 복제본에서는 지점별 동봉 지형 정보와 고도차를 유지하고,
+지점 사이 경로의 지형 장벽(`barrier_m`)은 계산하지 못한 결측으로 남깁니다.
 
 전체 설계와 판단 기준은 [PIPELINE.md](PIPELINE.md)를 기준으로 합니다. GDAS1·HYSPLIT·ERA5는 주 실험의 필수 입력에서 보류했습니다. 원자료와 기존 결과는 보존합니다.
 

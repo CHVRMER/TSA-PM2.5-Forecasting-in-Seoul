@@ -85,6 +85,10 @@ def build_pairs():
             dem = Raster(C.RAW["dem"])
             xy = m.set_index("station_key")[["lon", "lat"]]
             p["barrier_m"] = [barrier(dem, *xy.loc[t], *xy.loc[n]) for t, n in zip(p.target, p.neighbor)]
+        else:
+            # Bundled point elevations cannot recover the terrain between two sites.
+            p["barrier_m"] = np.nan
+            warnings.warn("Raw DEM tiles unavailable: pair barrier_m remains missing; station terrain is retained.")
     atomic_parquet(C.work("pairs_kr.parquet"), p.sort_values(["target", "dist_km"]))
     return p
 

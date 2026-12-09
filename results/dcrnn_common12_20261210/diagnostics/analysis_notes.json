@@ -1,0 +1,14 @@
+{
+  "scope": "2023 validation and 2024 re-evaluation, common12, seed11, joint four-output DCRNN",
+  "primary_metrics": "MAE/RMSE/MBE are equal-weight averages of per-station metrics; R2 is pooled",
+  "bootstrap": "Paired station + common 7-KST-day calendar-block bootstrap; 5000 resamples overall, 2000 cold-west; pointwise 95% intervals without multiplicity adjustment",
+  "high_pollution_definition": "Target-time observed PM2.5 >=36 ug/m3; sample-level stratification, not high-pollution-day analysis",
+  "selection_counts": "Mean across the 12 evaluation sites, using all h0 requested origins; K is a cap, not guaranteed donor count",
+  "limitations": [
+    "One seed and twelve evaluation sites; not full national evaluation.",
+    "Extreme predictions retained; no clipping or deleting test errors.",
+    "No original model inputs or cloud jobs modified.",
+    "Archive does not contain epoch/training-time records; inference/training speed cannot be verified.",
+    "Choosing K from these 2024 results would be post-hoc; use 2023 validation for configuration selection."
+  ]
+}

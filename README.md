@@ -2,7 +2,7 @@
 
 **LightGBM 완료 기록과 서버 재개:** [2026-12-10 인수인계](handoff/lightgbm_20261210/README.md). s08·A 검증 완료, B Local-Full 부분 완료 기록과 입력 복원 방법을 제공합니다.
 
-현재 DCRNN 주 실험은 **강동구 포함 12개 미학습 지점에 대한 공통 모델 평가**입니다. 기존 전국 LOSO 전체 실행은 미완료이며 완료 성능 비교는 없습니다. [세 가지 확정 변경](docs/EXPERIMENT_CHANGES_20261208.md)에서 **12곳 선정·내부 검증 효율화·공통 모델 전환**의 근거와 코드를 확인하십시오. 새 실행은 `scripts/run_dcrnn_common_sequence.py`이며 기존 LOSO/A·B·C 기본 진입점과 구분합니다.
+현재 DCRNN 주 실험은 **강동구 포함 12개 미학습 지점에 대한 공통 모델 평가**입니다. Full·Nearest-K·Wind-K의 K64·K32 validation/2024 재평가를 완료했습니다. [원본 결과·비교표·극단 예측 진단](results/dcrnn_common12_20261210/README.md)과 [Optimized-K 팀원 실행 안내](docs/DCRNN_OPTIMIZED_HANDOFF_20261210.md)를 제공합니다. Optimized는 지평별 독립 모델이며 기존 공동 4출력 모델과 구분합니다. 기존 전국 LOSO 전체 실행은 미완료입니다. [세 가지 확정 변경](docs/EXPERIMENT_CHANGES_20261208.md)에서 **12곳 선정·내부 검증 효율화·공통 모델 전환**의 근거와 코드를 확인하십시오. 새 실행은 `scripts/run_dcrnn_common_sequence.py`이며 기존 LOSO/A·B·C 기본 진입점과 구분합니다.
 
 
 

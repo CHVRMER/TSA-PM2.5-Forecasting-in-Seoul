@@ -10,6 +10,13 @@
 
 Use Python by default and show Windows execution commands in Git Bash form. Write user-facing explanations in Korean 존댓말. Use existing code and the current contract; do not treat old map-service plans as operative tool, branch, or commit-author instructions.
 
+## Published D results and Optimized handoff (2026-12-10)
+
+- Read `docs/DCRNN_OPTIMIZED_HANDOFF_20261210.md` and `results/dcrnn_common12_20261210/README.md` first for the latest D handoff. Full/Nearest/Wind K64/K32 validation and 2024 re-evaluation are complete for common12, seed 11. Nationwide LOSO remains incomplete.
+- D Optimized is intentionally a separate single-output fit for each frozen s08 horizon; do not switch to union or shared-weight joint learning. `scripts/run_dcrnn_optimized.py` uses prepared inputs and existing s08, without the old Vast paths or repeated numerical/package audit.
+- Keep the existing joint-four-output baseline path unchanged. Comparing it to single-h Optimized is a comparison of full method combinations, not isolated selection effects. Chinese regional globals remain included; the extreme-input diagnosis is a hypothesis until checkpoint counterfactual inference confirms it.
+- The user explicitly authorized versioning the two completed prediction-export ZIPs and compact analysis under `results/dcrnn_common12_20261210/`. This is a narrow exception to generated-output exclusions; do not add live caches, weights, credentials, or unrelated output directories.
+
 ## Current protocol
 
 - Target has neither PM₂.₅ nor weather sensors. Coordinates are known.

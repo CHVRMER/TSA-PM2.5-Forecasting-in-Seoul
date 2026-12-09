@@ -81,10 +81,10 @@ class CommonOrchestrationTests(unittest.TestCase):
         common=E.out_path('D','nearest_k64','common','val','loso',targets=self.targets)
         self.assertNotEqual(old,common)
         self.assertTrue(common.is_file())
-    def test_invalid_scope_model_and_scenario_rejected(self):
+    def test_invalid_scope_and_scenario_rejected(self):
         with self.assertRaises(ValueError):validate_targets(self.targets[:-1])
         with self.assertRaises(ValueError):validate_targets(self.targets[:-1]+[self.targets[0]])
-        for kwargs in (dict(model='B',scenario='loso'),dict(model='D',scenario='sparse')):
+        for kwargs in (dict(model=m,scenario='sparse') for m in ('A','B','C','D')):
             with self.assertRaises(ValueError):
                 E.run(kwargs['model'],'nearest_k64',scheme='common',scenario=kwargs['scenario'],targets=self.targets)
 

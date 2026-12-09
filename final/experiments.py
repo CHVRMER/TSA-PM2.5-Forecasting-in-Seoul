@@ -141,7 +141,7 @@ def _run_lightgbm(store, held, phase, tr_sub, ev, cfg, seed, hs, selected, valid
 
 
 def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
-        targets=None, resume=True, a_extended=False):
+        targets=None, resume=True, a_extended=False, focus_horizon=None, release_internal_cache=False):
     if scheme == "common":
         from final.common_protocol import validate_targets
         targets = validate_targets(targets)
@@ -150,6 +150,13 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
     ensure_disk_space(C.WORK)
     ensure_disk_space(C.RESULTS)
     cfg = parse(setting)
+    if focus_horizon is not None:
+        if (model not in ("C", "D") or cfg["method"] != "optimized"
+                or type(focus_horizon) is not int or focus_horizon not in C.HORIZONS):
+            raise ValueError("focus_horizon requires C/D Optimized-K and a configured horizon")
+    if release_internal_cache and (model not in ("C", "D") or cfg["method"] != "optimized"
+                                   or phase != "val" or focus_horizon is None):
+        raise ValueError("Internal cache release requires focused C/D Optimized validation")
     # Only graph training opts into Drive. A/B/s08 remain unchanged.
     from final.drive_backup import DriveBackup
     drive = DriveBackup.from_env(C.RESULTS) if model in ("C", "D") else None
@@ -179,6 +186,8 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
     cache = RunCache(context, resume=resume)
     preds = []
     units = list(C.HORIZONS) if model == "B" or cfg["method"] == "optimized" else [None]
+    if focus_horizon is not None:
+        units = [focus_horizon]
     for r, held in enumerate(rounds):
         from final.failure_report import progress
         if model in ("C", "D"):
@@ -227,6 +236,9 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                     from final import model_cd as M
                     from final.shared_graph_epochs import SharedGraphEpochSelection, fit_parameters
                     trs = tr_sub or F.train_targets(held)
+                    # Optimized rules differ by horizon: train only that output.
+                    # The existing Full/Nearest/Wind multi-output path is unchanged.
+                    graph_options = {"horizons": hs} if cfg["method"] == "optimized" else {}
                     graph_context = {**context, **unit, "phase": phase}
                     def checkpoint_event(path, metadata):
                         progress(last_completed_epoch=metadata["epoch"], last_checkpoint=str(path.relative_to(C.RESULTS)))
@@ -241,7 +253,7 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                         manifest = D.internal_validation_manifest(held, tr_sub)
                         graph_mode = "wind" if "_windgraph" in setting else "distance"
                         model_config = dict(kind=model, graph=graph_mode, hid=M.HID, sigma_km=M.SIGMA_KM,
-                                            neighbor_dropout=M.NB_DROP, window=C.WINDOW, horizons=list(C.HORIZONS))
+                                            neighbor_dropout=M.NB_DROP, window=C.WINDOW, horizons=list(hs))
                         shared = SharedGraphEpochSelection(cache, manifest, model_config, seed, hs, quick, resume)
                         if selected is None:
                             selected = shared.load() or shared.import_existing(hs)
@@ -249,16 +261,16 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                         # Reuse exactly the same spatial split as B; no outer targets or future years.
                         ex = manifest["excluded"]
                         progress(stage="internal_validation_inputs")
-                        tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"])
-                        vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"], gcols=tt.get("gcols"))
-                        tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
+                        tt = M.build_samples(store, manifest["train_keys"], lambda k: ex, ("train",), cfg["drop"], **graph_options)
+                        vv = M.build_samples(store, manifest["validation_keys"], lambda k: ex, ("validation",), cfg["drop"], gcols=tt.get("gcols"), **graph_options)
+                        tune = M.Runner(model, "wind" if "_windgraph" in setting else "distance", **graph_options)
                         progress(stage="internal_validation_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                         tune.fit(tt, vv, seed, **fit_parameters(quick),
                                  checkpoint_context={**graph_context, "stage": "internal_validation"},
                                  **graph_persistence)
                         tuned_now = True
                         selected = {"epochs": tune.epochs, "internal_validation": manifest,
-                                    "note": "joint multi-horizon stopping criterion"}
+                                    "note": "single-horizon stopping criterion" if graph_options else "joint multi-horizon stopping criterion"}
                         atomic_json(validation_path, selected)
                         del tune, tt, vv
                         gc.collect()
@@ -273,11 +285,15 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                             shared.save(selected, dict(kind="current-per-target-validation", unit=unit))
                         if shared.published and drive is not None:
                             drive.backup("shared-graph-epoch-selection")
+                    if release_internal_cache:
+                        from final.optimized_cache import release_internal_features
+                        progress(stage="internal_cache_release")
+                        release_internal_features(store, manifest, held, validation_path, drive)
                     progress(stage="outer_training_inputs")
-                    tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"])
+                    tr = M.build_samples(store, trs, lambda k: held, D.PHASE[phase][0], cfg["drop"], **graph_options)
                     es = M.build_samples(store, held, lambda k: D.eval_exclusion(k, scenario),
-                                         (D.PHASE[phase][1],), cfg["drop"], gcols=tr.get("gcols"))
-                    fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance")
+                                         (D.PHASE[phase][1],), cfg["drop"], gcols=tr.get("gcols"), **graph_options)
+                    fitted = M.Runner(model, "wind" if "_windgraph" in setting else "distance", **graph_options)
                     progress(stage="outer_training_fit", epoch=None, batch=None, last_completed_epoch=None, last_checkpoint=None)
                     fitted.fit(tr, None, seed, **dict(fit_parameters(quick), epochs=int(selected["epochs"])),
                                checkpoint_context={**graph_context, "stage": "outer_refit"},
@@ -311,21 +327,24 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
                     del fitted, tr, es
                 gc.collect()
     out = pd.concat(preds, ignore_index=True)
-    atomic_parquet(out_path(model, setting, scheme, phase, scenario, quick=quick, targets=targets), out)
+    # A focus call publishes only its checksummed unit, never a misleading all-h aggregate.
+    # Calling without focus later loads all completed units and writes the full table.
+    if focus_horizon is None:
+        atomic_parquet(out_path(model, setting, scheme, phase, scenario, quick=quick, targets=targets), out)
     if drive is not None:
         drive.backup("completed-experiment-run")
     return out
 
 
 def run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,), quick=False,
-        targets=None, resume=True, a_extended=False):
+        targets=None, resume=True, a_extended=False, focus_horizon=None, release_internal_cache=False):
     if model not in ("C", "D"):
-        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended)
+        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended, focus_horizon=focus_horizon, release_internal_cache=release_internal_cache)
     from final.failure_report import failure_scope
     context = dict(model=model, setting=setting, scheme=scheme, phase=phase, scenario=scenario,
                    seeds=list(seeds), quick=quick, targets=targets, stage="startup")
     with failure_scope(context):
-        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended)
+        return _run(model, setting, scheme, phase, scenario, seeds, quick, targets, resume, a_extended, focus_horizon=focus_horizon, release_internal_cache=release_internal_cache)
 
 
 def time_inference(setting, n=5, horizon=0):

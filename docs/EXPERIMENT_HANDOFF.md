@@ -1,5 +1,7 @@
 # 현재 실험 파이프라인 — 팀원·AI 인수인계
 
+**2026-12-10 DCRNN 갱신:** [K64·K32 완료 결과·중국 극단 입력 진단](../results/dcrnn_common12_20261210/README.md), [Optimized-K 전용 학습·검증·추론](DCRNN_OPTIMIZED_HANDOFF_20261210.md)을 우선 확인합니다. 기존 Full/Nearest/Wind는 공동 4출력, 새 Optimized는 지평별 독립 모델입니다. 공통 s08을 수정하지 않으며 union/공유 가중치 방식으로 전환하지 않습니다.
+
 **현재 DCRNN은 [12곳 선정·효율화·공통 모델 전환](EXPERIMENT_CHANGES_20261208.md)을 적용합니다. 아래의 120곳 LOSO 절차는 기존 진입점/A·B·C 기본 동작을 설명하며 DCRNN 새 주 실행과 구분합니다. 전국 LOSO 전체 학습·평가·test는 미완료입니다.**
 
 갱신일: 2026-12-08. 실행 계약은 `asos_sensorless_v3_pre2024_cohort_20261206`입니다. 과거 서울 예측·지도 서비스 초안의 가설과 실행 예시를 현재 주 실험으로 자동 적용하지 않습니다.

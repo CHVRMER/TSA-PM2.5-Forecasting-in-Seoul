@@ -33,3 +33,6 @@ venv/
 # Portable handoff runtime outputs and large release downloads.
 /results/asos_lightgbm_*/
 /handoff-downloads/
+
+# DCRNN Optimized training outputs remain local; published Common12 exports are separate.
+/results/dcrnn_optimized_*/

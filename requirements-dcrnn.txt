@@ -1,0 +1,7 @@
+# 이미 CUDA PyTorch가 설치된 GPU 이미지에서는 기존 torch를 유지합니다.
+numpy
+pandas
+pyarrow
+torch>=2.1
+# DCRNN 학습용이 아니라 공통 s08 규칙을 읽는 모듈의 의존성입니다.
+lightgbm

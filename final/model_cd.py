@@ -80,7 +80,25 @@ def _check_global_schema(samples, expected=None, width=None):
         raise ValueError("Graph global feature order does not match training")
 
 
-def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None):
+def _horizons(horizons=None):
+    values = tuple(C.HORIZONS if horizons is None else horizons)
+    if (not values or any(type(h) is not int or h < 0 for h in values)
+            or len(values) != len(set(values)) or not set(values) <= set(C.HORIZONS)):
+        raise ValueError("Graph horizons must be a nonempty distinct subset of C.HORIZONS")
+    return values
+
+
+def _check_horizons(samples, horizons):
+    actual = tuple(samples.get("horizons", C.HORIZONS))
+    if actual != tuple(horizons):
+        raise ValueError("Graph sample horizons do not match the fitted model")
+    if "y" in samples:
+        labels = np.asarray(samples["y"])
+        if labels.ndim != 2 or labels.shape[1] != len(horizons):
+            raise ValueError("Graph label width does not match its horizons")
+
+
+def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None, horizons=None):
     """Build graph samples; infer global schema only from training frames.
 
     With ``gcols`` supplied, preserve the training schema/order and ignore extra
@@ -88,6 +106,7 @@ def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None
     a zero measurement. Existing feature caches are read without rewriting them.
     """
     _check_disk_space()
+    hs = _horizons(horizons)
     keys, pm = F.panel()
     col = {k: i for i, k in enumerate(keys)}
     o = C.origins()
@@ -100,7 +119,7 @@ def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None
             raise ValueError("graph models need a 2-D origin-aligned selection matrix, including Full")
         if not np.issubdtype(S.dtype, np.integer) or ((S < -1) | (S >= len(keys))).any():
             raise ValueError("graph selections must contain panel-column indices or -1 padding")
-        keep = f.split.isin(splits).to_numpy() & np.isfinite(f[[f"y_h{h}" for h in C.HORIZONS]].to_numpy()).any(1)
+        keep = f.split.isin(splits).to_numpy() & np.isfinite(f[[f"y_h{h}" for h in hs]].to_numpy()).any(1)
         if keep.any():
             rows.append((t, f[keep], S[keep]))
     if not rows:
@@ -129,7 +148,7 @@ def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None
                             np.pad(S, ((0, 0), (0, width - S.shape[1])), constant_values=-1)]
                             for t, _, S in rows]).astype(np.int64)
     hour = np.concatenate([C.HOURS.get_indexer(pd.DatetimeIndex(f.time_kst)) for _, f, _ in rows])
-    y = np.concatenate([f[[f"y_h{h}" for h in C.HORIZONS]].to_numpy(float) for _, f, _ in rows])
+    y = np.concatenate([f[[f"y_h{h}" for h in hs]].to_numpy(float) for _, f, _ in rows])
     try:
         g = np.concatenate([_global_array(f, gcols) for _, f, _ in rows])
     except (TypeError, ValueError) as error:
@@ -137,8 +156,11 @@ def build_samples(store, targets, exclude, splits, drop_groups=(), *, gcols=None
     wind = np.concatenate([np.radians(f["wd"].to_numpy(float)) if "wd" in f and "wind" not in drop_groups
                            else np.full(len(f), np.nan) for _, f, _ in rows])
     meta = pd.concat([f[["station_key", "time_kst"]] for _, f, _ in rows], ignore_index=True)
-    return dict(nodes=nodes, hour=hour, y=y, g=g, wind=wind, meta=meta, gcols=gcols,
-                current_only="nb_hist" in drop_groups)
+    result = dict(nodes=nodes, hour=hour, y=y, g=g, wind=wind, meta=meta, gcols=gcols,
+                  current_only="nb_hist" in drop_groups)
+    if horizons is not None:
+        result["horizons"] = hs
+    return result
 
 
 class Scaler:
@@ -189,11 +211,11 @@ def adjacency(xy, wind_to=None, mode="distance"):
 
 
 class GCNGRU(nn.Module):
-    def __init__(self, n_glob):
+    def __init__(self, n_glob, horizons=None):
         super().__init__()
         self.w1, self.w2 = nn.Linear(2, 16), nn.Linear(16, 16)
         self.gru = nn.GRU(16, HID, batch_first=True)
-        self.head = nn.Sequential(nn.Linear(HID + n_glob, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, len(C.HORIZONS)))
+        self.head = nn.Sequential(nn.Linear(HID + n_glob, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, len(_horizons(horizons))))
 
     def forward(self, x, A, g):                                         # x [B, T, N, 2]
         B, T, N, _ = x.shape
@@ -228,10 +250,10 @@ class DCGRUCell(nn.Module):
 
 
 class DCRNN(nn.Module):
-    def __init__(self, n_glob):
+    def __init__(self, n_glob, horizons=None):
         super().__init__()
         self.cell = DCGRUCell(2, HID)
-        self.head = nn.Sequential(nn.Linear(HID + n_glob, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, len(C.HORIZONS)))
+        self.head = nn.Sequential(nn.Linear(HID + n_glob, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, len(_horizons(horizons))))
 
     def forward(self, x, A, g):
         B, T, N, _ = x.shape
@@ -246,8 +268,9 @@ class DCRNN(nn.Module):
 
 # ------------------------------------------------------------------------------------------ training
 class Runner:
-    def __init__(self, kind, graph="distance", device=None):
+    def __init__(self, kind, graph="distance", device=None, horizons=None):
         _check_disk_space()
+        self.horizons = _horizons(horizons)
         self.kind, self.graph = kind, graph
         self.dev = select_device(device)
         keys, pm = F.panel()
@@ -289,6 +312,9 @@ class Runner:
         if not len(tr["hour"]) or epochs < 1 or bs < 1 or patience < 1 or max_batches < 0:
             raise ValueError("graph training requires nonempty samples, positive epochs/batch/patience and nonnegative max_batches")
         self.gcols = tr.get("gcols")
+        _check_horizons(tr, self.horizons)
+        if va is not None:
+            _check_horizons(va, self.horizons)
         _check_global_schema(tr)
         if va is not None:
             _check_global_schema(va, self.gcols, tr["g"].shape[1])
@@ -302,8 +328,8 @@ class Runner:
         train_time = np.isin(C.HOURS.year, train_years)
         self.scaler_years = tuple(int(y) for y in train_years)
         self.sc = Scaler().fit(np.log1p(pm[train_time][:, trs]), tr["g"])
-        self.gcols = tuple(tr.get("gcols", ()))
-        net = (GCNGRU if self.kind == "C" else DCRNN)(tr["g"].shape[1]).to(self.dev)
+        self.gcols = tuple(tr["gcols"]) if tr.get("gcols") is not None else None
+        net = (GCNGRU if self.kind == "C" else DCRNN)(tr["g"].shape[1], horizons=self.horizons).to(self.dev)
         opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
         ytr = torch.tensor((np.log1p(tr["y"]) - self.sc.mu) / self.sc.sd, dtype=torch.float32, device=self.dev)
         best, state, bad, best_ep = np.inf, None, 0, 0
@@ -402,7 +428,7 @@ class Runner:
 
     def _checkpoint_model_config(self):
         return dict(kind=self.kind, graph=self.graph, hid=HID, sigma_km=SIGMA_KM,
-                    neighbor_dropout=NB_DROP, window=C.WINDOW, horizons=list(C.HORIZONS))
+                    neighbor_dropout=NB_DROP, window=C.WINDOW, horizons=list(self.horizons))
 
     def _restore_scaler(self, saved):
         self.sc = Scaler()
@@ -424,7 +450,7 @@ class Runner:
         if identity["code"] not in compatible_graph_codes(identity["model"]["kind"]):
             raise ValueError("Inference checkpoint code version mismatch")
         config = identity["model"]
-        runner = cls(config["kind"], config["graph"], device=device)
+        runner = cls(config["kind"], config["graph"], device=device, horizons=config["horizons"])
         if runner._checkpoint_model_config() != config:
             raise ValueError("Inference graph model configuration mismatch")
         keys, pm = F.panel()
@@ -434,7 +460,7 @@ class Runner:
             raise ValueError("Inference panel/master/time-axis does not match the checkpoint")
         runner._restore_scaler(payload["scaler"])
         runner.scaler_years = tuple(payload["scaler_years"])
-        runner.net = (GCNGRU if runner.kind == "C" else DCRNN)(len(runner.sc.gmu)).to(runner.dev)
+        runner.net = (GCNGRU if runner.kind == "C" else DCRNN)(len(runner.sc.gmu), horizons=runner.horizons).to(runner.dev)
         runner.net.load_state_dict(payload["best_model"])
         runner.net.eval()
         runner.epochs = payload["best_ep"] + 1
@@ -447,9 +473,10 @@ class Runner:
     def predict(self, s, bs=1024):
         _check_disk_space()
         self.net.eval()
+        _check_horizons(s, self.horizons)
         _check_global_schema(s, getattr(self, "gcols", None), len(self.sc.gmu))
         if not len(s["hour"]):
-            return np.empty((0, len(C.HORIZONS)))
+            return np.empty((0, len(self.horizons)))
         out = []
         for i in range(0, len(s["hour"]), bs):
             idx = np.arange(i, min(i + bs, len(s["hour"])))
@@ -464,9 +491,14 @@ class Runner:
         from final.evaluate import station_equal_mean
         p = self.predict(s)
         errs = np.abs(p - s["y"])
-        scores = [station_equal_mean(errs[:, j], s["meta"].station_key) for j in range(len(C.HORIZONS))]
+        scores = [station_equal_mean(errs[:, j], s["meta"].station_key) for j in range(len(self.horizons))]
         return float(np.nanmean(scores)) if np.isfinite(scores).any() else np.nan
 
 
-def to_frame(s, pred, model):
-    return pd.concat([s["meta"].assign(h=h, y_hat=pred[:, j], model=model) for j, h in enumerate(C.HORIZONS)], ignore_index=True)
+def to_frame(s, pred, model, horizons=None):
+    hs = _horizons(s.get("horizons") if horizons is None else horizons)
+    _check_horizons(s, hs)
+    if np.asarray(pred).shape != (len(s["meta"]), len(hs)):
+        raise ValueError("Graph prediction shape does not match sample horizons")
+    return pd.concat([s["meta"].assign(h=h, y_hat=pred[:, j], model=model)
+                      for j, h in enumerate(hs)], ignore_index=True)

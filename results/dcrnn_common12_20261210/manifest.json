@@ -1,0 +1,133 @@
+{
+  "schema": "dcrnn-common12-public-results-v1",
+  "date": "2026-12-10",
+  "seed": 11,
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "evaluation_sites": 12,
+  "baseline_training": "joint-four-output",
+  "full_reused_not_independent_repeat": true,
+  "original_archives_preserved": true,
+  "private_paths_removed_from_public_json": true,
+  "files": [
+    {
+      "path": "diagnostics/analysis_notes.json",
+      "bytes": 1098,
+      "sha256": "e4e54263858e2680cc25b75f4ff9bdb6e71cdff26d7f8cf91e15e624b4ec1cc0"
+    },
+    {
+      "path": "diagnostics/china_event_window.csv",
+      "bytes": 2983,
+      "sha256": "91ea440c23985c50ac7d95f4f0156b91f81d345173bf6e44d591b6c35b2dab3d"
+    },
+    {
+      "path": "diagnostics/diagnosis_summary.json",
+      "bytes": 4214,
+      "sha256": "cd0f8c211e7b598701db86338bbd8dacca65b081143cb8abe5fc217567ea3fa8"
+    },
+    {
+      "path": "diagnostics/graph_audit.json",
+      "bytes": 13543,
+      "sha256": "7b75e54d64d8ce23c80d97bf00c07be89b8c9af0292290bd07e1b6fb47053c57"
+    },
+    {
+      "path": "diagnostics/independent_integrity.json",
+      "bytes": 21418,
+      "sha256": "4e2d42271314ac004cc3b7f6c4c7ad294536bbcfdc76bdd7ce9cba0c3100b6d5"
+    },
+    {
+      "path": "diagnostics/met_audit.json",
+      "bytes": 178978,
+      "sha256": "c732442406eb2e2f8bcb6039614f75b8fc1237e3a443a1fadae2b7eec5f96a4c"
+    },
+    {
+      "path": "diagnostics/neighbor_pm_history.csv",
+      "bytes": 23571,
+      "sha256": "5ab47e84f94b739150741d5c448c639903be7f2c06b2c5fd71f7980d4318870f"
+    },
+    {
+      "path": "diagnostics/pm_audit.json",
+      "bytes": 2363,
+      "sha256": "c74a9ec3a94b68c900c89b445697ec889bbd10653c89b25b443de377693db940"
+    },
+    {
+      "path": "diagnostics/two_site_prediction_window.csv",
+      "bytes": 31149,
+      "sha256": "55a2c03c826959b96e5e10c24d7273b81fa0e08e5e3e68e4068be28af5fb5b65"
+    },
+    {
+      "path": "figures/extreme_event_evidence.pdf",
+      "bytes": 25145,
+      "sha256": "285e268057b84cb01930d6c13a47b9d7c0abe65593bc96a2e3ec54489e280de6"
+    },
+    {
+      "path": "figures/extreme_event_evidence.png",
+      "bytes": 262767,
+      "sha256": "541ddeef13c1e07706e850d7b78577a6b808265e781870f028bd3632b3274821"
+    },
+    {
+      "path": "figures/k32_k64_test_errors.pdf",
+      "bytes": 24844,
+      "sha256": "fb9f7856bae889633a9683dc7893dc06912a7c0489d20140945eccbdaf2faf43"
+    },
+    {
+      "path": "figures/k32_k64_test_errors.png",
+      "bytes": 188297,
+      "sha256": "9f6024cc2c240a5690c971d5e1c8760ce4f2e3bfb34321381a6d497ac7c63ecf"
+    },
+    {
+      "path": "originals/DCRNN_Common12_K32_70ffb299372b.zip",
+      "bytes": 5724190,
+      "sha256": "70ffb299372b5e099c4fd5a892f3fa38b760cbb2e9a522144264bc77d5a32734"
+    },
+    {
+      "path": "originals/DCRNN_Common12_K64_296d23af8adb.zip",
+      "bytes": 5739562,
+      "sha256": "296d23af8adb4cc65c96f06287b3baaf6c00a4be302ef7261379ab1c410d4008"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9320,
+      "sha256": "99d759fb274e472e4a63118c6a0ce3c72832b8b16ba49e25985c81fe07dc1c0b"
+    },
+    {
+      "path": "tables/condition_counts.csv",
+      "bytes": 1810,
+      "sha256": "6466c9558701064a0e1c5825f6c6ebf9dfd5535775082362ca361676c47c18e3"
+    },
+    {
+      "path": "tables/conditions.csv",
+      "bytes": 50741,
+      "sha256": "dbe969caad7911cbf70452440a6846936abebb361ab9ba529736956db4f12a28"
+    },
+    {
+      "path": "tables/extreme_forecasts.csv",
+      "bytes": 1084,
+      "sha256": "f106936423b4c3383121d9c1a5c924509082ba262e4de072a5858cc0fe6ef3a2"
+    },
+    {
+      "path": "tables/overall.csv",
+      "bytes": 8361,
+      "sha256": "ad039a1a44b543ef9c7854722af0eeb85d5cb0757c6e65b138ff58758f67bd6e"
+    },
+    {
+      "path": "tables/paired_mae_bootstrap.csv",
+      "bytes": 16220,
+      "sha256": "28d8e11f8b9b169ce19647f90fcadcf3a3ba6cc93b429e6881f2a11bd056bcc2"
+    },
+    {
+      "path": "tables/selected_neighbors.csv",
+      "bytes": 5543,
+      "sha256": "28f6d77069a6dbd1459ffccfb289c96b2626a24ed0d479bd8c41b1bd13d3bc31"
+    },
+    {
+      "path": "tables/station_metrics.csv",
+      "bytes": 59958,
+      "sha256": "5e6cace71d91c0c376a7d12a9f255340f5d88e2c53c214861e22e2f434c28553"
+    }
+  ]
+}

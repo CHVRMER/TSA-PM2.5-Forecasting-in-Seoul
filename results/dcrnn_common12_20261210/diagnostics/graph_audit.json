@@ -1,0 +1,383 @@
+{
+  "source": {
+    "baseline_runtime_fingerprint": "a304103a34d8a5d242499506a6a6cad6a3f976dcbf81f70faf8dee46ff56c276",
+    "baseline_model_cd_sha256": "236a73a010aee2cd0d03df884eae80a3d5f11652749577025f93a3b647257a6c",
+    "working_model_cd_sha256": "1479378a950d554d27cb072ea3441dd157a2fafac2712eea74a22f47894b7e91",
+    "ast_equal": {
+      "Scaler.fit": true,
+      "adjacency": true,
+      "Runner.batch": false,
+      "Runner.predict": false,
+      "DCGRUCell.diffuse": true,
+      "DCGRUCell.forward": true,
+      "DCRNN.forward": true
+    },
+    "batch_predict_difference": "Worktree adds memory-backed global values/horizon validation and equivalent float32 tensor construction. Padding, PM mask, adjacency, IDW base, and expm1 inverse expressions unchanged."
+  },
+  "environment": {
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 1
+  },
+  "findings": [
+    {
+      "severity": "not_reproduced",
+      "topic": "padding/target mask",
+      "result": "No padding-index contamination, target-history leakage or connection to padded nodes in CPU exact baseline replay."
+    },
+    {
+      "severity": "numeric_sensitivity",
+      "topic": "float32 distance",
+      "result": "Absolute uncentered coordinates and torch.cdist MM have sub-km cancellation errors; same-real-node K32 vs K64 replay identical on CPU. Not established as cause of fitted model extremes; CUDA kernel not tested."
+    },
+    {
+      "severity": "design_risk",
+      "topic": "exponential output",
+      "result": "Log IDW and inverse transform are algebraically consistent. Positive predictions are unbounded, so a large learned residual is exponentially amplified."
+    },
+    {
+      "severity": "bounded_recurrence",
+      "topic": "DCGRU state",
+      "result": "Starting h=0, update is sigmoid u*h + (1-u)*tanh(c), so every finite hidden component remains within [-1,1]. No unbounded recurrent-state explosion follows from finite inputs. Global head and learned correction remain unbounded."
+    },
+    {
+      "severity": "architecture_note",
+      "topic": "reverse support",
+      "result": "Pb is row-normalized transpose of already normalized A. This differs from row-normalizing transpose of raw W; both supports are finite row-stochastic, so this alone does not establish numeric explosion or implementation error."
+    }
+  ],
+  "numeric_replay_input": {
+    "master": "local_source/stations_master.parquet",
+    "master_sha256": "5fdd0f7a9b3f26acc736f484d4f19b044ad4e735e2de6fdf2a8c67d10aac6036",
+    "panel_sha256": "f3f727e1b87a23f080eca5b69a86773c9bd5502f16f14e88b4bcc961acbea438",
+    "pairs_sha256": "788541ebc22fc7ef134ab070501a4f173ce23b04bc3ab846073314df05c5aec1",
+    "panel_source": "local_source/lightgbm_prepared_inputs_20261210.zip!panel.npz",
+    "limitation": "PM panel SHA matches original Vast/s08 source f3f727e1…. Reference master/pairs have numerical-equivalence verification but differ in file bytes from original Vast; no fitted model checkpoint available."
+  },
+  "event_origin": "2024-02-10 15:00:00+09:00",
+  "event_horizon": 12,
+  "event_predictions": [
+    {
+      "station_key": "KR:336491",
+      "setting": "full",
+      "h": 12,
+      "y_hat": 63.010162353515625
+    },
+    {
+      "station_key": "KR:339122",
+      "setting": "full",
+      "h": 12,
+      "y_hat": 52.24476623535156
+    },
+    {
+      "station_key": "KR:336491",
+      "setting": "nearest_k32",
+      "h": 12,
+      "y_hat": 791.3411865234375
+    },
+    {
+      "station_key": "KR:339122",
+      "setting": "nearest_k32",
+      "h": 12,
+      "y_hat": 795.8359375
+    },
+    {
+      "station_key": "KR:336491",
+      "setting": "wind_k32",
+      "h": 12,
+      "y_hat": 529.5723266601562
+    },
+    {
+      "station_key": "KR:339122",
+      "setting": "wind_k32",
+      "h": 12,
+      "y_hat": 380.7618713378906
+    }
+  ],
+  "synthetic_and_coordinate_checks": [
+    {
+      "target": "KR:336491",
+      "coordinate": {
+        "lon": 126.82856,
+        "lat": 34.334431
+      },
+      "replay_current_valid_candidates": 2,
+      "records": [
+        {
+          "total_nodes": 33,
+          "real_neighbors": 2,
+          "padding_nodes": 30,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 5.960464477539063e-08,
+          "base_log_pm25": 4.193941116333008,
+          "cdist_mm_vs_direct_max_abs_km": 0.158355712890625,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              32.98484420776367,
+              32.82648849487305
+            ],
+            [
+              38.36665344238281,
+              38.30622482299805
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 1.0760588338598609e-05,
+          "untrained_fixed_net_raw_correction": [
+            [
+              -0.05759939178824425,
+              -0.002846239134669304,
+              -0.04002918303012848,
+              0.060966238379478455
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        },
+        {
+          "total_nodes": 65,
+          "real_neighbors": 2,
+          "padding_nodes": 62,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 1.1920928955078125e-07,
+          "base_log_pm25": 4.193941116333008,
+          "cdist_mm_vs_direct_max_abs_km": 0.158355712890625,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              32.98484420776367,
+              32.82648849487305
+            ],
+            [
+              38.36665344238281,
+              38.30622482299805
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 1.0760588338598609e-05,
+          "untrained_fixed_net_raw_correction": [
+            [
+              -0.05759939178824425,
+              -0.002846239134669304,
+              -0.04002918303012848,
+              0.060966238379478455
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        },
+        {
+          "total_nodes": 132,
+          "real_neighbors": 2,
+          "padding_nodes": 129,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 5.960464477539063e-08,
+          "base_log_pm25": 4.193667888641357,
+          "cdist_mm_vs_direct_max_abs_km": 0.08507537841796875,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              32.74141311645508,
+              32.82648849487305
+            ],
+            [
+              38.26225280761719,
+              38.30622482299805
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 1.0760588338598609e-05,
+          "untrained_fixed_net_raw_correction": [
+            [
+              -0.05759939178824425,
+              -0.002846239134669304,
+              -0.04002918303012848,
+              0.060966238379478455
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        }
+      ],
+      "same_real_nodes_padding_comparison": {
+        "65": {
+          "base_abs_delta_standardized": 0.0,
+          "real_adjacency_max_delta": 0.0,
+          "fixed_net_correction_max_delta": 0.0
+        },
+        "132": {
+          "base_abs_delta_standardized": 0.0002961158752441406,
+          "real_adjacency_max_delta": 0.0,
+          "fixed_net_correction_max_delta": 0.0
+        }
+      }
+    },
+    {
+      "target": "KR:339122",
+      "coordinate": {
+        "lon": 126.91007,
+        "lat": 33.46023
+      },
+      "replay_current_valid_candidates": 5,
+      "records": [
+        {
+          "total_nodes": 33,
+          "real_neighbors": 5,
+          "padding_nodes": 27,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 1.1920928955078125e-07,
+          "base_log_pm25": 4.104568004608154,
+          "cdist_mm_vs_direct_max_abs_km": 0.33240318298339844,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              25.922964096069336,
+              25.590560913085938
+            ],
+            [
+              26.229755401611328,
+              26.217391967773438
+            ],
+            [
+              34.4093017578125,
+              34.300384521484375
+            ],
+            [
+              37.09447479248047,
+              37.059078216552734
+            ],
+            [
+              39.191837310791016,
+              39.0216178894043
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 0.024173378944396973,
+          "untrained_fixed_net_raw_correction": [
+            [
+              0.12458279728889465,
+              -0.0372074618935585,
+              0.10298021882772446,
+              0.031182866543531418
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        },
+        {
+          "total_nodes": 65,
+          "real_neighbors": 5,
+          "padding_nodes": 59,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 1.1920928955078125e-07,
+          "base_log_pm25": 4.104568004608154,
+          "cdist_mm_vs_direct_max_abs_km": 0.33240318298339844,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              25.922964096069336,
+              25.590560913085938
+            ],
+            [
+              26.229755401611328,
+              26.217391967773438
+            ],
+            [
+              34.4093017578125,
+              34.300384521484375
+            ],
+            [
+              37.09447479248047,
+              37.059078216552734
+            ],
+            [
+              39.191837310791016,
+              39.0216178894043
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 0.024173378944396973,
+          "untrained_fixed_net_raw_correction": [
+            [
+              0.12458279728889465,
+              -0.0372074618935585,
+              0.10298021882772446,
+              0.031182866543531418
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        },
+        {
+          "total_nodes": 132,
+          "real_neighbors": 5,
+          "padding_nodes": 126,
+          "masked_target_all_hours": true,
+          "masked_padding_all_hours": true,
+          "real_to_padding_adjacency_max": 0.0,
+          "padding_to_real_adjacency_max": 0.0,
+          "adjacency_row_sum_maxerror": 5.960464477539063e-08,
+          "base_log_pm25": 4.104424953460693,
+          "cdist_mm_vs_direct_max_abs_km": 0.31560707092285156,
+          "cdist_mm_vs_direct_distances_km": [
+            [
+              25.612497329711914,
+              25.590560913085938
+            ],
+            [
+              26.53299903869629,
+              26.217391967773438
+            ],
+            [
+              34.4093017578125,
+              34.300384521484375
+            ],
+            [
+              36.98648452758789,
+              37.059078216552734
+            ],
+            [
+              38.987178802490234,
+              39.0216178894043
+            ]
+          ],
+          "adjacency_vs_target_centered_max_abs": 0.024173378944396973,
+          "untrained_fixed_net_raw_correction": [
+            [
+              0.12458279728889465,
+              -0.0372074618935585,
+              0.10298021882772446,
+              0.031182866543531418
+            ]
+          ],
+          "target_history_mutation_invariant": true,
+          "padding_clamped_station0_mutation_invariant": true
+        }
+      ],
+      "same_real_nodes_padding_comparison": {
+        "65": {
+          "base_abs_delta_standardized": 0.0,
+          "real_adjacency_max_delta": 0.0,
+          "fixed_net_correction_max_delta": 0.0
+        },
+        "132": {
+          "base_abs_delta_standardized": 0.0001550912857055664,
+          "real_adjacency_max_delta": 0.0,
+          "fixed_net_correction_max_delta": 0.0
+        }
+      }
+    }
+  ],
+  "inverse_transform_check": {
+    "zero_correction_matches_expm1_base": true,
+    "formula": "pred = max(0, expm1((net_correction + standardized_IDW_log_base)*sd + mu))",
+    "unbounded_positive_output_by_design": true
+  },
+  "scope": "No model/checkpoint inference from actual fitted weights. CPU-only exact baseline batch/adjacency and random fixed network synthetic replay; no GPU/cloud or optimized execution."
+}

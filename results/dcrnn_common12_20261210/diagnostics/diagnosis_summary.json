@@ -1,0 +1,118 @@
+{
+  "status": "strong_distribution_shift_hypothesis_not_causally_confirmed",
+  "cloud_access": false,
+  "production_code_changes": false,
+  "event_origin": "2024-02-10 15:00 KST",
+  "target_time": "2024-02-11 03:00 KST",
+  "domestic_pm": [
+    {
+      "station_key": "KR:336491",
+      "station_name": "신지면",
+      "origin": "2024-02-10 15:00:00+09:00",
+      "target_time": "2024-02-11 03:00:00+09:00",
+      "target_current": 43.0,
+      "target_actual_h12": 62.0,
+      "candidate_neighbors": 2,
+      "selected_neighbors": [
+        "KR:336361",
+        "KR:336471"
+      ],
+      "n_selected": 2,
+      "selected32_equals64": true,
+      "globals32_equals64": true,
+      "current_neighbor_pm25": [
+        62.0,
+        70.0
+      ],
+      "current_neighbor_range": [
+        62.0,
+        70.0
+      ],
+      "past48h_range": [
+        5.0,
+        70.0
+      ],
+      "past48h_missing": 0,
+      "past48h_total": 96,
+      "negative_observed_pm_count": 0,
+      "idw_log_base_raw": 4.193752068470519,
+      "idw_geometric_base_pm25": 65.27097830950638,
+      "label_h12_matches_export": true
+    },
+    {
+      "station_key": "KR:339122",
+      "station_name": "성산읍",
+      "origin": "2024-02-10 15:00:00+09:00",
+      "target_time": "2024-02-11 03:00:00+09:00",
+      "target_current": 60.0,
+      "target_actual_h12": 50.0,
+      "candidate_neighbors": 5,
+      "selected_neighbors": [
+        "KR:339113",
+        "KR:339123",
+        "KR:339111",
+        "KR:339112",
+        "KR:339121"
+      ],
+      "n_selected": 5,
+      "selected32_equals64": true,
+      "globals32_equals64": true,
+      "current_neighbor_pm25": [
+        59.0,
+        60.0,
+        61.0,
+        60.0,
+        58.0
+      ],
+      "current_neighbor_range": [
+        58.0,
+        61.0
+      ],
+      "past48h_range": [
+        3.0,
+        73.0
+      ],
+      "past48h_missing": 0,
+      "past48h_total": 240,
+      "negative_observed_pm_count": 0,
+      "idw_log_base_raw": 4.10448810940204,
+      "idw_geometric_base_pm25": 59.61171004065144,
+      "label_h12_matches_export": true
+    }
+  ],
+  "chinese_inputs": [
+    {
+      "feature": "CN_LIAONING_l12",
+      "event": 1008.0714285714286,
+      "training_max": 421.5,
+      "time_series_z": 39.288923761353246
+    },
+    {
+      "feature": "CN_JILIN_l12",
+      "event": 733.5,
+      "training_max": 785.0,
+      "time_series_z": 30.095855441405313
+    }
+  ],
+  "confirmed": [
+    "K32 and K64 have identical domestic donor identities/history and global feature values at both locations.",
+    "Chinese original CSV readings match the panel; no extra scale or timezone shift found.",
+    "ASOS meteorology was independently reconstructed from same-time observations.",
+    "Controlled CPU tests do not reproduce padding/index/target leakage as the cause.",
+    "The global-input head and exponential inverse transform are unbounded."
+  ],
+  "correction": "Jilin 733.5 is within the 2021-23 maximum 785, although rare. Liaoning 1008.07 exceeds the input maximum 421.5.",
+  "leading_hypothesis": "Extreme Chinese lagged regional inputs triggered unstable extrapolation in the trained K32 head, amplified by expm1.",
+  "unresolved": [
+    "Actual fitted K32/K64 weights and scalers were not supplied; no masking/counterfactual inference performed.",
+    "Distribution z-scores use the regional 2021-23 time series, not the actual fitted global scaler.",
+    "CPU graph tests do not establish exact CUDA numerical behavior.",
+    "Source fidelity does not establish instrument-level validity of each extreme reading."
+  ],
+  "next_check": "Restore completed original K32 final checkpoint+commit to a separate LOCAL directory, reproduce original predictions, then change only Chinese globals for diagnostic inference.",
+  "external_context": {
+    "url": "local_source/baijiahao_30059825",
+    "published": "2025-01-28",
+    "relevance": "Government environmental account reposts expert analysis reporting >1000 hourly PM2.5 during 2024-02-09/10 in Anshan/Benxi and other cities; contextual plausibility, not individual record validation."
+  }
+}

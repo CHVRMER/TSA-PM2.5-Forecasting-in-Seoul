@@ -1,5 +1,7 @@
 # ASOS 기반 미관측 지점 추정·예측
 
+**DCRNN K64·K32 완료 결과:** [원본 ZIP·비교·이상 예측 분석](../results/dcrnn_common12_20261210/README.md). **Optimized-K 전용 실행:** [팀원 인수인계](../docs/DCRNN_OPTIMIZED_HANDOFF_20261210.md)의 `scripts/run_dcrnn_optimized.py`를 사용합니다. 이미 검증한 준비 입력과 공통 s08을 사용하며 이전 Vast 경로·완료 ZIP·수치 동등성 재검사를 요구하지 않습니다.
+
 **LightGBM 완료 기록과 서버 재개:** [2026-12-10 인수인계](../handoff/lightgbm_20261210/README.md). s08·A 검증 완료, B Local-Full 부분 완료 기록과 입력 복원 방법을 제공합니다.
 
 ## 현재 DCRNN 주 실행 — 12곳 공통 모델

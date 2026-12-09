@@ -1,0 +1,88 @@
+{
+  "panel_sha256": "f3f727e1b87a23f080eca5b69a86773c9bd5502f16f14e88b4bcc961acbea438",
+  "panel_shape": [
+    35185,
+    589
+  ],
+  "sites": [
+    {
+      "station_key": "KR:336491",
+      "station_name": "신지면",
+      "origin": "2024-02-10 15:00:00+09:00",
+      "target_time": "2024-02-11 03:00:00+09:00",
+      "target_current": 43.0,
+      "target_actual_h12": 62.0,
+      "candidate_neighbors": 2,
+      "selected_neighbors": [
+        "KR:336361",
+        "KR:336471"
+      ],
+      "n_selected": 2,
+      "selected32_equals64": true,
+      "globals32_equals64": true,
+      "current_neighbor_pm25": [
+        62.0,
+        70.0
+      ],
+      "current_neighbor_range": [
+        62.0,
+        70.0
+      ],
+      "past48h_range": [
+        5.0,
+        70.0
+      ],
+      "past48h_missing": 0,
+      "past48h_total": 96,
+      "negative_observed_pm_count": 0,
+      "idw_log_base_raw": 4.193752068470519,
+      "idw_geometric_base_pm25": 65.27097830950638,
+      "label_h12_matches_export": true
+    },
+    {
+      "station_key": "KR:339122",
+      "station_name": "성산읍",
+      "origin": "2024-02-10 15:00:00+09:00",
+      "target_time": "2024-02-11 03:00:00+09:00",
+      "target_current": 60.0,
+      "target_actual_h12": 50.0,
+      "candidate_neighbors": 5,
+      "selected_neighbors": [
+        "KR:339113",
+        "KR:339123",
+        "KR:339111",
+        "KR:339112",
+        "KR:339121"
+      ],
+      "n_selected": 5,
+      "selected32_equals64": true,
+      "globals32_equals64": true,
+      "current_neighbor_pm25": [
+        59.0,
+        60.0,
+        61.0,
+        60.0,
+        58.0
+      ],
+      "current_neighbor_range": [
+        58.0,
+        61.0
+      ],
+      "past48h_range": [
+        3.0,
+        73.0
+      ],
+      "past48h_missing": 0,
+      "past48h_total": 240,
+      "negative_observed_pm_count": 0,
+      "idw_log_base_raw": 4.10448810940204,
+      "idw_geometric_base_pm25": 59.61171004065144,
+      "label_h12_matches_export": true
+    }
+  ],
+  "limits": [
+    "Uses numerically equivalent published reference inputs, not a remote filesystem read.",
+    "Geometric IDW is float64 reproduction; actual CUDA graph arithmetic tested separately.",
+    "No fitted model/optimizer weights in supplied prediction ZIPs."
+  ]
+}

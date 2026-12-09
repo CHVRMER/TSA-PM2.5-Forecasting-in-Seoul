@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "status": "passed",
+  "training_mode": "independent_per_horizon",
+  "suites": [
+    {
+      "modules": [
+        "final.test_optimized_graph_horizons",
+        "final.test_optimized_cache",
+        "final.test_common_dcrnn",
+        "final.test_graph_resume",
+        "final.test_scoring"
+      ],
+      "passed": 34
+    },
+    {
+      "modules": [
+        "final.test_shared_graph_epochs",
+        "final.test_graph_epoch_checkpoint",
+        "final.test_graph_feature_schema",
+        "final.test_graph_backup_integration",
+        "final.test_graph_disk_safety",
+        "final.test_experiments_resume"
+      ],
+      "passed": 50
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_dcrnn_optimized_handoff.py",
+      "passed": 22
+    }
+  ],
+  "tests_passed": 106,
+  "static_publication_checks": {
+    "status": "passed",
+    "checks": {
+      "python_compiled": 8,
+      "new_markdown_links": 19,
+      "result_payload_files": 23,
+      "bash_blocks_parsed": 3
+    },
+    "errors": [],
+    "bash_validation_note": "Three bash -n checks passed with normal Windows process permissions; no snippet executed."
+  },
+  "frozen_artifacts": {
+    "datasets_unchanged": true,
+    "cohorts_unchanged": true,
+    "shared_s08_unchanged": true,
+    "original_K32_K64_zip_bytes_preserved": true
+  },
+  "execution_scope": {
+    "production_training_started": false,
+    "tiny_cpu_training": true,
+    "live_gpu_test": false,
+    "real_drive_upload": false,
+    "existing_vast_process_accessed": false
+  },
+  "runtime_changes": [
+    "Independent output/labels/stopping per frozen s08 horizon for Optimized only; default joint path retained.",
+    "Prepared input links and frozen s08 reuse without old Vast paths/download/audit prerequisites.",
+    "K64 then K32, horizon val/final ordering, epoch resume, optional Drive and derived-cache lifecycle."
+  ],
+  "limitations": [
+    "No new Optimized performance results are claimed.",
+    "Existing joint baseline versus single-h Optimized is a full-method comparison.",
+    "Extreme Chinese global input is a leading explanation, not checkpoint-counterfactual proof."
+  ]
+}

@@ -178,8 +178,8 @@ DCRNN/GCN-GRU는 매 epoch 모델·optimizer·스케일러·난수·조기 종�
 | 3 | 내부 2023 holdout으로 A 기준선·Full·Nearest·Wind의 설정(K·반경·λ·약풍) 확정 | `validation_*.json` | ✅ 12곳 공통 방식에서 2023 val로 모델별 설정 선택 ([분석 1](docs/ANALYSIS_COMMON12_20261211.md)) |
 | 4 | s08 조건별 칸 선별 → Optimized-K 재학습·비교 | `optimal_groups.parquet` | ✅ A·B·C·D Optimized 완료. 네 모델 모두 Wind-K64보다 나쁨 ([분석 2](docs/ANALYSIS_COMMON12_S3_S6_20261211.md)) |
 | 5 | B(LightGBM) LOSO 120곳 × seed 1(11), C·D 보완 비교 — Kaggle GPU에서 실행 | 예측 parquet, 관측소 동일 가중 MAE | 12곳 공통 방식으로 A·B·C·D 완료. 전국 120곳 LOSO는 비용 때문에 하지 않음 |
-| 6 | 국내만 vs 국내+중국 비열등성(95% CI 상한 ≤ 1.05), 희소망·압축 실험 | `network.py` 결과 | 예정 |
-| 7 | 지형·토지피복·해안 피처의 기여 확인(제거 재학습, SHAP) | 피처 기여 표 | 예정 |
+| 6 | 국내만 vs 국내+중국 비열등성(95% CI 상한 ≤ 1.05), 희소망·압축 실험 | `network.py` 결과 | ✅ B 제거 재학습: h0·h3 국내만으로 비열등, h6·h12는 아님(서풍에서 중국 입력 7–9% 도움). 희소망·압축은 하지 않음 ([분석 2](docs/ANALYSIS_COMMON12_S3_S6_20261211.md)) |
+| 7 | 지형·토지피복·해안 피처의 기여 확인(제거 재학습, SHAP) | 피처 기여 표 | ✅ B 제거 재학습: 지형 피처가 h0에서 7%(해안 9%) 도움, 긴 지평에서는 효과 없음 ([분석 2](docs/ANALYSIS_COMMON12_S3_S6_20261211.md)) |
 | 8 | 2021–2023 재학습 → 2024 한 번 평가 | 최종 성능표 | ✅ [분석 1](docs/ANALYSIS_COMMON12_20261211.md) |
 | 9 | 고농도(≥36·≥76) 경보 평가: PR-AUC·F1·FAR, 2023에서 임계 조정 | `alerts` 결과 | ✅ [분석 1](docs/ANALYSIS_COMMON12_20261211.md) |
 | 10 | **외부 기준선: O, Yoon & Park (2025, [AMT 18:1471](https://amt.copernicus.org/articles/18/1471/2025/))** 재현. GEMS L2 AOD + 기상 RF를 같은 LOSO 120곳·같은 낮 시간·공통 사례에서 비교(관측소 가스 입력 제외). IDW / AOD 모델 / B / B+AOD를 MAE 비율(2중 부트스트랩)·r·등급 일치율로 비교하고, 최근접 거리 구간별로 AOD의 추가 가치를 확인. 논문 수치(r 0.70)는 무작위 5-fold라 직접 비교하지 않음 | 외부 기준선 비교표 | 보류 (GEMS 대량 자료는 SFTP 신청 필요) |

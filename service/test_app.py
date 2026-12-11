@@ -1,0 +1,52 @@
+"""API check on a tiny synthetic store: python -m unittest service.test_app"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from fastapi.testclient import TestClient
+
+from service import app as A
+
+
+class ApiTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = Path(self.tmp.name)
+        origins = np.array([1735600000, 1735610800])
+        q = np.full((2, 4, 3, 2), np.nan, np.float16)
+        q[:, :, 0, 0], q[:, :, 1, 0], q[:, :, 2, 0] = 10, 20, 40        # point 0 has an estimate, point 1 has none
+        np.savez(d / "fields.npz", q=q, nearest_km=np.array([[3.0, np.nan]] * 2, np.float16), origins=origins)
+        np.savez(d / "stations.npz", pm=np.array([[12.0, np.nan]], np.float16), keys=np.array(["KR:1", "KR:2"]),
+                 lon=np.array([127.0, 127.1]), lat=np.array([37.5, 37.6]), hours=origins[:1])
+        pd.DataFrame({"lon": [127.0, 128.0], "lat": [37.5, 36.0]}).to_parquet(d / "grid.parquet")
+        (d / "meta.json").write_text(json.dumps({"horizons": [0, 3, 6, 12], "quantiles": [0.1, 0.5, 0.9], "grid_km": 10}))
+        self.old, A.STORE = A.STORE, d
+        A._S.clear()
+        self.c = TestClient(A.app)
+
+    def tearDown(self):
+        A.STORE = self.old
+        A._S.clear()
+        self.tmp.cleanup()
+
+    def test_endpoints(self):
+        m = self.c.get("/api/meta").json()
+        self.assertEqual(m["now"], 1735610800)
+        f = self.c.get("/api/field", params={"origin": 1, "h": 6}).json()
+        self.assertEqual(f["q50"], [20.0, None])                       # NaN -> null, never a fake value
+        self.assertEqual(self.c.get("/api/field", params={"origin": 5}).status_code, 404)
+        self.assertEqual(self.c.get("/api/field", params={"origin": 0, "h": 5}).status_code, 400)
+        s = self.c.get("/api/stations", params={"time": 1735600000}).json()
+        self.assertEqual(s["pm25"], [12.0, None])
+        self.assertEqual(self.c.get("/api/stations", params={"time": 1}).status_code, 404)
+        p = self.c.get("/api/point", params={"lon": 127.01, "lat": 37.5, "origin": 0}).json()
+        self.assertEqual(p["horizons"]["3"], {"q10": 10.0, "q50": 20.0, "q90": 40.0})
+        self.assertEqual(p["nearest_station_km"], 3.0)
+        self.assertFalse(p["too_far"])
+
+
+if __name__ == "__main__":
+    unittest.main()

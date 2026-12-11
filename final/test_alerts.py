@@ -56,6 +56,17 @@ def test_wind_rel():
     assert wind_rel([270, 90, 0, 300], ["W", "W", "W", "calm"]).tolist() == ["upwind", "downwind", "side", "calm"]
 
 
+def test_block_ci_microsecond_timestamps():
+    """7-day blocks must not collapse when time_kst is stored in microseconds (pandas default for parquet)."""
+    rng = np.random.default_rng(0)
+    t = pd.date_range("2024-01-01", periods=24 * 120, freq="h", tz="Asia/Seoul").as_unit("us")
+    y = rng.random(len(t)) < 0.1
+    s = y + rng.normal(0, 0.8, len(t))
+    g = pd.DataFrame({"time_kst": t, "lab_E36": y.astype(float)})
+    ci = A.block_ci(g, "E36", s, 0.5, False, 200)
+    assert ci["roc_auc_lo"] < ci["roc_auc_hi"], ci
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

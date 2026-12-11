@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM2.5 지도 (데모)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: "Malgun Gothic", system-ui, sans-serif; }
+  #map { position: absolute; inset: 0 0 92px 0; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; padding: 8px 14px; box-sizing: border-box;
+         background: #fff; border-top: 1px solid #ccc; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center; }
+  #when { font-weight: 600; min-width: 230px; }
+  #kind { font-size: 12px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+  .obs { background: #e8f0fe; color: #1a4fa0; } .fc { background: #fdecea; color: #a12a1a; }
+  #slider { width: 100%; }
+  .hz button { margin-right: 4px; padding: 4px 10px; border: 1px solid #999; background: #f6f6f6; border-radius: 4px; cursor: pointer; }
+  .hz button.on { background: #333; color: #fff; border-color: #333; }
+  #legend { position: absolute; top: 10px; right: 10px; z-index: 1000; background: rgba(255,255,255,.92); padding: 8px 10px;
+            border-radius: 6px; font-size: 12px; line-height: 1.6; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  #legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  #note { grid-column: 1 / 4; font-size: 11px; color: #666; }
+  #status { position: absolute; top: 10px; left: 50px; z-index: 1000; background: #fff3cd; padding: 6px 10px; border-radius: 6px; font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="status"></div>
+<div id="legend">
+  <b>PM2.5 (µg/m³)</b><br>
+  <i style="background:#3b7ddd"></i>좋음 0–15<br>
+  <i style="background:#2fa84f"></i>보통 16–35<br>
+  <i style="background:#f0a020"></i>나쁨 36–75<br>
+  <i style="background:#d7301f"></i>매우나쁨 76+<br>
+  <span style="font-size:11px">■ 칸: 모델 추정·예측 (중앙값)<br>● 점: 측정소 실측</span>
+</div>
+<div id="bar">
+  <div><span id="when">불러오는 중…</span><span id="kind"></span></div>
+  <input id="slider" type="range" min="0" max="0" value="0">
+  <div class="hz"><button id="play">▶</button><span id="hzs"></span></div>
+  <div id="note"></div>
+</div>
+<script>
+const COLORS = [[0, [59, 125, 221]], [15, [47, 168, 79]], [35, [240, 160, 32]], [75, [215, 48, 31]], [150, [120, 20, 60]]];
+function color(v) {
+  if (v == null) return null;
+  for (let i = 1; i < COLORS.length; i++) {
+    const [a, ca] = COLORS[i - 1], [b, cb] = COLORS[i];
+    if (v <= b) { const f = (v - a) / (b - a); return `rgb(${ca.map((c, k) => Math.round(c + f * (cb[k] - c))).join(",")})`; }
+  }
+  return "rgb(120,20,60)";
+}
+const fmt = t => new Date(t * 1000).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit" });
+
+const map = L.map("map", { preferCanvas: true }).setView([36.3, 127.8], 7);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(map);
+const cells = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
+let meta, h = 0, timer = null;
+
+async function get(url) { const r = await fetch(url); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
+
+async function draw() {
+  const i = +document.getElementById("slider").value, origin = meta.origins[i], valid = origin + h * 3600;
+  document.getElementById("when").textContent = `${fmt(valid)} 시`;
+  const k = document.getElementById("kind");
+  k.textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin)}시)` : "현재 추정";
+  k.className = h ? "fc" : "obs";
+  const f = await get(`/api/field?origin=${i}&h=${h}`);
+  cells.clearLayers();
+  const dy = meta.grid_km / 110.57 / 2, dx = meta.grid_km / (111.32 * Math.cos(36 * Math.PI / 180)) / 2;
+  f.q50.forEach((v, j) => {
+    const c = color(v); if (!c) return;
+    L.rectangle([[meta.lat[j] - dy, meta.lon[j] - dx], [meta.lat[j] + dy, meta.lon[j] + dx]],
+                { stroke: false, fillColor: c, fillOpacity: 0.55, interactive: false }).addTo(cells);
+  });
+  dots.clearLayers();
+  try {
+    const s = await get(`/api/stations?time=${valid}`);
+    s.pm25.forEach((v, j) => {
+      if (v == null) return;
+      L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: color(v), fillOpacity: 1 })
+        .bindTooltip(`${s.keys[j]}: ${v} µg/m³ (실측)`).addTo(dots);
+    });
+  } catch (e) { /* future hours have no observations */ }
+}
+
+map.on("click", async e => {
+  const i = +document.getElementById("slider").value;
+  const p = await get(`/api/point?lon=${e.latlng.lng}&lat=${e.latlng.lat}&origin=${i}`);
+  const rows = Object.entries(p.horizons).map(([hh, q]) =>
+    `<tr><td>${hh === "0" ? "현재" : "+" + hh + "h"}</td><td><b>${q.q50 ?? "–"}</b></td><td>${q.q10 ?? "–"} – ${q.q90 ?? "–"}</td></tr>`).join("");
+  const warn = p.too_far ? "<br><span style='color:#a12a1a'>격자 범위 밖: 신뢰도 낮음</span>" : "";
+  L.popup().setLatLng(e.latlng).setContent(
+    `<b>기준 ${fmt(p.origin)}시</b><table><tr><th></th><th>중앙값</th><th>80% 구간</th></tr>${rows}</table>` +
+    `최근접 측정소 ${p.nearest_station_km ?? "50 km 밖 (추정 불가)"} km${warn}`).openOn(map);
+});
+
+(async () => {
+  try { meta = await get("/api/meta"); }
+  catch (e) { const s = document.getElementById("status"); s.style.display = "block"; s.textContent = "결과 저장소가 없습니다: python -m service.build all"; return; }
+  const sl = document.getElementById("slider");
+  sl.max = meta.origins.length - 1; sl.value = sl.max; sl.oninput = draw;
+  const box = document.getElementById("hzs");
+  meta.horizons.forEach(x => {
+    const b = document.createElement("button"); b.textContent = x ? `+${x}h` : "현재"; b.className = x === 0 ? "on" : "";
+    b.onclick = () => { h = x; [...box.children].forEach(c => c.className = ""); b.className = "on"; draw(); };
+    box.appendChild(b);
+  });
+  document.getElementById("play").onclick = e => {
+    if (timer) { clearInterval(timer); timer = null; e.target.textContent = "▶"; return; }
+    e.target.textContent = "⏸";
+    timer = setInterval(() => { sl.value = (+sl.value + 1) % (+sl.max + 1); draw(); }, 900);
+  };
+  document.getElementById("note").textContent =
+    `데모: ${fmt(meta.origins[0])}시–${fmt(meta.now)}시 (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +
+    "지도용 모델은 2021–23년 모든 측정소로 학습해 2024 화면은 성능 평가가 아닙니다. 50 km 안에 측정소가 없는 칸은 비워 둡니다.";
+  draw();
+})();
+</script>
+</body>
+</html>

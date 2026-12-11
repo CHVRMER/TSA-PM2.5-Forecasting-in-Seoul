@@ -36,3 +36,6 @@ venv/
 
 # DCRNN Optimized training outputs remain local; published Common12 exports are separate.
 /results/dcrnn_optimized_*/
+
+# map service store (generated: python -m service.build)
+service/store/

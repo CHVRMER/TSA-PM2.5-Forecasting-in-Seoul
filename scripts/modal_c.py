@@ -27,7 +27,8 @@ image = (modal.Image.debian_slim(python_version="3.11")
          .add_local_dir(REPO / "final", "/repo/final", ignore=["__pycache__", "*.pyc"])
          .add_local_dir(REPO / "scripts", "/repo/scripts", ignore=["__pycache__"])
          .add_local_dir(REPO / "datasets", "/repo/datasets", ignore=["__pycache__"])
-         .add_local_dir(REPO / "cohorts", "/repo/cohorts"))
+         .add_local_dir(REPO / "cohorts", "/repo/cohorts")
+         .add_local_dir(REPO / "service", "/repo/service", ignore=["__pycache__", "store"]))
 vol = modal.Volume.from_name("tsa-c", create_if_missing=True)
 app = modal.App("tsa-model-c", image=image)
 
@@ -204,3 +205,22 @@ def train(setting: str = "nearest_k8", targets: str = "", chunks: int = 1, phase
     # ponytail: chunks share the volume's feature caches; prepare() must have built them first.
     for r in run_c.starmap([(setting, p, (phase,)) for p in parts]):
         print(r)
+
+
+@app.function(cpu=8, memory=65536, timeout=6 * 3600, volumes={"/vol": vol})
+def map_build(start, end, km):
+    """Map service store (service.build all) on the volume: /vol/service_store."""
+    os.chdir("/repo")
+    env = {**os.environ, "TSA_SERVICE_STORE": "/vol/service_store"}
+    t = time.time()
+    subprocess.run([sys.executable, "-m", "service.build", "all", "--workers", "7", "--km", str(km),
+                    "--start", start, "--end", end], check=True, env=env)
+    vol.commit()
+    return {"seconds": round(time.time() - t)}
+
+
+@app.local_entrypoint()
+def map_store(start: str = "2024-12-18", end: str = "2024-12-31", km: float = 10.0):
+    """modal run --detach scripts/modal_c.py::map_store ; then modal volume get tsa-c service_store service/store"""
+    call = map_build.spawn(start, end, km)
+    print("spawned", call.object_id, flush=True)

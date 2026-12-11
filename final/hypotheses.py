@@ -21,12 +21,11 @@ from scipy.stats import spearmanr, wilcoxon
 from final import config as C
 from final import data as D
 from final import features as F
-from final.evaluate import truth
+from final.evaluate import calendar_blocks, truth
 from final.unmonitored import DIST_BINS, reliability
 
 NEAR_CHANGED_KM = 20.0
 COVERAGE_DROP = 0.2          # 2023 -> 2024 fall in an input station's data share that counts as a network change
-BLOCK = 7 * 86400 * 10 ** 9
 
 
 def one_model(p, model=None):
@@ -41,7 +40,7 @@ def one_model(p, model=None):
 
 
 def _block(t):
-    return pd.DatetimeIndex(t).tz_convert("UTC").asi8 // BLOCK
+    return calendar_blocks(t)
 
 
 # ------------------------------------------------------------------------------------------ H1-3

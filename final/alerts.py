@@ -30,7 +30,7 @@ from sklearn.metrics import average_precision_score, precision_recall_curve, roc
 
 from final import config as C
 from final import features as F
-from final.evaluate import truth
+from final.evaluate import calendar_blocks, truth
 from final.unmonitored import DIST_BINS
 
 EVENTS = {"E36": 36.0, "E76": 76.0, "ADV": 75.0, "E151": 151.0}
@@ -87,6 +87,8 @@ def best_f1_threshold(yb, s):
 # ------------------------------------------------------------------------------------------ data
 def load(path):
     d = pd.read_parquet(path)
+    if "y_hat" in d:                                              # failed predictions carry no score
+        d = d[np.isfinite(d.y_hat.to_numpy(float))].reset_index(drop=True)
     if "seed" in d and d.seed.nunique() > 1:                      # average seeds into one prediction
         keep = [c for c in d.columns if c not in ("y_hat", "seed")]
         d = d.groupby(keep, dropna=False, observed=True).y_hat.mean().reset_index()
@@ -131,7 +133,7 @@ def tune(val):
 
 def block_ci(g, e, s, thr, prob, n_boot, seed=C.SEED):
     """95 % CI of roc_auc / pr_auc / f1 by resampling 7-day blocks."""
-    blk = pd.DatetimeIndex(g.time_kst).tz_convert("UTC").asi8 // (7 * 86400 * 10 ** 9)
+    blk = calendar_blocks(g.time_kst)
     idx = list(pd.Series(np.arange(len(g))).groupby(blk).indices.values())
     yb = g[f"lab_{e}"].to_numpy().astype(bool)
     rng = np.random.default_rng(seed)
@@ -208,7 +210,7 @@ def lead_compare(a, b, n_boot=1000, seed=C.SEED):
     diff = (m.lead_a - m.lead_b).to_numpy(float)
     if len(m) < MIN_POS:
         return {"n_onsets": len(m), "status": "too_few_onsets"}
-    blk = pd.DatetimeIndex(m.tau).tz_convert("UTC").asi8 // (7 * 86400 * 10 ** 9)
+    blk = calendar_blocks(m.tau)
     idx = list(pd.Series(np.arange(len(m))).groupby(blk).indices.values())
     rng = np.random.default_rng(seed)
     bs = [np.mean(diff[np.concatenate([idx[i] for i in rng.integers(0, len(idx), len(idx))])]) for _ in range(n_boot)]

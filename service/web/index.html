@@ -62,9 +62,9 @@ async function get(url) { const r = await fetch(url); if (!r.ok) throw new Error
 
 async function draw() {
   const i = +document.getElementById("slider").value, origin = meta.origins[i], valid = origin + h * 3600;
-  document.getElementById("when").textContent = `${fmt(valid)} 시`;
+  document.getElementById("when").textContent = fmt(valid);
   const k = document.getElementById("kind");
-  k.textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin)}시)` : "현재 추정";
+  k.textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin)})` : "현재 추정";
   k.className = h ? "fc" : "obs";
   const f = await get(`/api/field?origin=${i}&h=${h}`);
   cells.clearLayers();
@@ -92,7 +92,7 @@ map.on("click", async e => {
     `<tr><td>${hh === "0" ? "현재" : "+" + hh + "h"}</td><td><b>${q.q50 ?? "–"}</b></td><td>${q.q10 ?? "–"} – ${q.q90 ?? "–"}</td></tr>`).join("");
   const warn = p.too_far ? "<br><span style='color:#a12a1a'>격자 범위 밖: 신뢰도 낮음</span>" : "";
   L.popup().setLatLng(e.latlng).setContent(
-    `<b>기준 ${fmt(p.origin)}시</b><table><tr><th></th><th>중앙값</th><th>80% 구간</th></tr>${rows}</table>` +
+    `<b>기준 ${fmt(p.origin)}</b><table><tr><th></th><th>중앙값</th><th>80% 구간</th></tr>${rows}</table>` +
     `최근접 측정소 ${p.nearest_station_km ?? "50 km 밖 (추정 불가)"} km${warn}`).openOn(map);
 });
 
@@ -113,7 +113,7 @@ map.on("click", async e => {
     timer = setInterval(() => { sl.value = (+sl.value + 1) % (+sl.max + 1); draw(); }, 900);
   };
   document.getElementById("note").textContent =
-    `데모: ${fmt(meta.origins[0])}시–${fmt(meta.now)}시 (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +
+    `데모: ${fmt(meta.origins[0])} – ${fmt(meta.now)} (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +
     "지도용 모델은 2021–23년 모든 측정소로 학습해 2024 화면은 성능 평가가 아닙니다. 50 km 안에 측정소가 없는 칸은 비워 둡니다.";
   draw();
 })();

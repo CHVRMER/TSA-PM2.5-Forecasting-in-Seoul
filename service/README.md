@@ -20,13 +20,19 @@
 저장소(`service/store/`, 커밋하지 않음)는 모델·격자·예측장·측정소 값을 담습니다.
 
 ```bash
-# Modal (권장: 피처 캐시 약 3 GB, 메모리 30 GB 이상 필요)
-modal run --detach scripts/modal_c.py::map_store --start 2024-12-18 --end 2024-12-31 --km 10
-modal volume get tsa-c service_store service/store
+# 실제로 만든 방법: RunPod CPU Pod (vCPU 16, RAM 32 GB, Python 3.11), 전체 약 40분
+#   모델 학습 시 메모리 최대 약 27 GB. RAM 32 GB 미만이면 강제 종료됨
+TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build model --workers 6
+TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build grid --km 10
+TSA_WORK=work/shared_prepared_inputs OMP_NUM_THREADS=1 python -X utf8 -m service.build fields --workers 10
+TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build merge
+TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build stations
 
-# 로컬 (디스크·메모리가 충분할 때)
-TSA_WORK=work/asos_final_v3 python -X utf8 -m service.build all --workers 3
+# 격자 예측을 여러 기계에 나누려면 fields --part i/n 을 n번 돌린 뒤 merge
+# (Modal: modal run scripts/modal_c.py::map_store. 선점 회수가 잦아 이번에는 쓰지 않음)
 ```
+
+`work/shared_prepared_inputs`는 [공유 준비 입력 ZIP](https://github.com/CHVRMER/TSA-PM2.5-Forecasting-in-Seoul/releases/download/lightgbm-handoff-20261210/lightgbm_prepared_inputs_20261210.zip)을 푼 폴더입니다. 저장소 크기는 약 34 MB(model.pkl 30 MB 포함)입니다.
 
 ## 실행
 

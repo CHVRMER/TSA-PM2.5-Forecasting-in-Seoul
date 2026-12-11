@@ -96,21 +96,43 @@ def _point(args):
     return i, pd.DatetimeIndex(f.time_kst), q, f.nearest_valid_km.to_numpy()
 
 
-def fields(start, end, workers=6):
+def fields(start, end, workers=6, part="0/1"):
+    """Grid predictions for every n-th point (part "i/n"), saved as fields_part_i_of_n.npz; merge() joins them."""
+    i0, n = map(int, part.split("/"))
+    out_path = STORE / f"fields_part_{i0}_of_{n}.npz"
+    if out_path.exists():                                    # a preempted run keeps finished parts
+        return
     g = pd.read_parquet(STORE / "grid.parquet")
     s = pd.Timestamp(start, tz=C.TZ)
     e = pd.Timestamp(end, tz=C.TZ) + pd.Timedelta(hours=23)
+    idx = list(range(i0, len(g), n))
     with Pool(workers) as pool:
-        out = pool.map(_point, [(i, r.lon, r.lat, s, e) for i, r in enumerate(g.itertuples())], chunksize=8)
+        out = pool.map(_point, [(i, g.lon.iat[i], g.lat.iat[i], s, e) for i in idx], chunksize=4)
     origins = out[0][1]
+    arr = np.full((len(origins), len(C.HORIZONS), len(QS), len(idx)), np.nan, np.float32)
+    near = np.full((len(origins), len(idx)), np.nan, np.float32)
+    for k, (_, t, q, d) in enumerate(out):
+        j = origins.get_indexer(t)
+        arr[j, :, :, k], near[j, k] = q, d
+    np.savez_compressed(out_path, idx=np.array(idx), q=arr, nearest_km=near,
+                        origins=origins.as_unit("s").tz_convert("UTC").asi8)
+    print(f"fields part {part}: {len(origins)} origins x {len(idx)} points", flush=True)
+
+
+def merge():
+    parts = sorted(STORE.glob("fields_part_*_of_*.npz"))
+    n = int(parts[0].stem.split("_of_")[1])
+    assert len(parts) == n and all(p.stem.endswith(f"_of_{n}") for p in parts), f"{len(parts)} of {n} parts"
+    g = pd.read_parquet(STORE / "grid.parquet")
+    z = [np.load(p) for p in parts]
+    origins = z[0]["origins"]
+    assert all(np.array_equal(x["origins"], origins) for x in z)
     arr = np.full((len(origins), len(C.HORIZONS), len(QS), len(g)), np.nan, np.float32)
     near = np.full((len(origins), len(g)), np.nan, np.float32)
-    for i, t, q, d in out:
-        j = origins.get_indexer(t)
-        arr[j, :, :, i], near[j, i] = q, d
-    np.savez_compressed(STORE / "fields.npz", q=arr.astype(np.float16), nearest_km=near.astype(np.float16),
-                        origins=origins.as_unit("s").tz_convert("UTC").asi8)
-    print(f"fields: {len(origins)} origins x {len(g)} points")
+    for x in z:
+        arr[..., x["idx"]], near[:, x["idx"]] = x["q"], x["nearest_km"]
+    np.savez_compressed(STORE / "fields.npz", q=arr.astype(np.float16), nearest_km=near.astype(np.float16), origins=origins)
+    print(f"fields: {len(origins)} origins x {len(g)} points from {n} parts")
 
 
 def stations(start, end):
@@ -137,18 +159,23 @@ def meta(km):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["all", "model", "grid", "fields", "stations"])
+    ap.add_argument("step", choices=["all", "model", "grid", "fields", "merge", "stations"])
     ap.add_argument("--km", type=float, default=10.0)
     ap.add_argument("--start", default="2024-12-18")
     ap.add_argument("--end", default="2024-12-31")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--part", default="0/1", help="i/n: grid points i, i+n, ... (fields step)")
     a = ap.parse_args()
-    if a.step in ("all", "model"):
+    # "all" skips a finished model / grid so a preempted container does not redo an hour of work
+    if a.step == "model" or (a.step == "all" and not (STORE / "model.pkl").exists()):
         train(a.workers)
-    if a.step in ("all", "grid"):
+    if a.step == "grid" or (a.step == "all" and not (STORE / "grid.parquet").exists()):
         grid(a.km)
     if a.step in ("all", "fields"):
-        fields(a.start, a.end, a.workers)
+        fields(a.start, a.end, a.workers, a.part)
+    if a.step == "all" or a.step == "merge":
+        merge()
     if a.step in ("all", "stations"):
         stations(a.start, a.end)
-    meta(a.km)
+    if a.step != "fields":
+        meta(a.km)

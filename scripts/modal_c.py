@@ -207,20 +207,25 @@ def train(setting: str = "nearest_k8", targets: str = "", chunks: int = 1, phase
         print(r)
 
 
-@app.function(cpu=8, memory=65536, timeout=6 * 3600, volumes={"/vol": vol})
-def map_build(start, end, km):
-    """Map service store (service.build all) on the volume: /vol/service_store."""
+@app.function(cpu=8, memory=32768, timeout=3600, volumes={"/vol": vol}, retries=3)
+def map_step(step, part="0/1", start="2024-12-18", end="2024-12-31", km=10.0):
+    """One service.build step on the volume store /vol/service_store (model, grid, fields --part, merge, stations)."""
     os.chdir("/repo")
     env = {**os.environ, "TSA_SERVICE_STORE": "/vol/service_store"}
     t = time.time()
-    subprocess.run([sys.executable, "-m", "service.build", "all", "--workers", "7", "--km", str(km),
-                    "--start", start, "--end", end], check=True, env=env)
+    subprocess.run([sys.executable, "-m", "service.build", step, "--workers", "7", "--km", str(km),
+                    "--start", start, "--end", end, "--part", part], check=True, env=env)
     vol.commit()
-    return {"seconds": round(time.time() - t)}
+    return {"step": step, "part": part, "seconds": round(time.time() - t)}
 
 
 @app.local_entrypoint()
-def map_store(start: str = "2024-12-18", end: str = "2024-12-31", km: float = 10.0):
-    """modal run --detach scripts/modal_c.py::map_store ; then modal volume get tsa-c service_store service/store"""
-    call = map_build.spawn(start, end, km)
-    print("spawned", call.object_id, flush=True)
+def map_store(start: str = "2024-12-18", end: str = "2024-12-31", km: float = 10.0, parts: int = 12):
+    """Grid fields in short parallel parts (a preempted part reruns alone), then merge + stations.
+    Needs model.pkl and grid.parquet on the volume (map_step model / grid). Then:
+    modal volume get tsa-c service_store service/store"""
+    args = [("fields", f"{i}/{parts}", start, end, km) for i in range(parts)]
+    for r in map_step.starmap(args):
+        print(r, flush=True)
+    for step in ("merge", "stations"):
+        print(map_step.remote(step, "0/1", start, end, km), flush=True)

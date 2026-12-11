@@ -70,6 +70,47 @@ def run_c(setting, targets=None, phases=("val",), scheme="loso"):
     return _run("C", setting, targets, phases, scheme)
 
 
+@app.function(gpu=GPU, cpu=4, memory=49152, timeout=int(float(os.environ.get("TSA_MODAL_OPT_HOURS", "3")) * 3600),
+              volumes={"/vol": vol})
+def run_c_opt(setting, h, targets, model="C"):
+    """One Optimized horizon (single-output fit, frozen s08 rules): val then final. Resumes from epoch checkpoints."""
+    import torch
+    print("GPU:", torch.cuda.get_device_name(0), flush=True)
+    os.chdir("/repo")
+    os.environ["TSA_RESULTS"] = "/vol/results_common12"
+    from final.experiments import run
+    took = {}
+    for phase in ("val", "final"):
+        t = time.time()
+        run(model, setting, scheme="common", phase=phase, scenario="loso", seeds=(11,), targets=targets, focus_horizon=h)
+        vol.commit()
+        took[phase] = round(time.time() - t)
+        print(f"== {model} {setting} h={h} {phase} done in {took[phase]}s", flush=True)
+    return {"model": model, "setting": setting, "h": h, "seconds": took}
+
+
+@app.local_entrypoint()
+def d_opt(units: str = "optimized_k64:6,optimized_k32:12"):
+    """D Optimized, one container per setting:horizon (val then final); resumes from epoch checkpoints."""
+    sys.path.insert(0, str(REPO))
+    from final.common_protocol import DEFAULT_TARGETS
+    args = [(u.split(":")[0], int(u.split(":")[1]), list(DEFAULT_TARGETS), "D") for u in units.split(",")]
+    for r in run_c_opt.starmap(args, return_exceptions=True):
+        print(r, flush=True)
+
+
+@app.local_entrypoint()
+def common_c_opt(settings: str = "optimized_k64,optimized_k32"):
+    """C Optimized: one GPU container per (K, horizon), then a reuse-only pass writes each setting's 4-horizon file."""
+    sys.path.insert(0, str(REPO))
+    from final.common_protocol import DEFAULT_TARGETS
+    targets, names = list(DEFAULT_TARGETS), settings.split(",")
+    for r in run_c_opt.starmap([(s, h, targets) for s in names for h in (0, 3, 6, 12)], return_exceptions=True):
+        print(r, flush=True)
+    for r in run_c.starmap([(s, targets, ("val", "final"), "common") for s in names], return_exceptions=True):
+        print("aggregate", r, flush=True)
+
+
 @app.function(cpu=8, memory=32768, timeout=int(float(os.environ.get("TSA_MODAL_CPU_HOURS", "2")) * 3600), volumes={"/vol": vol})   # ~$0.64/h each
 def run_cpu(model, setting, targets, phases=("val", "final"), scheme="common", a_extended=False):
     """A (no training) and B (LightGBM) need no GPU."""

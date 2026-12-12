@@ -1,0 +1,8 @@
+{
+  "reference": "B__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+  "rows": 140544,
+  "ref_rows": 140544,
+  "matched": 140544,
+  "max_abs_diff": 9.703616440450574,
+  "mean_abs_diff": 0.4766980048111614
+}

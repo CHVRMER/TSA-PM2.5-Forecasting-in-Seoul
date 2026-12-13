@@ -56,3 +56,16 @@ class Backfill(unittest.TestCase):
         with mock.patch.object(backfill, "_get", return_value=quota), mock.patch.dict("os.environ", {"AIRKOREA_KEY": "k"}):
             self.assertRaises(backfill.Quota, backfill.ak_station, "중구", "1")
 
+
+class Verify(unittest.TestCase):
+    def test_summary(self):
+        import numpy as np
+        import pandas as pd
+        from service.verify import summary
+        d = pd.DataFrame({"h": 0, "station_key": ["A", "A", "B"], "y": [10.0, 20.0, 5.0], "q50": [12.0, 20.0, 5.0],
+                          "q10": [8.0, 25.0, 4.0], "q90": [14.0, 30.0, 6.0], "idw": [10.0, 10.0, 9.0]})
+        s = summary(pd.concat([d, d.assign(y=np.nan)])).loc[0]
+        self.assertAlmostEqual(s.mae_model, 0.5)          # A: mean(2, 0) = 1, B: 0 -> station-equal 0.5
+        self.assertAlmostEqual(s.mae_idw, 4.5)            # A: mean(0, 10) = 5, B: 4
+        self.assertAlmostEqual(s.coverage80, 0.75)        # A: 1/2, B: 1
+

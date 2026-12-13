@@ -120,16 +120,16 @@ def kma(now):
 
 
 # ------------------------------------------------------------------------------------------ live work dir
-def prepare(pm, asos, now):
-    """Write the 72-hour work dir (panel, ASOS) the unchanged feature code reads."""
-    work, adir = LIVE / "work", LIVE / "asos"
+def prepare(pm, asos, now, hours=None, work=LIVE / "work", adir=LIVE / "asos"):
+    """Write the work dir (panel, ASOS) the unchanged feature code reads: the last 72 h, or the given hours."""
     work.mkdir(parents=True, exist_ok=True)
     adir.mkdir(parents=True, exist_ok=True)
     for f in ("stations_master.parquet", "pairs_kr.parquet", "terrain_station.parquet"):
         if not (work / f).exists():
             shutil.copy(SRC_WORK / f, work / f)
     keys = list(np.load(SRC_WORK / "panel.npz")["keys"])
-    hours = pd.date_range(now - pd.Timedelta(hours=WINDOW_H - 1), now, freq="h")
+    if hours is None:
+        hours = pd.date_range(now - pd.Timedelta(hours=WINDOW_H - 1), now, freq="h")
     grid = pm.pivot_table(index="time_kst", columns="station_key", values="pm25").reindex(index=hours, columns=keys)
     np.savez(work / "panel.npz", keys=np.array(keys), pm25=grid.to_numpy(np.float32),
              hours_utc=(hours.tz_convert("UTC").asi8 // 3_600_000_000_000).astype(np.int64))

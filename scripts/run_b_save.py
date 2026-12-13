@@ -1,9 +1,11 @@
 """Run final.experiments for model B and also save each horizon's booster + inputs (no extra training).
 
-    python scripts/run_b_save.py --save-dir models/b_wind_k64_common64/final -- \
+    python scripts/run_b_save.py --save-dir models/legacy_b_export/final -- \
         --model B --setting wind_k64 --scheme common --scenario loso --phase final --targets ...
 
 Writes booster_h{h}.txt, inputs.parquet (keys, features, y_h*), predictions.parquet, meta.json.
+Historical experiment exporter. This does not recreate the canonical local R1
+validation split. Use a separate --save-dir; the published R1 bundle is protected.
 Lives outside final/ so the run cache's code fingerprint is unchanged.
 """
 import json
@@ -19,6 +21,9 @@ from final import model_b as B
 argv = sys.argv[1:]
 i = argv.index("--save-dir")
 out = Path(argv[i + 1])
+canonical = Path(__file__).resolve().parents[1] / "models/b_wind_k64_common64"
+if out.resolve() == canonical.resolve() or canonical.resolve() in out.resolve().parents:
+    raise SystemExit("The canonical local R1 bundle is read-only. Choose a different --save-dir for a new experiment.")
 rest = argv[i + 2:]
 rest = rest[1:] if rest[:1] == ["--"] else rest
 out.mkdir(parents=True, exist_ok=True)

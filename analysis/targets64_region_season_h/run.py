@@ -24,6 +24,7 @@ from final import config as C  # noqa: E402
 from final import features as F  # noqa: E402
 from final.evaluate import truth  # noqa: E402
 import lib as L  # noqa: E402
+import output_contract as O  # noqa: E402
 
 ROSTER_ID = "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5"
 MUST_IN = ["KR:831481", "KR:336481", "KR:632132"]
@@ -198,12 +199,16 @@ def representative(paired):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--roster-zip", required=True)
+    ap.add_argument("--out-dir", help="Fresh output directory; local R1 defaults to outputs_local_r1 and rejects historical outputs")
     a = ap.parse_args()
+    meta = json.loads(B_META.read_text(encoding="utf-8"))
+    global OUT
+    OUT = O.output_directory(HERE, meta, a.out_dir)
+    exclusion_evidence = O.saved_split_evidence(B_META, meta)
     OUT.mkdir(parents=True, exist_ok=True)
     keys, sel = load_roster(a.roster_zip)
     sel = sel.copy(); sel["is_existing12"] = sel.is_existing12.astype(bool)
     sel["fewer_than_8_donors_static"] = sel.fewer_than_8_donors_static.astype(bool)
-    meta = json.loads(B_META.read_text(encoding="utf-8"))
     assert set(meta["targets"]) == set(keys["targets"]) and meta["phase"] == "final" and meta["seed"] == 11
     assert meta["setting"] == "wind_k64" and meta["scheme"] == "common" and meta["model"] == "B"
     b = pd.read_parquet(B_FINAL); b["station_key"] = b.station_key.astype(str)
@@ -291,20 +296,29 @@ def main():
                 a=(d[col] - d.y).abs()).groupby("station_key").a.mean().mean()})
     ann = pd.DataFrame(ann)
     try:
-        team = pd.read_csv(REPO / "docs/common64_tables/final_scores.csv")
-        team = team[team.h.isin(L.H)][["model", "h", "mae_station_equal"]]
-        team["method"] = np.where(team.model.str.startswith("B"), "B", "ref")
-        team = team[(team.method.eq("B")) | (team.model.eq(team.h.map(lambda h: L.REF[h][0])))]
+        if O.is_local_r1(meta):
+            team = pd.read_csv(B_META.parent.parent / "evidence/annual_own_scores.csv").assign(method="B")
+        else:
+            team = pd.read_csv(REPO / "docs/common64_tables/final_scores.csv")
+            team = team[team.h.isin(L.H)][["model", "h", "mae_station_equal"]]
+            team["method"] = np.where(team.model.str.startswith("B"), "B", "ref")
+            team = team[(team.method.eq("B")) | (team.model.eq(team.h.map(lambda h: L.REF[h][0]))) ]
         ann = ann.merge(team[["h", "method", "mae_station_equal"]].rename(
             columns={"mae_station_equal": "team_saved_mae_station_equal"}), on=["h", "method"], how="left")
     except FileNotFoundError:
         ann["team_saved_mae_station_equal"] = np.nan
     ann["abs_diff"] = (ann.mae_station_equal_own - ann.team_saved_mae_station_equal).abs()
+    ann["reconciliation_source"] = "published_local_R1_annual_own_scores" if O.is_local_r1(meta) else "historical_teammate_scores"
+    if O.is_local_r1(meta):
+        ann = ann.rename(columns={"team_saved_mae_station_equal": "r1_saved_mae_station_equal"})
     ann.to_csv(OUT / "check_annual_reconciliation.csv", index=False)
 
     git = lambda *c: subprocess.run(["git", "-C", str(REPO), *c], capture_output=True, text=True).stdout.strip()
     manifest = {
         "purpose": "post-hoc 64-target analysis, no training",
+        "model_source": meta.get("model_source", "historical_teammate_common64"),
+        "output_directory": str(OUT),
+        "historical_outputs_preserved": O.is_local_r1(meta),
         "code_commit": git("rev-parse", "HEAD"), "analysis_code": {p.name: L.sha256(p) for p in sorted(HERE.glob("*.py"))},
         "roster": {"zip": Path(a.roster_zip).name, "zip_sha256": L.sha256(a.roster_zip), "target_set_id": keys["target_set_id"],
                    "version": keys.get("version"), "n": 64, "includes": MUST_IN, "excludes": MUST_OUT,
@@ -327,17 +341,20 @@ def main():
                         "ci": "7-day KST date blocks of tau (anchor 1970-01-01 KST), 1000 reps, seed 11; same draw for all "
                               "member stations and both methods; min 5 blocks, min 900 valid reps; no multiple-comparison correction",
                         "expected_per_site": {"0": 2928, "3": 2927, "6": 2926, "12": 2924}, "expected_total": 749120},
-        "training_exclusion_evidence": {
-            "B_meta_targets_equal_roster": True,
-            "code_path": "final/experiments.py (scheme=common, 64 targets -> one round holding all 64; TARGETS64 extra "
-                         "input stations appended); final/data.py internal_validation_manifest excludes held-out targets "
-                         "and the frozen 120 from internal tuning",
-            "not_verifiable_here": "the run did not save its actual training-station or internal-validation key lists; "
-                                   "exclusion is confirmed from meta.json design/targets and the code path, not from a run log",
-        },
-        "val_2023_appendix": "not produced: the 64-target B val predictions are not in the repository (README: val models not saved)",
+        "training_exclusion_evidence": exclusion_evidence,
+        "val_2023_appendix": ("not produced: local R1 deliberately skips external 2023 target refits; internal 2023 tuning is retained"
+                              if O.is_local_r1(meta) else "not produced: historical Common64 B external val predictions not bundled"),
     }
     (OUT / "analysis_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    if O.is_local_r1(meta):
+        report = ["# 로컬 R1 지역·계절·지평 분석", "",
+                  "현재 로컬 R1의 새 분석입니다. 과거 팀원 모델 outputs와 상위 RESULTS.md는 보존했습니다.",
+                  "모델·분할 근거는 analysis_manifest.json, 계절별 대응 성능은 paired_station_season_h.csv를 확인해 주세요.",
+                  "아래 연간 값은 방법별 자체 유효 사례의 지점 동일 가중 MAE입니다. 개선율은 공통 사례 표를 사용합니다.", "",
+                  "| 지평 | 방법 | 연간 자체 MAE |", "|---|---|---:|"]
+        for r in ann.itertuples():
+            report.append(f"| {r.h} | {'R1' if r.method == 'B' else '주 기준선'} | {r.mae_station_equal_own:.6f} |")
+        (OUT / "RESULTS.md").write_text("\n".join(report)+"\n", encoding="utf-8")
     print(json.dumps(truth_check), "\n", ann.round(4).to_string(index=False))
 
 

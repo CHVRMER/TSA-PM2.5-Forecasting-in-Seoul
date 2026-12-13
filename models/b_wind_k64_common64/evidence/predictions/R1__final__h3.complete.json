@@ -1,0 +1,11 @@
+{
+  "identity": "cda76c8b08d1ead4b00b868e0ce2073593802591ecc0b3d981b4d701047be9ba",
+  "contract_id": "d8588e72c2bfa0cf4f85e7a86dd170ec9fc1e7c81d42ad3431b90ef3c033cbd0",
+  "sha256": "5c56d8d022689e7dc11faf3891216f05b75bc1ff14938b76911e06528e5b38df",
+  "rows": 187328,
+  "rounds": 975,
+  "best_iteration": 887,
+  "model_file": "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\fits\\R1\\h3\\final\\model.txt",
+  "reused_model": false,
+  "resumed": false
+}

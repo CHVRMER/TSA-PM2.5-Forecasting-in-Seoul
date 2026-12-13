@@ -1,3 +1,7 @@
+**공동 실험의 필수 통제:** [검증 분할·체크포인트·입력·학습·평가 통제 규칙](docs/EXPERIMENT_CONTROLS_COMMON64_R1_20261213.md)을 팀원과 AI가 실행 전에 확인해 주세요.
+
+**2026-12-13 Common64 기준 모델 교체:** 이후 64곳 LightGBM Wind-K64 성능·SHAP·피처 제거·불균형 분석은 **피처 제거 실험과 내부 검증 분할이 동일한 로컬 R1**을 사용합니다. 기존 팀원 64곳 모델 파일을 교체했으며 최종 모델 4개, 검증 선택·체크포인트, 실제 입력·예측·분할을 함께 제공합니다. [모델과 재현 명령](models/b_wind_k64_common64/README.md), [실행 계약·성과·과거 결과 구분](docs/LIGHTGBM_COMMON64_LOCAL_R1_20261213.md)을 우선 확인해 주세요. 기본 추론은 `python scripts/predict_b_wind_k64.py --targets 64 --verify-only`입니다. 기존 12곳 모델과 팀원 실행의 분석 결과는 과거 기록으로 보존하며 현재 R1 결과와 혼용하지 않습니다.
+
 # 센서가 없는 지점의 PM₂.₅ 추정·예측
 
 **LightGBM 완료 기록과 서버 재개:** [2026-12-10 인수인계](handoff/lightgbm_20261210/README.md). s08·A 검증 완료, B Local-Full 부분 완료 기록과 입력 복원 방법을 제공합니다.

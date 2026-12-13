@@ -1,0 +1,1217 @@
+{
+  "parent_and_r1_reference_contract_exact_match": true,
+  "contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+  "target_count": 64,
+  "split_counts": {
+    "train_keys": 305,
+    "validation_keys": 77,
+    "outer_train_keys": 440,
+    "excluded": 199
+  },
+  "selector": {
+    "method": "wind",
+    "k": 64,
+    "radius_km": 50.0,
+    "lambda": 1.0,
+    "calm_ms": 1.5,
+    "pool_factor": 3,
+    "idw_power": 2.0
+  },
+  "prediction_units": 24,
+  "reference_files": [
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h0.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h3.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h6.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h12.parquet"
+  ],
+  "comparison_status": "complete_comparison",
+  "groups": {
+    "G1": {
+      "name": "국내 PM 이력",
+      "n_removed": 96,
+      "n_retained": 191,
+      "removed": [
+        "cell00_l1",
+        "cell01_l1",
+        "cell02_l1",
+        "cell03_l1",
+        "cell04_l1",
+        "cell05_l1",
+        "cell06_l1",
+        "cell07_l1",
+        "cell08_l1",
+        "cell09_l1",
+        "cell10_l1",
+        "cell11_l1",
+        "cell12_l1",
+        "cell13_l1",
+        "cell14_l1",
+        "cell15_l1",
+        "cell16_l1",
+        "cell17_l1",
+        "cell18_l1",
+        "cell19_l1",
+        "cell20_l1",
+        "cell21_l1",
+        "cell22_l1",
+        "cell23_l1",
+        "cell24_l1",
+        "cell25_l1",
+        "cell26_l1",
+        "cell27_l1",
+        "cell28_l1",
+        "cell29_l1",
+        "cell30_l1",
+        "cell31_l1",
+        "cell00_l3",
+        "cell01_l3",
+        "cell02_l3",
+        "cell03_l3",
+        "cell04_l3",
+        "cell05_l3",
+        "cell06_l3",
+        "cell07_l3",
+        "cell08_l3",
+        "cell09_l3",
+        "cell10_l3",
+        "cell11_l3",
+        "cell12_l3",
+        "cell13_l3",
+        "cell14_l3",
+        "cell15_l3",
+        "cell16_l3",
+        "cell17_l3",
+        "cell18_l3",
+        "cell19_l3",
+        "cell20_l3",
+        "cell21_l3",
+        "cell22_l3",
+        "cell23_l3",
+        "cell24_l3",
+        "cell25_l3",
+        "cell26_l3",
+        "cell27_l3",
+        "cell28_l3",
+        "cell29_l3",
+        "cell30_l3",
+        "cell31_l3",
+        "cell00_l6",
+        "cell01_l6",
+        "cell02_l6",
+        "cell03_l6",
+        "cell04_l6",
+        "cell05_l6",
+        "cell06_l6",
+        "cell07_l6",
+        "cell08_l6",
+        "cell09_l6",
+        "cell10_l6",
+        "cell11_l6",
+        "cell12_l6",
+        "cell13_l6",
+        "cell14_l6",
+        "cell15_l6",
+        "cell16_l6",
+        "cell17_l6",
+        "cell18_l6",
+        "cell19_l6",
+        "cell20_l6",
+        "cell21_l6",
+        "cell22_l6",
+        "cell23_l6",
+        "cell24_l6",
+        "cell25_l6",
+        "cell26_l6",
+        "cell27_l6",
+        "cell28_l6",
+        "cell29_l6",
+        "cell30_l6",
+        "cell31_l6"
+      ]
+    },
+    "G2": {
+      "name": "모델 바람 입력",
+      "n_removed": 7,
+      "n_retained": 280,
+      "removed": [
+        "u10",
+        "v10",
+        "ws",
+        "wd",
+        "westerly",
+        "calm",
+        "wind_sector"
+      ]
+    },
+    "G3": {
+      "name": "기압",
+      "n_removed": 4,
+      "n_retained": 283,
+      "removed": [
+        "psfc",
+        "mslp",
+        "d3_psfc",
+        "d3_mslp"
+      ]
+    },
+    "G4": {
+      "name": "기온·습도·강수 관련 정보",
+      "n_removed": 9,
+      "n_retained": 278,
+      "removed": [
+        "t2m",
+        "rh2m",
+        "prcp",
+        "prcp6h",
+        "prcp_strict",
+        "rain3h_complete",
+        "rain3h_assumedzero_count",
+        "rain3h_coverage_hours",
+        "d3_t2m"
+      ]
+    },
+    "G5": {
+      "name": "중국 블록 전체",
+      "n_removed": 21,
+      "n_retained": 266,
+      "removed": [
+        "CN_LIAONING_l0",
+        "CN_LIAONING_l6",
+        "CN_LIAONING_l12",
+        "CN_LIAONING_l24",
+        "CN_LIAONING_n",
+        "CN_LIAONING_km",
+        "CN_LIAONING_bearing",
+        "CN_SHANDONG_l0",
+        "CN_SHANDONG_l6",
+        "CN_SHANDONG_l12",
+        "CN_SHANDONG_l24",
+        "CN_SHANDONG_n",
+        "CN_SHANDONG_km",
+        "CN_SHANDONG_bearing",
+        "CN_JILIN_l0",
+        "CN_JILIN_l6",
+        "CN_JILIN_l12",
+        "CN_JILIN_l24",
+        "CN_JILIN_n",
+        "CN_JILIN_km",
+        "CN_JILIN_bearing"
+      ]
+    },
+    "G6": {
+      "name": "지형·토지피복·해안",
+      "n_removed": 74,
+      "n_retained": 213,
+      "removed": [
+        "coastal",
+        "elev",
+        "relief_1km",
+        "relief_5km",
+        "slope_deg",
+        "urban_1km",
+        "green_1km",
+        "urban_3km",
+        "green_3km",
+        "coast_km",
+        "cell00_dz",
+        "cell00_barrier",
+        "cell01_dz",
+        "cell01_barrier",
+        "cell02_dz",
+        "cell02_barrier",
+        "cell03_dz",
+        "cell03_barrier",
+        "cell04_dz",
+        "cell04_barrier",
+        "cell05_dz",
+        "cell05_barrier",
+        "cell06_dz",
+        "cell06_barrier",
+        "cell07_dz",
+        "cell07_barrier",
+        "cell08_dz",
+        "cell08_barrier",
+        "cell09_dz",
+        "cell09_barrier",
+        "cell10_dz",
+        "cell10_barrier",
+        "cell11_dz",
+        "cell11_barrier",
+        "cell12_dz",
+        "cell12_barrier",
+        "cell13_dz",
+        "cell13_barrier",
+        "cell14_dz",
+        "cell14_barrier",
+        "cell15_dz",
+        "cell15_barrier",
+        "cell16_dz",
+        "cell16_barrier",
+        "cell17_dz",
+        "cell17_barrier",
+        "cell18_dz",
+        "cell18_barrier",
+        "cell19_dz",
+        "cell19_barrier",
+        "cell20_dz",
+        "cell20_barrier",
+        "cell21_dz",
+        "cell21_barrier",
+        "cell22_dz",
+        "cell22_barrier",
+        "cell23_dz",
+        "cell23_barrier",
+        "cell24_dz",
+        "cell24_barrier",
+        "cell25_dz",
+        "cell25_barrier",
+        "cell26_dz",
+        "cell26_barrier",
+        "cell27_dz",
+        "cell27_barrier",
+        "cell28_dz",
+        "cell28_barrier",
+        "cell29_dz",
+        "cell29_barrier",
+        "cell30_dz",
+        "cell30_barrier",
+        "cell31_dz",
+        "cell31_barrier"
+      ]
+    }
+  },
+  "fits": [
+    {
+      "group": "G1",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1420,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G1",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 863,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G1",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 634,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G1",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 277,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G2",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1511,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G2",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 863,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G2",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 605,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G2",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 256,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G3",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1453,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G3",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 970,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G3",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 794,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G3",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 272,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G4",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1719,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G4",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1001,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G4",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 859,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G4",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 297,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G5",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1216,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G5",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 774,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G5",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 280,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G5",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 125,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G6",
+      "h": 0,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 1302,
+        "r1_total_rounds": 1609
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G6",
+      "h": 3,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 619,
+        "r1_total_rounds": 975
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G6",
+      "h": 6,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 589,
+        "r1_total_rounds": 588
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    },
+    {
+      "group": "G6",
+      "h": 12,
+      "tuning": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 2000,
+        "r1_total_rounds": 2000
+      },
+      "final": {
+        "checks": {
+          "n_train": true,
+          "n_validation": true,
+          "params": true,
+          "patience": true,
+          "metric": true,
+          "train_y_sha256": true,
+          "valid_station_digest": true,
+          "valid_y_sha256": true,
+          "source_table_identity_matches": true,
+          "projection_matches_manifest": true
+        },
+        "total_rounds": 204,
+        "r1_total_rounds": 167
+      },
+      "prediction_sha_valid": true,
+      "prediction_contract_matches": true
+    }
+  ],
+  "issues": [],
+  "comparison_status_counts": {
+    "ready": 24
+  },
+  "baseline_status_counts": {
+    "pending_baseline": 24
+  },
+  "ci_status_counts": {
+    "ok_pointwise_fixed_sites_dates": 14376,
+    "missing_target_data": 144,
+    "insufficient_blocks": 96
+  },
+  "notes": [
+    "local_reference_units=0 is expected: 4 external R1 prediction files are linked.",
+    "pending_baseline concerns optional A-IDW/spatial-persistence only; R1 ablation comparisons are ready.",
+    "G2 removes model wind columns but keeps original Wind-K selector and PM cell inputs.",
+    "Bootstrap uses actual target KST date //7 calendar blocks, matching draws across sites and groups, 1000 replicates; fixed sites/model, pointwise intervals, no training uncertainty or multiplicity correction.",
+    "R1 and ablation rounds are tuned independently under identical split, params, patience and max budget.",
+    "Ablation bootstrap RNG tag lacks filter_name, whereas prior NI audit includes all; tiny differences in G5 confidence bounds are expected, point estimates must match."
+  ]
+}

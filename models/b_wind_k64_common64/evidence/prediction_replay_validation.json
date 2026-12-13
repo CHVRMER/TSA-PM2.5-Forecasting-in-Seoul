@@ -1,0 +1,68 @@
+{
+  "status": "verified",
+  "model_dir": "models/b_wind_k64_common64/final",
+  "model_source": "local_R1",
+  "train_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "predict_year": 2024,
+  "rows": 749120,
+  "checks": {
+    "models": {
+      "0": {
+        "rows": 187392,
+        "num_iterations": 1609,
+        "model_sha256": "8596df3129d40fa7685323568516a4d6927e3613e3ffdf45d617db425efefb94"
+      },
+      "3": {
+        "rows": 187328,
+        "num_iterations": 975,
+        "model_sha256": "97ee244a617eb3c5d9d41be924fa8947b86395e88babbf008ad8219020061489"
+      },
+      "6": {
+        "rows": 187264,
+        "num_iterations": 588,
+        "model_sha256": "5b54ab060a125c57ab47c6edd5705afdd505ab5109a34febde331339542c2b7a"
+      },
+      "12": {
+        "rows": 187136,
+        "num_iterations": 167,
+        "model_sha256": "67558f299aedc360729d6cdf21c0baceea69dbe50a251ed4d274fd97c25d7905"
+      }
+    },
+    "input_encoding": "numeric_codes",
+    "year_policy": "same_origin_year",
+    "prediction_comparison": {
+      "status": "verified",
+      "rows": 749120,
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0,
+      "absolute_tolerance": 1e-9
+    },
+    "scores": {
+      "0": {
+        "mae_station_equal": 4.060640620297439,
+        "n_valid": 175253,
+        "n_stations": 64
+      },
+      "3": {
+        "mae_station_equal": 4.6729182732708505,
+        "n_valid": 175189,
+        "n_stations": 64
+      },
+      "6": {
+        "mae_station_equal": 5.498664931992701,
+        "n_valid": 175126,
+        "n_stations": 64
+      },
+      "12": {
+        "mae_station_equal": 6.559629409810157,
+        "n_valid": 175000,
+        "n_stations": 64
+      }
+    }
+  },
+  "verify_only": true
+}

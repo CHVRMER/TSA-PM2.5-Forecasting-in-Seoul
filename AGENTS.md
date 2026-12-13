@@ -1,3 +1,9 @@
+Read `docs/EXPERIMENT_CONTROLS_COMMON64_R1_20261213.md` before any new Common64 B analysis or retraining. Matching validation checkpoints means matching actual split/data/selection protocol, not copying R1 weights or rounds to changed-input models.
+
+# Current Common64 B model override — 2026-12-13
+
+The user explicitly retired the teammate-trained Common64 LightGBM Wind-K64 and authorized replacing its published files with the completed local R1 whose actual internal validation split matches feature ablations. For all new Common64 B performance/SHAP/ablation/network analyses, read `docs/LIGHTGBM_COMMON64_LOCAL_R1_20261213.md` and `models/b_wind_k64_common64/README.md` first. R1 is seed11, 287 features, split305/77/440, final rounds1609/975/588/167 for h0/3/6/12. Its numeric categorical codes must not be re-encoded as strings. The predictor defaults to64; use `--targets 12` explicitly for historical12. Published final/tuning models, committed checkpoint generations, exact evaluation inputs/predictions and provenance under `models/b_wind_k64_common64/` are a narrow user-authorized version-control exception to the generic model-output exclusion below. Preserve byte identities and `.gitattributes`. Do not publish live locks, raw intermediate matrices or credentials. The existing Common64 teammate score tables/seasonal analyses are historical and are marked as such; do not relabel them as R1. Other A/C/D, common12 and frozen data artifacts are unchanged.
+
 # Repository guide for coding agents
 
 ## Read first

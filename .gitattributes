@@ -28,3 +28,6 @@
 
 # User-requested completed DCRNN result evidence is byte-exact.
 /results/dcrnn_common12_20261210/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# User-authorized canonical R1 models, checkpoints and evidence require exact bytes.
+/models/b_wind_k64_common64/** -text -whitespace

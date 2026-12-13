@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "synthetic_tests": {
+    "command": "python -B -X utf8 scripts/test_predict_b_wind_k64.py",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "training_performed": false,
+    "coverage": [
+      "original numeric category codes including -1 and NaN",
+      "invalid numeric categories rejected",
+      "historical pandas category encoding preserved",
+      "duplicate and missing feature columns rejected",
+      "origin/verification same-year filtering for canonical R1",
+      "timezone-aware keys and unique origin keys",
+      "strict prediction key coverage and numerical comparison",
+      "model checksum mismatch rejected",
+      "batch and thread options reach prediction",
+      "verify-only produces no file modifications",
+      "custom inputs are not falsely labeled bundled replay"
+    ]
+  },
+  "actual_historical_common12_final_replay": {
+    "status": "verified",
+    "rows": 140544,
+    "rows_per_horizon": 35136,
+    "max_abs_diff_saved_boosters_predictions": 0.0,
+    "mae_station_equal": {
+      "0": 3.6007909250482064,
+      "3": 4.301472867013374,
+      "6": 5.1695553608044085,
+      "12": 6.281187722221628
+    },
+    "input_encoding": "raw_categories",
+    "year_policy": "historical_all_origins",
+    "verify_only": true,
+    "source_modified": false,
+    "model_training_performed": false,
+    "note": "The separately saved original Modal predictions are informational; exact replay is against predictions.parquet produced by the bundled refitted boosters."
+  },
+  "canonical_r1_full_replay": {
+    "status": "verified",
+    "model_dir": "models/b_wind_k64_common64/final",
+    "model_source": "local_R1",
+    "train_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "predict_year": 2024,
+    "rows": 749120,
+    "checks": {
+      "models": {
+        "0": {
+          "rows": 187392,
+          "num_iterations": 1609,
+          "model_sha256": "8596df3129d40fa7685323568516a4d6927e3613e3ffdf45d617db425efefb94"
+        },
+        "3": {
+          "rows": 187328,
+          "num_iterations": 975,
+          "model_sha256": "97ee244a617eb3c5d9d41be924fa8947b86395e88babbf008ad8219020061489"
+        },
+        "6": {
+          "rows": 187264,
+          "num_iterations": 588,
+          "model_sha256": "5b54ab060a125c57ab47c6edd5705afdd505ab5109a34febde331339542c2b7a"
+        },
+        "12": {
+          "rows": 187136,
+          "num_iterations": 167,
+          "model_sha256": "67558f299aedc360729d6cdf21c0baceea69dbe50a251ed4d274fd97c25d7905"
+        }
+      },
+      "input_encoding": "numeric_codes",
+      "year_policy": "same_origin_year",
+      "prediction_comparison": {
+        "status": "verified",
+        "rows": 749120,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0,
+        "absolute_tolerance": 1e-09
+      },
+      "scores": {
+        "0": {
+          "mae_station_equal": 4.060640620297439,
+          "n_valid": 175253,
+          "n_stations": 64
+        },
+        "3": {
+          "mae_station_equal": 4.6729182732708505,
+          "n_valid": 175189,
+          "n_stations": 64
+        },
+        "6": {
+          "mae_station_equal": 5.498664931992701,
+          "n_valid": 175126,
+          "n_stations": 64
+        },
+        "12": {
+          "mae_station_equal": 6.559629409810157,
+          "n_valid": 175000,
+          "n_stations": 64
+        }
+      }
+    },
+    "verify_only": true
+  }
+}

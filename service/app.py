@@ -135,7 +135,7 @@ def point(lon: float, lat: float, origin: int):
             "too_far": bool(d[i] > s["meta"]["grid_km"])}
 
 
-WHATIF_MODEL = "model.pkl"          # becomes model_kr.pkl with the KR-only live model
+WHATIF_MODEL = "model_kr.pkl"       # KR-only live model (R1 split, 64 sites held out)
 MAX_OFF = 5
 _whatif_lock = threading.Lock()
 

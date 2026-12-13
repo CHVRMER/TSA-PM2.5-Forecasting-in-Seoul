@@ -167,7 +167,15 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
         target_set = set(targets)
         rounds = [[k for k in group if k in target_set] for group in rounds]
         rounds = [group for group in rounds if group]
-        if set(k for group in rounds for k in group) != target_set:
+        extra = target_set - set(k for group in rounds for k in group)
+        if extra and scheme == "common" and len(targets) == 64:
+            # TARGETS64 adds input stations outside the frozen list; all are held out of training.
+            m = F.master()
+            ok = set(m.station_key[m.country.eq("KR") & m.is_input])
+            if not extra <= ok:
+                raise ValueError(f"64-target stations are not domestic input stations: {sorted(extra - ok)}")
+            rounds = [rounds[0] + sorted(extra)] if rounds else [sorted(extra)]
+        elif extra:
             raise ValueError("--targets must be in the frozen evaluation target list")
     rounds = rounds[:1] if quick else rounds
     if not rounds:
@@ -175,8 +183,8 @@ def _run(model, setting, scheme="loso", phase="val", scenario="loso", seeds=(11,
     context = {"model": model, "setting": setting, "method": cfg["method"], "scheme": scheme,
                "scenario": scenario, "horizons": C.HORIZONS, "quick": quick, "a_extended": a_extended}
     if scheme == "common":
-        from final.common_protocol import DESIGN
-        context.update(experiment_design=DESIGN, common_targets=targets,
+        from final.common_protocol import design_for
+        context.update(experiment_design=design_for(targets), common_targets=targets,
                        training_exclusion="all_common_targets", evaluation_exclusion="current_target_only")
         print(f"{model} COMMON: {len(targets)} training-held-out sites; one fit per setting/phase; evaluation hides only current target", flush=True)
     if model in ("C", "D"):

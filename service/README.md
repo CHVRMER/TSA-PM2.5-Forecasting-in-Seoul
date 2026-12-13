@@ -73,3 +73,12 @@ API: `/api/meta`, `/api/field?origin=&h=&band=q10|q50|q90`, `/api/stations?time=
 | 12 | 6.48 | 7.28 | 0.890 | 6.56 | 0.988 | 0.73 |
 
 중국 입력을 빼도 R1과 1–2% 안에서 같아, 실시간 지도에 써도 정확도 손해가 거의 없습니다. 80% 구간은 실제로 73–75%만 덮으므로 조금 좁습니다.
+
+### 공개 링크로 띄우기 (이 PC + Cloudflare 임시 터널)
+
+```powershell
+$env:AIRKOREA_KEY = "<에어코리아 키>"; $env:KMA_AUTH_KEY = "<기상청 키>"   # 이 창에서만, 파일에 쓰지 않음
+powershell -ExecutionPolicy Bypass -File service\start_demo.ps1            # 실시간 갱신 없이: -NoLive
+```
+
+서버(127.0.0.1:8000), 매시 실시간 갱신, `cloudflared` 임시 터널을 함께 켜고 `https://….trycloudflare.com` 주소를 출력합니다. 창을 닫으면 모두 멈추고, 주소는 켤 때마다 바뀝니다. 계정 없는 임시 터널이라 가동 보장이 없고, 429가 나면 스크립트가 기다렸다 다시 시도합니다. 켜 둔 동안 PC 절전을 끄세요. 로그는 `service/store/demo_logs/`.

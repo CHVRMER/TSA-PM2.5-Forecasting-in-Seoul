@@ -16,11 +16,13 @@ class LiveParsing(unittest.TestCase):
         self.assertTrue(np.isnan(d.pm25[1]))
 
     def test_map_keys(self):
-        master = pd.DataFrame({"country": ["KR", "KR", "CN"], "sido": ["서울", "부산", None],
-                               "station_name": ["중구", "중구", "X"], "station_key": ["KR:1", "KR:2", "CN:1"]})
-        obs = pd.DataFrame({"sido": ["부산", "서울", "대구"], "station_name": ["중구", "중구", "없음"], "pm25": [1.0, 2.0, 3.0]})
+        master = pd.DataFrame({"country": ["KR", "KR", "KR", "CN"], "sido": ["서울", "부산", "울산", None],
+                               "station_name": ["중구", "중구", "부곡동", "X"], "station_id": ["1", "2", "3", "9"],
+                               "station_key": ["KR:1", "KR:2", "KR:3", "CN:1"]})
+        obs = pd.DataFrame({"sido": ["부산", "서울", "대구", "울산"], "station_name": ["중구", "중구", "없음", "새이름"],
+                            "station_code": [None, None, None, "3"], "pm25": [1.0, 2.0, 3.0, 4.0]})
         out, unmatched = map_keys(obs, master)
-        self.assertEqual(sorted(out.station_key), ["KR:1", "KR:2"])
+        self.assertEqual(sorted(out.station_key), ["KR:1", "KR:2", "KR:3"])   # code wins over a renamed station
         self.assertEqual(unmatched, 1)
 
     def test_kma_rain_and_wind(self):

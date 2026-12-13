@@ -40,10 +40,13 @@ TZ = "Asia/Seoul"
 # ------------------------------------------------------------------------------------------ fetch / parse
 def _get(name, base, params):
     """GET without ever putting the key into an error message or log."""
-    try:
-        return urllib.request.urlopen(base + urllib.parse.urlencode(params), timeout=60).read()
-    except Exception as e:                                    # str(e) may echo the URL: report the type only
-        raise RuntimeError(f"{name} request failed ({type(e).__name__})") from None
+    for attempt in range(3):
+        try:
+            return urllib.request.urlopen(base + urllib.parse.urlencode(params), timeout=180).read()
+        except Exception as e:                                # str(e) may echo the URL: report the type only
+            err = type(e).__name__
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f"{name} request failed ({err})")
 
 
 def parse_airkorea(items):
@@ -52,6 +55,7 @@ def parse_airkorea(items):
     t = d.dataTime.str.replace(" 24:00", " 00:00")
     time_kst = pd.to_datetime(t, format="%Y-%m-%d %H:%M") + pd.to_timedelta(d.dataTime.str.endswith("24:00") * 1, unit="D")
     return pd.DataFrame({"sido": d.sidoName, "station_name": d.stationName,
+                         "station_code": d.stationCode.astype(str) if "stationCode" in d else pd.NA,
                          "time_kst": time_kst.dt.tz_localize(TZ),
                          "pm25": pd.to_numeric(d.pm25Value, errors="coerce").where(lambda s: s >= 0)})
 
@@ -59,7 +63,7 @@ def parse_airkorea(items):
 def airkorea():
     key = urllib.parse.unquote(os.environ["AIRKOREA_KEY"])    # portal gives encoded and decoded keys; use decoded
     raw = _get("AirKorea", AK_URL, {"serviceKey": key, "returnType": "json", "numOfRows": 1000, "pageNo": 1,
-                                    "sidoName": "전국", "ver": "1.0"})
+                                    "sidoName": "전국", "ver": "1.5"})   # 1.5 adds stationCode
     try:
         items = json.loads(raw)["response"]["body"]["items"]
     except (ValueError, KeyError):
@@ -68,9 +72,13 @@ def airkorea():
 
 
 def map_keys(obs, master):
-    """Attach station_key by (sido, station_name); unmatched rows are dropped and counted."""
-    m = master[master.country.eq("KR")][["sido", "station_name", "station_key"]]
-    out = obs.merge(m, on=["sido", "station_name"], how="left")
+    """Attach station_key by AirKorea station code (= station_id), else by (sido, station_name); count the rest."""
+    m = master[master.country.eq("KR")]
+    by_code = dict(zip(m.station_id.astype(str), m.station_key))
+    by_name = dict(zip(zip(m.sido, m.station_name), m.station_key))
+    code = obs.station_code if "station_code" in obs else pd.Series(pd.NA, index=obs.index)
+    out = obs.assign(station_key=[by_code.get(str(c)) or by_name.get((s, n))
+                                  for c, s, n in zip(code, obs.sido, obs.station_name)])
     return out.dropna(subset=["station_key"]), int(out.station_key.isna().sum())
 
 

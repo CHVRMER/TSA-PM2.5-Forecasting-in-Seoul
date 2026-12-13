@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import numpy as np
@@ -38,3 +39,20 @@ class LiveParsing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Backfill(unittest.TestCase):
+    def test_same_name_keeps_requested_code(self):
+        from unittest import mock
+        from service import backfill
+        items = [{"dataTime": "2026-12-13 24:00", "stationName": "중구", "stationCode": "111121", "pm25Value": "12"},
+                 {"dataTime": "2026-12-13 24:00", "stationName": "중구", "stationCode": "221111", "pm25Value": "30"}]
+        raw = json.dumps({"response": {"header": {"resultCode": "00"}, "body": {"items": items}}}).encode()
+        with mock.patch.object(backfill, "_get", return_value=raw), mock.patch.dict("os.environ", {"AIRKOREA_KEY": "k"}):
+            d = backfill.ak_station("중구", "221111")
+        self.assertEqual(d.pm25.tolist(), [30.0])
+        self.assertEqual(str(d.time_kst.iat[0]), "2026-12-14 00:00:00+09:00")
+        quota = json.dumps({"response": {"header": {"resultCode": "22"}}}).encode()
+        with mock.patch.object(backfill, "_get", return_value=quota), mock.patch.dict("os.environ", {"AIRKOREA_KEY": "k"}):
+            self.assertRaises(backfill.Quota, backfill.ak_station, "중구", "1")
+

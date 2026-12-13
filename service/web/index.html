@@ -8,18 +8,22 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   html, body { margin: 0; height: 100%; font-family: "Malgun Gothic", system-ui, sans-serif; }
-  #map { position: absolute; inset: 0 0 92px 0; }
-  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; padding: 8px 14px; box-sizing: border-box;
+  #map { position: absolute; inset: 0 0 118px 0; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 118px; padding: 8px 14px; box-sizing: border-box;
          background: #fff; border-top: 1px solid #ccc; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center; }
-  #when { font-weight: 600; min-width: 230px; }
-  #kind { font-size: 12px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+  #when { font-weight: 600; min-width: 170px; display: inline-block; }
+  .tag { font-size: 12px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
   .obs { background: #e8f0fe; color: #1a4fa0; } .fc { background: #fdecea; color: #a12a1a; }
+  #interp { background: #fff3cd; color: #7a5a00; display: none; }
   #slider { width: 100%; }
-  .hz button { margin-right: 4px; padding: 4px 10px; border: 1px solid #999; background: #f6f6f6; border-radius: 4px; cursor: pointer; }
-  .hz button.on { background: #333; color: #fff; border-color: #333; }
+  button { margin-right: 4px; padding: 4px 10px; border: 1px solid #999; background: #f6f6f6; border-radius: 4px; cursor: pointer; }
+  button.on { background: #333; color: #fff; border-color: #333; }
+  .grp { font-size: 12px; color: #555; margin: 0 4px 0 8px; }
+  #layers { grid-column: 1 / 3; }
   #legend { position: absolute; top: 10px; right: 10px; z-index: 1000; background: rgba(255,255,255,.92); padding: 8px 10px;
-            border-radius: 6px; font-size: 12px; line-height: 1.6; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+            border-radius: 6px; font-size: 12px; line-height: 1.6; box-shadow: 0 1px 4px rgba(0,0,0,.2); max-width: 210px; }
   #legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  .hatch { background: repeating-linear-gradient(135deg, #50001e 0 2px, transparent 2px 6px); border: 1px solid #50001e; }
   #note { grid-column: 1 / 4; font-size: 11px; color: #666; }
   #status { position: absolute; top: 10px; left: 50px; z-index: 1000; background: #fff3cd; padding: 6px 10px; border-radius: 6px; font-size: 13px; display: none; }
 </style>
@@ -27,93 +31,208 @@
 <body>
 <div id="map"></div>
 <div id="status"></div>
-<div id="legend">
-  <b>PM2.5 (µg/m³)</b><br>
-  <i style="background:#3b7ddd"></i>좋음 0–15<br>
-  <i style="background:#2fa84f"></i>보통 16–35<br>
-  <i style="background:#f0a020"></i>나쁨 36–75<br>
-  <i style="background:#d7301f"></i>매우나쁨 76+<br>
-  <span style="font-size:11px">■ 칸: 모델 추정·예측 (중앙값)<br>● 점: 측정소 실측</span>
-</div>
+<div id="legend"></div>
 <div id="bar">
-  <div><span id="when">불러오는 중…</span><span id="kind"></span></div>
+  <div><span id="when">불러오는 중…</span><span id="kind" class="tag"></span><span id="interp" class="tag">보간 화면</span></div>
   <input id="slider" type="range" min="0" max="0" value="0">
-  <div class="hz"><button id="play">▶</button><span id="hzs"></span></div>
+  <div><button id="play">▶</button><span class="grp">현재</span><span id="now"></span><span class="grp">예측</span><span id="fcs"></span></div>
+  <div id="layers"><span class="grp" style="margin-left:0">레이어</span></div>
+  <div><span class="grp">날짜</span><input id="date" type="date"></div>
   <div id="note"></div>
 </div>
 <script>
-const COLORS = [[0, [59, 125, 221]], [15, [47, 168, 79]], [35, [240, 160, 32]], [75, [215, 48, 31]], [150, [120, 20, 60]]];
-function color(v) {
-  if (v == null) return null;
-  for (let i = 1; i < COLORS.length; i++) {
-    const [a, ca] = COLORS[i - 1], [b, cb] = COLORS[i];
-    if (v <= b) { const f = (v - a) / (b - a); return `rgb(${ca.map((c, k) => Math.round(c + f * (cb[k] - c))).join(",")})`; }
+// All data addresses live here; a static-file mode only needs to swap these four.
+const DATA = {
+  meta: () => "/api/meta",
+  field: (i, h, band) => `/api/field?origin=${i}&h=${h}&band=${band}`,
+  stations: t => `/api/stations?time=${t}`,
+  point: (lon, lat, i) => `/api/point?lon=${lon}&lat=${lat}&origin=${i}`,
+};
+
+const PM = [[0, [59, 125, 221]], [15, [47, 168, 79]], [35, [240, 160, 32]], [75, [215, 48, 31]], [150, [120, 20, 60]]];
+const SPREAD = [[0, [247, 244, 249]], [10, [188, 189, 220]], [20, [128, 125, 186]], [40, [84, 39, 143]], [80, [40, 0, 80]]];
+function ramp(stops, v) {
+  if (v == null || isNaN(v)) return null;
+  for (let i = 1; i < stops.length; i++) {
+    const [a, ca] = stops[i - 1], [b, cb] = stops[i];
+    if (v <= b) { const f = Math.max(0, (v - a) / (b - a)); return ca.map((c, k) => Math.round(c + f * (cb[k] - c))); }
   }
-  return "rgb(120,20,60)";
+  return stops[stops.length - 1][1];
 }
-const fmt = t => new Date(t * 1000).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit" });
+const css = c => c && `rgb(${c.join(",")})`;
+const VERY_BAD = 75;
+const LAYERS = {
+  mid:    { name: "중앙값", bands: ["q50"] },
+  spread: { name: "불확실성 (q90 − q10)", bands: ["q10", "q90"] },
+  risk:   { name: "고농도 가능성", bands: ["q50", "q90"] },
+};
+const KST = 9 * 3600;
+const fmt = (t, min) => new Date(t * 1000).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
+  day: "2-digit", hour: "2-digit", ...(min ? { minute: "2-digit" } : {}) });
+const kstDate = t => new Date((t + KST) * 1000).toISOString().slice(0, 10);
 
 const map = L.map("map", { preferCanvas: true }).setView([36.3, 127.8], 7);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(map);
-const cells = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
-let meta, h = 0, timer = null;
+const dots = L.layerGroup();
+let meta, G, base, hatch, h = 0, layer = "mid", timer = null, cur = { i: 0, t: 0 };
+const $ = id => document.getElementById(id);
 
 async function get(url) { const r = await fetch(url); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
+const cache = new Map();
+function band(i, b) {                      // grid-shaped Float32Array (NaN = no estimate) for origin i, current h, band b
+  const key = `${i}/${h}/${b}`;
+  if (!cache.has(key)) cache.set(key, get(DATA.field(i, h, b)).then(f => {
+    const g = new Float32Array(G.W * G.H).fill(NaN);
+    f[b].forEach((v, j) => { if (v != null) g[G.idx[j]] = v; });
+    return g;
+  }));
+  return cache.get(key);
+}
 
-async function draw() {
-  const i = +document.getElementById("slider").value, origin = meta.origins[i], valid = origin + h * 3600;
-  document.getElementById("when").textContent = fmt(valid);
-  const k = document.getElementById("kind");
-  k.textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin)})` : "현재 추정";
-  k.className = h ? "fc" : "obs";
-  const f = await get(`/api/field?origin=${i}&h=${h}`);
-  cells.clearLayers();
-  const dy = meta.grid_km / 110.57 / 2, dx = meta.grid_km / (111.32 * Math.cos(36 * Math.PI / 180)) / 2;
-  f.q50.forEach((v, j) => {
-    const c = color(v); if (!c) return;
-    L.rectangle([[meta.lat[j] - dy, meta.lon[j] - dx], [meta.lat[j] + dy, meta.lon[j] + dx]],
-                { stroke: false, fillColor: c, fillOpacity: 0.55, interactive: false }).addTo(cells);
-  });
+// The store grid (final.unmonitored.make_grid) is a regular lon/lat lattice with far-from-station points dropped:
+// rebuild the full matrix from lon/lat. Leaflet stretches images linearly in Web Mercator, so rows are resampled
+// to Mercator spacing (otherwise mid-latitude cells drift ~half a cell north/south).
+function geometry() {
+  const dlat = meta.grid_km / 110.57, dlon = meta.grid_km / (111.32 * Math.cos(36 * Math.PI / 180));
+  const lon0 = Math.min(...meta.lon), lat0 = Math.min(...meta.lat);
+  const W = Math.round((Math.max(...meta.lon) - lon0) / dlon) + 1, H = Math.round((Math.max(...meta.lat) - lat0) / dlat) + 1;
+  const idx = meta.lon.map((x, j) => Math.round((meta.lat[j] - lat0) / dlat) * W + Math.round((x - lon0) / dlon));
+  const south = lat0 - dlat / 2, north = lat0 + (H - 0.5) * dlat;
+  const merc = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)), yN = merc(north), yS = merc(south);
+  const rowAt = n => Array.from({ length: n }, (_, k) =>
+    ((2 * Math.atan(Math.exp(yN - (k + 0.5) * (yN - yS) / n)) - Math.PI / 2) * 180 / Math.PI - lat0) / dlat);
+  G = { W, H, idx, rowAt, bounds: [[south, lon0 - dlon / 2], [north, lon0 + (W - 0.5) * dlon]] };
+}
+
+function sample(g, w, n) {                 // grid -> w x n image values; linear between rows, nearest across a hole
+  const rows = G.rowAt(n), out = new Float32Array(w * n), at = (r, c) => (r >= 0 && r < G.H ? g[r * G.W + c] : NaN);
+  for (let k = 0; k < n; k++) {
+    const r0 = Math.floor(rows[k]), f = rows[k] - r0;
+    for (let x = 0; x < w; x++) {
+      const c = Math.floor(x * G.W / w), a = at(r0, c), b = at(r0 + 1, c);
+      out[k * w + x] = isNaN(a) ? (f >= 0.5 ? b : NaN) : isNaN(b) ? (f < 0.5 ? a : NaN) : a + f * (b - a);
+    }
+  }
+  return out;
+}
+
+function paint(w, n, pixel) {              // pixel(x, k) -> [r,g,b,a] | null ; returns a data URL
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = n;
+  const ctx = cv.getContext("2d"), img = ctx.createImageData(w, n);
+  for (let k = 0; k < n; k++) for (let x = 0; x < w; x++) {
+    const p = pixel(x, k); if (p) img.data.set(p, (k * w + x) * 4);
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv.toDataURL();
+}
+
+async function render(i, t) {              // t in [0,1): blend origin i and i+1 (time interpolation, value space)
+  const bs = LAYERS[layer].bands, j = Math.min(i + 1, meta.origins.length - 1);
+  const A = await Promise.all(bs.map(b => band(i, b)));
+  const B = t > 0 ? await Promise.all(bs.map(b => band(j, b))) : A;
+  const v = Object.fromEntries(bs.map((b, n) => [b, A[n].map((a, m) => a + t * (B[n][m] - a))]));
+  const n = G.H * 3;
+  const val = layer === "spread" ? sample(v.q90.map((x, m) => x - v.q10[m]), G.W, n) : sample(v.q50, G.W, n);
+  const stops = layer === "spread" ? SPREAD : PM;
+  base.setUrl(paint(G.W, n, (x, k) => { const c = ramp(stops, val[k * G.W + x]); return c && [...c, 255]; }));
+  if (layer === "risk") {                  // crisp diagonal hatch where q90 >= 75: >=10% chance of 매우나쁨
+    const s = 8, hw = G.W * s, hn = G.H * s, q90 = sample(v.q90, hw, hn);
+    hatch.setUrl(paint(hw, hn, (x, k) => q90[k * hw + x] >= VERY_BAD && (x + k) % 7 < 2 ? [80, 0, 30, 230] : null));
+    hatch.setOpacity(1);
+  } else hatch.setOpacity(0);
+}
+
+async function draw(i = +$("slider").value, t = 0) {
+  cur = { i, t };
+  const origin = meta.origins[i] + t * 3 * 3600, valid = origin + h * 3600;
+  $("when").textContent = fmt(valid, t > 0);
+  $("kind").textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin, t > 0)})` : "현재 추정";
+  $("kind").className = "tag " + (h ? "fc" : "obs");
+  $("interp").style.display = t > 0 ? "inline" : "none";
+  $("date").value = kstDate(meta.origins[i]);
+  await render(i, t);
+  if (t > 0) return;                       // station dots only at real hours
   dots.clearLayers();
   try {
-    const s = await get(`/api/stations?time=${valid}`);
+    const s = await get(DATA.stations(valid));
     s.pm25.forEach((v, j) => {
       if (v == null) return;
-      L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: color(v), fillOpacity: 1 })
+      L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: css(ramp(PM, v)), fillOpacity: 1 })
         .bindTooltip(`${s.keys[j]}: ${v} µg/m³ (실측)`).addTo(dots);
     });
   } catch (e) { /* future hours have no observations */ }
 }
 
+function legend() {
+  const pm = `<i style="background:#3b7ddd"></i>좋음 0–15<br><i style="background:#2fa84f"></i>보통 16–35<br>` +
+             `<i style="background:#f0a020"></i>나쁨 36–75<br><i style="background:#d7301f"></i>매우나쁨 76+<br>`;
+  const body = {
+    mid: `<b>PM2.5 중앙값 (µg/m³)</b><br>${pm}`,
+    spread: `<b>불확실성: q90 − q10 (µg/m³)</b><br>` + [0, 10, 20, 40].map(v => `<i style="background:${css(ramp(SPREAD, v))}"></i>${v}${v === 40 ? "+" : ""}`).join("<br>") +
+            `<br><span style="font-size:11px">80% 구간의 폭. 넓을수록 모델이 확신하지 못함</span><br>`,
+    risk: `<b>고농도 가능성</b><br><i class="hatch"></i>10% 이상 확률로 매우나쁨<br><span style="font-size:11px">(q90 ≥ 75 µg/m³ 인 칸에 빗금, 바탕은 중앙값)</span><br>${pm}`,
+  }[layer];
+  $("legend").innerHTML = body + `<span style="font-size:11px">색: 모델 추정·예측 · ● 점: 측정소 실측</span>`;
+}
+
+function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶"; } }
+
 map.on("click", async e => {
-  const i = +document.getElementById("slider").value;
-  const p = await get(`/api/point?lon=${e.latlng.lng}&lat=${e.latlng.lat}&origin=${i}`);
+  const p = await get(DATA.point(e.latlng.lng, e.latlng.lat, cur.i));
   const rows = Object.entries(p.horizons).map(([hh, q]) =>
-    `<tr><td>${hh === "0" ? "현재" : "+" + hh + "h"}</td><td><b>${q.q50 ?? "–"}</b></td><td>${q.q10 ?? "–"} – ${q.q90 ?? "–"}</td></tr>`).join("");
+    `<tr><td>${hh === "0" ? "현재" : "예측 +" + hh + "h"}</td><td><b>${q.q50 ?? "–"}</b></td><td>${q.q10 ?? "–"} – ${q.q90 ?? "–"}</td>` +
+    `<td>${q.q90 >= VERY_BAD ? "⚠" : ""}</td></tr>`).join("");
   const warn = p.too_far ? "<br><span style='color:#a12a1a'>격자 범위 밖: 신뢰도 낮음</span>" : "";
   L.popup().setLatLng(e.latlng).setContent(
-    `<b>기준 ${fmt(p.origin)}</b><table><tr><th></th><th>중앙값</th><th>80% 구간</th></tr>${rows}</table>` +
-    `최근접 측정소 ${p.nearest_station_km ?? "50 km 밖 (추정 불가)"} km${warn}`).openOn(map);
+    `<b>기준 ${fmt(p.origin)}</b><table><tr><th></th><th>중앙값</th><th>80% 구간</th><th></th></tr>${rows}</table>` +
+    `최근접 측정소 ${p.nearest_station_km ?? "50 km 밖 (추정 불가)"} km` +
+    (Object.values(p.horizons).some(q => q.q90 >= VERY_BAD) ? "<br>⚠ 10% 이상 확률로 매우나쁨" : "") + warn).openOn(map);
 });
 
 (async () => {
-  try { meta = await get("/api/meta"); }
-  catch (e) { const s = document.getElementById("status"); s.style.display = "block"; s.textContent = "결과 저장소가 없습니다: python -m service.build all"; return; }
-  const sl = document.getElementById("slider");
-  sl.max = meta.origins.length - 1; sl.value = sl.max; sl.oninput = draw;
-  const box = document.getElementById("hzs");
+  try { meta = await get(DATA.meta()); }
+  catch (e) { $("status").style.display = "block"; $("status").textContent = "결과 저장소가 없습니다: python -m service.build all"; return; }
+  geometry();
+  base = L.imageOverlay("", G.bounds, { opacity: 0.6, interactive: false }).addTo(map);
+  hatch = L.imageOverlay("", G.bounds, { opacity: 0, interactive: false }).addTo(map);
+  dots.addTo(map);
+  const sl = $("slider");
+  sl.max = meta.origins.length - 1; sl.value = sl.max; sl.oninput = () => { stop(); draw(); };
+  const pick = (box, b, fn) => b.onclick = () => { document.querySelectorAll(box).forEach(c => c.classList.remove("on")); b.classList.add("on"); fn(); };
   meta.horizons.forEach(x => {
-    const b = document.createElement("button"); b.textContent = x ? `+${x}h` : "현재"; b.className = x === 0 ? "on" : "";
-    b.onclick = () => { h = x; [...box.children].forEach(c => c.className = ""); b.className = "on"; draw(); };
-    box.appendChild(b);
+    const b = document.createElement("button"); b.textContent = x ? `+${x}h` : "h0"; b.className = "hz" + (x === 0 ? " on" : "");
+    pick("button.hz", b, () => { h = x; draw(cur.i, cur.t); });
+    $(x ? "fcs" : "now").appendChild(b);
   });
-  document.getElementById("play").onclick = e => {
-    if (timer) { clearInterval(timer); timer = null; e.target.textContent = "▶"; return; }
-    e.target.textContent = "⏸";
-    timer = setInterval(() => { sl.value = (+sl.value + 1) % (+sl.max + 1); draw(); }, 900);
+  Object.entries(LAYERS).forEach(([k, L_]) => {
+    const b = document.createElement("button"); b.textContent = L_.name; b.className = "ly" + (k === layer ? " on" : "");
+    pick("button.ly", b, () => { layer = k; legend(); draw(cur.i, cur.t); });
+    $("layers").appendChild(b);
+  });
+  const d = $("date");
+  d.min = kstDate(meta.origins[0]); d.max = kstDate(meta.now);
+  d.onchange = () => {
+    if (!d.value) return;
+    const i = meta.origins.findIndex(o => kstDate(o) >= d.value);
+    stop(); sl.value = i < 0 ? sl.max : i; draw();
   };
-  document.getElementById("note").textContent =
+  const STEPS = 8;
+  $("play").onclick = () => {
+    if (timer) return stop();
+    $("play").textContent = "⏸";
+    let { i, t } = cur, busy = false;
+    timer = setInterval(async () => {
+      if (busy) return; busy = true;
+      t += 1 / STEPS;
+      if (t >= 1 - 1e-9) { t = 0; i = (i + 1) % (+sl.max + 1); sl.value = i; }
+      if (i === +sl.max && t > 0) { t = 0; i = 0; sl.value = 0; }      // no next origin to blend into: wrap
+      await draw(i, t); busy = false;
+    }, 110);
+  };
+  legend();
+  $("note").textContent =
     `데모: ${fmt(meta.origins[0])} – ${fmt(meta.now)} (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +
+    "현재(h0)는 기준 시각의 추정, 예측(+3·6·12h)은 그 시각에서 내다본 값입니다. 재생 중 기준 시각 사이 장면은 보간 화면입니다. " +
     "지도용 모델은 2021–23년 모든 측정소로 학습해 2024 화면은 성능 평가가 아닙니다. 50 km 안에 측정소가 없는 칸은 비워 둡니다.";
   draw();
 })();

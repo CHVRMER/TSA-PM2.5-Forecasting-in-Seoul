@@ -39,6 +39,10 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(f["q50"], [20.0, None])                       # NaN -> null, never a fake value
         self.assertEqual(self.c.get("/api/field", params={"origin": 5}).status_code, 404)
         self.assertEqual(self.c.get("/api/field", params={"origin": 0, "h": 5}).status_code, 400)
+        f = self.c.get("/api/field", params={"origin": 0, "h": 3, "band": "q90"}).json()
+        self.assertEqual((f["band"], f["q90"]), ("q90", [40.0, None]))
+        self.assertEqual(self.c.get("/api/field", params={"origin": 0, "band": "q10"}).json()["q10"], [10.0, None])
+        self.assertEqual(self.c.get("/api/field", params={"origin": 0, "band": "q75"}).status_code, 400)
         s = self.c.get("/api/stations", params={"time": 1735600000}).json()
         self.assertEqual(s["pm25"], [12.0, None])
         self.assertEqual(self.c.get("/api/stations", params={"time": 1}).status_code, 404)

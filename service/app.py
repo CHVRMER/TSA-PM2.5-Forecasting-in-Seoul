@@ -3,7 +3,7 @@
     python -m uvicorn service.app:app --port 8000      # then open http://localhost:8000
 
 GET /api/meta                      grid points, origins, horizons, quantiles, grade breaks, now
-GET /api/field?origin=I&h=H        q50 per grid point (null = no estimate) for origin index I, horizon H
+GET /api/field?origin=I&h=H&band=q50  one quantile band (q10|q50|q90, default q50) per grid point (null = no estimate)
 GET /api/stations?time=UNIX        Korean stations' observed PM2.5 at that hour (null = missing)
 GET /api/point?lon=&lat=&origin=I  nearest grid point: q10/q50/q90 per horizon, nearest-station distance
 Live AirKorea / KMA readers are phase 2; keys would only ever be read from AIRKOREA_KEY / KMA_AUTH_KEY.
@@ -55,12 +55,15 @@ def _origin(i):
 
 
 @app.get("/api/field")
-def field(origin: int, h: int = 0):
+def field(origin: int, h: int = 0, band: str = "q50"):
     s = _origin(origin)
-    hs = s["meta"]["horizons"]
+    hs, bands = s["meta"]["horizons"], [f"q{round(a * 100)}" for a in s["meta"]["quantiles"]]
     if h not in hs:
         raise HTTPException(400, f"h must be one of {hs}")
-    return {"origin": int(s["origins"][origin]), "h": h, "q50": _clean(s["q"][origin, hs.index(h), 1])}
+    if band not in bands:
+        raise HTTPException(400, f"band must be one of {bands}")
+    return {"origin": int(s["origins"][origin]), "h": h, "band": band,
+            band: _clean(s["q"][origin, hs.index(h), bands.index(band)])}
 
 
 @app.get("/api/stations")

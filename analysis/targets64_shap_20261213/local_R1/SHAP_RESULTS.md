@@ -112,7 +112,7 @@
 | [h=12](groups12.csv) | [절대](figures/sites_I_net_12.png) | [비중](figures/sites_share_12.png) | [권역](figures/region_ko_12.png) | [시도](figures/sido_12.png) | [12·52](figures/cohort_12.png) | [셀](figures/cells_12.png) | [입력값](figures/dependence_12.png) |
 
 
-[피처 사전](feature_group_dictionary.csv) · [연간 그룹](annual_groups.csv) · [지역 요약](regional_sido_all64_importance.csv) · 로컬 재현 전용 `shap_parts/` (원표) · `shap_sample_manifest.parquet` (전체 키와 가중치). features{h}.csv는 피처별 크기·부호·순위, macro_features{h}.csv와 macro_cells{h}.csv는 지역별 요약이다. 대표 그림은 부호별 상위 5개와 나머지 합을 표시한다.
+[피처 사전](feature_group_dictionary.csv) · [연간 그룹](annual_groups.csv) · [지역 요약](regional_sido_all64_importance.csv) · [원표 및 완료 기록](shap_parts/) · [시점과 가중치](shap_sample_manifest.parquet) · [다운로드 검증 안내](RAW_FILES.md). features{h}.csv는 피처별 크기·부호·순위, macro_features{h}.csv와 macro_cells{h}.csv는 지역별 요약이다. 대표 그림은 부호별 상위 5개와 나머지 합을 표시한다.
 
 저장소 루트의 Git Bash에서 다음 순서로 실행한다. 기존 로컬 환경은 수치 계산에 프로젝트 가상환경, 그림에 matplotlib가 설치된 시스템 Python을 사용했다. 다른 환경에서는 두 인터프리터 경로를 조정한다. 모든 파일을 같은 R1 버전에서 실행한다.
 

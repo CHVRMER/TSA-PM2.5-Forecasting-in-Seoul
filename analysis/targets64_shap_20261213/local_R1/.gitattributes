@@ -1,0 +1,5 @@
+shap_parts/** -text
+shap_sample_manifest.parquet -text
+analysis_manifest.json -text
+model_input_audit.json -text
+verification_report.json -text

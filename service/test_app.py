@@ -57,6 +57,30 @@ class ApiTest(unittest.TestCase):
                  lon=np.array([127.0]), lat=np.array([37.5]))
         self.assertEqual(self.c.get("/api/r1", params={"origin": 1, "h": 6}).json()["y_hat"], [42.0])
 
+    def test_whatif(self):
+        from service import whatif as W
+        q = lambda v: np.full((1, 4, 3), v, float)
+        fake = {"origin": 1735610800, "off": ["KR:1"], "cells": np.array([0]), "before": q(20.0), "after": q(25.0),
+                "site_before": q(11.0), "site_after": q(11.0), "site_obs": np.array([12.0])}
+        calls = []
+        old, W.compute = W.compute, lambda o, off, model: calls.append((o, off)) or fake
+        try:
+            r = self.c.get("/api/whatif", params={"origin": 1, "exclude": "KR:1"}).json()
+            self.assertEqual(calls, [(1735610800, ["KR:1"])])
+            self.assertEqual(r["cells"], [[0, 20.0, 25.0, 5.0]])
+            self.assertEqual(r["sites"], [["KR:1", 12.0, 11.0, -1.0]])
+            bad = lambda e: self.c.get("/api/whatif", params={"origin": 1, "exclude": e}).status_code
+            self.assertEqual(bad("KR:9"), 400)                                  # not a station
+            self.assertEqual(bad(""), 400)
+            self.assertEqual(bad(",".join(f"KR:{i}" for i in range(6))), 400)   # more than five
+            A._whatif_lock.acquire()                                          # another what-if is running
+            try:
+                self.assertEqual(bad("KR:1"), 429)
+            finally:
+                A._whatif_lock.release()
+        finally:
+            W.compute = old
+
     def test_endpoints(self):
         m = self.c.get("/api/meta").json()
         self.assertEqual(m["now"], 1735610800)

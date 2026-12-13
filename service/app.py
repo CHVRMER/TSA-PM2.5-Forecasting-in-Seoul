@@ -7,10 +7,13 @@ GET /api/field?origin=I&h=H&band=q50  one quantile band (q10|q50|q90, default q5
 GET /api/stations?time=UNIX        Korean stations' observed PM2.5 at that hour (null = missing)
 GET /api/r1?origin=I&h=H            team model R1 at the 64 evaluation sites (out-of-sample), if r1_points.npz exists
 GET /api/point?lon=&lat=&origin=I  nearest grid point: q10/q50/q90 per horizon, nearest-station distance
+GET /api/whatif?origin=I&exclude=KR:1,KR:2&h=0  switch up to 5 stations off (service.whatif): cells within 30 km
+    [grid index, q50 all on, q50 off, difference] and sites [key, observed, q50 without it, error]; one at a time (429)
 Live mode: when service.live has written store/live/latest.npz, that hour is appended as the last origin ("now")
 and its station values as the last hours; /api/meta carries live/status.json. The app never reads API keys.
 """
 import json
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -130,6 +133,46 @@ def point(lon: float, lat: float, origin: int):
             "origin": int(s["origins"][origin]),
             "horizons": {str(h): {f"q{int(a * 100)}": _clean([q[k, j]])[0] for j, a in enumerate(qs)} for k, h in enumerate(hs)},
             "too_far": bool(d[i] > s["meta"]["grid_km"])}
+
+
+WHATIF_MODEL = "model.pkl"          # becomes model_kr.pkl with the KR-only live model
+MAX_OFF = 5
+_whatif_lock = threading.Lock()
+
+
+def _round(v):
+    return None if not np.isfinite(v) else round(float(v), 1)
+
+
+@app.get("/api/whatif")
+def whatif(origin: int, exclude: str, h: int = 0):
+    s = _origin(origin)
+    off = sorted({k.strip() for k in exclude.split(",") if k.strip()})
+    hs = s["meta"]["horizons"]
+    if h not in hs:
+        raise HTTPException(400, f"h must be one of {hs}")
+    if not 1 <= len(off) <= MAX_OFF:
+        raise HTTPException(400, f"switch off 1 to {MAX_OFF} stations")
+    unknown = sorted(set(off) - set(s["skeys"].tolist()))
+    if unknown:
+        raise HTTPException(400, f"unknown station: {', '.join(unknown)}")
+    if not _whatif_lock.acquire(blocking=False):
+        raise HTTPException(429, "계산 중: 다른 센서 끄기 계산이 끝난 뒤 다시 시도하세요")
+    try:
+        from service import whatif as W
+        r = W.compute(int(s["origins"][origin]), off, WHATIF_MODEL)
+    finally:
+        _whatif_lock.release()
+    k, j = hs.index(h), 1                                                   # q50
+    b, a = r["before"][:, k, j], r["after"][:, k, j]
+    sa, so = r["site_after"][:, k, j], r["site_obs"]
+    if h:                                                                   # compare with the verifying hour
+        t = np.searchsorted(s["shours"], r["origin"] + 3600 * h)
+        row = s["spm"][t] if t < len(s["shours"]) and s["shours"][t] == r["origin"] + 3600 * h else None
+        so = [np.nan if row is None else float(row[list(s["skeys"]).index(key)]) for key in r["off"]]
+    return {"origin": r["origin"], "h": h, "off": r["off"],
+            "cells": [[int(i), _round(x), _round(y), _round(y - x)] for i, x, y in zip(r["cells"], b, a)],
+            "sites": [[key, _round(o), _round(y), _round(y - o)] for key, o, y in zip(r["off"], so, sa)]}
 
 
 app.mount("/static", StaticFiles(directory=HERE / "web"), name="static")

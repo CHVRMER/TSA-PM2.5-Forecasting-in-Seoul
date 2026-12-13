@@ -25,6 +25,9 @@
   #legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
   .hatch { background: repeating-linear-gradient(135deg, #50001e 0 2px, transparent 2px 6px); border: 1px solid #50001e; }
   #note { grid-column: 1 / 4; font-size: 11px; color: #666; }
+  #wf { position: absolute; bottom: 128px; left: 10px; z-index: 1000; background: rgba(255,255,255,.95); padding: 8px 10px;
+        border-radius: 6px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.2); display: none; max-width: 340px; }
+  #wf .site { margin-top: 4px; }
   #status { position: absolute; top: 10px; left: 50px; z-index: 1000; background: #fff3cd; padding: 6px 10px; border-radius: 6px; font-size: 13px; display: none; }
 </style>
 </head>
@@ -32,6 +35,7 @@
 <div id="map"></div>
 <div id="status"></div>
 <div id="legend"></div>
+<div id="wf"></div>
 <div id="bar">
   <div><span id="when">불러오는 중…</span><span id="kind" class="tag"></span><span id="interp" class="tag">보간 화면</span></div>
   <input id="slider" type="range" min="0" max="0" value="0">
@@ -48,7 +52,10 @@ const DATA = {
   stations: t => `/api/stations?time=${t}`,
   point: (lon, lat, i) => `/api/point?lon=${lon}&lat=${lat}&origin=${i}`,
   r1: (i, h) => `/api/r1?origin=${i}&h=${h}`,
+  whatif: (i, h, keys) => `/api/whatif?origin=${i}&h=${h}&exclude=${encodeURIComponent(keys.join(","))}`,
 };
+const off = new Set();            // stations switched off for the what-if
+let wf = null, wfBusy = false, wfAgain = false, wfErr = "";
 let showR1 = true;
 
 const PM = [[0, [59, 125, 221]], [15, [47, 168, 79]], [35, [240, 160, 32]], [75, [215, 48, 31]], [150, [120, 20, 60]]];
@@ -67,7 +74,9 @@ const LAYERS = {
   mid:    { name: "중앙값", bands: ["q50"] },
   spread: { name: "불확실성 (q90 − q10)", bands: ["q10", "q90"] },
   risk:   { name: "고농도 가능성", bands: ["q50", "q90"] },
+  diff:   { name: "차이 (센서 끄기)", bands: ["q50"] },
 };
+const MAX_OFF = 5;
 const KST = 9 * 3600;
 const fmt = (t, min) => new Date(t * 1000).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
   day: "2-digit", hour: "2-digit", ...(min ? { minute: "2-digit" } : {}) });
@@ -134,6 +143,17 @@ async function render(i, t) {              // t in [0,1): blend origin i and i+1
   const B = t > 0 ? await Promise.all(bs.map(b => band(j, b))) : A;
   const v = Object.fromEntries(bs.map((b, n) => [b, A[n].map((a, m) => a + t * (B[n][m] - a))]));
   const n = G.H * 3;
+  if (layer === "diff") {                  // what-if: blue = lower without the sensors, red = higher, ~0 transparent
+    const g = new Float32Array(G.W * G.H).fill(NaN), ok = wfNow();
+    if (ok) wf.cells.forEach(([j, , , d]) => { if (d != null) g[G.idx[j]] = d; });
+    const dv = sample(g, G.W, n);
+    base.setUrl(paint(G.W, n, (x, k) => {
+      const d = dv[k * G.W + x]; if (isNaN(d) || Math.abs(d) < 0.2) return null;
+      return [...(d < 0 ? [33, 102, 172] : [178, 24, 43]), Math.round(255 * Math.min(1, 0.25 + Math.abs(d) / 5))];
+    }));
+    hatch.setOpacity(0);
+    return;
+  }
   const val = layer === "spread" ? sample(v.q90.map((x, m) => x - v.q10[m]), G.W, n) : sample(v.q50, G.W, n);
   const stops = layer === "spread" ? SPREAD : PM;
   base.setUrl(paint(G.W, n, (x, k) => { const c = ramp(stops, val[k * G.W + x]); return c && [...c, 255]; }));
@@ -154,16 +174,22 @@ async function draw(i = +$("slider").value, t = 0) {
   $("interp").style.display = t > 0 ? "inline" : "none";
   $("date").value = kstDate(meta.origins[i]);
   await render(i, t);
+  if (off.size && !wfNow()) runWhatif();
   if (t > 0) return;                       // station dots only at real hours
   dots.clearLayers();
   let obs = {};
   try {
     const s = await get(DATA.stations(valid));
     s.pm25.forEach((v, j) => {
-      if (v == null) return;
-      obs[s.keys[j]] = v;
-      L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: css(ramp(PM, v)), fillOpacity: 1 })
-        .bindTooltip(`${s.keys[j]}: ${v} µg/m³ (실측)`).addTo(dots);
+      const k = s.keys[j];
+      if (v == null && !off.has(k)) return;
+      obs[k] = v;
+      const m = off.has(k)                 // switched-off sensor: grey X
+        ? L.marker([s.lat[j], s.lon[j]], { icon: L.divIcon({ className: "", iconSize: [14, 14],
+            html: `<div style="font:bold 16px/14px sans-serif;color:#777;text-shadow:0 0 2px #fff">✕</div>` }) })
+        : L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: css(ramp(PM, v)), fillOpacity: 1,
+            bubblingMouseEvents: false });   // a dot click opens its own popup, not the map point popup
+      m.bindTooltip(`${k}: ${v ?? "–"} µg/m³ (실측)`).bindPopup(() => sensorPopup(k, v)).addTo(dots);
     });
   } catch (e) { /* future hours have no observations */ }
   if (!showR1) return;
@@ -178,6 +204,54 @@ async function draw(i = +$("slider").value, t = 0) {
   });
 }
 
+// ---- sensor-off what-if
+const wfNow = () => wf && wf.origin === meta.origins[cur.i] && wf.h === h;
+function sensorPopup(k, v) {
+  const el = document.createElement("div");
+  el.innerHTML = `<b>${k}</b><br>실측 ${v ?? "–"} µg/m³<br>`;
+  const b = document.createElement("button");
+  b.textContent = off.has(k) ? "이 센서 다시 켜기" : "이 센서 끄기";
+  b.disabled = !off.has(k) && off.size >= MAX_OFF;
+  b.onclick = () => { off.has(k) ? off.delete(k) : off.add(k); map.closePopup(); wf = null; wfCard(); draw(cur.i, cur.t); };   // draw() starts the what-if
+  el.appendChild(b);
+  if (b.disabled) el.append(` (최대 ${MAX_OFF}곳)`);
+  return el;
+}
+async function runWhatif() {             // one request at a time; a change made meanwhile reruns after it
+  if (!off.size || timer || cur.t > 0) return wfCard();
+  if (wfBusy) { wfAgain = true; return; }
+  wfBusy = true; wfErr = ""; wfCard();
+  const i = cur.i, hh = h, keys = [...off];
+  try {
+    const r = await get(DATA.whatif(i, hh, keys));
+    if (keys.join() === [...off].join()) {
+      wf = r;
+      if (layer !== "diff") document.querySelectorAll("button.ly").forEach(b => b.textContent === LAYERS.diff.name && b.click());
+    }
+  } catch (e) { wfErr = String(e.message || e); }
+  wfBusy = false;
+  if (wfAgain || i !== cur.i || hh !== h) { wfAgain = false; return runWhatif(); }
+  wfCard(); render(cur.i, cur.t);
+}
+function wfCard() {
+  const box = $("wf");
+  box.style.display = off.size ? "block" : "none";
+  if (!off.size) return;
+  let html = `<b>센서 끄기 비교</b> (${off.size}/${MAX_OFF}곳) <button id="allon">모두 켜기</button>`;
+  if (wfBusy) html += `<div>계산 중… (첫 계산은 수십 초 걸릴 수 있습니다)</div>`;
+  else if (wfErr) html += `<div style="color:#a12a1a">${wfErr}</div>`;
+  else if (wfNow()) html += wf.sites.map(([k, o, y, e]) =>
+      `<div class="site"><b>${k}</b>: 실측 ${o ?? "–"} / 센서 없이 추정 ${y ?? "–"} / 오차 ${e == null ? "–" : (e > 0 ? "+" : "") + e} µg/m³</div>`).join("") +
+    `<div style="font-size:11px;color:#555">주변 ${wf.cells.length}칸(30 km 안)의 차이를 지도에 표시${h ? `, 실측은 +${h}h 시각` : ""}</div>`;
+  else html += `<div style="font-size:11px">재생을 멈추면 이 시각을 계산합니다</div>`;
+  box.innerHTML = html;
+  $("allon").onclick = () => {
+    off.clear(); wf = null; wfCard();
+    if (layer === "diff") document.querySelectorAll("button.ly").forEach(b => b.textContent === LAYERS.mid.name && b.click());
+    else draw(cur.i, cur.t);
+  };
+}
+
 function legend() {
   const pm = `<i style="background:#3b7ddd"></i>좋음 0–15<br><i style="background:#2fa84f"></i>보통 16–35<br>` +
              `<i style="background:#f0a020"></i>나쁨 36–75<br><i style="background:#d7301f"></i>매우나쁨 76+<br>`;
@@ -185,6 +259,9 @@ function legend() {
     mid: `<b>PM2.5 중앙값 (µg/m³)</b><br>${pm}`,
     spread: `<b>불확실성: q90 − q10 (µg/m³)</b><br>` + [0, 10, 20, 40].map(v => `<i style="background:${css(ramp(SPREAD, v))}"></i>${v}${v === 40 ? "+" : ""}`).join("<br>") +
             `<br><span style="font-size:11px">80% 구간의 폭. 넓을수록 모델이 확신하지 못함</span><br>`,
+    diff: `<b>센서 끄기 차이 (µg/m³)</b><br><i style="background:rgb(33,102,172)"></i>끈 뒤 낮아짐<br>` +
+          `<i style="background:rgb(178,24,43)"></i>끈 뒤 높아짐<br><span style="font-size:11px">±0.2 미만은 투명, ±5 이상이 가장 진함. ` +
+          `측정소 점을 눌러 "이 센서 끄기"</span><br>`,
     risk: `<b>고농도 가능성</b><br><i class="hatch"></i>10% 이상 확률로 매우나쁨<br><span style="font-size:11px">(q90 ≥ 75 µg/m³ 인 칸에 빗금, 바탕은 중앙값)</span><br>${pm}`,
   }[layer];
   $("legend").innerHTML = body + `<span style="font-size:11px">색: 모델 추정·예측 · ● 점: 측정소 실측 · ■ R1 공식 모델(평가 64곳, 학습 제외)</span>`;

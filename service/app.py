@@ -178,6 +178,48 @@ def whatif(origin: int, exclude: str, h: int = 0):
 app.mount("/static", StaticFiles(directory=HERE / "web"), name="static")
 
 
+_V = {}
+
+
+def _verify_df():
+    """service.verify output (64 held-out sites, post-2024); reloaded when the file changes."""
+    path = STORE / "live" / "verify.parquet"
+    if not path.exists():
+        return None
+    if _V.get("mtime") != path.stat().st_mtime:
+        d = pd.read_parquet(path)
+        _V.update(mtime=path.stat().st_mtime, d=d[np.isfinite(d.y) & np.isfinite(d.q50) & np.isfinite(d.idw)])
+    return _V["d"]
+
+
+@app.get("/api/verify")
+def verify(h: int = 0):
+    """Post-2024 check at the 64 held-out sites: MAE per horizon (model vs IDW / persistence) and per-site MAE."""
+    from service.verify import summary
+    d = _verify_df()
+    if d is None or d.empty:
+        return {"ready": False}
+    dh = d[d.h.eq(h)]
+    per = dh.assign(e=(dh.q50 - dh.y).abs(), b=(dh.idw - dh.y).abs()).groupby("station_key")[["e", "b"]].mean()
+    t = pd.DatetimeIndex(d.time_kst)
+    return {"ready": True, "period": [str(t.min()), str(t.max())], "h": h,
+            "summary": summary(d).reset_index().to_dict("records"),
+            "sites": {k: [round(float(r.e), 2), round(float(r.b), 2)] for k, r in per.iterrows()}}
+
+
+@app.get("/api/verify/site")
+def verify_site(key: str, h: int = 0):
+    d = _verify_df()
+    if d is None:
+        raise HTTPException(404, "no verification yet")
+    x = d[d.station_key.eq(key) & d.h.eq(h)].sort_values("time_kst")
+    if x.empty:
+        raise HTTPException(404, "unknown site or horizon")
+    t = pd.DatetimeIndex(x.time_kst) + pd.Timedelta(hours=h)        # plot at the valid time
+    return {"t": (t.tz_convert("UTC").asi8 // 1_000_000_000).tolist(),
+            **{c: _clean(x[c].to_numpy()) for c in ("y", "q10", "q50", "q90", "idw")}}
+
+
 @app.get("/")
 def index():
     return FileResponse(HERE / "web" / "index.html")

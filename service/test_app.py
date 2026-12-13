@@ -81,6 +81,20 @@ class ApiTest(unittest.TestCase):
         finally:
             W.compute = old
 
+    def test_verify(self):
+        d = Path(self.tmp.name)
+        self.assertEqual(self.c.get("/api/verify").json(), {"ready": False})
+        (d / "live").mkdir(exist_ok=True)
+        t = pd.Timestamp("2026-10-01 00:00", tz="Asia/Seoul")
+        pd.DataFrame({"station_key": "KR:1", "time_kst": [t, t], "h": [0, 3], "q10": 5.0, "q50": [10.0, 12.0],
+                      "q90": 20.0, "idw": [9.0, 15.0], "y": [11.0, 11.0]}).to_parquet(d / "live" / "verify.parquet")
+        v = self.c.get("/api/verify", params={"h": 3}).json()
+        self.assertTrue(v["ready"])
+        self.assertEqual(v["sites"]["KR:1"], [1.0, 4.0])
+        s = self.c.get("/api/verify/site", params={"key": "KR:1", "h": 3}).json()
+        self.assertEqual(s["q50"], [12.0])
+        self.assertEqual(s["t"], [int((t + pd.Timedelta(hours=3)).timestamp())])
+
     def test_endpoints(self):
         m = self.c.get("/api/meta").json()
         self.assertEqual(m["now"], 1735610800)

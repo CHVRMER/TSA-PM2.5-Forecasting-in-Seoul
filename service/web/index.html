@@ -28,6 +28,9 @@
   #wf { position: absolute; bottom: 128px; left: 10px; z-index: 1000; background: rgba(255,255,255,.95); padding: 8px 10px;
         border-radius: 6px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.2); display: none; max-width: 340px; }
   #wf .site { margin-top: 4px; }
+  #vf { position: absolute; top: 10px; left: 50px; z-index: 1000; background: rgba(255,255,255,.96); padding: 8px 10px;
+        border-radius: 6px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); display: none; max-width: 460px; }
+  #vf table { border-collapse: collapse; } #vf td, #vf th { padding: 1px 6px; text-align: right; }
   #status { position: absolute; top: 10px; left: 50px; z-index: 1000; background: #fff3cd; padding: 6px 10px; border-radius: 6px; font-size: 13px; display: none; }
 </style>
 </head>
@@ -35,6 +38,8 @@
 <div id="map"></div>
 <div id="status"></div>
 <div id="legend"></div>
+<div id="vf"><b>검증: 2025년 이후 평가 64곳 (학습 제외)</b> <span id="vperiod"></span><div id="vtab"></div>
+  <div id="vsite" style="margin-top:6px">■ 지점을 누르면 실측·예측 시계열</div><canvas id="vchart" width="440" height="150"></canvas></div>
 <div id="wf"></div>
 <div id="bar">
   <div><span id="when">불러오는 중…</span><span id="kind" class="tag"></span><span id="interp" class="tag">보간 화면</span></div>
@@ -52,6 +57,8 @@ const DATA = {
   stations: t => `/api/stations?time=${t}`,
   point: (lon, lat, i) => `/api/point?lon=${lon}&lat=${lat}&origin=${i}`,
   r1: (i, h) => `/api/r1?origin=${i}&h=${h}`,
+  verify: h => `/api/verify?h=${h}`,
+  verifySite: (k, h) => `/api/verify/site?key=${encodeURIComponent(k)}&h=${h}`,
   whatif: (i, h, keys) => `/api/whatif?origin=${i}&h=${h}&exclude=${encodeURIComponent(keys.join(","))}`,
 };
 const off = new Set();            // stations switched off for the what-if
@@ -164,6 +171,37 @@ async function render(i, t) {              // t in [0,1): blend origin i and i+1
   } else hatch.setOpacity(0);
 }
 
+async function showVerify() {
+  const v = await get(DATA.verify(0)).catch(() => null);
+  if (!v || !v.ready) { $("vtab").textContent = "아직 검증 자료가 없습니다 (service.backfill → service.verify)."; return; }
+  $("vperiod").textContent = `${v.period[0].slice(0, 10)} ~ ${v.period[1].slice(0, 10)}`;
+  $("vtab").innerHTML = "<table><tr><th>지평</th><th>모델 MAE</th><th>IDW·지속 MAE</th><th>비율</th><th>80% 포함</th></tr>" +
+    v.summary.map(r => `<tr><td>${r.h ? "+" + r.h + "h" : "현재"}</td><td>${r.mae_model}</td><td>${r.mae_idw}</td>` +
+                       `<td>${r.ratio}</td><td>${Math.round(r.coverage80 * 100)}%</td></tr>`).join("") +
+    "</table><div>측정소 균등 평균, 에어코리아 실시간 값(확정 전 자료)</div>";
+}
+
+async function showSite(key, name) {
+  if ($("vf").style.display !== "block") return;
+  const d = await get(DATA.verifySite(key, h)).catch(() => null);
+  if (!d) { $("vsite").textContent = `${name}: 검증 자료 없음`; return; }
+  $("vsite").textContent = `${name} ${h ? "+" + h + "h 예측" : "현재 추정"} — 검정: 실측, 파랑: 모델(띠 80%), 회색: IDW·지속`;
+  const c = $("vchart"), g = c.getContext("2d"), W = c.width, H = c.height, n = d.t.length;
+  const top = Math.max(10, ...d.y.filter(v => v != null), ...d.q90.filter(v => v != null));
+  const X = k => 30 + (W - 34) * k / Math.max(1, n - 1), Y = v => H - 14 - (H - 20) * v / top;
+  g.clearRect(0, 0, W, H); g.fillStyle = "#666"; g.font = "10px sans-serif";
+  [0, top / 2, top].forEach(v => g.fillText(Math.round(v), 2, Y(v) + 3));
+  g.fillText(new Date(d.t[0] * 1000).toLocaleDateString("ko-KR"), 30, H - 2);
+  g.fillText(new Date(d.t[n - 1] * 1000).toLocaleDateString("ko-KR"), W - 70, H - 2);
+  g.fillStyle = "rgba(30,90,200,.18)"; g.beginPath();
+  d.q90.forEach((v, k) => v != null && g.lineTo(X(k), Y(v)));
+  for (let k = n - 1; k >= 0; k--) if (d.q10[k] != null) g.lineTo(X(k), Y(d.q10[k]));
+  g.fill();
+  const line = (a, col) => { g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); let up = false;
+    a.forEach((v, k) => { if (v == null) { up = false; return; } up ? g.lineTo(X(k), Y(v)) : g.moveTo(X(k), Y(v)); up = true; }); g.stroke(); };
+  line(d.idw, "#aaa"); line(d.q50, "#1e5ac8"); line(d.y, "#111");
+}
+
 async function draw(i = +$("slider").value, t = 0) {
   cur = { i, t };
   const origin = meta.origins[i] + t * 3 * 3600, valid = origin + h * 3600;
@@ -200,7 +238,8 @@ async function draw(i = +$("slider").value, t = 0) {
     L.marker([r.lat[j], r.lon[j]], { icon: L.divIcon({ className: "", iconSize: [12, 12],
       html: `<div style="width:10px;height:10px;border:2px solid #000;background:${css(ramp(PM, v))}"></div>` }) })
       .bindTooltip(`${r.names[j]} (평가 지점, 학습 제외): R1 ${h ? "+" + h + "h 예측" : "추정"} ${v} µg/m³` +
-                   (o != null ? ` · 실측 ${o}` : "")).addTo(dots);
+                   (o != null ? ` · 실측 ${o}` : "")).on("click", e => { L.DomEvent.stop(e); showSite(r.keys[j], r.names[j]); })
+      .addTo(dots);
   });
 }
 
@@ -304,6 +343,10 @@ map.on("click", async e => {
   const r1b = document.createElement("button"); r1b.textContent = "■ R1 평가 64곳"; r1b.className = "on";
   r1b.onclick = () => { showR1 = !showR1; r1b.classList.toggle("on", showR1); draw(cur.i, cur.t); };
   $("layers").appendChild(r1b);
+  const vb = document.createElement("button"); vb.textContent = "검증 (2025~)";
+  vb.onclick = async () => { const on = $("vf").style.display !== "block"; $("vf").style.display = on ? "block" : "none";
+    vb.classList.toggle("on", on); if (on) await showVerify(); };
+  $("layers").appendChild(vb);
   const d = $("date");
   d.min = kstDate(meta.origins[0]); d.max = kstDate(meta.now);
   d.onchange = () => {
@@ -335,7 +378,7 @@ map.on("click", async e => {
   $("note").textContent =
     `데모: ${fmt(meta.origins[0])} – ${fmt(meta.now)} (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +
     "현재(h0)는 기준 시각의 추정, 예측(+3·6·12h)은 그 시각에서 내다본 값입니다. 재생 중 기준 시각 사이 장면은 보간 화면입니다. " +
-    "지도용 모델은 2021–23년 모든 측정소로 학습해 2024 화면은 성능 평가가 아닙니다. 50 km 안에 측정소가 없는 칸은 비워 둡니다.";
+    "지도용 모델은 중국 자료 없이 2021–23년 국내 측정소 440곳으로 학습했고, ■ 평가 64곳은 학습과 이웃 입력에서 뺐습니다(2024 평가 64곳 MAE는 팀 공식 R1과 1–2% 차이). 50 km 안에 측정소가 없는 칸은 비워 둡니다.";
   draw();
 })();
 </script>

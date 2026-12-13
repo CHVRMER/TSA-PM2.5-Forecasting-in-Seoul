@@ -3,10 +3,13 @@
     TSA_WORK=work/asos_final_v3 python -X utf8 -m service.build all          # model -> grid -> fields -> stations
     TSA_WORK=work/asos_final_v3 python -X utf8 -m service.build fields --start 2024-12-18 --end 2024-12-31
 
-Map model: LightGBM quantiles (q10, q50, q90) per horizon on EVERY Korean input station, 2021-23, wind_k64 cells,
-China block dropped (no live China feed).
-Nothing is held out, so its 2024 output is a map, never a score (scores: docs/ANALYSIS_COMMON12_*.md).
-Store (service/store/, not committed): model.pkl, grid.parquet, fields.npz, stations.npz, meta.json.
+Live model (model_kr.pkl): LightGBM quantiles (q10, q50, q90) per horizon, wind_k64 cells, China block dropped
+(no live China feed), trained 2021-23 on R1's 440 outer-training stations; the 64 evaluation sites are excluded
+from labels AND neighbour PM, so live comparisons at those sites are out-of-sample in space and time.
+The replay grid uses this same model. The team model R1 is shown only at the 64 sites (r1 step): its cell features
+come from the network-imbalance builder (ni_*.py, same-source cluster means) that is not in this repo, so R1 cannot
+be evaluated at grid points here (checked: our wind_k64 cells match R1 inputs on ~80 % of values only).
+Store (service/store/, not committed): model_kr.pkl, grid.parquet, fields.npz, stations.npz, r1_points.npz, meta.json.
 """
 import argparse
 import json
@@ -31,11 +34,16 @@ DROP = ("china",)                  # no live China feed: one KR-only model for r
 QS = (0.1, 0.5, 0.9)
 ROUNDS = 400
 STORE = Path(os.environ.get("TSA_SERVICE_STORE", Path(__file__).resolve().parent / "store"))
+R1 = Path(__file__).resolve().parent.parent / "models" / "b_wind_k64_common64"
+SPLIT = json.loads((R1 / "evidence" / "internal_validation_split.json").read_text(encoding="utf-8-sig"))
+T64 = tuple(json.loads((R1 / "evidence" / "target_keys64.json").read_text(encoding="utf-8-sig"))["targets"])
+KR_MODEL = "model_kr.pkl"
+LEVELS = (0, 15, 35, 75, np.inf)                   # R1 band table: predicted-level bins (AirKorea grade breaks)
 
 
 def _station(key):
     store = store_for(parse(SETTING))
-    f = store.get(key, exclude=(key,))
+    f = store.get(key, exclude=(key, *T64))            # R1 contract: evaluation sites never feed training
     f = f[f.split.isin(D.PHASE["final"][0])]
     hour = pd.DatetimeIndex(f.time_kst).hour
     f = f[(hour % 6) == 0].reset_index(drop=True)      # ponytail: half the origins to fit 16 GB RAM; use all on a bigger box
@@ -48,7 +56,7 @@ def _station(key):
 
 
 def train(workers=6):
-    keys = F.train_targets(())
+    keys = sorted(SPLIT["outer_train_keys"])
     with Pool(workers) as pool:
         parts = list(pool.imap(_station, keys, chunksize=2))
     cfg = parse(SETTING)
@@ -64,7 +72,7 @@ def train(workers=6):
                                        lgb.Dataset(x[ok], tr.loc[ok, f"y_h{h}"]), ROUNDS)
             print(f"trained h={h} q={q}", flush=True)
     STORE.mkdir(exist_ok=True)
-    (STORE / "model.pkl").write_bytes(pickle.dumps((models, cols)))
+    (STORE / KR_MODEL).write_bytes(pickle.dumps((models, cols)))
     print(f"model: {len(tr):,} rows, {len(keys)} stations, {len(cols)} columns")
 
 
@@ -81,7 +89,7 @@ _W = {}
 def _point(args):
     i, lon, lat, start, end = args
     if "m" not in _W:
-        _W["m"] = pickle.loads((STORE / "model.pkl").read_bytes())
+        _W["m"] = pickle.loads((STORE / KR_MODEL).read_bytes())
     models, cols = _W["m"]
     cfg = parse(SETTING)
     f, _ = F.location_table(f"G{i:06d}", lon, lat, F.point_candidates(lon, lat), F.point_static(lon, lat),
@@ -137,15 +145,12 @@ def merge():
     print(f"fields: {len(origins)} origins x {len(g)} points from {n} parts")
 
 
-R1 = Path(__file__).resolve().parent.parent / "models" / "b_wind_k64_common64" / "final"
-
-
 def r1_points():
     """Canonical R1 (team model) 2024 predictions at the 64 evaluation sites, on the store's origins.
 
     Those sites were held out of R1 training, so these points are genuine out-of-sample estimates."""
     origins = np.load(STORE / "fields.npz")["origins"]
-    p = pd.read_parquet(R1 / "predictions.parquet")
+    p = pd.read_parquet(R1 / "final" / "predictions.parquet")
     p["o"] = pd.DatetimeIndex(p.time_kst).tz_convert("UTC").as_unit("s").asi8
     keys = sorted(p.station_key.unique())
     arr = np.full((len(origins), len(C.HORIZONS), len(keys)), np.nan, np.float32)
@@ -177,7 +182,9 @@ def stations(start, end):
 def meta(km):
     (STORE / "meta.json").write_text(json.dumps({
         "setting": SETTING, "drop": list(DROP), "quantiles": QS, "horizons": list(C.HORIZONS), "grid_km": km, "rounds": ROUNDS,
-        "note": "map model trained on all KR input stations 2021-23; 2024 output is a map, not an evaluation",
+        "train_stations": len(SPLIT["outer_train_keys"]), "held_out": len(T64),
+        "note": "KR-only map model, 2021-23, R1 split: 440 training stations, the 64 evaluation sites held out of "
+                "labels and neighbour PM; 2024 output is a map, not an evaluation",
         "grade_breaks": [15, 35, 75]}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -191,7 +198,7 @@ if __name__ == "__main__":
     ap.add_argument("--part", default="0/1", help="i/n: grid points i, i+n, ... (fields step)")
     a = ap.parse_args()
     # "all" skips a finished model / grid so a preempted container does not redo an hour of work
-    if a.step == "model" or (a.step == "all" and not (STORE / "model.pkl").exists()):
+    if a.step == "model" or (a.step == "all" and not (STORE / KR_MODEL).exists()):
         train(a.workers)
     if a.step == "grid" or (a.step == "all" and not (STORE / "grid.parquet").exists()):
         grid(a.km)

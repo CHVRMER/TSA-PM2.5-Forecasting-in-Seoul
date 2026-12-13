@@ -4,7 +4,7 @@
     python -X utf8 -m service.live once      # one update
     python -X utf8 -m service.live loop      # every hour at :20 (run from the day before a demo: lags need 24 h)
 
-Needs service/store/{model.pkl, grid.parquet} from service.build and the static work files of TSA_WORK
+Needs service/store/{model_kr.pkl, grid.parquet} from service.build and the static work files of TSA_WORK
 (default work/shared_prepared_inputs). The map model drops the China block, so no foreign feed is needed.
 Each update runs the existing feature code on a 72-hour window: final.config.HOURS / origins are replaced in
 this process only (final/ is not modified). Output: service/store/live/{latest.npz, status.json, pm.parquet}.

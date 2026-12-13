@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "portable_independent_audit_executed": true,
+  "canonical_rows": 749120,
+  "targets": 64,
+  "missing_fixed64_CI_correct": true,
+  "maximum_difference_from_published_metrics": 1.7763568394002505e-15,
+  "training_performed": false,
+  "syntax_check": "passed",
+  "readme_and_report_local_links": "29 checked, none missing"
+}

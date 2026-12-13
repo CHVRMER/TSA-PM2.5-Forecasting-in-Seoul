@@ -1,0 +1,66 @@
+{
+  "date_kst": "2026-12-13",
+  "unit_tests": {
+    "sources": 16,
+    "tables": 11,
+    "evaluation": 10,
+    "controller": 10,
+    "total": 47,
+    "passed": 47
+  },
+  "test_wall_seconds": 35.44,
+  "additional_checks": [
+    "CLI help",
+    "AST syntax",
+    "readonly prepared input SHA and contract preflight",
+    "all 24 synthetic condition/horizon outputs analyzed with correct paired gains and four-method interactions",
+    "synthetic report smoke: 9 CSVs and 4 SVGs"
+  ],
+  "real_feature_pilot": {
+    "status": "pilot_verified",
+    "target": "KR:111274",
+    "origins": 16,
+    "training_started": false,
+    "parent_contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+    "policy_checks": {
+      "S": {
+        "mutable_columns": 224,
+        "protected_columns": 63,
+        "protected_and_labels_identical": true,
+        "r_sources_min": 64,
+        "r_sources_max": 64
+      },
+      "P": {
+        "mutable_columns": 128,
+        "protected_columns": 159,
+        "protected_and_labels_identical": true,
+        "r_sources_min": 64,
+        "r_sources_max": 64,
+        "virtual_tokens_min": 19,
+        "virtual_tokens_max": 21
+      }
+    }
+  },
+  "real_completed_G5_reuse": {
+    "actual_G5_horizons_reused": [
+      0,
+      3,
+      6,
+      12
+    ],
+    "actual_target_count": 64,
+    "daily_summary_rows": 23424,
+    "hourly_truth_daily_summary_verified": true,
+    "original_prediction_sha_unchanged": true,
+    "new_model_fits": 0
+  },
+  "original_source_hashes_verified": 35,
+  "no_full_experiment_training_started": true,
+  "original_sources_or_G5_results_modified": false,
+  "limitations": [
+    "Full 64-site S/P and own R1 training has not been run by this code-generation task.",
+    "Only a 16-origin actual feature pilot was used; all-policy/site invariants are checked again during input generation.",
+    "Warm LightGBM text checkpoints do not include all internal RNG state and are not guaranteed bitwise equal to uninterrupted stochastic training.",
+    "Parent R64 mmap tables remain required; this package stores new policy deltas, not self-contained copies."
+  ]
+}

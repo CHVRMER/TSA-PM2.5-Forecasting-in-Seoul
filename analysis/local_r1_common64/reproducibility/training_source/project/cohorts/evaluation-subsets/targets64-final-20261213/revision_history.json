@@ -1,0 +1,22 @@
+{
+  "version": "targets64_v3_okcheon_20261213",
+  "previous_target_set_id": "094888fa3bc2f309dd77dd9bd775899e0d5f913d76535bd7ceea98ce74f37133",
+  "new_target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+  "n_unchanged_from_v2": 63,
+  "new_replacement": {
+    "old_station_key": "KR:632461",
+    "old_station_name": "금호동",
+    "new_station_key": "KR:632132",
+    "new_station_name": "옥천동",
+    "sido": "강원",
+    "city": "강릉시",
+    "stratum_id": "Gangwon|sparse|coastal",
+    "source_registry": "frozen_input504_extension",
+    "min_distance_to_retained_peer_km": 42.339667225613745,
+    "coverage_2021_2022": 0.9003424657534247,
+    "coverage_2021_2023": 0.9251522070015221,
+    "n_other_input_within_50km": 5,
+    "nearest_other_input_km": 32.08850570315126
+  },
+  "note": "Previous two approved swaps remain. Three swaps total relative to v1."
+}

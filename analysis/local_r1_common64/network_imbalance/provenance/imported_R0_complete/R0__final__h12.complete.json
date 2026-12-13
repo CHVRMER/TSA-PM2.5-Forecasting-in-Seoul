@@ -1,0 +1,12 @@
+{
+  "identity": "fad2d3079c56623dcd4d367794364e2d46ff7115d41a0840f706c40f67ed48dd",
+  "contract_id": "d8588e72c2bfa0cf4f85e7a86dd170ec9fc1e7c81d42ad3431b90ef3c033cbd0",
+  "sha256": "8ceb042fc99d0117b4add75f948b585ee14d6f1589a1cfc075f95752ba6e47a3",
+  "rows": 187136,
+  "source": {
+    "kind": "legacy_G5",
+    "path": "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\asos_lightgbm_targets64_ablation_v1\\predictions\\G5__final__h12.parquet",
+    "sha256": "8ce6b893df7737ec4eb9e01da6a5420f9672e20938890be12df5dacf5b9c6577"
+  },
+  "new_fit": false
+}

@@ -1,0 +1,13 @@
+{
+  "version": "targets64-tune-final48-overlay-v1",
+  "files": {
+    "run_targets64_ablation48.py": "a94b29e98e51498a1972db4f1d3d951aa96e812dedbeffa6d0aab26dce29079c",
+    "ablation48_controller.py": "8a6513dddf18cdc2ac97b8dd8c57eb9ad097fab190ee561c5139291d7abba8ff",
+    "base_code_manifest.json": "0540e42d55ed576c79d5447823dff89ee9ea0ced9e15f743c527633e9046d388",
+    "README_Targets64_Ablation48.md": "8d7c6f5aad92c3dc6cad6c7df461c751227029c933321eeda7078915b29734d7",
+    "test_ablation48_controller.py": "994ba460240b30074a984b2f490e0b5159af2125ccdc8079e3db825875c55147",
+    "VALIDATION.json": "84086aff54b5ac43a1b07bde8da680e0ab5072a9a9af4d264ffa7df305a03e7b"
+  },
+  "contains_source_overlay_only": true,
+  "existing_project_sources_modified": false
+}

@@ -1,0 +1,67 @@
+{
+  "status": "verified",
+  "checks": [
+    {
+      "file": "heatmap_mae_R1_four.svg",
+      "svg_xml": "valid",
+      "width": "1626",
+      "height": "1871",
+      "title_nodes": 1025,
+      "expected_cells": 1024,
+      "plotted_cells": 1024,
+      "missing_values": 8
+    },
+    {
+      "file": "heatmap_mae_R1_two.svg",
+      "svg_xml": "valid",
+      "width": "1018",
+      "height": "1871",
+      "title_nodes": 513,
+      "expected_cells": 512,
+      "plotted_cells": 512,
+      "missing_values": 0
+    },
+    {
+      "file": "heatmap_skill_four.svg",
+      "svg_xml": "valid",
+      "width": "1626",
+      "height": "1871",
+      "title_nodes": 1025,
+      "expected_cells": 1024,
+      "plotted_cells": 1024,
+      "missing_values": 8
+    },
+    {
+      "file": "heatmap_skill_two.svg",
+      "svg_xml": "valid",
+      "width": "1018",
+      "height": "1871",
+      "title_nodes": 513,
+      "expected_cells": 512,
+      "plotted_cells": 512,
+      "missing_values": 0
+    },
+    {
+      "file": "region_season4_skill_ci.svg",
+      "svg_xml": "valid",
+      "width": "1240",
+      "height": "1330",
+      "title_nodes": 117,
+      "plotted_points": 112,
+      "points_without_ci": 16
+    }
+  ],
+  "interactive_filters": [
+    "region",
+    "scheme",
+    "horizon",
+    "station_search"
+  ],
+  "source_csv_sha256_unchanged": true,
+  "model_source": "local_R1",
+  "n_sites": 64,
+  "paired_cells": 1536,
+  "html_filters_verified": true,
+  "pixel_render_review": "not performed; XML, data-to-cell counts, source hashes and HTML structure checked",
+  "training_performed": false
+}

@@ -1,0 +1,9 @@
+{
+  "identity": "b08813ef296d7f0e75659effbb7fc5abc490d8f29b0fcdebb512d57be73804f9",
+  "sha256": "27348283ed3f37b94826c69249479816006956bf1c40b6ad4b14fdb00c62e599",
+  "rows": 187264,
+  "contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+  "model_file": "model.txt",
+  "rounds": 605,
+  "resumed": false
+}

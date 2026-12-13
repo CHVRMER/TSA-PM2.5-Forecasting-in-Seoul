@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "model_source": "local_R1",
+  "year": 2024,
+  "seed": 11,
+  "targets": 64,
+  "paired_cells": 1536,
+  "seasons": [
+    "two",
+    "four"
+  ],
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "analysis_manifest_sha256": "27ddfa6630b27cd8fd5b7fc387f170bd21d26faec0bb60e239223520fc0c2d17",
+  "source_csv_sha256": {
+    "paired_station_season_h.csv": "ed31e10392df530198d1a0319f50101c78134daa6798bf34c92deffdcb9e15af",
+    "station_season_h_scores.csv": "a41a61d2ba5dac9450c66a19e93c2cd415da603d62043c70076fc00141112117",
+    "group_season_h_scores_all.csv": "47a25abd84f7a8f25b89485398d9a30734d31d338a2f84736a7e2931fb6be941"
+  },
+  "mae_color_max": 12,
+  "skill_color_limits_pct": [
+    -30,
+    30
+  ],
+  "training_performed": false,
+  "historical_results_modified": false,
+  "files": [
+    {
+      "path": "heatmap_mae_R1_four.svg",
+      "sha256": "6ed29424ca7857bfb64a3d6a67c3b26c8b2e2f7472a37f9e2669675782f68a1e",
+      "bytes": 475434
+    },
+    {
+      "path": "heatmap_mae_R1_two.svg",
+      "sha256": "4bb315713b4db200b8347c6925b23cd67dea39385a811ba3c74489fd14d8038b",
+      "bytes": 256078
+    },
+    {
+      "path": "heatmap_skill_four.svg",
+      "sha256": "4dbcb835cf1d11f23a5ec719acd3d7bec5a3b24a6e8493dab31d1bd6382b08ad",
+      "bytes": 471313
+    },
+    {
+      "path": "heatmap_skill_two.svg",
+      "sha256": "94bbe99318b3f92985e1819be4b8dc90ca936c65e10eb48bbf0f5b34a7ba5ea8",
+      "bytes": 254051
+    },
+    {
+      "path": "index.html",
+      "sha256": "9d17836fe8bcab20926ee16395a49700b0846e1fc99eaa52563829eb00ad142f",
+      "bytes": 646841
+    },
+    {
+      "path": "region_season4_skill_ci.svg",
+      "sha256": "162721340423b061029cf43f6b2466d1f59426f41f7fe063121b37c3001650fb",
+      "bytes": 73822
+    }
+  ]
+}

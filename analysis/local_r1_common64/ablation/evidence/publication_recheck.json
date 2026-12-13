@@ -1,0 +1,12 @@
+{
+  "status": "verified",
+  "units": 24,
+  "max_difference_from_report": 0.0,
+  "bootstrap_replicates": 1000,
+  "model_training_performed": false,
+  "original_results_modified": false,
+  "calculation": "independent paired station-equal annual metrics and fixed-site target-date block bootstrap",
+  "prediction_key_truth_match": true,
+  "markdown_links_checked": true,
+  "portable_script_has_no_machine_path": true
+}

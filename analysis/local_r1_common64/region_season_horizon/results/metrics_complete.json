@@ -1,0 +1,40 @@
+{
+  "status": "metrics_complete",
+  "identity": {
+    "version": "local-r1-region-season-h-v1",
+    "model_source": "local_R1",
+    "model_metadata_sha256": "6739fd123a16b21960b465fffb4037010f4efcc783db8beb6b05360c8085dc91",
+    "predictions_sha256": "962e5c0dffd2bdab85f16a7ff0da13ab91fa3cd7710395eea840f5bdf4121a5c",
+    "baseline_sha256": "22e808070586a760349b67a868831647b4179ad1ad8db11541b098e80a41626a",
+    "panel_sha256": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+    "roster_zip_sha256": "e916ebf2403eb419a98358db6dd1c4a34d8bab52704aac99b3ae3b7ede0ff138",
+    "analysis_code": {
+      "lib.py": "bfb7c85876aa6df1e15a11963c0c9aab6e34a11fd4d911673832dbd85da30cfb",
+      "output_contract.py": "2447c95d05b2652e68edd11bba4d5de358c5869ba52bca38936d93be4fdb8261",
+      "run.py": "22b018b54e6eeb634d221f304c5cf9003b53dcf37538360ebd929cdf46e3d472",
+      "test_reanalysis_integrity.py": "d37eb7fa51077598d010793a9064bde619e0fdf8644e94e6ef64720c6597d6b4"
+    }
+  },
+  "seconds": 16.078000000008615,
+  "output_sha256": {
+    "all64_season_h_scores.csv": "d4cabb80fc07ec3da8eae03b2f67dee474d58bf4ee75e7c1efcded7700600f0a",
+    "analysis_manifest.json": "27ddfa6630b27cd8fd5b7fc387f170bd21d26faec0bb60e239223520fc0c2d17",
+    "canonical_predictions.parquet": "45f9030f774241524ebcac51737d19155e39aff86218d273f27a5625c8f266f6",
+    "check_annual_reconciliation.csv": "23e50ba1640116d7bf78624cd1d0cb35dda4175167e853294a9081e697014f9d",
+    "existing12_vs_additional52.csv": "e4c9c7e0231246ec90b91b3d8810977ab8cfb26196521676773f4b2ac6770b28",
+    "group_season_h_scores_all.csv": "47a25abd84f7a8f25b89485398d9a30734d31d338a2f84736a7e2931fb6be941",
+    "historical_preservation_audit.json": "7cdd8ca092d9c424ecf6c9dfc113c6b2f1af3dc5cf3733441d75b74fed53e308",
+    "historical_snapshot_before.json": "1685c0cff17641f0718a361fb50c2a1cff00b6b08e68fb3cd4e3d872cd3231c9",
+    "paired_station_season_h.csv": "ed31e10392df530198d1a0319f50101c78134daa6798bf34c92deffdcb9e15af",
+    "raw_ranked_cases.csv": "64f9793079c8c336e24502739b620456420a7786edf52fa4512c96d438612951",
+    "region_season_h_scores.csv": "d5c3b8ae2d41d1bdefc836c00164cc91cdbf61613653f660cf91095d255fded6",
+    "representative_13_cases.csv": "38e8c4229765f67eab8de853a7aac4fd95fb8f68f3f3e448e3e2c055024bb185",
+    "RESULTS.md": "56f0013eb89a38952ca55af60ee7226f29067e6b3f93abd31bb0c5409b4cd162",
+    "run_identity.json": "cb172d994b36feb5ea793d21f1322bb9fb05003b23220aa3dc3922993c5a5bad",
+    "same_valid_time_horizon_scores.csv": "5aa973b579f68466cd0c615cc87c6d3063067d797c01745c03976d49e889cfd5",
+    "sample_availability.csv": "f5d4c3ea514f64694165a2792440bda9d88c057beccbbc39d05286ddffb16c7e",
+    "sido_season_h_scores.csv": "662545825c20ac9cd1e139e8242644aba2234a81652b60d9ea0ea36d35e4232a",
+    "station_season_h_scores.csv": "a41a61d2ba5dac9450c66a19e93c2cd415da603d62043c70076fc00141112117"
+  },
+  "model_training_performed": false
+}

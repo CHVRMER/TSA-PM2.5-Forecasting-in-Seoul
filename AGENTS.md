@@ -1,3 +1,5 @@
+Completed local R1 follow-up results are published at `analysis/local_r1_common64/README.md`. Use this hub for current region/season/horizon, G1-G6 ablation and six-network-condition results. The user explicitly authorized versioning this scoped result bundle (per-row predictions, compact tables/figures/audits and exact source snapshots); preserve its hashes and byte attributes. Do not add live caches, locks, unrelated weights or credentials. Historical teammate analysis remains separate.
+
 Read `docs/EXPERIMENT_CONTROLS_COMMON64_R1_20261213.md` before any new Common64 B analysis or retraining. Matching validation checkpoints means matching actual split/data/selection protocol, not copying R1 weights or rounds to changed-input models.
 
 # Current Common64 B model override — 2026-12-13

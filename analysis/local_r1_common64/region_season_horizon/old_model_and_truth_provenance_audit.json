@@ -1,0 +1,70 @@
+{
+  "status": "verified",
+  "historical_commit": "6a4ff14b94a1b4eef36cca0e4cf0b1de5f8dfb47",
+  "historical_analysis_model_confirmed": "retired_teammate_common64_not_local_R1",
+  "old_prediction_sha256": "1864cf2ee96d4c0533fcf54f115c950c183359e4b2fc7b1544ff1a0312049251",
+  "old_prediction_matches_historical_analysis_manifest": true,
+  "old_meta_git_blob_sha256": "4de03310a57a99f58f3dcea88b3afa7684cd86d432ab3e5e4b0dee04d4919926",
+  "old_meta_matches_historical_analysis_manifest": true,
+  "old_meta_match_scope": "same Git blob after the historical Windows CRLF checkout conversion",
+  "old_inputs_sha256": "12f738377bd420e4040d62ec7aba7e7782b5f7f07df8a3d7b99d886c5ab8c21a",
+  "old_final_iterations": {
+    "0": 1226,
+    "12": 364,
+    "3": 1277,
+    "6": 607
+  },
+  "new_final_iterations": {
+    "0": 1609,
+    "3": 975,
+    "6": 588,
+    "12": 167
+  },
+  "wide_origin_rows_old": 187392,
+  "wide_origin_rows_new": 187392,
+  "wide_origin_keys_identical": true,
+  "label_checks": [
+    {
+      "h": 0,
+      "n_expected": 187392,
+      "n_finite_labels": 175253,
+      "old_new_labels_equal": true,
+      "old_panel_labels_equal": true,
+      "new_panel_labels_equal": true,
+      "missing_patterns_equal": true
+    },
+    {
+      "h": 3,
+      "n_expected": 187328,
+      "n_finite_labels": 175189,
+      "old_new_labels_equal": true,
+      "old_panel_labels_equal": true,
+      "new_panel_labels_equal": true,
+      "missing_patterns_equal": true
+    },
+    {
+      "h": 6,
+      "n_expected": 187264,
+      "n_finite_labels": 175126,
+      "old_new_labels_equal": true,
+      "old_panel_labels_equal": true,
+      "new_panel_labels_equal": true,
+      "missing_patterns_equal": true
+    },
+    {
+      "h": 12,
+      "n_expected": 187136,
+      "n_finite_labels": 175000,
+      "old_new_labels_equal": true,
+      "old_panel_labels_equal": true,
+      "new_panel_labels_equal": true,
+      "missing_patterns_equal": true
+    }
+  ],
+  "total_same_year_cases": 749120,
+  "total_finite_labels": 700568,
+  "current_panel_sha256": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+  "historical_panel_sha256": "99ecca8c444b06e0402bc3ce44c73217bacafd528ec82e33a485ceb2d104e892",
+  "historical_panel_bytes_available": false,
+  "note": "Historical panel archive SHA differs; exact label equality is independently verified against old model inputs, current R1 inputs and current truth panel. Original old panel bytes and A raw bytes were not locally available. No repository mutation or training was performed."
+}

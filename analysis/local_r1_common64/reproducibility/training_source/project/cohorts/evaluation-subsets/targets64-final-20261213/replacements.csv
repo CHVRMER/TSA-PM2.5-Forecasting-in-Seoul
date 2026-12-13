@@ -1,0 +1,4 @@
+﻿old_station_key,old_station_name,new_station_key,new_station_name,sido,city,stratum_id,source_registry,min_distance_to_retained_peer_km,coverage_2021_2022,coverage_2021_2023,n_other_input_within_50km,nearest_other_input_km
+KR:831494,연평도,KR:831481,석모리,인천,강화군,Capital|sparse|coastal,frozen_input504_extension,41.98438015441219,0.8935502283105022,0.8900304414003044,34,17.13497281421716
+KR:336523,가거도,KR:336481,진도읍,전남,진도군,Honam|sparse|coastal,frozen_evaluation120,53.81893384234015,0.9156392694063927,0.928082191780822,4,31.739094567146836
+KR:632461,금호동,KR:632132,옥천동,강원,강릉시,Gangwon|sparse|coastal,frozen_input504_extension,42.339667225613745,0.9003424657534247,0.9251522070015221,5,32.08850570315126

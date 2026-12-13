@@ -1,0 +1,42 @@
+{
+  "status": "verified",
+  "note": "Identical keys/truth/y_hat, but original Parquet file SHA differs; metadata/condition representation is not a byte-equivalence claim.",
+  "horizons": [
+    {
+      "h": 0,
+      "rows": 187392,
+      "keys_truth_prediction_exact": true,
+      "g5_sha256": "bb16b36329c65b58a054658ec716776f2029787ed3401198004f58669b39ecca",
+      "original_R0_sha256": "6bc748e4b4686a76cec355e93b309df4fc54393b4270ba2d632ee86e9e0faa90",
+      "file_bytes_equal": false,
+      "published_value_source": "predictions/G5__final__h0.parquet"
+    },
+    {
+      "h": 3,
+      "rows": 187328,
+      "keys_truth_prediction_exact": true,
+      "g5_sha256": "e0836f637c9256703e44a4c2864db24bb1ee154c3d89157d3f9908356153d051",
+      "original_R0_sha256": "ff5151b6d5d1bc8b06bd7a99fec343663fc34784e1005ddd230c8f76456d9fa7",
+      "file_bytes_equal": false,
+      "published_value_source": "predictions/G5__final__h3.parquet"
+    },
+    {
+      "h": 6,
+      "rows": 187264,
+      "keys_truth_prediction_exact": true,
+      "g5_sha256": "65a929a5c0b2be98b4b6541c20111bf70cee89514b88ffbb1908341ee011bea5",
+      "original_R0_sha256": "0255a99bf4133786d326333081742e0cfa588333780fd305ea8e7d18d5338de4",
+      "file_bytes_equal": false,
+      "published_value_source": "predictions/G5__final__h6.parquet"
+    },
+    {
+      "h": 12,
+      "rows": 187136,
+      "keys_truth_prediction_exact": true,
+      "g5_sha256": "8ce6b893df7737ec4eb9e01da6a5420f9672e20938890be12df5dacf5b9c6577",
+      "original_R0_sha256": "8ceb042fc99d0117b4add75f948b585ee14d6f1589a1cfc075f95752ba6e47a3",
+      "file_bytes_equal": false,
+      "published_value_source": "predictions/G5__final__h12.parquet"
+    }
+  ]
+}

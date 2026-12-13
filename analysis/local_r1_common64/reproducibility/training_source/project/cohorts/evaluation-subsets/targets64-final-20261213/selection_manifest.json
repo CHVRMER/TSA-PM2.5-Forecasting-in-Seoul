@@ -1,0 +1,48 @@
+{
+  "version": "targets64_v3_okcheon_20261213",
+  "date_kst": "2026-12-13",
+  "target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+  "previous_target_set_id": "094888fa3bc2f309dd77dd9bd775899e0d5f913d76535bd7ceea98ce74f37133",
+  "source_cohort_id": "310110b776e55c3d45014adc3d912234551b15f27bcd858958ecf467a5d8d07b",
+  "n_selected": 64,
+  "n_retained_existing12": 12,
+  "n_additional": 52,
+  "n_unchanged_from_v2": 63,
+  "n_replacements_from_v1": 3,
+  "n_strata": 24,
+  "n_sido": 16,
+  "n_reference_candidates_extended": 122,
+  "n_explicit_registry_extensions": 2,
+  "n_static_baseline_eligible_candidates": 120,
+  "n_target_candidates_after_user_exclusion": 119,
+  "n_selected_with_fewer_than_8_static_donors": 9,
+  "min_other_input_within_50km": 2,
+  "selection_uses_2024_data": false,
+  "selection_uses_prediction_performance": false,
+  "no_training": true,
+  "no_pipeline_code_changes": true,
+  "previous_delivery_unchanged": true,
+  "required_target_registry_extensions": [
+    "KR:831481",
+    "KR:632132"
+  ],
+  "source_files": {
+    "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Evaluation_Targets64_Revised_20261212\\selection_manifest.json": "828b0a12aee36625b44fa39784fca3bc7e00c033dbdbdf196fc63b7b6f70c73e",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\cohorts\\pre2024-station-cohort-v1\\input_candidates_kr.csv": "2f8ce8adfd58e01fcd8d71f530a0d6c4fc9483b70373511bcc27d07d5afbc5bd",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\cohorts\\pre2024-station-cohort-v1\\evaluation_targets_kr.csv": "902636b322f7d278c39512d0da472a7870938f2ed7a52744e5f4341cb59c6cda",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\datasets\\station_static\\terrain_station_kr.parquet": "7016b64565e816ad7a43eef9c24561c1da331bf2f8102dd047c0f6bfec249d01"
+  },
+  "files": {
+    "additional_targets52.csv": "0fc484806028c3fe4bfbac76cea187e97ea9f9e89b0e88046f376df5be4759fa",
+    "candidate_registry122_review.csv": "b594d730780d13076c81e3eba8bafd52fcfe293269c5460476d00fb37658e437",
+    "existing_targets12.csv": "716d6ef05f9783d71e4c644c0a8cdbb2961742f759a65f1a5df74af8bb83e6ea",
+    "neighbor_coverage_audit.csv": "d93167732c358b499df7d9e49cf6a38035194b08b86ec5018f4b15e1867e2aa1",
+    "province_summary.csv": "8e8d22489fa108e97dd069fb9fc1a90c2f8be983003104efc332a17c65f79221",
+    "region_summary.csv": "fa78952e8d100317989dc5c64d0de8165fe69fd906a1e755b979cd9bd177136d",
+    "replacements.csv": "8c23e63b31bf37ca1981095f1aee7327f42f0a6ed6250354ca600fa0db23f9a0",
+    "selected_targets64.csv": "6acb7f9d8c1dc814b1d8bf67bc8debc908ccb1ca635e2dcd89f6845a65e268aa",
+    "stratum_quotas.csv": "73f593100ad783fea891e1024006693e0b508c56da7d5d02cb35f2b2fa237a3d",
+    "target_keys64.json": "73033bb22847578bbc1368e0f8e189fe4cf729e9d26f13ee923d0c825070012f",
+    "revision_history.json": "126b1fa1128e7884779f359edd147ae2f5af3df7b327de61f1b898f2a55c86f7"
+  }
+}

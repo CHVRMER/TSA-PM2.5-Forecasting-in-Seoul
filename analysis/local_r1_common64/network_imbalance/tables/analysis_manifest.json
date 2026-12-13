@@ -1,0 +1,13 @@
+{
+  "version": "targets64-six-network-patch-v1",
+  "contract_id": "d8588e72c2bfa0cf4f85e7a86dd170ec9fc1e7c81d42ad3431b90ef3c033cbd0",
+  "all_six_conditions_complete": true,
+  "final_prediction_units": 24,
+  "required_final_prediction_units": 24,
+  "new_policy_prediction_units": 16,
+  "missing_units": [],
+  "bootstrap_replicates": 1000,
+  "external_val_required": false,
+  "status": "complete",
+  "reference_parent_contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273"
+}

@@ -1,0 +1,262 @@
+{
+  "version": "regional-publication-v1",
+  "model_source": "local_R1",
+  "training_performed": false,
+  "original_executed_core_sha256": {
+    "lib.py": "bfb7c85876aa6df1e15a11963c0c9aab6e34a11fd4d911673832dbd85da30cfb",
+    "output_contract.py": "2447c95d05b2652e68edd11bba4d5de358c5869ba52bca38936d93be4fdb8261",
+    "run.py": "22b018b54e6eeb634d221f304c5cf9003b53dcf37538360ebd929cdf46e3d472",
+    "test_reanalysis_integrity.py": "d37eb7fa51077598d010793a9064bde619e0fdf8644e94e6ef64720c6597d6b4"
+  },
+  "scientific_core_preserved": true,
+  "portable_wrapper_changes": [
+    "Repository-relative defaults",
+    "Shared baseline/roster paths",
+    "Fresh output directories; published evidence guarded"
+  ],
+  "original_wrapper_sha256": "3cd9be3a26c83a38a037d5de2351503ef10832205f12d4f6ce0223313c87c902",
+  "published_wrapper_sha256": "190a0e214bcd123b5d569eb30c38a62a8e8dfd56a62a107e01704a08cad9af91",
+  "source_results_copied_byte_exact": true,
+  "files": [
+    {
+      "path": "analysis_code/lib.py",
+      "bytes": 11537,
+      "sha256": "bfb7c85876aa6df1e15a11963c0c9aab6e34a11fd4d911673832dbd85da30cfb"
+    },
+    {
+      "path": "analysis_code/output_contract.py",
+      "bytes": 3351,
+      "sha256": "2447c95d05b2652e68edd11bba4d5de358c5869ba52bca38936d93be4fdb8261"
+    },
+    {
+      "path": "analysis_code/run.py",
+      "bytes": 23372,
+      "sha256": "22b018b54e6eeb634d221f304c5cf9003b53dcf37538360ebd929cdf46e3d472"
+    },
+    {
+      "path": "analysis_code/test_reanalysis_integrity.py",
+      "bytes": 4710,
+      "sha256": "d37eb7fa51077598d010793a9064bde619e0fdf8644e94e6ef64720c6597d6b4"
+    },
+    {
+      "path": "audit_independent_annual.py",
+      "bytes": 6959,
+      "sha256": "22744a43cea41a08a50c2520c92b163a5414e6c9902c4557f981c4f7cd132ddf"
+    },
+    {
+      "path": "audits/baseline_historical_cell_reconciliation.csv",
+      "bytes": 722338,
+      "sha256": "cf43ec47273a30c7f58b23f018e159b1ba0c7d02c375b1d4f5b71babb23cba74"
+    },
+    {
+      "path": "audits/baseline_preservation_audit.json",
+      "bytes": 1620,
+      "sha256": "69b3bb9803694ee22df27b7060c3cda8ccd73100854deadbd6d8a5dfc7fbc8ca"
+    },
+    {
+      "path": "audits/figures_validation.json",
+      "bytes": 1654,
+      "sha256": "c0be4feb157bc937c58c18924e09de84bda0ab4cc233e798004a03b548de862e"
+    },
+    {
+      "path": "audits/independent_annual_audit.json",
+      "bytes": 7692,
+      "sha256": "81d0a64ab7cee6ff294a076e7b9b6da08a5a8e293f29d6cc31b8fe60a2ad9a13"
+    },
+    {
+      "path": "audits/old_model_and_truth_provenance_audit.json",
+      "bytes": 2598,
+      "sha256": "911bc5ba211ff1c5346b247e4680d0a5a4fc9fdd87b431298242566dda11119b"
+    },
+    {
+      "path": "audits/portable_reproduction_validation.json",
+      "bytes": 361,
+      "sha256": "1e4022fbbc78379cf0b5a469e0e622414a66c48c2e7c690060ee9488fa5a7365"
+    },
+    {
+      "path": "baseline_preservation_audit.json",
+      "bytes": 1620,
+      "sha256": "69b3bb9803694ee22df27b7060c3cda8ccd73100854deadbd6d8a5dfc7fbc8ca"
+    },
+    {
+      "path": "independent_annual_audit.json",
+      "bytes": 7692,
+      "sha256": "81d0a64ab7cee6ff294a076e7b9b6da08a5a8e293f29d6cc31b8fe60a2ad9a13"
+    },
+    {
+      "path": "old_model_and_truth_provenance_audit.json",
+      "bytes": 2598,
+      "sha256": "911bc5ba211ff1c5346b247e4680d0a5a4fc9fdd87b431298242566dda11119b"
+    },
+    {
+      "path": "plot_r1_analysis.py",
+      "bytes": 21046,
+      "sha256": "c1f54e031690a922bb7776bb2e1b39e3032de4a8257bdac4bf2c68cb7459ceeb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5178,
+      "sha256": "cad5791396d3e728ba43d5ff0abcfa7daf997e39bcae6962c99c85853be0e94d"
+    },
+    {
+      "path": "regional_seasonal_interpretation.md",
+      "bytes": 8057,
+      "sha256": "3ab2ca2c767a6872873218275ed0ffaafe75d20501df15a56bee7cbec016319a"
+    },
+    {
+      "path": "results/all64_season_h_scores.csv",
+      "bytes": 15101,
+      "sha256": "d4cabb80fc07ec3da8eae03b2f67dee474d58bf4ee75e7c1efcded7700600f0a"
+    },
+    {
+      "path": "results/analysis_manifest.json",
+      "bytes": 4512,
+      "sha256": "27ddfa6630b27cd8fd5b7fc387f170bd21d26faec0bb60e239223520fc0c2d17"
+    },
+    {
+      "path": "results/annual_summary_verified.csv",
+      "bytes": 1946,
+      "sha256": "82b3dd0f5bbaeaecbc00a50f0a5a68bd41ea4b650144917c5a964de084f1d4ea"
+    },
+    {
+      "path": "results/canonical_predictions.parquet",
+      "bytes": 14169453,
+      "sha256": "45f9030f774241524ebcac51737d19155e39aff86218d273f27a5625c8f266f6"
+    },
+    {
+      "path": "results/check_annual_reconciliation.csv",
+      "bytes": 694,
+      "sha256": "23e50ba1640116d7bf78624cd1d0cb35dda4175167e853294a9081e697014f9d"
+    },
+    {
+      "path": "results/existing12_vs_additional52.csv",
+      "bytes": 33318,
+      "sha256": "e4c9c7e0231246ec90b91b3d8810977ab8cfb26196521676773f4b2ac6770b28"
+    },
+    {
+      "path": "results/figures_r1/figures_manifest.json",
+      "bytes": 1828,
+      "sha256": "b4b63f1e70c6b7a6cc065516297fd5eb1dc89cf7a942620d4466f30504c1ad06"
+    },
+    {
+      "path": "results/figures_r1/heatmap_mae_R1_four.svg",
+      "bytes": 475434,
+      "sha256": "6ed29424ca7857bfb64a3d6a67c3b26c8b2e2f7472a37f9e2669675782f68a1e"
+    },
+    {
+      "path": "results/figures_r1/heatmap_mae_R1_two.svg",
+      "bytes": 256078,
+      "sha256": "4bb315713b4db200b8347c6925b23cd67dea39385a811ba3c74489fd14d8038b"
+    },
+    {
+      "path": "results/figures_r1/heatmap_skill_four.svg",
+      "bytes": 471313,
+      "sha256": "4dbcb835cf1d11f23a5ec719acd3d7bec5a3b24a6e8493dab31d1bd6382b08ad"
+    },
+    {
+      "path": "results/figures_r1/heatmap_skill_two.svg",
+      "bytes": 254051,
+      "sha256": "94bbe99318b3f92985e1819be4b8dc90ca936c65e10eb48bbf0f5b34a7ba5ea8"
+    },
+    {
+      "path": "results/figures_r1/index.html",
+      "bytes": 646841,
+      "sha256": "9d17836fe8bcab20926ee16395a49700b0846e1fc99eaa52563829eb00ad142f"
+    },
+    {
+      "path": "results/figures_r1/region_season4_skill_ci.svg",
+      "bytes": 73822,
+      "sha256": "162721340423b061029cf43f6b2466d1f59426f41f7fe063121b37c3001650fb"
+    },
+    {
+      "path": "results/group_season_h_scores_all.csv",
+      "bytes": 471629,
+      "sha256": "47a25abd84f7a8f25b89485398d9a30734d31d338a2f84736a7e2931fb6be941"
+    },
+    {
+      "path": "results/historical_preservation_audit.json",
+      "bytes": 202,
+      "sha256": "7cdd8ca092d9c424ecf6c9dfc113c6b2f1af3dc5cf3733441d75b74fed53e308"
+    },
+    {
+      "path": "results/historical_snapshot_before.json",
+      "bytes": 3543,
+      "sha256": "1685c0cff17641f0718a361fb50c2a1cff00b6b08e68fb3cd4e3d872cd3231c9"
+    },
+    {
+      "path": "results/historical_vs_R1_annual_common.csv",
+      "bytes": 592,
+      "sha256": "4da976b7d3791fb4c3d9504d530c70f662930a1e89ff62df9a08d50d6873b06e"
+    },
+    {
+      "path": "results/metrics_complete.json",
+      "bytes": 2964,
+      "sha256": "7f690346fb45b5683bb4f90e6ca61ea0bad4ca54ad67eee59e3265332770edb9"
+    },
+    {
+      "path": "results/paired_station_season_h.csv",
+      "bytes": 846505,
+      "sha256": "ed31e10392df530198d1a0319f50101c78134daa6798bf34c92deffdcb9e15af"
+    },
+    {
+      "path": "results/R1_MODEL_IDENTITY.json",
+      "bytes": 31704,
+      "sha256": "b67cec35fbfb2482247de2a45438a58005d3db48d3a7f37b0540e6022ed6a4d0"
+    },
+    {
+      "path": "results/raw_ranked_cases.csv",
+      "bytes": 820187,
+      "sha256": "64f9793079c8c336e24502739b620456420a7786edf52fa4512c96d438612951"
+    },
+    {
+      "path": "results/region_season_h_scores.csv",
+      "bytes": 89377,
+      "sha256": "d5c3b8ae2d41d1bdefc836c00164cc91cdbf61613653f660cf91095d255fded6"
+    },
+    {
+      "path": "results/representative_13_cases.csv",
+      "bytes": 8584,
+      "sha256": "38e8c4229765f67eab8de853a7aac4fd95fb8f68f3f3e448e3e2c055024bb185"
+    },
+    {
+      "path": "results/RESULTS.md",
+      "bytes": 720,
+      "sha256": "56f0013eb89a38952ca55af60ee7226f29067e6b3f93abd31bb0c5409b4cd162"
+    },
+    {
+      "path": "results/REVIEW_R1.md",
+      "bytes": 11812,
+      "sha256": "5e90a11e93f093c65bd7a8503f1a162b7a08ade58976bea2957733e034989e7c"
+    },
+    {
+      "path": "results/run_identity.json",
+      "bytes": 932,
+      "sha256": "cb172d994b36feb5ea793d21f1322bb9fb05003b23220aa3dc3922993c5a5bad"
+    },
+    {
+      "path": "results/same_valid_time_horizon_scores.csv",
+      "bytes": 4072,
+      "sha256": "5aa973b579f68466cd0c615cc87c6d3063067d797c01745c03976d49e889cfd5"
+    },
+    {
+      "path": "results/sample_availability.csv",
+      "bytes": 182453,
+      "sha256": "f5d4c3ea514f64694165a2792440bda9d88c057beccbbc39d05286ddffb16c7e"
+    },
+    {
+      "path": "results/sido_season_h_scores.csv",
+      "bytes": 235064,
+      "sha256": "662545825c20ac9cd1e139e8242644aba2234a81652b60d9ea0ea36d35e4232a"
+    },
+    {
+      "path": "results/station_season_h_scores.csv",
+      "bytes": 616370,
+      "sha256": "a41a61d2ba5dac9450c66a19e93c2cd415da603d62043c70076fc00141112117"
+    },
+    {
+      "path": "run_r1_analysis.py",
+      "bytes": 6979,
+      "sha256": "190a0e214bcd123b5d569eb30c38a62a8e8dfd56a62a107e01704a08cad9af91"
+    }
+  ]
+}

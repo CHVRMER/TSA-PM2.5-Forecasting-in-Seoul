@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235"><rect width="100%" height="100%" fill="white"/>
+<text x="12" y="25" font-family="sans-serif">cn_gains: delta_cn</text>
+<text x="245" y="58" font-family="sans-serif">h=0</text>
+<text x="355" y="58" font-family="sans-serif">h=3</text>
+<text x="465" y="58" font-family="sans-serif">h=6</text>
+<text x="575" y="58" font-family="sans-serif">h=12</text>
+<text x="10" y="101" font-family="sans-serif">cn_P</text>
+<rect x="210" y="75" width="106" height="41" fill="rgb(243,243,250)"/><text x="230" y="101" font-family="sans-serif">-0.008</text>
+<rect x="320" y="75" width="106" height="41" fill="rgb(250,236,236)"/><text x="340" y="101" font-family="sans-serif">+0.022</text>
+<rect x="430" y="75" width="106" height="41" fill="rgb(250,163,163)"/><text x="450" y="101" font-family="sans-serif">+0.153</text>
+<rect x="540" y="75" width="106" height="41" fill="rgb(250,113,113)"/><text x="560" y="101" font-family="sans-serif">+0.244</text>
+<text x="10" y="146" font-family="sans-serif">cn_R</text>
+<rect x="210" y="120" width="106" height="41" fill="rgb(243,243,250)"/><text x="230" y="146" font-family="sans-serif">-0.009</text>
+<rect x="320" y="120" width="106" height="41" fill="rgb(250,227,227)"/><text x="340" y="146" font-family="sans-serif">+0.036</text>
+<rect x="430" y="120" width="106" height="41" fill="rgb(250,176,176)"/><text x="450" y="146" font-family="sans-serif">+0.129</text>
+<rect x="540" y="120" width="106" height="41" fill="rgb(250,129,129)"/><text x="560" y="146" font-family="sans-serif">+0.215</text>
+<text x="10" y="191" font-family="sans-serif">cn_S</text>
+<rect x="210" y="165" width="106" height="41" fill="rgb(250,237,237)"/><text x="230" y="191" font-family="sans-serif">+0.019</text>
+<rect x="320" y="165" width="106" height="41" fill="rgb(250,223,223)"/><text x="340" y="191" font-family="sans-serif">+0.045</text>
+<rect x="430" y="165" width="106" height="41" fill="rgb(250,161,161)"/><text x="450" y="191" font-family="sans-serif">+0.156</text>
+<rect x="540" y="165" width="106" height="41" fill="rgb(250,134,134)"/><text x="560" y="191" font-family="sans-serif">+0.206</text>
+</svg>

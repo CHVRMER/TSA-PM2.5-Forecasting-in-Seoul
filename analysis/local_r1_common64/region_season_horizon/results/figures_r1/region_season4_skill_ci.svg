@@ -1,0 +1,561 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1330" viewBox="0 0 1240 1330" role="img"><title>로컬 R1 · 권역 × 사계절 × 지평 MAE 개선율과 신뢰구간</title><rect width="1240" height="1330" fill="white"/><g font-family="&quot;Malgun Gothic&quot;,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,sans-serif" fill="#1d2938"><text x="32.00" y="38.00" text-anchor="start" font-size="23" font-weight="bold" fill="#1d2938" pointer-events="none">로컬 R1 · 권역 × 사계절 × 지평</text><text x="32.00" y="67.00" text-anchor="start" font-size="14" font-weight="normal" fill="#1d2938" pointer-events="none">2024년 · LightGBM Wind-K64 · seed 11 · 주 기준선 대비 MAE 개선율(%)</text><text x="32.00" y="91.00" text-anchor="start" font-size="13" font-weight="normal" fill="#1d2938" pointer-events="none">Local-Full(50km) IDW(h=0) / 공간 지속(h=3·6·12). 권역은 그 권역의 평가 지점 평균입니다.</text><text x="32.00" y="115.00" text-anchor="start" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">양수: R1 개선. 선: 점별 95% 날짜 블록 구간. 빈 표식: 구간 미제공(유효 지점/표본 부족 등).</text><g><title></title><circle cx="45.00" cy="147.00" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><text x="58.00" y="151.00" text-anchor="start" font-size="13" font-weight="normal" fill="#1d2938" pointer-events="none">봄</text><g><title></title><rect x="171.00" y="143.00" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><text x="188.00" y="151.00" text-anchor="start" font-size="13" font-weight="normal" fill="#1d2938" pointer-events="none">여름</text><g><title></title><polygon points="305.00,142.00 300.50,150.50 309.50,150.50" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><text x="318.00" y="151.00" text-anchor="start" font-size="13" font-weight="normal" fill="#1d2938" pointer-events="none">가을</text><g><title></title><polygon points="435.00,142.00 430.50,147.00 435.00,152.00 439.50,147.00" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="448.00" y="151.00" text-anchor="start" font-size="13" font-weight="normal" fill="#1d2938" pointer-events="none">겨울</text><text x="15.00" y="203.00" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2938" pointer-events="none">h=0</text><line x1="84.00" y1="399.00" x2="1195.00" y2="399.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="403.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-40</text><line x1="84.00" y1="368.43" x2="1195.00" y2="368.43" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="372.43" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-30</text><line x1="84.00" y1="337.86" x2="1195.00" y2="337.86" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="341.86" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-20</text><line x1="84.00" y1="307.29" x2="1195.00" y2="307.29" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="311.29" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-10</text><line x1="84.00" y1="276.71" x2="1195.00" y2="276.71" stroke="#8c9baa" stroke-width="1.5"/><text x="74.00" y="280.71" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">0</text><line x1="84.00" y1="246.14" x2="1195.00" y2="246.14" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="250.14" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">10</text><line x1="84.00" y1="215.57" x2="1195.00" y2="215.57" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="219.57" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">20</text><line x1="84.00" y1="185.00" x2="1195.00" y2="185.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="189.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">30</text><line x1="139.36" y1="282.37" x2="139.36" y2="268.91" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="282.37" x2="142.36" y2="282.37" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="268.91" x2="142.36" y2="268.91" stroke="#2563af" stroke-width="1.7"/><g><title>수도권 · 봄 · h=0
+MAE 개선율: +0.2174%
+95% 구간: [-1.8491, 2.5529]
+유효 지점: 16 / 16
+공통 수: 11335
+상태: ok</title><circle cx="139.36" cy="276.05" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="155.36" y1="275.46" x2="155.36" y2="264.17" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="275.46" x2="158.36" y2="275.46" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="264.17" x2="158.36" y2="264.17" stroke="#d76a28" stroke-width="1.7"/><g><title>수도권 · 여름 · h=0
+MAE 개선율: +2.4393%
+95% 구간: [0.4110, 4.1043]
+유효 지점: 16 / 16
+공통 수: 10606
+상태: ok</title><rect x="151.36" y="265.26" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><g><title>수도권 · 가을 · h=0
+MAE 개선율: -0.5674%
+95% 구간: [—, —]
+유효 지점: 15 / 16
+공통 수: 10177
+상태: missing_target_data</title><polygon points="171.36,273.45 166.86,281.95 175.86,281.95" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="187.36" y1="285.30" x2="187.36" y2="274.18" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="285.30" x2="190.36" y2="285.30" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="274.18" x2="190.36" y2="274.18" stroke="#a27b00" stroke-width="1.7"/><g><title>수도권 · 겨울 · h=0
+MAE 개선율: -0.9386%
+95% 구간: [-2.8096, 0.8303]
+유효 지점: 16 / 16
+공통 수: 10747
+상태: ok</title><polygon points="187.36,274.58 182.86,279.58 187.36,284.58 191.86,279.58" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="163.36" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">수도권</text><text x="163.36" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="298.07" y1="290.46" x2="298.07" y2="281.50" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="290.46" x2="301.07" y2="290.46" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="281.50" x2="301.07" y2="281.50" stroke="#2563af" stroke-width="1.7"/><g><title>충청 · 봄 · h=0
+MAE 개선율: -3.1169%
+95% 구간: [-4.4976, -1.5651]
+유효 지점: 12 / 12
+공통 수: 8594
+상태: ok</title><circle cx="298.07" cy="286.24" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="314.07" y1="281.36" x2="314.07" y2="272.20" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="281.36" x2="317.07" y2="281.36" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="272.20" x2="317.07" y2="272.20" stroke="#d76a28" stroke-width="1.7"/><g><title>충청 · 여름 · h=0
+MAE 개선율: -0.0609%
+95% 구간: [-1.5200, 1.4783]
+유효 지점: 12 / 12
+공통 수: 8266
+상태: ok</title><rect x="310.07" y="272.90" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="330.07" y1="277.52" x2="330.07" y2="270.70" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="277.52" x2="333.07" y2="277.52" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="270.70" x2="333.07" y2="270.70" stroke="#128774" stroke-width="1.7"/><g><title>충청 · 가을 · h=0
+MAE 개선율: +0.9555%
+95% 구간: [-0.2623, 1.9687]
+유효 지점: 12 / 12
+공통 수: 8473
+상태: ok</title><polygon points="330.07,268.79 325.57,277.29 334.57,277.29" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="346.07" y1="294.85" x2="346.07" y2="284.77" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="294.85" x2="349.07" y2="294.85" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="284.77" x2="349.07" y2="284.77" stroke="#a27b00" stroke-width="1.7"/><g><title>충청 · 겨울 · h=0
+MAE 개선율: -4.2233%
+95% 구간: [-5.9312, -2.6357]
+유효 지점: 12 / 12
+공통 수: 8452
+상태: ok</title><polygon points="346.07,284.63 341.57,289.63 346.07,294.63 350.57,289.63" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="322.07" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">충청</text><text x="322.07" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="456.79" y1="298.40" x2="456.79" y2="251.42" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="298.40" x2="459.79" y2="298.40" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="251.42" x2="459.79" y2="251.42" stroke="#2563af" stroke-width="1.7"/><g><title>강원 · 봄 · h=0
+MAE 개선율: +0.7822%
+95% 구간: [-7.0924, 8.2751]
+유효 지점: 6 / 6
+공통 수: 4317
+상태: ok</title><circle cx="456.79" cy="274.32" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="472.79" y1="250.32" x2="472.79" y2="223.90" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="250.32" x2="475.79" y2="250.32" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="223.90" x2="475.79" y2="223.90" stroke="#d76a28" stroke-width="1.7"/><g><title>강원 · 여름 · h=0
+MAE 개선율: +13.0085%
+95% 구간: [8.6333, 17.2760]
+유효 지점: 6 / 6
+공통 수: 4269
+상태: ok</title><rect x="468.79" y="232.95" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="488.79" y1="220.85" x2="488.79" y2="200.38" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="220.85" x2="491.79" y2="220.85" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="200.38" x2="491.79" y2="200.38" stroke="#128774" stroke-width="1.7"/><g><title>강원 · 가을 · h=0
+MAE 개선율: +21.8817%
+95% 구간: [18.2729, 24.9700]
+유효 지점: 6 / 6
+공통 수: 4162
+상태: ok</title><polygon points="488.79,204.82 484.29,213.32 493.29,213.32" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="504.79" y1="290.17" x2="504.79" y2="243.22" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="290.17" x2="507.79" y2="290.17" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="243.22" x2="507.79" y2="243.22" stroke="#a27b00" stroke-width="1.7"/><g><title>강원 · 겨울 · h=0
+MAE 개선율: +2.7760%
+95% 구간: [-4.4012, 10.9574]
+유효 지점: 6 / 6
+공통 수: 4265
+상태: ok</title><polygon points="504.79,263.23 500.29,268.23 504.79,273.23 509.29,268.23" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="480.79" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">강원</text><text x="480.79" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(6곳)</text><line x1="615.50" y1="272.54" x2="615.50" y2="264.25" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="272.54" x2="618.50" y2="272.54" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="264.25" x2="618.50" y2="264.25" stroke="#2563af" stroke-width="1.7"/><g><title>호남 · 봄 · h=0
+MAE 개선율: +2.8272%
+95% 구간: [1.3643, 4.0781]
+유효 지점: 12 / 12
+공통 수: 7611
+상태: ok</title><circle cx="615.50" cy="268.07" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>호남 · 여름 · h=0
+MAE 개선율: -1.4622%
+95% 구간: [—, —]
+유효 지점: 11 / 12
+공통 수: 6283
+상태: missing_target_data</title><rect x="627.50" y="277.18" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><line x1="647.50" y1="281.17" x2="647.50" y2="267.11" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="281.17" x2="650.50" y2="281.17" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="267.11" x2="650.50" y2="267.11" stroke="#128774" stroke-width="1.7"/><g><title>호남 · 가을 · h=0
+MAE 개선율: +0.7454%
+95% 구간: [-1.4577, 3.1431]
+유효 지점: 12 / 12
+공통 수: 7936
+상태: ok</title><polygon points="647.50,269.44 643.00,277.94 652.00,277.94" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="663.50" y1="286.41" x2="663.50" y2="271.17" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="286.41" x2="666.50" y2="286.41" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="271.17" x2="666.50" y2="271.17" stroke="#a27b00" stroke-width="1.7"/><g><title>호남 · 겨울 · h=0
+MAE 개선율: -0.4950%
+95% 구간: [-3.1700, 1.8137]
+유효 지점: 12 / 12
+공통 수: 8286
+상태: ok</title><polygon points="663.50,273.23 659.00,278.23 663.50,283.23 668.00,278.23" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="639.50" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">호남</text><text x="639.50" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="774.21" y1="292.81" x2="774.21" y2="281.81" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="292.81" x2="777.21" y2="292.81" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="281.81" x2="777.21" y2="281.81" stroke="#2563af" stroke-width="1.7"/><g><title>영남 · 봄 · h=0
+MAE 개선율: -3.4230%
+95% 구간: [-5.2650, -1.6672]
+유효 지점: 16 / 16
+공통 수: 11511
+상태: ok</title><circle cx="774.21" cy="287.18" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="790.21" y1="302.95" x2="790.21" y2="294.23" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="302.95" x2="793.21" y2="302.95" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="294.23" x2="793.21" y2="294.23" stroke="#d76a28" stroke-width="1.7"/><g><title>영남 · 여름 · h=0
+MAE 개선율: -7.1147%
+95% 구간: [-8.5803, -5.7283]
+유효 지점: 16 / 16
+공통 수: 11446
+상태: ok</title><rect x="786.21" y="294.46" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="806.21" y1="300.93" x2="806.21" y2="287.45" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="300.93" x2="809.21" y2="300.93" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="287.45" x2="809.21" y2="287.45" stroke="#128774" stroke-width="1.7"/><g><title>영남 · 가을 · h=0
+MAE 개선율: -5.6802%
+95% 구간: [-7.9204, -3.5101]
+유효 지점: 16 / 16
+공통 수: 11305
+상태: ok</title><polygon points="806.21,289.08 801.71,297.58 810.71,297.58" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="822.21" y1="306.46" x2="822.21" y2="299.89" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="306.46" x2="825.21" y2="306.46" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="299.89" x2="825.21" y2="299.89" stroke="#a27b00" stroke-width="1.7"/><g><title>영남 · 겨울 · h=0
+MAE 개선율: -8.6355%
+95% 구간: [-9.7296, -7.5821]
+유효 지점: 16 / 16
+공통 수: 11383
+상태: ok</title><polygon points="822.21,298.11 817.71,303.11 822.21,308.11 826.71,303.11" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="798.21" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">영남</text><text x="798.21" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="932.93" y1="353.91" x2="932.93" y2="309.17" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="353.91" x2="935.93" y2="353.91" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="309.17" x2="935.93" y2="309.17" stroke="#2563af" stroke-width="1.7"/><g><title>제주 · 봄 · h=0
+MAE 개선율: -17.5106%
+95% 구간: [-25.2517, -10.6165]
+유효 지점: 2 / 2
+공통 수: 1391
+상태: ok</title><circle cx="932.93" cy="330.25" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="948.93" y1="349.45" x2="948.93" y2="299.19" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="349.45" x2="951.93" y2="349.45" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="299.19" x2="951.93" y2="299.19" stroke="#d76a28" stroke-width="1.7"/><g><title>제주 · 여름 · h=0
+MAE 개선율: -15.0725%
+95% 구간: [-23.7913, -7.3528]
+유효 지점: 2 / 2
+공통 수: 1387
+상태: ok</title><rect x="944.93" y="318.79" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="964.93" y1="267.97" x2="964.93" y2="222.30" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="267.97" x2="967.93" y2="267.97" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="222.30" x2="967.93" y2="222.30" stroke="#128774" stroke-width="1.7"/><g><title>제주 · 가을 · h=0
+MAE 개선율: +11.4319%
+95% 구간: [2.8603, 17.7991]
+유효 지점: 2 / 2
+공통 수: 1424
+상태: ok</title><polygon points="964.93,236.77 960.43,245.27 969.43,245.27" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="980.93" y1="356.91" x2="980.93" y2="268.15" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="356.91" x2="983.93" y2="356.91" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="268.15" x2="983.93" y2="268.15" stroke="#a27b00" stroke-width="1.7"/><g><title>제주 · 겨울 · h=0
+MAE 개선율: -10.7593%
+95% 구간: [-26.2337, 2.8014]
+유효 지점: 2 / 2
+공통 수: 1390
+상태: ok</title><polygon points="980.93,304.61 976.43,309.61 980.93,314.61 985.43,309.61" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="956.93" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">제주</text><text x="956.93" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(2곳)</text><line x1="1091.64" y1="284.29" x2="1091.64" y2="276.23" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="284.29" x2="1094.64" y2="284.29" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="276.23" x2="1094.64" y2="276.23" stroke="#2563af" stroke-width="1.7"/><g><title>전체 64곳 · 봄 · h=0
+MAE 개선율: -1.1897%
+95% 구간: [-2.4770, 0.1583]
+유효 지점: 64 / 64
+공통 수: 44759
+상태: ok</title><circle cx="1091.64" cy="280.35" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>전체 64곳 · 여름 · h=0
+MAE 개선율: -0.2127%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 42257
+상태: missing_target_data</title><rect x="1103.64" y="273.36" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><g><title>전체 64곳 · 가을 · h=0
+MAE 개선율: +1.5572%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 43477
+상태: missing_target_data</title><polygon points="1123.64,266.95 1119.14,275.45 1128.14,275.45" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="1139.64" y1="290.12" x2="1139.64" y2="281.69" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="290.12" x2="1142.64" y2="290.12" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="281.69" x2="1142.64" y2="281.69" stroke="#a27b00" stroke-width="1.7"/><g><title>전체 64곳 · 겨울 · h=0
+MAE 개선율: -3.1132%
+95% 구간: [-4.3838, -1.6262]
+유효 지점: 64 / 64
+공통 수: 44523
+상태: ok</title><polygon points="1139.64,281.23 1135.14,286.23 1139.64,291.23 1144.14,286.23" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="1115.64" y="420.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">전체 64</text><text x="1115.64" y="438.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(64곳)</text><text x="15.00" y="482.00" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2938" pointer-events="none">h=3</text><line x1="84.00" y1="678.00" x2="1195.00" y2="678.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="682.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-40</text><line x1="84.00" y1="647.43" x2="1195.00" y2="647.43" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="651.43" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-30</text><line x1="84.00" y1="616.86" x2="1195.00" y2="616.86" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="620.86" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-20</text><line x1="84.00" y1="586.29" x2="1195.00" y2="586.29" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="590.29" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-10</text><line x1="84.00" y1="555.71" x2="1195.00" y2="555.71" stroke="#8c9baa" stroke-width="1.5"/><text x="74.00" y="559.71" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">0</text><line x1="84.00" y1="525.14" x2="1195.00" y2="525.14" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="529.14" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">10</text><line x1="84.00" y1="494.57" x2="1195.00" y2="494.57" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="498.57" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">20</text><line x1="84.00" y1="464.00" x2="1195.00" y2="464.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="468.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">30</text><line x1="139.36" y1="536.14" x2="139.36" y2="523.41" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="536.14" x2="142.36" y2="536.14" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="523.41" x2="142.36" y2="523.41" stroke="#2563af" stroke-width="1.7"/><g><title>수도권 · 봄 · h=3
+MAE 개선율: +8.4271%
+95% 구간: [6.4022, 10.5666]
+유효 지점: 16 / 16
+공통 수: 11335
+상태: ok</title><circle cx="139.36" cy="529.95" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="155.36" y1="539.85" x2="155.36" y2="522.44" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="539.85" x2="158.36" y2="539.85" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="522.44" x2="158.36" y2="522.44" stroke="#d76a28" stroke-width="1.7"/><g><title>수도권 · 여름 · h=3
+MAE 개선율: +8.3902%
+95% 구간: [5.1901, 10.8830]
+유효 지점: 16 / 16
+공통 수: 10606
+상태: ok</title><rect x="151.36" y="526.06" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><g><title>수도권 · 가을 · h=3
+MAE 개선율: +5.8291%
+95% 구간: [—, —]
+유효 지점: 15 / 16
+공통 수: 10177
+상태: missing_target_data</title><polygon points="171.36,532.89 166.86,541.39 175.86,541.39" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="187.36" y1="543.17" x2="187.36" y2="524.16" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="543.17" x2="190.36" y2="543.17" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="524.16" x2="190.36" y2="524.16" stroke="#a27b00" stroke-width="1.7"/><g><title>수도권 · 겨울 · h=3
+MAE 개선율: +7.2596%
+95% 구간: [4.1039, 10.3221]
+유효 지점: 16 / 16
+공통 수: 10731
+상태: ok</title><polygon points="187.36,528.52 182.86,533.52 187.36,538.52 191.86,533.52" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="163.36" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">수도권</text><text x="163.36" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="298.07" y1="538.82" x2="298.07" y2="531.55" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="538.82" x2="301.07" y2="538.82" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="531.55" x2="301.07" y2="531.55" stroke="#2563af" stroke-width="1.7"/><g><title>충청 · 봄 · h=3
+MAE 개선율: +6.6697%
+95% 구간: [5.5261, 7.9043]
+유효 지점: 12 / 12
+공통 수: 8594
+상태: ok</title><circle cx="298.07" cy="535.32" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="314.07" y1="544.27" x2="314.07" y2="531.10" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="544.27" x2="317.07" y2="544.27" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="531.10" x2="317.07" y2="531.10" stroke="#d76a28" stroke-width="1.7"/><g><title>충청 · 여름 · h=3
+MAE 개선율: +5.8631%
+95% 구간: [3.7451, 8.0510]
+유효 지점: 12 / 12
+공통 수: 8266
+상태: ok</title><rect x="310.07" y="533.79" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="330.07" y1="524.86" x2="330.07" y2="514.46" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="524.86" x2="333.07" y2="524.86" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="514.46" x2="333.07" y2="514.46" stroke="#128774" stroke-width="1.7"/><g><title>충청 · 가을 · h=3
+MAE 개선율: +11.8930%
+95% 구간: [10.0927, 13.4938]
+유효 지점: 12 / 12
+공통 수: 8473
+상태: ok</title><polygon points="330.07,514.36 325.57,522.86 334.57,522.86" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="346.07" y1="539.61" x2="346.07" y2="524.58" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="539.61" x2="349.07" y2="539.61" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="524.58" x2="349.07" y2="524.58" stroke="#a27b00" stroke-width="1.7"/><g><title>충청 · 겨울 · h=3
+MAE 개선율: +7.7084%
+95% 구간: [5.2689, 10.1841]
+유효 지점: 12 / 12
+공통 수: 8440
+상태: ok</title><polygon points="346.07,527.15 341.57,532.15 346.07,537.15 350.57,532.15" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="322.07" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">충청</text><text x="322.07" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="456.79" y1="541.63" x2="456.79" y2="514.29" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="541.63" x2="459.79" y2="541.63" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="514.29" x2="459.79" y2="514.29" stroke="#2563af" stroke-width="1.7"/><g><title>강원 · 봄 · h=3
+MAE 개선율: +8.9348%
+95% 구간: [4.6081, 13.5508]
+유효 지점: 6 / 6
+공통 수: 4317
+상태: ok</title><circle cx="456.79" cy="528.40" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="472.79" y1="527.61" x2="472.79" y2="502.81" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="527.61" x2="475.79" y2="527.61" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="502.81" x2="475.79" y2="502.81" stroke="#d76a28" stroke-width="1.7"/><g><title>강원 · 여름 · h=3
+MAE 개선율: +13.5014%
+95% 구간: [9.1923, 17.3047]
+유효 지점: 6 / 6
+공통 수: 4269
+상태: ok</title><rect x="468.79" y="510.44" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="488.79" y1="509.62" x2="488.79" y2="489.15" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="509.62" x2="491.79" y2="509.62" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="489.15" x2="491.79" y2="489.15" stroke="#128774" stroke-width="1.7"/><g><title>강원 · 가을 · h=3
+MAE 개선율: +18.8065%
+95% 구간: [15.0773, 21.7718]
+유효 지점: 6 / 6
+공통 수: 4162
+상태: ok</title><polygon points="488.79,493.22 484.29,501.72 493.29,501.72" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="504.79" y1="546.99" x2="504.79" y2="515.89" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="546.99" x2="507.79" y2="546.99" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="515.89" x2="507.79" y2="515.89" stroke="#a27b00" stroke-width="1.7"/><g><title>강원 · 겨울 · h=3
+MAE 개선율: +7.6204%
+95% 구간: [2.8522, 13.0269]
+유효 지점: 6 / 6
+공통 수: 4259
+상태: ok</title><polygon points="504.79,527.42 500.29,532.42 504.79,537.42 509.29,532.42" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="480.79" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">강원</text><text x="480.79" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(6곳)</text><line x1="615.50" y1="542.82" x2="615.50" y2="526.32" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="542.82" x2="618.50" y2="542.82" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="526.32" x2="618.50" y2="526.32" stroke="#2563af" stroke-width="1.7"/><g><title>호남 · 봄 · h=3
+MAE 개선율: +7.0477%
+95% 구간: [4.2173, 9.6150]
+유효 지점: 12 / 12
+공통 수: 7611
+상태: ok</title><circle cx="615.50" cy="534.17" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>호남 · 여름 · h=3
+MAE 개선율: +2.7352%
+95% 구간: [—, —]
+유효 지점: 11 / 12
+공통 수: 6283
+상태: missing_target_data</title><rect x="627.50" y="543.35" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><line x1="647.50" y1="546.84" x2="647.50" y2="530.64" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="546.84" x2="650.50" y2="546.84" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="530.64" x2="650.50" y2="530.64" stroke="#128774" stroke-width="1.7"/><g><title>호남 · 가을 · h=3
+MAE 개선율: +5.4811%
+95% 구간: [2.9040, 8.2024]
+유효 지점: 12 / 12
+공통 수: 7936
+상태: ok</title><polygon points="647.50,533.96 643.00,542.46 652.00,542.46" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="663.50" y1="549.56" x2="663.50" y2="526.27" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="549.56" x2="666.50" y2="549.56" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="526.27" x2="666.50" y2="526.27" stroke="#a27b00" stroke-width="1.7"/><g><title>호남 · 겨울 · h=3
+MAE 개선율: +6.0575%
+95% 구간: [2.0122, 9.6308]
+유효 지점: 12 / 12
+공통 수: 8275
+상태: ok</title><polygon points="663.50,532.20 659.00,537.20 663.50,542.20 668.00,537.20" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="639.50" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">호남</text><text x="639.50" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="774.21" y1="542.83" x2="774.21" y2="531.42" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="542.83" x2="777.21" y2="542.83" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="531.42" x2="777.21" y2="531.42" stroke="#2563af" stroke-width="1.7"/><g><title>영남 · 봄 · h=3
+MAE 개선율: +5.9805%
+95% 구간: [4.2156, 7.9478]
+유효 지점: 16 / 16
+공통 수: 11511
+상태: ok</title><circle cx="774.21" cy="537.43" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="790.21" y1="560.18" x2="790.21" y2="544.44" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="560.18" x2="793.21" y2="560.18" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="544.44" x2="793.21" y2="544.44" stroke="#d76a28" stroke-width="1.7"/><g><title>영남 · 여름 · h=3
+MAE 개선율: +1.3604%
+95% 구간: [-1.4603, 3.6876]
+유효 지점: 16 / 16
+공통 수: 11446
+상태: ok</title><rect x="786.21" y="547.56" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="806.21" y1="561.91" x2="806.21" y2="548.81" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="561.91" x2="809.21" y2="561.91" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="548.81" x2="809.21" y2="548.81" stroke="#128774" stroke-width="1.7"/><g><title>영남 · 가을 · h=3
+MAE 개선율: +0.2539%
+95% 구간: [-2.0262, 2.2587]
+유효 지점: 16 / 16
+공통 수: 11305
+상태: ok</title><polygon points="806.21,549.94 801.71,558.44 810.71,558.44" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="822.21" y1="555.64" x2="822.21" y2="538.09" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="555.64" x2="825.21" y2="555.64" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="538.09" x2="825.21" y2="538.09" stroke="#a27b00" stroke-width="1.7"/><g><title>영남 · 겨울 · h=3
+MAE 개선율: +3.1441%
+95% 구간: [0.0230, 5.7645]
+유효 지점: 16 / 16
+공통 수: 11367
+상태: ok</title><polygon points="822.21,541.10 817.71,546.10 822.21,551.10 826.71,546.10" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="798.21" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">영남</text><text x="798.21" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="932.93" y1="634.99" x2="932.93" y2="573.33" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="634.99" x2="935.93" y2="634.99" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="573.33" x2="935.93" y2="573.33" stroke="#2563af" stroke-width="1.7"/><g><title>제주 · 봄 · h=3
+MAE 개선율: -15.0654%
+95% 구간: [-25.9322, -5.7625]
+유효 지점: 2 / 2
+공통 수: 1391
+상태: ok</title><circle cx="932.93" cy="601.77" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="948.93" y1="625.63" x2="948.93" y2="572.95" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="625.63" x2="951.93" y2="625.63" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="572.95" x2="951.93" y2="572.95" stroke="#d76a28" stroke-width="1.7"/><g><title>제주 · 여름 · h=3
+MAE 개선율: -13.5881%
+95% 구간: [-22.8692, -5.6388]
+유효 지점: 2 / 2
+공통 수: 1387
+상태: ok</title><rect x="944.93" y="593.25" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="964.93" y1="535.55" x2="964.93" y2="489.08" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="535.55" x2="967.93" y2="535.55" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="489.08" x2="967.93" y2="489.08" stroke="#128774" stroke-width="1.7"/><g><title>제주 · 가을 · h=3
+MAE 개선율: +15.0143%
+95% 구간: [6.5952, 21.7966]
+유효 지점: 2 / 2
+공통 수: 1424
+상태: ok</title><polygon points="964.93,504.81 960.43,513.31 969.43,513.31" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="980.93" y1="610.77" x2="980.93" y2="550.61" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="610.77" x2="983.93" y2="610.77" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="550.61" x2="983.93" y2="550.61" stroke="#a27b00" stroke-width="1.7"/><g><title>제주 · 겨울 · h=3
+MAE 개선율: -7.7834%
+95% 구간: [-18.0103, 1.6702]
+유효 지점: 2 / 2
+공통 수: 1388
+상태: ok</title><polygon points="980.93,574.51 976.43,579.51 980.93,584.51 985.43,579.51" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="956.93" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">제주</text><text x="956.93" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(2곳)</text><line x1="1091.64" y1="539.22" x2="1091.64" y2="531.06" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="539.22" x2="1094.64" y2="539.22" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="531.06" x2="1094.64" y2="531.06" stroke="#2563af" stroke-width="1.7"/><g><title>전체 64곳 · 봄 · h=3
+MAE 개선율: +6.7276%
+95% 구간: [5.3951, 8.0661]
+유효 지점: 64 / 64
+공통 수: 44759
+상태: ok</title><circle cx="1091.64" cy="535.15" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>전체 64곳 · 여름 · h=3
+MAE 개선율: +5.2684%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 42257
+상태: missing_target_data</title><rect x="1103.64" y="535.61" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><g><title>전체 64곳 · 가을 · h=3
+MAE 개선율: +7.4328%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 43477
+상태: missing_target_data</title><polygon points="1123.64,527.99 1119.14,536.49 1128.14,536.49" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="1139.64" y1="545.49" x2="1139.64" y2="530.22" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="545.49" x2="1142.64" y2="545.49" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="530.22" x2="1142.64" y2="530.22" stroke="#a27b00" stroke-width="1.7"/><g><title>전체 64곳 · 겨울 · h=3
+MAE 개선율: +5.9047%
+95% 구간: [3.3434, 8.3393]
+유효 지점: 64 / 64
+공통 수: 44460
+상태: ok</title><polygon points="1139.64,532.66 1135.14,537.66 1139.64,542.66 1144.14,537.66" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="1115.64" y="699.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">전체 64</text><text x="1115.64" y="717.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(64곳)</text><text x="15.00" y="761.00" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2938" pointer-events="none">h=6</text><line x1="84.00" y1="957.00" x2="1195.00" y2="957.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="961.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-40</text><line x1="84.00" y1="926.43" x2="1195.00" y2="926.43" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="930.43" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-30</text><line x1="84.00" y1="895.86" x2="1195.00" y2="895.86" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="899.86" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-20</text><line x1="84.00" y1="865.29" x2="1195.00" y2="865.29" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="869.29" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-10</text><line x1="84.00" y1="834.71" x2="1195.00" y2="834.71" stroke="#8c9baa" stroke-width="1.5"/><text x="74.00" y="838.71" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">0</text><line x1="84.00" y1="804.14" x2="1195.00" y2="804.14" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="808.14" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">10</text><line x1="84.00" y1="773.57" x2="1195.00" y2="773.57" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="777.57" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">20</text><line x1="84.00" y1="743.00" x2="1195.00" y2="743.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="747.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">30</text><line x1="139.36" y1="810.71" x2="139.36" y2="798.40" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="810.71" x2="142.36" y2="810.71" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="798.40" x2="142.36" y2="798.40" stroke="#2563af" stroke-width="1.7"/><g><title>수도권 · 봄 · h=6
+MAE 개선율: +9.8604%
+95% 구간: [7.8511, 11.8799]
+유효 지점: 16 / 16
+공통 수: 11335
+상태: ok</title><circle cx="139.36" cy="804.57" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="155.36" y1="815.43" x2="155.36" y2="796.57" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="815.43" x2="158.36" y2="815.43" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="796.57" x2="158.36" y2="796.57" stroke="#d76a28" stroke-width="1.7"/><g><title>수도권 · 여름 · h=6
+MAE 개선율: +9.8502%
+95% 구간: [6.3089, 12.4774]
+유효 지점: 16 / 16
+공통 수: 10606
+상태: ok</title><rect x="151.36" y="800.60" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><g><title>수도권 · 가을 · h=6
+MAE 개선율: +6.5285%
+95% 구간: [—, —]
+유효 지점: 15 / 16
+공통 수: 10177
+상태: missing_target_data</title><polygon points="171.36,809.76 166.86,818.26 175.86,818.26" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="187.36" y1="829.35" x2="187.36" y2="795.40" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="829.35" x2="190.36" y2="829.35" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="795.40" x2="190.36" y2="795.40" stroke="#a27b00" stroke-width="1.7"/><g><title>수도권 · 겨울 · h=6
+MAE 개선율: +7.3924%
+95% 구간: [1.7552, 12.8597]
+유효 지점: 16 / 16
+공통 수: 10715
+상태: ok</title><polygon points="187.36,807.11 182.86,812.11 187.36,817.11 191.86,812.11" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="163.36" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">수도권</text><text x="163.36" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="298.07" y1="810.53" x2="298.07" y2="803.81" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="810.53" x2="301.07" y2="810.53" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="803.81" x2="301.07" y2="803.81" stroke="#2563af" stroke-width="1.7"/><g><title>충청 · 봄 · h=6
+MAE 개선율: +9.0121%
+95% 구간: [7.9094, 10.1093]
+유효 지점: 12 / 12
+공통 수: 8594
+상태: ok</title><circle cx="298.07" cy="807.16" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="314.07" y1="825.47" x2="314.07" y2="804.68" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="825.47" x2="317.07" y2="825.47" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="804.68" x2="317.07" y2="804.68" stroke="#d76a28" stroke-width="1.7"/><g><title>충청 · 여름 · h=6
+MAE 개선율: +6.7775%
+95% 구간: [3.0238, 9.8233]
+유효 지점: 12 / 12
+공통 수: 8266
+상태: ok</title><rect x="310.07" y="809.99" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="330.07" y1="803.38" x2="330.07" y2="785.50" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="803.38" x2="333.07" y2="803.38" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="785.50" x2="333.07" y2="785.50" stroke="#128774" stroke-width="1.7"/><g><title>충청 · 가을 · h=6
+MAE 개선율: +13.1143%
+95% 구간: [10.2497, 16.0989]
+유효 지점: 12 / 12
+공통 수: 8473
+상태: ok</title><polygon points="330.07,789.62 325.57,798.12 334.57,798.12" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="346.07" y1="827.10" x2="346.07" y2="795.76" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="827.10" x2="349.07" y2="827.10" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="795.76" x2="349.07" y2="795.76" stroke="#a27b00" stroke-width="1.7"/><g><title>충청 · 겨울 · h=6
+MAE 개선율: +7.8032%
+95% 구간: [2.4892, 12.7416]
+유효 지점: 12 / 12
+공통 수: 8429
+상태: ok</title><polygon points="346.07,805.86 341.57,810.86 346.07,815.86 350.57,810.86" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="322.07" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">충청</text><text x="322.07" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="456.79" y1="810.00" x2="456.79" y2="786.46" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="810.00" x2="459.79" y2="810.00" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="786.46" x2="459.79" y2="786.46" stroke="#2563af" stroke-width="1.7"/><g><title>강원 · 봄 · h=6
+MAE 개선율: +12.1624%
+95% 구간: [8.0836, 15.7841]
+유효 지점: 6 / 6
+공통 수: 4317
+상태: ok</title><circle cx="456.79" cy="797.53" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="472.79" y1="795.47" x2="472.79" y2="774.80" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="795.47" x2="475.79" y2="795.47" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="774.80" x2="475.79" y2="774.80" stroke="#d76a28" stroke-width="1.7"/><g><title>강원 · 여름 · h=6
+MAE 개선율: +16.2165%
+95% 구간: [12.8380, 19.5976]
+유효 지점: 6 / 6
+공통 수: 4269
+상태: ok</title><rect x="468.79" y="781.14" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="488.79" y1="796.30" x2="488.79" y2="773.87" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="796.30" x2="491.79" y2="796.30" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="773.87" x2="491.79" y2="773.87" stroke="#128774" stroke-width="1.7"/><g><title>강원 · 가을 · h=6
+MAE 개선율: +16.4903%
+95% 구간: [12.5664, 19.9022]
+유효 지점: 6 / 6
+공통 수: 4162
+상태: ok</title><polygon points="488.79,779.30 484.29,787.80 493.29,787.80" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="504.79" y1="830.16" x2="504.79" y2="788.52" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="830.16" x2="507.79" y2="830.16" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="788.52" x2="507.79" y2="788.52" stroke="#a27b00" stroke-width="1.7"/><g><title>강원 · 겨울 · h=6
+MAE 개선율: +8.0476%
+95% 구간: [1.4891, 15.1117]
+유효 지점: 6 / 6
+공통 수: 4253
+상태: ok</title><polygon points="504.79,805.11 500.29,810.11 504.79,815.11 509.29,810.11" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="480.79" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">강원</text><text x="480.79" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(6곳)</text><line x1="615.50" y1="813.39" x2="615.50" y2="800.69" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="813.39" x2="618.50" y2="813.39" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="800.69" x2="618.50" y2="800.69" stroke="#2563af" stroke-width="1.7"/><g><title>호남 · 봄 · h=6
+MAE 개선율: +9.1697%
+95% 구간: [6.9752, 11.1285]
+유효 지점: 12 / 12
+공통 수: 7611
+상태: ok</title><circle cx="615.50" cy="806.68" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>호남 · 여름 · h=6
+MAE 개선율: +3.1689%
+95% 구간: [—, —]
+유효 지점: 11 / 12
+공통 수: 6283
+상태: missing_target_data</title><rect x="627.50" y="821.03" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><line x1="647.50" y1="819.78" x2="647.50" y2="798.99" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="819.78" x2="650.50" y2="819.78" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="798.99" x2="650.50" y2="798.99" stroke="#128774" stroke-width="1.7"/><g><title>호남 · 가을 · h=6
+MAE 개선율: +8.3878%
+95% 구간: [4.8836, 11.6850]
+유효 지점: 12 / 12
+공통 수: 7936
+상태: ok</title><polygon points="647.50,804.07 643.00,812.57 652.00,812.57" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="663.50" y1="838.65" x2="663.50" y2="799.20" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="838.65" x2="666.50" y2="838.65" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="799.20" x2="666.50" y2="799.20" stroke="#a27b00" stroke-width="1.7"/><g><title>호남 · 겨울 · h=6
+MAE 개선율: +5.5886%
+95% 구간: [-1.2874, 11.6154]
+유효 지점: 12 / 12
+공통 수: 8260
+상태: ok</title><polygon points="663.50,812.63 659.00,817.63 663.50,822.63 668.00,817.63" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="639.50" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">호남</text><text x="639.50" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="774.21" y1="814.60" x2="774.21" y2="792.24" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="814.60" x2="777.21" y2="814.60" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="792.24" x2="777.21" y2="792.24" stroke="#2563af" stroke-width="1.7"/><g><title>영남 · 봄 · h=6
+MAE 개선율: +10.2657%
+95% 구간: [6.5805, 13.8946]
+유효 지점: 16 / 16
+공통 수: 11511
+상태: ok</title><circle cx="774.21" cy="803.33" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="790.21" y1="825.64" x2="790.21" y2="808.83" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="825.64" x2="793.21" y2="825.64" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="808.83" x2="793.21" y2="808.83" stroke="#d76a28" stroke-width="1.7"/><g><title>영남 · 여름 · h=6
+MAE 개선율: +5.8390%
+95% 구간: [2.9666, 8.4661]
+유효 지점: 16 / 16
+공통 수: 11446
+상태: ok</title><rect x="786.21" y="812.86" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="806.21" y1="820.69" x2="806.21" y2="802.48" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="820.69" x2="809.21" y2="820.69" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="802.48" x2="809.21" y2="802.48" stroke="#128774" stroke-width="1.7"/><g><title>영남 · 가을 · h=6
+MAE 개선율: +7.6927%
+95% 구간: [4.5859, 10.5452]
+유효 지점: 16 / 16
+공통 수: 11305
+상태: ok</title><polygon points="806.21,806.20 801.71,814.70 810.71,814.70" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="822.21" y1="819.62" x2="822.21" y2="794.62" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="819.62" x2="825.21" y2="819.62" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="794.62" x2="825.21" y2="794.62" stroke="#a27b00" stroke-width="1.7"/><g><title>영남 · 겨울 · h=6
+MAE 개선율: +9.7893%
+95% 구간: [4.9368, 13.1155]
+유효 지점: 16 / 16
+공통 수: 11351
+상태: ok</title><polygon points="822.21,799.79 817.71,804.79 822.21,809.79 826.71,804.79" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="798.21" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">영남</text><text x="798.21" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="932.93" y1="900.02" x2="932.93" y2="836.70" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="900.02" x2="935.93" y2="900.02" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="836.70" x2="935.93" y2="836.70" stroke="#2563af" stroke-width="1.7"/><g><title>제주 · 봄 · h=6
+MAE 개선율: -9.9310%
+95% 구간: [-21.3626, -0.6493]
+유효 지점: 2 / 2
+공통 수: 1391
+상태: ok</title><circle cx="932.93" cy="865.07" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="948.93" y1="913.84" x2="948.93" y2="847.86" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="913.84" x2="951.93" y2="913.84" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="847.86" x2="951.93" y2="847.86" stroke="#d76a28" stroke-width="1.7"/><g><title>제주 · 여름 · h=6
+MAE 개선율: -14.0202%
+95% 구간: [-25.8817, -4.2999]
+유효 지점: 2 / 2
+공통 수: 1387
+상태: ok</title><rect x="944.93" y="873.58" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="964.93" y1="811.81" x2="964.93" y2="767.71" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="811.81" x2="967.93" y2="811.81" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="767.71" x2="967.93" y2="767.71" stroke="#128774" stroke-width="1.7"/><g><title>제주 · 가을 · h=6
+MAE 개선율: +15.6213%
+95% 구간: [7.4930, 21.9166]
+유효 지점: 2 / 2
+공통 수: 1424
+상태: ok</title><polygon points="964.93,781.96 960.43,790.46 969.43,790.46" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="980.93" y1="879.92" x2="980.93" y2="821.64" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="879.92" x2="983.93" y2="879.92" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="821.64" x2="983.93" y2="821.64" stroke="#a27b00" stroke-width="1.7"/><g><title>제주 · 겨울 · h=6
+MAE 개선율: -4.2601%
+95% 구간: [-14.7856, 4.2778]
+유효 지점: 2 / 2
+공통 수: 1386
+상태: ok</title><polygon points="980.93,842.74 976.43,847.74 980.93,852.74 985.43,847.74" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="956.93" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">제주</text><text x="956.93" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(2곳)</text><line x1="1091.64" y1="810.75" x2="1091.64" y2="801.45" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="810.75" x2="1094.64" y2="810.75" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="801.45" x2="1094.64" y2="801.45" stroke="#2563af" stroke-width="1.7"/><g><title>전체 64곳 · 봄 · h=6
+MAE 개선율: +9.3708%
+95% 구간: [7.8385, 10.8794]
+유효 지점: 64 / 64
+공통 수: 44759
+상태: ok</title><circle cx="1091.64" cy="806.07" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>전체 64곳 · 여름 · h=6
+MAE 개선율: +7.2205%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 42257
+상태: missing_target_data</title><rect x="1103.64" y="808.64" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><g><title>전체 64곳 · 가을 · h=6
+MAE 개선율: +9.7244%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 43477
+상태: missing_target_data</title><polygon points="1123.64,799.99 1119.14,808.49 1128.14,808.49" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="1139.64" y1="827.68" x2="1139.64" y2="797.95" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="827.68" x2="1142.64" y2="827.68" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="797.95" x2="1142.64" y2="797.95" stroke="#a27b00" stroke-width="1.7"/><g><title>전체 64곳 · 겨울 · h=6
+MAE 개선율: +7.4252%
+95% 구간: [2.3014, 12.0265]
+유효 지점: 64 / 64
+공통 수: 44394
+상태: ok</title><polygon points="1139.64,807.01 1135.14,812.01 1139.64,817.01 1144.14,812.01" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="1115.64" y="978.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">전체 64</text><text x="1115.64" y="996.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(64곳)</text><text x="15.00" y="1040.00" text-anchor="start" font-size="15" font-weight="bold" fill="#1d2938" pointer-events="none">h=12</text><line x1="84.00" y1="1236.00" x2="1195.00" y2="1236.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1240.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-40</text><line x1="84.00" y1="1205.43" x2="1195.00" y2="1205.43" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1209.43" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-30</text><line x1="84.00" y1="1174.86" x2="1195.00" y2="1174.86" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1178.86" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-20</text><line x1="84.00" y1="1144.29" x2="1195.00" y2="1144.29" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1148.29" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">-10</text><line x1="84.00" y1="1113.71" x2="1195.00" y2="1113.71" stroke="#8c9baa" stroke-width="1.5"/><text x="74.00" y="1117.71" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">0</text><line x1="84.00" y1="1083.14" x2="1195.00" y2="1083.14" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1087.14" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">10</text><line x1="84.00" y1="1052.57" x2="1195.00" y2="1052.57" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1056.57" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">20</text><line x1="84.00" y1="1022.00" x2="1195.00" y2="1022.00" stroke="#e4e9ee" stroke-width="1"/><text x="74.00" y="1026.00" text-anchor="end" font-size="11" font-weight="normal" fill="#526578" pointer-events="none">30</text><line x1="139.36" y1="1087.35" x2="139.36" y2="1068.05" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="1087.35" x2="142.36" y2="1087.35" stroke="#2563af" stroke-width="1.7"/><line x1="136.36" y1="1068.05" x2="142.36" y2="1068.05" stroke="#2563af" stroke-width="1.7"/><g><title>수도권 · 봄 · h=12
+MAE 개선율: +11.8904%
+95% 구간: [8.6245, 14.9377]
+유효 지점: 16 / 16
+공통 수: 11335
+상태: ok</title><circle cx="139.36" cy="1077.36" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="155.36" y1="1099.33" x2="155.36" y2="1068.84" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="1099.33" x2="158.36" y2="1099.33" stroke="#d76a28" stroke-width="1.7"/><line x1="152.36" y1="1068.84" x2="158.36" y2="1068.84" stroke="#d76a28" stroke-width="1.7"/><g><title>수도권 · 여름 · h=12
+MAE 개선율: +10.4259%
+95% 구간: [4.7042, 14.6786]
+유효 지점: 16 / 16
+공통 수: 10606
+상태: ok</title><rect x="151.36" y="1077.84" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><g><title>수도권 · 가을 · h=12
+MAE 개선율: +4.2151%
+95% 구간: [—, —]
+유효 지점: 15 / 16
+공통 수: 10177
+상태: missing_target_data</title><polygon points="171.36,1095.83 166.86,1104.33 175.86,1104.33" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="187.36" y1="1110.86" x2="187.36" y2="1056.79" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="1110.86" x2="190.36" y2="1110.86" stroke="#a27b00" stroke-width="1.7"/><line x1="184.36" y1="1056.79" x2="190.36" y2="1056.79" stroke="#a27b00" stroke-width="1.7"/><g><title>수도권 · 겨울 · h=12
+MAE 개선율: +10.6572%
+95% 구간: [0.9333, 18.6190]
+유효 지점: 16 / 16
+공통 수: 10683
+상태: ok</title><polygon points="187.36,1076.13 182.86,1081.13 187.36,1086.13 191.86,1081.13" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="163.36" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">수도권</text><text x="163.36" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="298.07" y1="1093.24" x2="298.07" y2="1071.26" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="1093.24" x2="301.07" y2="1093.24" stroke="#2563af" stroke-width="1.7"/><line x1="295.07" y1="1071.26" x2="301.07" y2="1071.26" stroke="#2563af" stroke-width="1.7"/><g><title>충청 · 봄 · h=12
+MAE 개선율: +10.3443%
+95% 구간: [6.6967, 13.8853]
+유효 지점: 12 / 12
+공통 수: 8594
+상태: ok</title><circle cx="298.07" cy="1082.09" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="314.07" y1="1117.18" x2="314.07" y2="1073.52" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="1117.18" x2="317.07" y2="1117.18" stroke="#d76a28" stroke-width="1.7"/><line x1="311.07" y1="1073.52" x2="317.07" y2="1073.52" stroke="#d76a28" stroke-width="1.7"/><g><title>충청 · 여름 · h=12
+MAE 개선율: +6.9828%
+95% 구간: [-1.1341, 13.1493]
+유효 지점: 12 / 12
+공통 수: 8266
+상태: ok</title><rect x="310.07" y="1088.37" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="330.07" y1="1091.48" x2="330.07" y2="1071.43" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="1091.48" x2="333.07" y2="1091.48" stroke="#128774" stroke-width="1.7"/><line x1="327.07" y1="1071.43" x2="333.07" y2="1071.43" stroke="#128774" stroke-width="1.7"/><g><title>충청 · 가을 · h=12
+MAE 개선율: +10.8685%
+95% 구간: [7.2715, 13.8328]
+유효 지점: 12 / 12
+공통 수: 8473
+상태: ok</title><polygon points="330.07,1075.49 325.57,1083.99 334.57,1083.99" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="346.07" y1="1100.39" x2="346.07" y2="1056.07" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="1100.39" x2="349.07" y2="1100.39" stroke="#a27b00" stroke-width="1.7"/><line x1="343.07" y1="1056.07" x2="349.07" y2="1056.07" stroke="#a27b00" stroke-width="1.7"/><g><title>충청 · 겨울 · h=12
+MAE 개선율: +12.3565%
+95% 구간: [4.3573, 18.8561]
+유효 지점: 12 / 12
+공통 수: 8406
+상태: ok</title><polygon points="346.07,1070.94 341.57,1075.94 346.07,1080.94 350.57,1075.94" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="322.07" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">충청</text><text x="322.07" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="456.79" y1="1099.15" x2="456.79" y2="1048.16" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="1099.15" x2="459.79" y2="1099.15" stroke="#2563af" stroke-width="1.7"/><line x1="453.79" y1="1048.16" x2="459.79" y2="1048.16" stroke="#2563af" stroke-width="1.7"/><g><title>강원 · 봄 · h=12
+MAE 개선율: +13.8678%
+95% 구간: [4.7638, 21.4446]
+유효 지점: 6 / 6
+공통 수: 4317
+상태: ok</title><circle cx="456.79" cy="1071.32" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="472.79" y1="1090.46" x2="472.79" y2="1061.55" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="1090.46" x2="475.79" y2="1090.46" stroke="#d76a28" stroke-width="1.7"/><line x1="469.79" y1="1061.55" x2="475.79" y2="1061.55" stroke="#d76a28" stroke-width="1.7"/><g><title>강원 · 여름 · h=12
+MAE 개선율: +12.5346%
+95% 구간: [7.6074, 17.0619]
+유효 지점: 6 / 6
+공통 수: 4269
+상태: ok</title><rect x="468.79" y="1071.39" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="488.79" y1="1127.57" x2="488.79" y2="1080.90" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="1127.57" x2="491.79" y2="1127.57" stroke="#128774" stroke-width="1.7"/><line x1="485.79" y1="1080.90" x2="491.79" y2="1080.90" stroke="#128774" stroke-width="1.7"/><g><title>강원 · 가을 · h=12
+MAE 개선율: +3.5132%
+95% 구간: [-4.5326, 10.7323]
+유효 지점: 6 / 6
+공통 수: 4162
+상태: ok</title><polygon points="488.79,1097.97 484.29,1106.47 493.29,1106.47" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="504.79" y1="1124.37" x2="504.79" y2="1059.93" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="1124.37" x2="507.79" y2="1124.37" stroke="#a27b00" stroke-width="1.7"/><line x1="501.79" y1="1059.93" x2="507.79" y2="1059.93" stroke="#a27b00" stroke-width="1.7"/><g><title>강원 · 겨울 · h=12
+MAE 개선율: +7.6931%
+95% 구간: [-3.4855, 17.5916]
+유효 지점: 6 / 6
+공통 수: 4241
+상태: ok</title><polygon points="504.79,1085.20 500.29,1090.20 504.79,1095.20 509.29,1090.20" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="480.79" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">강원</text><text x="480.79" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(6곳)</text><line x1="615.50" y1="1085.12" x2="615.50" y2="1064.53" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="1085.12" x2="618.50" y2="1085.12" stroke="#2563af" stroke-width="1.7"/><line x1="612.50" y1="1064.53" x2="618.50" y2="1064.53" stroke="#2563af" stroke-width="1.7"/><g><title>호남 · 봄 · h=12
+MAE 개선율: +12.9028%
+95% 구간: [9.3531, 16.0892]
+유효 지점: 12 / 12
+공통 수: 7611
+상태: ok</title><circle cx="615.50" cy="1074.27" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>호남 · 여름 · h=12
+MAE 개선율: +2.7703%
+95% 구간: [—, —]
+유효 지점: 11 / 12
+공통 수: 6283
+상태: missing_target_data</title><rect x="627.50" y="1101.24" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><line x1="647.50" y1="1103.02" x2="647.50" y2="1073.86" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="1103.02" x2="650.50" y2="1103.02" stroke="#128774" stroke-width="1.7"/><line x1="644.50" y1="1073.86" x2="650.50" y2="1073.86" stroke="#128774" stroke-width="1.7"/><g><title>호남 · 가을 · h=12
+MAE 개선율: +8.4214%
+95% 구간: [3.4966, 13.0375]
+유효 지점: 12 / 12
+공통 수: 7937
+상태: ok</title><polygon points="647.50,1082.97 643.00,1091.47 652.00,1091.47" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="663.50" y1="1111.11" x2="663.50" y2="1070.11" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="1111.11" x2="666.50" y2="1111.11" stroke="#a27b00" stroke-width="1.7"/><line x1="660.50" y1="1070.11" x2="666.50" y2="1070.11" stroke="#a27b00" stroke-width="1.7"/><g><title>호남 · 겨울 · h=12
+MAE 개선율: +8.1716%
+95% 구간: [0.8530, 14.2642]
+유효 지점: 12 / 12
+공통 수: 8236
+상태: ok</title><polygon points="663.50,1083.73 659.00,1088.73 663.50,1093.73 668.00,1088.73" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="639.50" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">호남</text><text x="639.50" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(12곳)</text><line x1="774.21" y1="1096.91" x2="774.21" y2="1060.75" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="1096.91" x2="777.21" y2="1096.91" stroke="#2563af" stroke-width="1.7"/><line x1="771.21" y1="1060.75" x2="777.21" y2="1060.75" stroke="#2563af" stroke-width="1.7"/><g><title>영남 · 봄 · h=12
+MAE 개선율: +11.7357%
+95% 구간: [5.4979, 17.3259]
+유효 지점: 16 / 16
+공통 수: 11511
+상태: ok</title><circle cx="774.21" cy="1077.84" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="790.21" y1="1106.78" x2="790.21" y2="1083.87" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="1106.78" x2="793.21" y2="1106.78" stroke="#d76a28" stroke-width="1.7"/><line x1="787.21" y1="1083.87" x2="793.21" y2="1083.87" stroke="#d76a28" stroke-width="1.7"/><g><title>영남 · 여름 · h=12
+MAE 개선율: +6.2913%
+95% 구간: [2.2668, 9.7626]
+유효 지점: 16 / 16
+공통 수: 11446
+상태: ok</title><rect x="786.21" y="1090.48" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="806.21" y1="1107.54" x2="806.21" y2="1087.94" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="1107.54" x2="809.21" y2="1107.54" stroke="#128774" stroke-width="1.7"/><line x1="803.21" y1="1087.94" x2="809.21" y2="1087.94" stroke="#128774" stroke-width="1.7"/><g><title>영남 · 가을 · h=12
+MAE 개선율: +5.5317%
+95% 구간: [2.0197, 8.4296]
+유효 지점: 16 / 16
+공통 수: 11305
+상태: ok</title><polygon points="806.21,1091.80 801.71,1100.30 810.71,1100.30" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="822.21" y1="1095.18" x2="822.21" y2="1056.81" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="1095.18" x2="825.21" y2="1095.18" stroke="#a27b00" stroke-width="1.7"/><line x1="819.21" y1="1056.81" x2="825.21" y2="1056.81" stroke="#a27b00" stroke-width="1.7"/><g><title>영남 · 겨울 · h=12
+MAE 개선율: +13.7471%
+95% 구간: [6.0622, 18.6142]
+유효 지점: 16 / 16
+공통 수: 11319
+상태: ok</title><polygon points="822.21,1066.69 817.71,1071.69 822.21,1076.69 826.71,1071.69" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="798.21" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">영남</text><text x="798.21" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(16곳)</text><line x1="932.93" y1="1150.70" x2="932.93" y2="1089.00" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="1150.70" x2="935.93" y2="1150.70" stroke="#2563af" stroke-width="1.7"/><line x1="929.93" y1="1089.00" x2="935.93" y2="1089.00" stroke="#2563af" stroke-width="1.7"/><g><title>제주 · 봄 · h=12
+MAE 개선율: -1.1978%
+95% 구간: [-12.0996, 8.0826]
+유효 지점: 2 / 2
+공통 수: 1391
+상태: ok</title><circle cx="932.93" cy="1117.38" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><line x1="948.93" y1="1209.05" x2="948.93" y2="1119.23" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="1209.05" x2="951.93" y2="1209.05" stroke="#d76a28" stroke-width="1.7"/><line x1="945.93" y1="1119.23" x2="951.93" y2="1119.23" stroke="#d76a28" stroke-width="1.7"/><g><title>제주 · 여름 · h=12
+MAE 개선율: -14.4588%
+95% 구간: [-31.1834, -1.8034]
+유효 지점: 2 / 2
+공통 수: 1387
+상태: ok</title><rect x="944.93" y="1153.92" width="8" height="8" fill="#d76a28" stroke="#d76a28" stroke-width="1.8"/></g><line x1="964.93" y1="1088.46" x2="964.93" y2="1046.52" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="1088.46" x2="967.93" y2="1088.46" stroke="#128774" stroke-width="1.7"/><line x1="961.93" y1="1046.52" x2="967.93" y2="1046.52" stroke="#128774" stroke-width="1.7"/><g><title>제주 · 가을 · h=12
+MAE 개선율: +15.8004%
+95% 구간: [8.2599, 21.9779]
+유효 지점: 2 / 2
+공통 수: 1424
+상태: ok</title><polygon points="964.93,1060.41 960.43,1068.91 969.43,1068.91" fill="#128774" stroke="#128774" stroke-width="1.8"/></g><line x1="980.93" y1="1136.89" x2="980.93" y2="1065.79" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="1136.89" x2="983.93" y2="1136.89" stroke="#a27b00" stroke-width="1.7"/><line x1="977.93" y1="1065.79" x2="983.93" y2="1065.79" stroke="#a27b00" stroke-width="1.7"/><g><title>제주 · 겨울 · h=12
+MAE 개선율: +5.8167%
+95% 구간: [-7.5801, 15.6775]
+유효 지점: 2 / 2
+공통 수: 1382
+상태: ok</title><polygon points="980.93,1090.93 976.43,1095.93 980.93,1100.93 985.43,1095.93" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="956.93" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">제주</text><text x="956.93" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(2곳)</text><line x1="1091.64" y1="1087.50" x2="1091.64" y2="1069.93" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="1087.50" x2="1094.64" y2="1087.50" stroke="#2563af" stroke-width="1.7"/><line x1="1088.64" y1="1069.93" x2="1094.64" y2="1069.93" stroke="#2563af" stroke-width="1.7"/><g><title>전체 64곳 · 봄 · h=12
+MAE 개선율: +11.5731%
+95% 구간: [8.5759, 14.3221]
+유효 지점: 64 / 64
+공통 수: 44759
+상태: ok</title><circle cx="1091.64" cy="1078.33" r="4.5" fill="#2563af" stroke="#2563af" stroke-width="1.8"/></g><g><title>전체 64곳 · 여름 · h=12
+MAE 개선율: +7.1326%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 42257
+상태: missing_target_data</title><rect x="1103.64" y="1087.91" width="8" height="8" fill="white" stroke="#d76a28" stroke-width="1.8"/></g><g><title>전체 64곳 · 가을 · h=12
+MAE 개선율: +7.0609%
+95% 구간: [—, —]
+유효 지점: 63 / 64
+공통 수: 43478
+상태: missing_target_data</title><polygon points="1123.64,1087.13 1119.14,1095.63 1128.14,1095.63" fill="white" stroke="#128774" stroke-width="1.8"/></g><line x1="1139.64" y1="1102.52" x2="1139.64" y2="1062.26" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="1102.52" x2="1142.64" y2="1102.52" stroke="#a27b00" stroke-width="1.7"/><line x1="1136.64" y1="1062.26" x2="1142.64" y2="1062.26" stroke="#a27b00" stroke-width="1.7"/><g><title>전체 64곳 · 겨울 · h=12
+MAE 개선율: +10.9070%
+95% 구간: [3.6608, 16.8322]
+유효 지점: 64 / 64
+공통 수: 44267
+상태: ok</title><polygon points="1139.64,1075.37 1135.14,1080.37 1139.64,1085.37 1144.14,1080.37" fill="#a27b00" stroke="#a27b00" stroke-width="1.8"/></g><text x="1115.64" y="1257.00" text-anchor="middle" font-size="12" font-weight="normal" fill="#1d2938" pointer-events="none">전체 64</text><text x="1115.64" y="1275.00" text-anchor="middle" font-size="11" font-weight="normal" fill="#536273" pointer-events="none">(64곳)</text><text x="32.00" y="1300.00" text-anchor="start" font-size="12" font-weight="normal" fill="#536273" pointer-events="none">정답 날짜의 7일 블록 1,000회, 고정 평가 지점·모델. 학습 불확실성·다중비교 보정은 포함하지 않습니다.</text></g></svg>

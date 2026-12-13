@@ -1,0 +1,9 @@
+h,method,mae_station_equal_own,r1_saved_mae_station_equal,abs_diff,reconciliation_source
+0,B,4.060640620297439,4.060640620297439,0.0,published_local_R1_annual_own_scores
+0,ref,4.027772986596421,,,published_local_R1_annual_own_scores
+3,B,4.67291827327085,4.6729182732708505,8.881784197001252e-16,published_local_R1_annual_own_scores
+3,ref,4.9932096520911315,,,published_local_R1_annual_own_scores
+6,B,5.498664931992701,5.498664931992701,0.0,published_local_R1_annual_own_scores
+6,ref,6.00801798018241,,,published_local_R1_annual_own_scores
+12,B,6.559629409810157,6.559629409810157,0.0,published_local_R1_annual_own_scores
+12,ref,7.264025431310181,,,published_local_R1_annual_own_scores

@@ -1,0 +1,33 @@
+{
+  "date_kst": "2026-12-13",
+  "scope": "isolated small synthetic LightGBM fits and temporary directories only",
+  "overlay_tests_passed": 11,
+  "original_table_resume_tests_passed": 6,
+  "unit_tests_passed_total": 17,
+  "additional_checks": [
+    "standalone CLI --help",
+    "48-fit plan creation and resume in a temporary directory",
+    "35 original source hashes unchanged",
+    "Python AST syntax"
+  ],
+  "tested_behaviors": [
+    "no external 2023 validation fit",
+    "same contract and fit identities",
+    "old completed predictions reused without any fit",
+    "completed tuning with missing selection recovered",
+    "partial tuning and final warm-resumed from iteration 2",
+    "completed final model reused to generate missing predictions",
+    "selection group/h/checksum mismatches rejected",
+    "same-process and subprocess OS-lock rejection",
+    "final24-only completion accounting",
+    "base code and input/contract/thread mismatches rejected",
+    "shared table resumes from last committed station",
+    "original validation artifacts and analysis preserved"
+  ],
+  "active_experiment_modified": false,
+  "active_process_interrupted": false,
+  "live_work_or_results_opened_by_tests": false,
+  "national_training_started": false,
+  "limitation": "warm continuation preserves committed trees and early-stopping state, but all internal LightGBM RNG state is not serialized; bitwise equality to uninterrupted stochastic training is not guaranteed",
+  "note": "check/run against the actual experiment has intentionally not been executed while the original job is active"
+}

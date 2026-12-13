@@ -1,0 +1,159 @@
+{
+  "parent_contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+  "network_contract_id": "d8588e72c2bfa0cf4f85e7a86dd170ec9fc1e7c81d42ad3431b90ef3c033cbd0",
+  "full_control_same_as_planned_ablation_BASE": true,
+  "full_control_role": "Wind-K64 287 predictors with China",
+  "parent_export_exact": true,
+  "scientific_fields_equal": {
+    "targets": true,
+    "split": true,
+    "columns": true,
+    "categories": true,
+    "params": true,
+    "input_sha256": true,
+    "selector": true,
+    "max_rounds": true,
+    "patience": true,
+    "final_multiplier": true,
+    "seed": true,
+    "horizons": true,
+    "representation": true
+  },
+  "split_counts": {
+    "train_keys": 305,
+    "validation_keys": 77,
+    "excluded": 199,
+    "outer_train_keys": 440
+  },
+  "ablation_BASE_directory_present": false,
+  "ablation_comparison_status": "pending_reference",
+  "R1": [
+    {
+      "h": 0,
+      "checks": {
+        "tune_input_metadata_equal": true,
+        "final_input_metadata_equal": true,
+        "tuning_round_budget_equal": true,
+        "patience_equal": true,
+        "final_multiplier_equal": true,
+        "params_equal": true,
+        "feature_names_equal": true,
+        "final_years_equal": true,
+        "selection_iteration_equal": true
+      },
+      "best_iteration": 1463,
+      "final_rounds": 1609,
+      "training_rows": 3676502,
+      "reused_model": false,
+      "resumed": false,
+      "source_kind": "own fit",
+      "sample_replay_rows": 256,
+      "sample_replay_max_abs_diff": 0.0,
+      "tuning_seconds": 238.7907350063324,
+      "final_seconds": 784.9487173557281,
+      "final_model_sha256": "8596df3129d40fa7685323568516a4d6927e3613e3ffdf45d617db425efefb94"
+    },
+    {
+      "h": 3,
+      "checks": {
+        "tune_input_metadata_equal": true,
+        "final_input_metadata_equal": true,
+        "tuning_round_budget_equal": true,
+        "patience_equal": true,
+        "final_multiplier_equal": true,
+        "params_equal": true,
+        "feature_names_equal": true,
+        "final_years_equal": true,
+        "selection_iteration_equal": true
+      },
+      "best_iteration": 887,
+      "final_rounds": 975,
+      "training_rows": 3675231,
+      "reused_model": false,
+      "resumed": false,
+      "source_kind": "own fit",
+      "sample_replay_rows": 192,
+      "sample_replay_max_abs_diff": 0.0,
+      "tuning_seconds": 241.2795069217682,
+      "final_seconds": 645.9056959152222,
+      "final_model_sha256": "97ee244a617eb3c5d9d41be924fa8947b86395e88babbf008ad8219020061489"
+    },
+    {
+      "h": 6,
+      "checks": {
+        "tune_input_metadata_equal": true,
+        "final_input_metadata_equal": true,
+        "tuning_round_budget_equal": true,
+        "patience_equal": true,
+        "final_multiplier_equal": true,
+        "params_equal": true,
+        "feature_names_equal": true,
+        "final_years_equal": true,
+        "selection_iteration_equal": true
+      },
+      "best_iteration": 535,
+      "final_rounds": 588,
+      "training_rows": 3673948,
+      "reused_model": false,
+      "resumed": false,
+      "source_kind": "own fit",
+      "sample_replay_rows": 192,
+      "sample_replay_max_abs_diff": 0.0,
+      "tuning_seconds": 181.33064985275269,
+      "final_seconds": 475.152441740036,
+      "final_model_sha256": "5b54ab060a125c57ab47c6edd5705afdd505ab5109a34febde331339542c2b7a"
+    },
+    {
+      "h": 12,
+      "checks": {
+        "tune_input_metadata_equal": true,
+        "final_input_metadata_equal": true,
+        "tuning_round_budget_equal": true,
+        "patience_equal": true,
+        "final_multiplier_equal": true,
+        "params_equal": true,
+        "feature_names_equal": true,
+        "final_years_equal": true,
+        "selection_iteration_equal": true
+      },
+      "best_iteration": 152,
+      "final_rounds": 167,
+      "training_rows": 3671386,
+      "reused_model": false,
+      "resumed": false,
+      "source_kind": "own fit",
+      "sample_replay_rows": 192,
+      "sample_replay_max_abs_diff": 0.0,
+      "tuning_seconds": 100.29689383506775,
+      "final_seconds": 198.45820474624634,
+      "final_model_sha256": "67558f299aedc360729d6cdf21c0baceea69dbe50a251ed4d274fd97c25d7905"
+    }
+  ],
+  "R0_reuse": [
+    {
+      "h": 0,
+      "rows": 187392,
+      "g5_source_sha256": "bb16b36329c65b58a054658ec716776f2029787ed3401198004f58669b39ecca",
+      "predictions_and_labels_exact": true
+    },
+    {
+      "h": 3,
+      "rows": 187328,
+      "g5_source_sha256": "e0836f637c9256703e44a4c2864db24bb1ee154c3d89157d3f9908356153d051",
+      "predictions_and_labels_exact": true
+    },
+    {
+      "h": 6,
+      "rows": 187264,
+      "g5_source_sha256": "65a929a5c0b2be98b4b6541c20111bf70cee89514b88ffbb1908341ee011bea5",
+      "predictions_and_labels_exact": true
+    },
+    {
+      "h": 12,
+      "rows": 187136,
+      "g5_source_sha256": "8ce6b893df7737ec4eb9e01da6a5420f9672e20938890be12df5dacf5b9c6577",
+      "predictions_and_labels_exact": true
+    }
+  ],
+  "new_training_executed_by_audit": false
+}

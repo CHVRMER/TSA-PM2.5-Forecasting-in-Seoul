@@ -31,3 +31,8 @@
 
 # User-authorized canonical R1 models, checkpoints and evidence require exact bytes.
 /models/b_wind_k64_common64/** -text -whitespace
+
+# User-authorized completed Common64 R1 result bundle and exact source evidence.
+/analysis/local_r1_common64/** -text -whitespace
+/analysis/local_r1_common64/**/predictions/** linguist-generated=true
+/analysis/local_r1_common64/reproducibility/training_source/** linguist-vendored=true

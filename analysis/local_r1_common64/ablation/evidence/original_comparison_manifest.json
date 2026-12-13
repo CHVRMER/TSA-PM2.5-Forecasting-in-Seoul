@@ -1,0 +1,20 @@
+{
+  "version": "targets64-tune-final48-overlay-v1",
+  "contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+  "phase": "final",
+  "external_val_required": false,
+  "prediction_units": 24,
+  "bootstrap_replicates": 1000,
+  "local_reference_units": 0,
+  "reference_files": [
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h0.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h3.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h6.parquet",
+    "C:\\Users\\kimjy\\.codex\\worktrees\\targets64-ablation\\TSA\\results\\targets64_network_imbalance_v1\\predictions\\R1__final__h12.parquet"
+  ],
+  "all_six_groups_training_complete": true,
+  "expected_ablation_prediction_units": 24,
+  "missing_units": [],
+  "status": "complete_comparison",
+  "requested_groups_complete": true
+}

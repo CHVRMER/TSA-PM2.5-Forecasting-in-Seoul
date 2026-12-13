@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370"><rect width="100%" height="100%" fill="white"/>
+<text x="12" y="25" font-family="sans-serif">own_scores: mae</text>
+<text x="245" y="58" font-family="sans-serif">h=0</text>
+<text x="355" y="58" font-family="sans-serif">h=3</text>
+<text x="465" y="58" font-family="sans-serif">h=6</text>
+<text x="575" y="58" font-family="sans-serif">h=12</text>
+<text x="10" y="101" font-family="sans-serif">P0</text>
+<rect x="210" y="75" width="106" height="41" fill="rgb(250,167,167)"/><text x="230" y="101" font-family="sans-serif">+4.052</text>
+<rect x="320" y="75" width="106" height="41" fill="rgb(250,154,154)"/><text x="340" y="101" font-family="sans-serif">+4.717</text>
+<rect x="430" y="75" width="106" height="41" fill="rgb(250,136,136)"/><text x="450" y="101" font-family="sans-serif">+5.651</text>
+<rect x="540" y="75" width="106" height="41" fill="rgb(250,113,113)"/><text x="560" y="101" font-family="sans-serif">+6.782</text>
+<text x="10" y="146" font-family="sans-serif">P1</text>
+<rect x="210" y="120" width="106" height="41" fill="rgb(250,167,167)"/><text x="230" y="146" font-family="sans-serif">+4.060</text>
+<rect x="320" y="120" width="106" height="41" fill="rgb(250,155,155)"/><text x="340" y="146" font-family="sans-serif">+4.695</text>
+<rect x="430" y="120" width="106" height="41" fill="rgb(250,139,139)"/><text x="450" y="146" font-family="sans-serif">+5.497</text>
+<rect x="540" y="120" width="106" height="41" fill="rgb(250,118,118)"/><text x="560" y="146" font-family="sans-serif">+6.538</text>
+<text x="10" y="191" font-family="sans-serif">R0</text>
+<rect x="210" y="165" width="106" height="41" fill="rgb(250,167,167)"/><text x="230" y="191" font-family="sans-serif">+4.052</text>
+<rect x="320" y="165" width="106" height="41" fill="rgb(250,154,154)"/><text x="340" y="191" font-family="sans-serif">+4.709</text>
+<rect x="430" y="165" width="106" height="41" fill="rgb(250,136,136)"/><text x="450" y="191" font-family="sans-serif">+5.628</text>
+<rect x="540" y="165" width="106" height="41" fill="rgb(250,114,114)"/><text x="560" y="191" font-family="sans-serif">+6.774</text>
+<text x="10" y="236" font-family="sans-serif">R1</text>
+<rect x="210" y="210" width="106" height="41" fill="rgb(250,167,167)"/><text x="230" y="236" font-family="sans-serif">+4.061</text>
+<rect x="320" y="210" width="106" height="41" fill="rgb(250,155,155)"/><text x="340" y="236" font-family="sans-serif">+4.673</text>
+<rect x="430" y="210" width="106" height="41" fill="rgb(250,139,139)"/><text x="450" y="236" font-family="sans-serif">+5.499</text>
+<rect x="540" y="210" width="106" height="41" fill="rgb(250,118,118)"/><text x="560" y="236" font-family="sans-serif">+6.560</text>
+<text x="10" y="281" font-family="sans-serif">S0</text>
+<rect x="210" y="255" width="106" height="41" fill="rgb(250,166,166)"/><text x="230" y="281" font-family="sans-serif">+4.102</text>
+<rect x="320" y="255" width="106" height="41" fill="rgb(250,153,153)"/><text x="340" y="281" font-family="sans-serif">+4.782</text>
+<rect x="430" y="255" width="106" height="41" fill="rgb(250,134,134)"/><text x="450" y="281" font-family="sans-serif">+5.727</text>
+<rect x="540" y="255" width="106" height="41" fill="rgb(250,113,113)"/><text x="560" y="281" font-family="sans-serif">+6.830</text>
+<text x="10" y="326" font-family="sans-serif">S1</text>
+<rect x="210" y="300" width="106" height="41" fill="rgb(250,167,167)"/><text x="230" y="326" font-family="sans-serif">+4.082</text>
+<rect x="320" y="300" width="106" height="41" fill="rgb(250,154,154)"/><text x="340" y="326" font-family="sans-serif">+4.737</text>
+<rect x="430" y="300" width="106" height="41" fill="rgb(250,137,137)"/><text x="450" y="326" font-family="sans-serif">+5.571</text>
+<rect x="540" y="300" width="106" height="41" fill="rgb(250,117,117)"/><text x="560" y="326" font-family="sans-serif">+6.625</text>
+</svg>

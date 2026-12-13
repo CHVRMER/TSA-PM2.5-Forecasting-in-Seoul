@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+  "method": "Independent read-only review of roster, source metadata, file checksums and math-based haversine distances",
+  "n_targets": 64,
+  "existing12": 12,
+  "additional52": 52,
+  "unchanged_rows_from_v2": 63,
+  "n_strata": 24,
+  "n_sido": 16,
+  "minimum_other_input_count_50km": 2,
+  "n_sites_with_fewer_than_8_other_inputs_50km": 9,
+  "okcheon": {
+    "station_key": "KR:632132",
+    "stratum": "Gangwon|sparse|coastal",
+    "coast_km": 4.5107712335936965,
+    "n_other_inputs_50km": 5,
+    "nearest_other_input": "KR:632151",
+    "nearest_other_input_km": 32.08850570315126
+  },
+  "checks": {
+    "only_geumho_to_okcheon_replaced": true,
+    "existing12_preserved": true,
+    "stratum_region_sido_counts_preserved": true,
+    "source_metadata_matches": true,
+    "all64_distances_match": true,
+    "candidate_pool_and_quotas_match": true,
+    "source_and_roster_hashes_match": true,
+    "previous_v2_delivery_unchanged": true
+  },
+  "training_executed": false,
+  "shap_executed": false
+}

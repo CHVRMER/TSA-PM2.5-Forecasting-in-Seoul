@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "historical_A_file_available": false,
+  "historical_A_file_sha256": "181fe4aff197548704b4f60e64ad6fd46c53ebadf5fc2a82a62b751019be5d51",
+  "existing_baseline_path": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Targets64_R1_SHAP_Baseline_20261213\\baseline\\LocalFull50km_IDW_SpatialPersistence_Final64.parquet",
+  "existing_baseline_sha256": "22e808070586a760349b67a868831647b4179ad1ad8db11541b098e80a41626a",
+  "station_season_h_cells_checked": 1536,
+  "keys_all_matched": true,
+  "baseline_metrics_checks": {
+    "n_expected": {
+      "max_absolute_difference": 0.0,
+      "nan_pattern_equal": true,
+      "all_close_1e_10": true
+    },
+    "n_reference_valid": {
+      "max_absolute_difference": 0.0,
+      "nan_pattern_equal": true,
+      "all_close_1e_10": true
+    },
+    "ref_mae": {
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "nan_pattern_equal": true,
+      "all_close_1e_10": true
+    },
+    "ref_rmse": {
+      "max_absolute_difference": 3.552713678800501e-15,
+      "nan_pattern_equal": true,
+      "all_close_1e_10": true
+    },
+    "ref_mbe": {
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "nan_pattern_equal": true,
+      "all_close_1e_10": true
+    }
+  },
+  "exact_historical_raw_per_row_equivalence_proved": false,
+  "note": "Existing saved baseline is unchanged; all historical per-station two/four-season/h A metrics and counts match. Original teammate A raw file was not locally available, so no byte-level or per-row equality with it is claimed."
+}

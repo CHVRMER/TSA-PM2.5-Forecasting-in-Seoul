@@ -1,0 +1,35 @@
+{
+  "version": "targets64-six-network-patch-v1",
+  "conditions": [
+    "R0",
+    "R1",
+    "S0",
+    "S1",
+    "P0",
+    "P1"
+  ],
+  "model_seed": 11,
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "new_fits_with_reference_R1": 32,
+  "new_fits_with_own_R1": 40,
+  "parent_contract_id": "a676bfd201008119199fc90f7d30be89b45e76983758df96c9df7564a9668273",
+  "files": {
+    "run_network_imbalance.py": "bdcc9326d663a57e9bc0f002057f3283274563d28852cd0be35325cacfc0e581",
+    "ni_controller.py": "f7cc4e1f42bd1646872996e62d3aa0be9aa5e673e67ce4b0feb0b781cde18200",
+    "ni_sources.py": "5b1e2f96d5829064bf4cd9e5043d2c403ee7d931260762fb54c992a5d8ef933c",
+    "ni_tables.py": "1fe4b711f32022504e94eac2a84351e821ffe455bcb4ddea8b2b047bfe0537dc",
+    "ni_evaluate.py": "cbe6f96c34363036bccb9f5d55d9ab9eb52c20f6965f03ba33b70d432c1ff395",
+    "test_ni_sources.py": "7b7e5b22490bdb45ddabf1b6ea665f4c4ea010129a685f027db6c52135a52182",
+    "test_ni_tables.py": "dbd16f9096a3b51fa465403ba0239550231854a137c1a3159249ba2fc4820a0b",
+    "test_ni_evaluate.py": "31e46b438dc004bcf6be35b3c996721e40979d2a4983fc0d6f35c80b5ed4b662",
+    "test_ni_controller.py": "2c5b7fff520b0fa4054577bb544743d108f49881614733bfbb9aca1c4efeb64d",
+    "base_code_manifest.json": "41aa70b174f412f677f55e79e1e90430e9cd44102d511c71780616422175c51e",
+    "README_Network_Imbalance_Local.md": "b4a265f9dca9addb87e96dbaf73c6bcbf7606d4550803ef9749d6d1d5352e5d9",
+    "VALIDATION.json": "77907f4709d7a028c734e9904f553c01e0c818953aa205b15ea3d954e9b0b650"
+  }
+}

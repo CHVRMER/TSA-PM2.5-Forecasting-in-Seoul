@@ -1,0 +1,103 @@
+{
+ "purpose": "post-hoc 64-target local R1 analysis, no training",
+ "ci_population_rule": "retain fixed intended station set; missing member => missing_target_data and no CI; point estimate reports available members",
+ "analysis_source": "copied existing analysis with strict truth and fixed-site CI guards; analysis_code SHA256 identifies the actual executed files",
+ "model_source": "local_R1",
+ "output_directory": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Targets64_R1_Region_Season_Horizon_20261213\\results",
+ "historical_outputs_preserved": true,
+ "code_commit": "c66c59e6b45c9e37a9d86f45aaf3f00f434846b0",
+ "analysis_code": {
+  "lib.py": "bfb7c85876aa6df1e15a11963c0c9aab6e34a11fd4d911673832dbd85da30cfb",
+  "output_contract.py": "2447c95d05b2652e68edd11bba4d5de358c5869ba52bca38936d93be4fdb8261",
+  "run.py": "22b018b54e6eeb634d221f304c5cf9003b53dcf37538360ebd929cdf46e3d472",
+  "test_reanalysis_integrity.py": "d37eb7fa51077598d010793a9064bde619e0fdf8644e94e6ef64720c6597d6b4"
+ },
+ "roster": {
+  "zip": "Evaluation_Targets64_v3_20261213.zip",
+  "zip_sha256": "e916ebf2403eb419a98358db6dd1c4a34d8bab52704aac99b3ae3b7ede0ff138",
+  "target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+  "version": "targets64_v3_okcheon_20261213",
+  "n": 64,
+  "includes": [
+   "KR:831481",
+   "KR:336481",
+   "KR:632132"
+  ],
+  "excludes": [
+   "KR:831494",
+   "KR:336523",
+   "KR:632461"
+  ],
+  "code_TARGETS64_equal": true,
+  "repo_target_set_id_other_serialization": "e65f4a020caa..."
+ },
+ "inputs": {
+  "B_final_predictions": {
+   "path": "models\\b_wind_k64_common64\\final\\predictions.parquet",
+   "sha256": "962e5c0dffd2bdab85f16a7ff0da13ab91fa3cd7710395eea840f5bdf4121a5c"
+  },
+  "B_meta": {
+   "path": "models\\b_wind_k64_common64\\final\\meta.json",
+   "sha256": "6739fd123a16b21960b465fffb4037010f4efcc783db8beb6b05360c8085dc91",
+   "experiment_design": null,
+   "target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+   "train_rows_by_h": {
+    "0": 3676502,
+    "3": 3675231,
+    "6": 3673948,
+    "12": 3671386
+   },
+   "rounds_by_h": {
+    "0": 1609,
+    "3": 975,
+    "6": 588,
+    "12": 167
+   }
+  },
+  "A_reference_final": {
+   "path": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Targets64_R1_SHAP_Baseline_20261213\\baseline\\LocalFull50km_IDW_SpatialPersistence_Final64.parquet",
+   "sha256": "22e808070586a760349b67a868831647b4179ad1ad8db11541b098e80a41626a",
+   "how": "reused previously saved Local-Full(50km) IDW/spatial-persistence predictions without regeneration"
+  },
+  "truth_panel": {
+   "path": "<TSA_WORK>/panel.npz",
+   "sha256": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+   "time_axis": "final.config.HOURS (KST, hourly); tau = origin + h hours, same-year only"
+  }
+ },
+ "truth_cross_check_vs_B_run_labels": {
+  "rows_compared": 700568,
+  "max_abs_diff": 0.0,
+  "finite_here_missing_in_run": 0,
+  "finite_in_run_missing_here": 0
+ },
+ "definitions": {
+  "seasons": "KST month of target time tau; two: cold 11-3 / warm 4-10; four: MAM/JJA/SON/DJF",
+  "skill_pct": "100*(1-MAE_B_paired/MAE_ref_paired), paired_common rows",
+  "group_aggregation": "station metrics first, then equal weight over stations",
+  "ci": "7-day KST date blocks of tau (anchor 1970-01-01 KST), 1000 reps, seed 11; same draw for all member stations and both methods; min 5 blocks, min 900 valid reps; no multiple-comparison correction",
+  "expected_per_site": {
+   "0": 2928,
+   "3": 2927,
+   "6": 2926,
+   "12": 2924
+  },
+  "expected_total": 749120
+ },
+ "training_exclusion_evidence": {
+  "status": "actual_saved_split_verified",
+  "model_source": "local_R1",
+  "B_meta_targets_equal_roster": true,
+  "actual_split_file": "evidence/internal_validation_split.json",
+  "actual_split_sha256": "993084db80872a5c08b7047b95f9def317faf2306a03fc937046fa8cc1b4730e",
+  "split_counts": {
+   "train_keys": 305,
+   "validation_keys": 77,
+   "outer_train_keys": 440
+  },
+  "target_training_label_exclusion_verified": true,
+  "target_training_donor_exclusion_recorded": true,
+  "note": "Actual published lists match the R1/ablation contract; model and training-table identities were audited at publication."
+ },
+ "val_2023_appendix": "not produced: local R1 deliberately skips external 2023 target refits; internal 2023 tuning is retained"
+}

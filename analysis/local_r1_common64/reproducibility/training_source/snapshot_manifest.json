@@ -1,0 +1,359 @@
+{
+  "version": "completed-r1-source-snapshot-v1",
+  "original_source_unchanged": true,
+  "base_source_file_count": 35,
+  "files": [
+    {
+      "path": "ablation48/ablation48_controller.py",
+      "bytes": 23596,
+      "sha256": "8a6513dddf18cdc2ac97b8dd8c57eb9ad097fab190ee561c5139291d7abba8ff"
+    },
+    {
+      "path": "ablation48/base_code_manifest.json",
+      "bytes": 3615,
+      "sha256": "0540e42d55ed576c79d5447823dff89ee9ea0ced9e15f743c527633e9046d388"
+    },
+    {
+      "path": "ablation48/PACKAGE_MANIFEST.json",
+      "bytes": 773,
+      "sha256": "a23c0bb6d815a41dc26aaf2fd684af1c21cbaf3628a60ea4448500cf5cd70bce"
+    },
+    {
+      "path": "ablation48/README_Targets64_Ablation48.md",
+      "bytes": 9894,
+      "sha256": "8d7c6f5aad92c3dc6cad6c7df461c751227029c933321eeda7078915b29734d7"
+    },
+    {
+      "path": "ablation48/run_targets64_ablation48.py",
+      "bytes": 305,
+      "sha256": "a94b29e98e51498a1972db4f1d3d951aa96e812dedbeffa6d0aab26dce29079c"
+    },
+    {
+      "path": "ablation48/test_ablation48_controller.py",
+      "bytes": 15978,
+      "sha256": "994ba460240b30074a984b2f490e0b5159af2125ccdc8079e3db825875c55147"
+    },
+    {
+      "path": "ablation48/VALIDATION.json",
+      "bytes": 1625,
+      "sha256": "84086aff54b5ac43a1b07bde8da680e0ab5072a9a9af4d264ffa7df305a03e7b"
+    },
+    {
+      "path": "network_imbalance/base_code_manifest.json",
+      "bytes": 3612,
+      "sha256": "41aa70b174f412f677f55e79e1e90430e9cd44102d511c71780616422175c51e"
+    },
+    {
+      "path": "network_imbalance/ni_controller.py",
+      "bytes": 46689,
+      "sha256": "f7cc4e1f42bd1646872996e62d3aa0be9aa5e673e67ce4b0feb0b781cde18200"
+    },
+    {
+      "path": "network_imbalance/ni_evaluate.py",
+      "bytes": 26049,
+      "sha256": "cbe6f96c34363036bccb9f5d55d9ab9eb52c20f6965f03ba33b70d432c1ff395"
+    },
+    {
+      "path": "network_imbalance/ni_sources.py",
+      "bytes": 21711,
+      "sha256": "5b1e2f96d5829064bf4cd9e5043d2c403ee7d931260762fb54c992a5d8ef933c"
+    },
+    {
+      "path": "network_imbalance/ni_tables.py",
+      "bytes": 21185,
+      "sha256": "1fe4b711f32022504e94eac2a84351e821ffe455bcb4ddea8b2b047bfe0537dc"
+    },
+    {
+      "path": "network_imbalance/PACKAGE_MANIFEST.json",
+      "bytes": 1548,
+      "sha256": "132467a219b78bb89e9445f6c1c9b77a788517216e442d42a780e29679e80f23"
+    },
+    {
+      "path": "network_imbalance/README_Network_Imbalance_Local.md",
+      "bytes": 14831,
+      "sha256": "b4a265f9dca9addb87e96dbaf73c6bcbf7606d4550803ef9749d6d1d5352e5d9"
+    },
+    {
+      "path": "network_imbalance/run_network_imbalance.py",
+      "bytes": 289,
+      "sha256": "bdcc9326d663a57e9bc0f002057f3283274563d28852cd0be35325cacfc0e581"
+    },
+    {
+      "path": "network_imbalance/test_ni_controller.py",
+      "bytes": 15486,
+      "sha256": "2c5b7fff520b0fa4054577bb544743d108f49881614733bfbb9aca1c4efeb64d"
+    },
+    {
+      "path": "network_imbalance/test_ni_evaluate.py",
+      "bytes": 9578,
+      "sha256": "31e46b438dc004bcf6be35b3c996721e40979d2a4983fc0d6f35c80b5ed4b662"
+    },
+    {
+      "path": "network_imbalance/test_ni_sources.py",
+      "bytes": 13814,
+      "sha256": "7b7e5b22490bdb45ddabf1b6ea665f4c4ea010129a685f027db6c52135a52182"
+    },
+    {
+      "path": "network_imbalance/test_ni_tables.py",
+      "bytes": 11859,
+      "sha256": "dbd16f9096a3b51fa465403ba0239550231854a137c1a3159249ba2fc4820a0b"
+    },
+    {
+      "path": "network_imbalance/VALIDATION.json",
+      "bytes": 2205,
+      "sha256": "77907f4709d7a028c734e9904f553c01e0c818953aa205b15ea3d954e9b0b650"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/additional_targets52.csv",
+      "bytes": 24699,
+      "sha256": "0fc484806028c3fe4bfbac76cea187e97ea9f9e89b0e88046f376df5be4759fa"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/candidate_registry122_review.csv",
+      "bytes": 14645,
+      "sha256": "b594d730780d13076c81e3eba8bafd52fcfe293269c5460476d00fb37658e437"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/existing_targets12.csv",
+      "bytes": 5632,
+      "sha256": "716d6ef05f9783d71e4c644c0a8cdbb2961742f759a65f1a5df74af8bb83e6ea"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/independent_review.json",
+      "bytes": 1107,
+      "sha256": "9388bb83bb6a3759e5cbd381ee759e657fa7a36af4a42900abebb6558371c19b"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/neighbor_coverage_audit.csv",
+      "bytes": 7473,
+      "sha256": "d93167732c358b499df7d9e49cf6a38035194b08b86ec5018f4b15e1867e2aa1"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/province_summary.csv",
+      "bytes": 265,
+      "sha256": "8e8d22489fa108e97dd069fb9fc1a90c2f8be983003104efc332a17c65f79221"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/README.md",
+      "bytes": 411,
+      "sha256": "43aea6b4e43cccaa3e374a2eaba260b80d9ccfac9fd6ec1f26972d78f0ebe0df"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/region_summary.csv",
+      "bytes": 200,
+      "sha256": "fa78952e8d100317989dc5c64d0de8165fe69fd906a1e755b979cd9bd177136d"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/replacements.csv",
+      "bytes": 771,
+      "sha256": "8c23e63b31bf37ca1981095f1aee7327f42f0a6ed6250354ca600fa0db23f9a0"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/revision_history.json",
+      "bytes": 923,
+      "sha256": "126b1fa1128e7884779f359edd147ae2f5af3df7b327de61f1b898f2a55c86f7"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/selected_targets64.csv",
+      "bytes": 29767,
+      "sha256": "6acb7f9d8c1dc814b1d8bf67bc8debc908ccb1ca635e2dcd89f6845a65e268aa"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/selection_manifest.json",
+      "bytes": 3019,
+      "sha256": "597b1ed5d7dff341e05c2a890d37f6df2dca735546cb4c4931dd55abd170f3bc"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/stratum_quotas.csv",
+      "bytes": 1422,
+      "sha256": "73f593100ad783fea891e1024006693e0b508c56da7d5d02cb35f2b2fa237a3d"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/target_keys64.json",
+      "bytes": 1333,
+      "sha256": "73033bb22847578bbc1368e0f8e189fe4cf729e9d26f13ee923d0c825070012f"
+    },
+    {
+      "path": "project/cohorts/evaluation-subsets/targets64-final-20261213/TARGETS64_HANDOFF_v3.md",
+      "bytes": 9342,
+      "sha256": "e04594d520dc73812b30433ecc68d135c9cb5fd4e9628e36d92a6020e1855cd6"
+    },
+    {
+      "path": "project/final/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project/final/ablation.py",
+      "bytes": 33230,
+      "sha256": "98acc728a3013e38bc0bc00cf92f7a50e1c876c989656c6ca84cf97e0def8cc1"
+    },
+    {
+      "path": "project/final/ablation_checkpoint.py",
+      "bytes": 22244,
+      "sha256": "b0e386090ac25d3202657be734ce2ad3b1ffb5ef94516bf7319aac2eb3fedb56"
+    },
+    {
+      "path": "project/final/ablation_evaluate.py",
+      "bytes": 23750,
+      "sha256": "7338aa864510aab0c4e084cacde12abc2224f8397c7a075d43b1648748dbbb44"
+    },
+    {
+      "path": "project/final/ablation_groups.py",
+      "bytes": 8069,
+      "sha256": "7c2a12c2f97c2127a6def67ca627fcc4a3ca23fa85e233253a4b0cec8eed9a54"
+    },
+    {
+      "path": "project/final/ablation_report.py",
+      "bytes": 3971,
+      "sha256": "2ba8b9f59659db6614c6ac6baccf4b1b38a0c9c07952f131f8e3a2fb1ea0f491"
+    },
+    {
+      "path": "project/final/ablation_tables.py",
+      "bytes": 18463,
+      "sha256": "cefd0ed5544ecbdefda44884494452f3b2a0ea00de67109ecaf83fe1a412a3ce"
+    },
+    {
+      "path": "project/final/alerts.py",
+      "bytes": 13342,
+      "sha256": "5495fe4c898ffc359f6b3cd625ec41994b432c0030993a5d903c51d5a8d280e4"
+    },
+    {
+      "path": "project/final/checks.py",
+      "bytes": 2173,
+      "sha256": "fc5a385c1b129081283562793af078ad6ebd3a1f7f564332a569b6218f6b8956"
+    },
+    {
+      "path": "project/final/cohort.py",
+      "bytes": 18329,
+      "sha256": "37f2fda0ad1f2f80fc80b736e33d40b130e5ec1d9e4706bbd0a08922b45fceef"
+    },
+    {
+      "path": "project/final/common_protocol.py",
+      "bytes": 746,
+      "sha256": "2e8fda31a0b9e0e2fdd68fbf975556a0247a7b17b77b21085547a2babea6546c"
+    },
+    {
+      "path": "project/final/config.py",
+      "bytes": 6940,
+      "sha256": "b1213c0e83b6f5c3b90fcbd20fe7f63bea0b0665c97522612878f8386c9dd2e1"
+    },
+    {
+      "path": "project/final/data.py",
+      "bytes": 12851,
+      "sha256": "2bc7b9c09a136d6c29ecb7630810418f30e4546c839550de9d9861d64b1ef185"
+    },
+    {
+      "path": "project/final/drive_backup.py",
+      "bytes": 17842,
+      "sha256": "a702bef39b8234832b07e4dc9b7b5fe13b83afcef65194aa80918d11c7a3e70c"
+    },
+    {
+      "path": "project/final/evaluate.py",
+      "bytes": 13184,
+      "sha256": "eb7333c63f5fc91f54b6c778832d1798e867556fbc74206bc8c583da2c1491f2"
+    },
+    {
+      "path": "project/final/experiments.py",
+      "bytes": 22848,
+      "sha256": "e5108d12684dd5c00a8058fd73c2186e4ccae71a72f3ac3b29032f0166ebd9c9"
+    },
+    {
+      "path": "project/final/failure_report.py",
+      "bytes": 7780,
+      "sha256": "825f22bbfef7d9dcfc2abb349aa21aaf3ad12a2eaeea24bbc09d6eb06128b7a8"
+    },
+    {
+      "path": "project/final/features.py",
+      "bytes": 25789,
+      "sha256": "ac949abd72e360452cfa2bdccd0221f359518af9e5b376cac574d784721c4f56"
+    },
+    {
+      "path": "project/final/graph_checkpoint.py",
+      "bytes": 8532,
+      "sha256": "01dfc6f5f2459a03140a3ff1f72120d0da8c4342060c34655256381a2e2f2e67"
+    },
+    {
+      "path": "project/final/hypotheses.py",
+      "bytes": 12809,
+      "sha256": "506acdd58c456b8430ec3e9c30a737230c858f47032bb0b0fb17cc670a7ff791"
+    },
+    {
+      "path": "project/final/importance.py",
+      "bytes": 8307,
+      "sha256": "bf86b45ccfb61d6e2e70219c35e31d2a5e41661ae2135a4e6b0899a37eaeab07"
+    },
+    {
+      "path": "project/final/model_a.py",
+      "bytes": 8629,
+      "sha256": "c191b615f3be649920e94dfe7ae17bc0227b84fb4b38557ddab02ab750681a1e"
+    },
+    {
+      "path": "project/final/model_b.py",
+      "bytes": 6451,
+      "sha256": "5a661afbdbe758d5ff62b162a9105b00a733380e0633b4d00a861e5f0b98233d"
+    },
+    {
+      "path": "project/final/model_cd.py",
+      "bytes": 26209,
+      "sha256": "1479378a950d554d27cb072ea3441dd157a2fafac2712eea74a22f47894b7e91"
+    },
+    {
+      "path": "project/final/network.py",
+      "bytes": 22519,
+      "sha256": "e1cbfa0810e094144babdd9215e06caedf3c0671be48a6358a0f8db5fb63b683"
+    },
+    {
+      "path": "project/final/optimized_cache.py",
+      "bytes": 4350,
+      "sha256": "dcdf004859008a057871651769a792dc91fdf1fd063f1c9a5370a8a58d93e325"
+    },
+    {
+      "path": "project/final/resume_compat.py",
+      "bytes": 11746,
+      "sha256": "62400f7e6cc0e11d66ac204b6ac983d327821495664351d638849bd1fb189207"
+    },
+    {
+      "path": "project/final/runtime.py",
+      "bytes": 8110,
+      "sha256": "78c97a1b0a09d425d35a474815337926b50d58bbe5a781cd9dac39cb4683b293"
+    },
+    {
+      "path": "project/final/s01_data.py",
+      "bytes": 11038,
+      "sha256": "db418693a4e49bfc7e5a10ff9a561ea6cf17b7d80c9cb6c3813b8234e33934cc"
+    },
+    {
+      "path": "project/final/s03_met.py",
+      "bytes": 29319,
+      "sha256": "8aad4ea41f478bf813f06c0a85aaaf28d544c5fe4a29b371e886201c88153d4e"
+    },
+    {
+      "path": "project/final/s04_terrain.py",
+      "bytes": 4769,
+      "sha256": "647542de10e9ce14484629ffdac182f9e3d0b5cf4feb84139ef218a6fbc5c05d"
+    },
+    {
+      "path": "project/final/s08_optimize.py",
+      "bytes": 15944,
+      "sha256": "cfa2d857d9138a6db277377c31fb51e0aa7b3f68cf9bcb7ca85571ac09fc64ff"
+    },
+    {
+      "path": "project/final/shared_graph_epochs.py",
+      "bytes": 8312,
+      "sha256": "d4e8620575e9a560705aaf3b5873ff609483b1160decc4c4ff5c17614e7d06be"
+    },
+    {
+      "path": "project/final/unmonitored.py",
+      "bytes": 14690,
+      "sha256": "1bf313768d0d791d17c06569075ed11032852436601a76b7ef673994af0451c6"
+    },
+    {
+      "path": "project/scripts/run_targets64_ablation.py",
+      "bytes": 246,
+      "sha256": "e953b342582739cf3da19fa2e96c145a0026dc64500f529bb17d331eaf53587a"
+    }
+  ],
+  "training_performed_for_publication": false,
+  "scope": "Exact historical source; not an automatically installed replacement for the current final package"
+}

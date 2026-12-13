@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 386">
+<rect width="100%" height="100%" fill="white"/>
+<text x="16" y="25" font-family="sans-serif" font-size="17">final ΔMAE (µg/m³): positive = worse</text>
+<text x="155" y="60" font-family="sans-serif">h=0</text>
+<text x="270" y="60" font-family="sans-serif">h=3</text>
+<text x="385" y="60" font-family="sans-serif">h=6</text>
+<text x="500" y="60" font-family="sans-serif">h=12</text>
+<text x="24" y="101" font-family="sans-serif">G1</text>
+<rect x="125" y="76" width="110" height="42" fill="rgb(244,244,250)"/>
+<text x="147" y="102" font-family="sans-serif" font-size="16">-0.010</text>
+<rect x="240" y="76" width="110" height="42" fill="rgb(250,216,216)"/>
+<text x="262" y="102" font-family="sans-serif" font-size="16">+0.061</text>
+<rect x="355" y="76" width="110" height="42" fill="rgb(250,233,233)"/>
+<text x="377" y="102" font-family="sans-serif" font-size="16">+0.029</text>
+<rect x="470" y="76" width="110" height="42" fill="rgb(235,235,250)"/>
+<text x="492" y="102" font-family="sans-serif" font-size="16">-0.026</text>
+<text x="24" y="147" font-family="sans-serif">G2</text>
+<rect x="125" y="122" width="110" height="42" fill="rgb(243,243,250)"/>
+<text x="147" y="148" font-family="sans-serif" font-size="16">-0.011</text>
+<rect x="240" y="122" width="110" height="42" fill="rgb(250,221,221)"/>
+<text x="262" y="148" font-family="sans-serif" font-size="16">+0.051</text>
+<rect x="355" y="122" width="110" height="42" fill="rgb(250,214,214)"/>
+<text x="377" y="148" font-family="sans-serif" font-size="16">+0.063</text>
+<rect x="470" y="122" width="110" height="42" fill="rgb(250,224,224)"/>
+<text x="492" y="148" font-family="sans-serif" font-size="16">+0.046</text>
+<text x="24" y="193" font-family="sans-serif">G3</text>
+<rect x="125" y="168" width="110" height="42" fill="rgb(236,236,250)"/>
+<text x="147" y="194" font-family="sans-serif" font-size="16">-0.025</text>
+<rect x="240" y="168" width="110" height="42" fill="rgb(248,248,250)"/>
+<text x="262" y="194" font-family="sans-serif" font-size="16">-0.003</text>
+<rect x="355" y="168" width="110" height="42" fill="rgb(250,235,235)"/>
+<text x="377" y="194" font-family="sans-serif" font-size="16">+0.027</text>
+<rect x="470" y="168" width="110" height="42" fill="rgb(248,248,250)"/>
+<text x="492" y="194" font-family="sans-serif" font-size="16">-0.003</text>
+<text x="24" y="239" font-family="sans-serif">G4</text>
+<rect x="125" y="214" width="110" height="42" fill="rgb(237,237,250)"/>
+<text x="147" y="240" font-family="sans-serif" font-size="16">-0.023</text>
+<rect x="240" y="214" width="110" height="42" fill="rgb(250,233,233)"/>
+<text x="262" y="240" font-family="sans-serif" font-size="16">+0.029</text>
+<rect x="355" y="214" width="110" height="42" fill="rgb(250,219,219)"/>
+<text x="377" y="240" font-family="sans-serif" font-size="16">+0.054</text>
+<rect x="470" y="214" width="110" height="42" fill="rgb(250,222,222)"/>
+<text x="492" y="240" font-family="sans-serif" font-size="16">+0.048</text>
+<text x="24" y="285" font-family="sans-serif">G5</text>
+<rect x="125" y="260" width="110" height="42" fill="rgb(245,245,250)"/>
+<text x="147" y="286" font-family="sans-serif" font-size="16">-0.009</text>
+<rect x="240" y="260" width="110" height="42" fill="rgb(250,229,229)"/>
+<text x="262" y="286" font-family="sans-serif" font-size="16">+0.036</text>
+<rect x="355" y="260" width="110" height="42" fill="rgb(250,177,177)"/>
+<text x="377" y="286" font-family="sans-serif" font-size="16">+0.129</text>
+<rect x="470" y="260" width="110" height="42" fill="rgb(250,130,130)"/>
+<text x="492" y="286" font-family="sans-serif" font-size="16">+0.215</text>
+<text x="24" y="331" font-family="sans-serif">G6</text>
+<rect x="125" y="306" width="110" height="42" fill="rgb(250,243,243)"/>
+<text x="147" y="332" font-family="sans-serif" font-size="16">+0.011</text>
+<rect x="240" y="306" width="110" height="42" fill="rgb(250,216,216)"/>
+<text x="262" y="332" font-family="sans-serif" font-size="16">+0.060</text>
+<rect x="355" y="306" width="110" height="42" fill="rgb(250,225,225)"/>
+<text x="377" y="332" font-family="sans-serif" font-size="16">+0.043</text>
+<rect x="470" y="306" width="110" height="42" fill="rgb(250,249,249)"/>
+<text x="492" y="332" font-family="sans-serif" font-size="16">+0.001</text>
+</svg>

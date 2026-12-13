@@ -1,0 +1,30 @@
+{
+  "status": "verified",
+  "raw_files_verified": 516,
+  "raw_bytes_verified": 1498570827,
+  "shap_parts": 256,
+  "own_valid_rows": 700568,
+  "contrast_rows": 28952,
+  "areas": 94,
+  "season_pairs": 7,
+  "groups": 11,
+  "raw_group_max_difference": 4.998337743700176e-09,
+  "raw_additivity_max_error": 6.420464160328265e-11,
+  "old_per_season_ci_max_difference": 4.998611302653444e-09,
+  "unchanged_members_contrast_max_difference": {
+    "delta": 4.999352043455474e-10,
+    "lo": 2.8041409194656808e-09,
+    "hi": 4.993996327584682e-10
+  },
+  "changed_membership_rows": 1760,
+  "changed_point_rows": 1496,
+  "point_sign_changes": 45,
+  "max_abs_point_change": 0.12472898316319458,
+  "reused_part_checkpoints": 0,
+  "no_training": true,
+  "no_model_prediction": true,
+  "no_shap_recalculation": true,
+  "fixed_common_members": true,
+  "dynamic_nanmean_used": false,
+  "original_files_modified": false
+}

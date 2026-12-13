@@ -1,0 +1,41 @@
+{
+  "description": "Pre-common-site comparison and reports preserved byte-for-byte",
+  "source_git_head": "00a1112f409cc0d2de1af1deb0fa6e074585106d",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 149,
+      "sha256": "602c2781db7e7df906747901bce21689168a8d5d30eb441c7a264adcdf2216b7",
+      "source_git_blob_sha256": "1d74adc6da9f60a86a983c72d5dc9fc0f562f9fa88681977400481496ccafcca",
+      "byte_preservation": "working-copy bytes; original Git object also remains in source commit history"
+    },
+    {
+      "path": "group_season_contrasts.csv",
+      "bytes": 3684969,
+      "sha256": "32a8c181d856c3f7ae4483239d0dac37295db227ee98a75fb9278697f0662246",
+      "source_git_blob_sha256": "42601191d16e9a19ac35382e05207ac564518e2d5942a8b0a693396179b10355",
+      "byte_preservation": "working-copy bytes; original Git object also remains in source commit history"
+    },
+    {
+      "path": "SHAP_RESULTS.md",
+      "bytes": 19951,
+      "sha256": "a10b85ab621f34fef4971d71915471e91ec5409efece61b4ef924e30b06a2834",
+      "source_git_blob_sha256": "517854ca97c8271686b596161ddfbe13a97f9fda6269989d256bb7555264cb1b",
+      "byte_preservation": "working-copy bytes; original Git object also remains in source commit history"
+    },
+    {
+      "path": "report_template.md",
+      "bytes": 13336,
+      "sha256": "1f7d0eae1ed94a9073c2f224aef59e60f557465f635cda70c93f03e32225f839",
+      "source_git_blob_sha256": "bb6f6b8434791f4ebc5bbd4eeeaeff5e53f0bf401fcc0d5334fbeb7b47c128e1",
+      "byte_preservation": "working-copy bytes; original Git object also remains in source commit history"
+    },
+    {
+      "path": "RAW_FILES.md",
+      "bytes": 1350,
+      "sha256": "d8adf346f6e78ffe4983974bd83d436890388d7731851bac7b6777fe137ac0d3",
+      "source_git_blob_sha256": "563ceaec8fb8dc948b345db893128332008ae3f1934b593684f47e3e2c4056c1",
+      "byte_preservation": "working-copy bytes; original Git object also remains in source commit history"
+    }
+  ]
+}

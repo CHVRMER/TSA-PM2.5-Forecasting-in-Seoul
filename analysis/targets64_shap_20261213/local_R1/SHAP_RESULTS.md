@@ -1,3 +1,5 @@
+**2026-12-13 계절 비교 보정:** [계절 간 비교표](group_season_contrasts.csv)는 각 대비의 공통 지점을 고정한 결과입니다. [방법·검산·재현](common_sites/README.md)과 [보정 전 기록](history/pre_common_sites_20261213/README.md)을 함께 제공합니다. 모델·예측·SHAP 원표는 그대로 보존했습니다.
+
 # 서울 PM₂.₅ 프로젝트 | 64개 평가 지점의 계절별 SHAP 분석
 
 2024년 최종 평가 · LightGBM Wind-K64 · 로컬 R1 · seed 11 · 커밋 c66c59e
@@ -114,19 +116,14 @@
 
 [피처 사전](feature_group_dictionary.csv) · [연간 그룹](annual_groups.csv) · [지역 요약](regional_sido_all64_importance.csv) · [원표 및 완료 기록](shap_parts/) · [시점과 가중치](shap_sample_manifest.parquet) · [다운로드 검증 안내](RAW_FILES.md). features{h}.csv는 피처별 크기·부호·순위, macro_features{h}.csv와 macro_cells{h}.csv는 지역별 요약이다. 대표 그림은 부호별 상위 5개와 나머지 합을 표시한다.
 
-저장소 루트의 Git Bash에서 다음 순서로 실행한다. 기존 로컬 환경은 수치 계산에 프로젝트 가상환경, 그림에 matplotlib가 설치된 시스템 Python을 사용했다. 다른 환경에서는 두 인터프리터 경로를 조정한다. 모든 파일을 같은 R1 버전에서 실행한다.
+현재 계절 대비만 재현할 때는 저장소 루트의 활성 Python 환경에서 다음 명령을 사용한다. 원래 전체 SHAP 계산 명령은[보정 전 보고서](history/pre_common_sites_20261213/SHAP_RESULTS.md)에 보존했다.
 
 ```bash
-cd analysis/targets64_shap_20261213/local_R1
-PY=../../../.venv/bin/python
-"$PY" -B audit.py
-"$PY" -B baseline.py
-"$PY" -B compute.py
-bash finish.sh
-"$PY" -B supplement.py
-"$PY" -B insights.py
-"$PY" -B tables.py
+python -B -u -X utf8 analysis/targets64_shap_20261213/local_R1/common_sites/correction.py \
+  --project . \
+  --out work/shap_common_sites_recheck
 ```
+
 
 ## 7. 후속 검증 우선순위
 
@@ -136,3 +133,11 @@ bash finish.sh
 4. **빈 셀과 희소한 이웃이 오차를 구분하는가.** 황지동의 빈 셀 기여와 12시간 악화 조건의 적은 이웃 수를 점검한다. 같은 지점·계절·농도 구간에서 가용성별 과대·과소 오차를 비교한다. 입력과 대응 예측으로 가능한 저비용 진단이며, 가용성 피처 제거 효과를 확인하려면 별도 재학습이 필요하다.
 
 위 실험은 제안이며 이번 분석에서 실행하지 않았다.
+
+## 8. 공통 지점 기준 계절 대비 보정
+
+계절 간 차이와 그 구간은 양쪽 자료가 있는 같은 지점으로 계산한다. 전체 여름–가을은62곳, 봄–여름은63곳, 추운–따뜻한 계절은64곳이다. 개별 계절 히트맵은 유효/전체 수를 표시한 기존 요약이다.
+
+[수정 비교표](group_season_contrasts.csv)에 좌우 평균·유효 지점 수·공통 지점 수·제외 명단·유효 반복 수·CI 미제공 사유를 기록했다. 기존과 같은 블록·난수 추출에서 반복마다 공통 지점을 고정한다. 자세한 기준과 원본 보존 검사는[보정 안내](common_sites/README.md)에 있다.
+
+화순읍·영광읍의 여름 유효 기간은 최소5블록을 충족하지 않아 해당 전체 대비 등의 CI는 비워둔다. 이 지점들을 임의로 제외하지 않는다. 중국 h=12의 추운–따뜻한 차이0.9564와 구간[0.1058,2.1262]는 그대로 유지된다.

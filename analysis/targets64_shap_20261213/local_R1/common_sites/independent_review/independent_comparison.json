@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "rows": 28952,
+  "full_point_max_errors": {
+    "delta": 5.430000893369424e-09,
+    "left_I_net": 4.999998637345016e-09,
+    "right_I_net": 4.900000405427818e-09
+  },
+  "cold_warm_rows": 4136,
+  "cold_warm_max_errors": {
+    "delta": 5.000000413701855e-10,
+    "lo": 5.000000413701855e-10,
+    "hi": 5.000000413701855e-10
+  },
+  "raw_bootstrap_spots": [
+    {
+      "h": 12,
+      "area": "all64",
+      "contrast": "cold-warm",
+      "group": "China",
+      "delta": 0.9563962037706393,
+      "lo": 0.10576075919299376,
+      "hi": 2.126153984143902,
+      "valid_reps": 1000
+    },
+    {
+      "h": 0,
+      "area": "해안",
+      "contrast": "autumn-winter",
+      "group": "Current",
+      "delta": -1.0961798588368046,
+      "lo": -2.2958818889603125,
+      "hi": 0.07718196945918224,
+      "valid_reps": 1000
+    }
+  ],
+  "empty_intersection_rows": 264,
+  "membership_checks": true,
+  "all_checks_read_only": true
+}

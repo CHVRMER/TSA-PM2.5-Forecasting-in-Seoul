@@ -1,0 +1,9 @@
+{
+  "rows": 28952,
+  "areas": 94,
+  "composition_changed_rows": 1760,
+  "finite_point_changed_rows": 1496,
+  "max_finite_point_change": 0.12472898334482707,
+  "cold_warm_max_point_change": 5.000001301880275e-09,
+  "groups_with_no_common_sites": 264
+}

@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "source_git_head": "00a1112f409cc0d2de1af1deb0fa6e074585106d",
+  "protected_files": 724,
+  "protected_bytes": 1871014050,
+  "model_bundle_files_unchanged": 102,
+  "all_original_raw_shap_manifested_files_unchanged": true,
+  "allowed_derived_changes": [
+    "analysis/targets64_shap_20261213/local_R1/.gitattributes",
+    "analysis/targets64_shap_20261213/local_R1/RAW_FILES.md",
+    "analysis/targets64_shap_20261213/local_R1/SHAP_RESULTS.md",
+    "analysis/targets64_shap_20261213/local_R1/group_season_contrasts.csv",
+    "analysis/targets64_shap_20261213/local_R1/report_template.md"
+  ],
+  "training_performed": false,
+  "predictions_recomputed": false,
+  "shap_recomputed": false,
+  "source_snapshot_sha256": "0c1ceba21c86c06cf014a5322039f81ff1d2dad833ecc41444db5a7129a1c395"
+}

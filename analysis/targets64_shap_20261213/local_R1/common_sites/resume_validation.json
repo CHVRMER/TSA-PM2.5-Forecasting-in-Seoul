@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "reused_part_checkpoints": 256,
+  "replayed_tables_and_sufficient_stats_identical": true,
+  "new_output_directory": true,
+  "uses_published_code_and_archived_legacy_reference": true,
+  "model_predictions_recomputed": false,
+  "shap_recomputed": false
+}

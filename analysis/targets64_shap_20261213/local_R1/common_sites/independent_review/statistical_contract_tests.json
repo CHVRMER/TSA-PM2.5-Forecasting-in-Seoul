@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "behavioral_checks": [
+    "noncommon high-leverage site excluded from both seasonal means",
+    "four-block site retained in point estimate; CI withheld",
+    "missing member invalidates complete draw; 899 rejected and 900 accepted",
+    "empty common-site intersection yields unavailable contrast",
+    "KST blocks independent of s/ms/us/ns; February and December remain separated",
+    "full-source date union retained before selecting common members"
+  ],
+  "training": false,
+  "shap_recomputed": false
+}

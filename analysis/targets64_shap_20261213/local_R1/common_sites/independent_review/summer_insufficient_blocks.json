@@ -1,0 +1,90 @@
+[
+  {
+    "h": 0,
+    "station_key": "KR:336452",
+    "station_name": "화순읍",
+    "n_summer_rows": 20,
+    "n_summer_blocks": 1,
+    "block_ids": [
+      2852
+    ]
+  },
+  {
+    "h": 0,
+    "station_key": "KR:336461",
+    "station_name": "영광읍",
+    "n_summer_rows": 86,
+    "n_summer_blocks": 3,
+    "block_ids": [
+      2850,
+      2851,
+      2852
+    ]
+  },
+  {
+    "h": 3,
+    "station_key": "KR:336452",
+    "station_name": "화순읍",
+    "n_summer_rows": 20,
+    "n_summer_blocks": 1,
+    "block_ids": [
+      2852
+    ]
+  },
+  {
+    "h": 3,
+    "station_key": "KR:336461",
+    "station_name": "영광읍",
+    "n_summer_rows": 86,
+    "n_summer_blocks": 3,
+    "block_ids": [
+      2850,
+      2851,
+      2852
+    ]
+  },
+  {
+    "h": 6,
+    "station_key": "KR:336452",
+    "station_name": "화순읍",
+    "n_summer_rows": 20,
+    "n_summer_blocks": 1,
+    "block_ids": [
+      2852
+    ]
+  },
+  {
+    "h": 6,
+    "station_key": "KR:336461",
+    "station_name": "영광읍",
+    "n_summer_rows": 86,
+    "n_summer_blocks": 3,
+    "block_ids": [
+      2850,
+      2851,
+      2852
+    ]
+  },
+  {
+    "h": 12,
+    "station_key": "KR:336452",
+    "station_name": "화순읍",
+    "n_summer_rows": 20,
+    "n_summer_blocks": 1,
+    "block_ids": [
+      2852
+    ]
+  },
+  {
+    "h": 12,
+    "station_key": "KR:336461",
+    "station_name": "영광읍",
+    "n_summer_rows": 86,
+    "n_summer_blocks": 3,
+    "block_ids": [
+      2850,
+      2851,
+      2852
+    ]
+  }
+]

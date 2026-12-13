@@ -3,3 +3,7 @@ shap_sample_manifest.parquet -text
 analysis_manifest.json -text
 model_input_audit.json -text
 verification_report.json -text
+# The corrected derived comparison, code, compact sufficient statistics and history are byte-exact.
+group_season_contrasts.csv -text -whitespace
+common_sites/** -text -whitespace
+history/pre_common_sites_20261213/** -text -whitespace

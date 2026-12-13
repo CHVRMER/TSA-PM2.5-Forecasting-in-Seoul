@@ -3,7 +3,8 @@
     TSA_WORK=work/asos_final_v3 python -X utf8 -m service.build all          # model -> grid -> fields -> stations
     TSA_WORK=work/asos_final_v3 python -X utf8 -m service.build fields --start 2024-12-18 --end 2024-12-31
 
-Map model: LightGBM quantiles (q10, q50, q90) per horizon on EVERY Korean input station, 2021-23, nearest_k8 cells.
+Map model: LightGBM quantiles (q10, q50, q90) per horizon on EVERY Korean input station, 2021-23, wind_k64 cells,
+China block dropped (no live China feed).
 Nothing is held out, so its 2024 output is a map, never a score (scores: docs/ANALYSIS_COMMON12_*.md).
 Store (service/store/, not committed): model.pkl, grid.parquet, fields.npz, stations.npz, meta.json.
 """
@@ -25,7 +26,8 @@ from final.experiments import parse, store_for
 from final.model_b import PARAMS
 from final.unmonitored import make_grid
 
-SETTING = "nearest_k8"
+SETTING = "wind_k64"
+DROP = ("china",)                  # no live China feed: one KR-only model for replay and live
 QS = (0.1, 0.5, 0.9)
 ROUNDS = 400
 STORE = Path(os.environ.get("TSA_SERVICE_STORE", Path(__file__).resolve().parent / "store"))
@@ -38,7 +40,7 @@ def _station(key):
     hour = pd.DatetimeIndex(f.time_kst).hour
     f = f[(hour % 6) == 0].reset_index(drop=True)      # ponytail: half the origins to fit 16 GB RAM; use all on a bigger box
     cfg = parse(SETTING)
-    keep = D.model_columns(f, cfg["drop"], cfg["rep"]) + [f"y_h{h}" for h in C.HORIZONS]
+    keep = D.model_columns(f, cfg["drop"] + DROP, cfg["rep"]) + [f"y_h{h}" for h in C.HORIZONS]
     f = f[keep]
     num = f.select_dtypes("float64").columns
     f[num] = f[num].astype(np.float32)
@@ -50,7 +52,7 @@ def train(workers=6):
     with Pool(workers) as pool:
         parts = list(pool.imap(_station, keys, chunksize=2))
     cfg = parse(SETTING)
-    cols = D.model_columns(parts[0], cfg["drop"], cfg["rep"])
+    cols = D.model_columns(parts[0], cfg["drop"] + DROP, cfg["rep"])
     tr = pd.concat(parts, ignore_index=True)
     del parts
     x = D.to_lgb(tr, cols)
@@ -152,7 +154,7 @@ def stations(start, end):
 
 def meta(km):
     (STORE / "meta.json").write_text(json.dumps({
-        "setting": SETTING, "quantiles": QS, "horizons": list(C.HORIZONS), "grid_km": km, "rounds": ROUNDS,
+        "setting": SETTING, "drop": list(DROP), "quantiles": QS, "horizons": list(C.HORIZONS), "grid_km": km, "rounds": ROUNDS,
         "note": "map model trained on all KR input stations 2021-23; 2024 output is a map, not an evaluation",
         "grade_breaks": [15, 35, 75]}, ensure_ascii=False, indent=1), encoding="utf-8")
 

@@ -27,6 +27,7 @@ TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build grid --km 1
 TSA_WORK=work/shared_prepared_inputs OMP_NUM_THREADS=1 python -X utf8 -m service.build fields --workers 10
 TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build merge
 TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build stations
+TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build r1      # 팀 공식 R1 예측(평가 64곳)을 ■ 지점으로
 
 # 격자 예측을 여러 기계에 나누려면 fields --part i/n 을 n번 돌린 뒤 merge
 # (Modal: modal run scripts/modal_c.py::map_store. 선점 회수가 잦아 이번에는 쓰지 않음)

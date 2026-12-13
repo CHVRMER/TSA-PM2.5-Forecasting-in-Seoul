@@ -137,6 +137,28 @@ def merge():
     print(f"fields: {len(origins)} origins x {len(g)} points from {n} parts")
 
 
+R1 = Path(__file__).resolve().parent.parent / "models" / "b_wind_k64_common64" / "final"
+
+
+def r1_points():
+    """Canonical R1 (team model) 2024 predictions at the 64 evaluation sites, on the store's origins.
+
+    Those sites were held out of R1 training, so these points are genuine out-of-sample estimates."""
+    origins = np.load(STORE / "fields.npz")["origins"]
+    p = pd.read_parquet(R1 / "predictions.parquet")
+    p["o"] = pd.DatetimeIndex(p.time_kst).tz_convert("UTC").as_unit("s").asi8
+    keys = sorted(p.station_key.unique())
+    arr = np.full((len(origins), len(C.HORIZONS), len(keys)), np.nan, np.float32)
+    oi, ki = pd.Index(origins).get_indexer(p.o), pd.Index(keys).get_indexer(p.station_key)
+    hi = pd.Index(list(C.HORIZONS)).get_indexer(p.h)
+    ok = oi >= 0
+    arr[oi[ok], hi[ok], ki[ok]] = p.y_hat.to_numpy()[ok]
+    m = F.master().set_index("station_key").loc[keys]
+    np.savez_compressed(STORE / "r1_points.npz", y_hat=arr.astype(np.float16), keys=np.array(keys),
+                        names=m.station_name.to_numpy().astype(str), lon=m.lon.to_numpy(), lat=m.lat.to_numpy())
+    print(f"r1 points: {len(keys)} sites x {ok.sum():,} predictions on {len(origins)} origins")
+
+
 def stations(start, end):
     keys, pm = F.panel()
     m = F.master().set_index("station_key")
@@ -161,7 +183,7 @@ def meta(km):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["all", "model", "grid", "fields", "merge", "stations"])
+    ap.add_argument("step", choices=["all", "model", "grid", "fields", "merge", "stations", "r1"])
     ap.add_argument("--km", type=float, default=10.0)
     ap.add_argument("--start", default="2024-12-18")
     ap.add_argument("--end", default="2024-12-31")
@@ -179,5 +201,7 @@ if __name__ == "__main__":
         merge()
     if a.step in ("all", "stations"):
         stations(a.start, a.end)
-    if a.step != "fields":
+    if a.step == "r1":
+        r1_points()
+    elif a.step != "fields":
         meta(a.km)

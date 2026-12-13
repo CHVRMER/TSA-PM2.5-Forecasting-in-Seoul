@@ -5,6 +5,7 @@
 GET /api/meta                      grid points, origins, horizons, quantiles, grade breaks, now
 GET /api/field?origin=I&h=H&band=q50  one quantile band (q10|q50|q90, default q50) per grid point (null = no estimate)
 GET /api/stations?time=UNIX        Korean stations' observed PM2.5 at that hour (null = missing)
+GET /api/r1?origin=I&h=H            team model R1 at the 64 evaluation sites (out-of-sample), if r1_points.npz exists
 GET /api/point?lon=&lat=&origin=I  nearest grid point: q10/q50/q90 per horizon, nearest-station distance
 Live mode: when service.live has written store/live/latest.npz, that hour is appended as the last origin ("now")
 and its station values as the last hours; /api/meta carries live/status.json. The app never reads API keys.
@@ -90,6 +91,22 @@ def field(origin: int, h: int = 0, band: str = "q50"):
         raise HTTPException(400, f"band must be one of {bands}")
     return {"origin": int(s["origins"][origin]), "h": h, "band": band,
             band: _clean(s["q"][origin, hs.index(h), bands.index(band)])}
+
+
+@app.get("/api/r1")
+def r1(origin: int, h: int = 0):
+    """Team model R1 at the 64 evaluation sites (held out of its training); empty if absent for that origin."""
+    s = _origin(origin)
+    path, hs = STORE / "r1_points.npz", s["meta"]["horizons"]
+    if h not in hs:
+        raise HTTPException(400, f"h must be one of {hs}")
+    if "r1" not in s and path.exists():
+        s["r1"] = dict(np.load(path))
+    r = s.get("r1")
+    if r is None or origin >= len(r["y_hat"]):              # no file, or the live hour (R1 needs China inputs)
+        return {"keys": [], "names": [], "lon": [], "lat": [], "y_hat": []}
+    return {"keys": r["keys"].tolist(), "names": r["names"].tolist(), "lon": np.round(r["lon"], 4).tolist(),
+            "lat": np.round(r["lat"], 4).tolist(), "y_hat": _clean(r["y_hat"][origin, hs.index(h)])}
 
 
 @app.get("/api/stations")

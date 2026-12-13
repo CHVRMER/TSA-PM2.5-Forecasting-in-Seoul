@@ -32,6 +32,21 @@ class ApiTest(unittest.TestCase):
         A._S.clear()
         self.tmp.cleanup()
 
+    def test_live_hour_is_appended(self):
+        live = Path(self.tmp.name) / "live"
+        live.mkdir()
+        q = np.full((4, 3, 2), np.nan, np.float16)
+        q[:, 1, 0] = 55
+        np.savez(live / "latest.npz", q=q, nearest_km=np.array([2.0, np.nan], np.float16), origin=np.int64(1735614400))
+        pd.DataFrame({"station_key": ["KR:2"], "time_kst": [pd.Timestamp(1735614400, unit="s", tz="UTC").tz_convert("Asia/Seoul")],
+                      "pm25": [33.0]}).to_parquet(live / "pm.parquet")
+        (live / "status.json").write_text(json.dumps({"origin": "x", "lags_complete": False}))
+        m = self.c.get("/api/meta").json()
+        self.assertEqual(m["now"], 1735614400)
+        self.assertFalse(m["live"]["lags_complete"])
+        self.assertEqual(self.c.get("/api/field", params={"origin": 2, "h": 3}).json()["q50"], [55.0, None])
+        self.assertEqual(self.c.get("/api/stations", params={"time": 1735614400}).json()["pm25"], [None, 33.0])
+
     def test_endpoints(self):
         m = self.c.get("/api/meta").json()
         self.assertEqual(m["now"], 1735610800)

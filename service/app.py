@@ -6,7 +6,8 @@ GET /api/meta                      grid points, origins, horizons, quantiles, gr
 GET /api/field?origin=I&h=H&band=q50  one quantile band (q10|q50|q90, default q50) per grid point (null = no estimate)
 GET /api/stations?time=UNIX        Korean stations' observed PM2.5 at that hour (null = missing)
 GET /api/point?lon=&lat=&origin=I  nearest grid point: q10/q50/q90 per horizon, nearest-station distance
-Live AirKorea / KMA readers are phase 2; keys would only ever be read from AIRKOREA_KEY / KMA_AUTH_KEY.
+Live mode: when service.live has written store/live/latest.npz, that hour is appended as the last origin ("now")
+and its station values as the last hours; /api/meta carries live/status.json. The app never reads API keys.
 """
 import json
 from pathlib import Path
@@ -23,16 +24,41 @@ app = FastAPI(title="PM2.5 map (demo)")
 _S = {}
 
 
+def _live_stamp():
+    p = STORE / "live" / "latest.npz"
+    return p.stat().st_mtime if p.exists() else None
+
+
 def store():
-    if not _S:
+    if not _S or _S.get("live_stamp") != _live_stamp():    # reload when the live updater writes a new hour
         if not (STORE / "fields.npz").exists():
             raise HTTPException(503, "store not built: run python -m service.build all")
         f, s = np.load(STORE / "fields.npz"), np.load(STORE / "stations.npz")
         g = pd.read_parquet(STORE / "grid.parquet")
+        _S.clear()
         _S.update(q=f["q"], near=f["nearest_km"], origins=f["origins"], lon=g.lon.to_numpy(), lat=g.lat.to_numpy(),
                   spm=s["pm"], skeys=s["keys"], slon=s["lon"], slat=s["lat"], shours=s["hours"],
-                  meta=json.loads((STORE / "meta.json").read_text(encoding="utf-8")))
+                  meta=json.loads((STORE / "meta.json").read_text(encoding="utf-8")), live_stamp=_live_stamp())
+        if _S["live_stamp"] is not None:
+            _add_live(_S)
     return _S
+
+
+def _add_live(s):
+    """Append the live hour as the last origin and the live station hours after the stored ones."""
+    live = STORE / "live"
+    z = np.load(live / "latest.npz")
+    s["q"] = np.concatenate([s["q"], z["q"][None].astype(s["q"].dtype)])
+    s["near"] = np.concatenate([s["near"], z["nearest_km"][None].astype(s["near"].dtype)])
+    s["origins"] = np.append(s["origins"], z["origin"])
+    if (live / "pm.parquet").exists():
+        pm = pd.read_parquet(live / "pm.parquet")
+        wide = pm.pivot_table(index="time_kst", columns="station_key", values="pm25").reindex(columns=s["skeys"])
+        hours = pd.DatetimeIndex(wide.index).tz_convert("UTC").as_unit("s").asi8
+        s["spm"] = np.concatenate([s["spm"], wide.to_numpy(s["spm"].dtype)])
+        s["shours"] = np.append(s["shours"], hours)
+    if (live / "status.json").exists():
+        s["meta"] = {**s["meta"], "live": json.loads((live / "status.json").read_text(encoding="utf-8"))}
 
 
 def _clean(a):

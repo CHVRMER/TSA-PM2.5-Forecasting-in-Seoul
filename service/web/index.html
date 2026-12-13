@@ -146,7 +146,8 @@ async function draw(i = +$("slider").value, t = 0) {
   cur = { i, t };
   const origin = meta.origins[i] + t * 3 * 3600, valid = origin + h * 3600;
   $("when").textContent = fmt(valid, t > 0);
-  $("kind").textContent = h ? `예측 +${h}시간 (기준 ${fmt(origin, t > 0)})` : "현재 추정";
+  const live = meta.live && i === meta.origins.length - 1 && t === 0 ? "실시간 " : "";
+  $("kind").textContent = live + (h ? `예측 +${h}시간 (기준 ${fmt(origin, t > 0)})` : "현재 추정");
   $("kind").className = "tag " + (h ? "fc" : "obs");
   $("interp").style.display = t > 0 ? "inline" : "none";
   $("date").value = kstDate(meta.origins[i]);
@@ -224,11 +225,18 @@ map.on("click", async e => {
     timer = setInterval(async () => {
       if (busy) return; busy = true;
       t += 1 / STEPS;
+      if (meta.origins[i + 1] - meta.origins[i] !== 3 * 3600) t = 1;   // gap (e.g. replay -> live): no blending
       if (t >= 1 - 1e-9) { t = 0; i = (i + 1) % (+sl.max + 1); sl.value = i; }
       if (i === +sl.max && t > 0) { t = 0; i = 0; sl.value = 0; }      // no next origin to blend into: wrap
       await draw(i, t); busy = false;
     }, 110);
   };
+  if (meta.live) {                         // live updater status: delay and warm-up warnings
+    const age = (Date.now() - Date.parse(meta.live.updated_at)) / 3600e3, msg = [];
+    if (age > 2) msg.push(`자료 지연: 마지막 실시간 갱신 ${new Date(meta.live.updated_at).toLocaleString("ko-KR")}`);
+    if (!meta.live.lags_complete) msg.push("실시간 수집 24시간 미만: 과거 시각 특징 일부가 비어 있음");
+    if (msg.length) { $("status").style.display = "block"; $("status").textContent = msg.join(" · "); }
+  }
   legend();
   $("note").textContent =
     `데모: ${fmt(meta.origins[0])} – ${fmt(meta.now)} (3시간 간격), ${meta.grid_km} km 격자, LightGBM 분위수 모델(${meta.setting}). ` +

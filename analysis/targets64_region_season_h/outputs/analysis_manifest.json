@@ -1,0 +1,88 @@
+{
+ "purpose": "post-hoc 64-target analysis, no training",
+ "code_commit": "60bcdaf425beec5fdb95dbcae356c63b5e746928",
+ "analysis_code": {
+  "figs.py": "1cb9378794f5d8d61676ec799b60d50b305e91ce706bea64184897c4da45749b",
+  "lib.py": "094f3de94c16a3554ad163a761e8c3f16f3b83ccab8251913080723dd54c98d6",
+  "run.py": "b4e18b67a18424295e3e6a95d17ddac6fee12b954d22fedcb4f715985228ee73",
+  "tests.py": "fabbfd9e3cde59ce5738a7c062680b1a324e9cc7ee1cd96fb9f5ef78aed30214"
+ },
+ "roster": {
+  "zip": "Evaluation_Targets64_v3_20261213.zip",
+  "zip_sha256": "e916ebf2403eb419a98358db6dd1c4a34d8bab52704aac99b3ae3b7ede0ff138",
+  "target_set_id": "6900234b88a3168eaf6d59049dfae16a45f258534d4a3b182b41f23f5ce9f6c5",
+  "version": "targets64_v3_okcheon_20261213",
+  "n": 64,
+  "includes": [
+   "KR:831481",
+   "KR:336481",
+   "KR:632132"
+  ],
+  "excludes": [
+   "KR:831494",
+   "KR:336523",
+   "KR:632461"
+  ],
+  "code_TARGETS64_equal": true,
+  "repo_target_set_id_other_serialization": "e65f4a020caa..."
+ },
+ "inputs": {
+  "B_final_predictions": {
+   "path": "models\\b_wind_k64_common64\\final\\predictions.parquet",
+   "sha256": "1864cf2ee96d4c0533fcf54f115c950c183359e4b2fc7b1544ff1a0312049251"
+  },
+  "B_meta": {
+   "path": "models\\b_wind_k64_common64\\final\\meta.json",
+   "sha256": "641cf68aa2d0cbe329b1cf30a1fa781448d1504a4a532e3b804d92951e9fa9e3",
+   "experiment_design": "common64_v3_train_exclude_all_eval_target_only_v1",
+   "target_set_id": "e65f4a020caa",
+   "train_rows_by_h": {
+    "0": 3676502,
+    "12": 3671386,
+    "3": 3675231,
+    "6": 3673948
+   },
+   "rounds_by_h": {
+    "0": 1226,
+    "12": 364,
+    "3": 1277,
+    "6": 607
+   }
+  },
+  "A_reference_final": {
+   "path": "results\\asos_common64_A_v1\\predictions\\A__full__common__final__loso_h0-3-6-12__targets-e65f4a020caa.parquet",
+   "sha256": "181fe4aff197548704b4f60e64ad6fd46c53ebadf5fc2a82a62b751019be5d51",
+   "how": "computed here with final.experiments --model A --setting full --scheme common --phase final --targets TARGETS64 (deterministic, no training)"
+  },
+  "truth_panel": {
+   "path": "<TSA_WORK>/panel.npz",
+   "sha256": "99ecca8c444b06e0402bc3ce44c73217bacafd528ec82e33a485ceb2d104e892",
+   "time_axis": "final.config.HOURS (KST, hourly); tau = origin + h hours, same-year only"
+  }
+ },
+ "truth_cross_check_vs_B_run_labels": {
+  "rows_compared": 700568,
+  "max_abs_diff": 0.0,
+  "finite_here_missing_in_run": 0,
+  "finite_in_run_missing_here": 0
+ },
+ "definitions": {
+  "seasons": "KST month of target time tau; two: cold 11-3 / warm 4-10; four: MAM/JJA/SON/DJF",
+  "skill_pct": "100*(1-MAE_B_paired/MAE_ref_paired), paired_common rows",
+  "group_aggregation": "station metrics first, then equal weight over stations",
+  "ci": "7-day KST date blocks of tau (anchor 1970-01-01 KST), 1000 reps, seed 11; same draw for all member stations and both methods; min 5 blocks, min 900 valid reps; no multiple-comparison correction",
+  "expected_per_site": {
+   "0": 2928,
+   "3": 2927,
+   "6": 2926,
+   "12": 2924
+  },
+  "expected_total": 749120
+ },
+ "training_exclusion_evidence": {
+  "B_meta_targets_equal_roster": true,
+  "code_path": "final/experiments.py (scheme=common, 64 targets -> one round holding all 64; TARGETS64 extra input stations appended); final/data.py internal_validation_manifest excludes held-out targets and the frozen 120 from internal tuning",
+  "not_verifiable_here": "the run did not save its actual training-station or internal-validation key lists; exclusion is confirmed from meta.json design/targets and the code path, not from a run log"
+ },
+ "val_2023_appendix": "not produced: the 64-target B val predictions are not in the repository (README: val models not saved)"
+}

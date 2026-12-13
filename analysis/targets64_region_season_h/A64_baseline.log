@@ -1,0 +1,19 @@
+code: 60bcdaf Common-64 B Wind-K64: model bundle, analysis vs A baselines, results doc
+=== A full final  12-13 16:42:25
+2024 re-evaluation: freeze all settings on internal 2023 validation before running final.
+A COMMON: 64 training-held-out sites; one fit per setting/phase; evaluation hides only current target
+completed A/full round 1/1 h=(0, 3, 6, 12) seed=0 final: 415.4s
+    model setting scheme phase scenario  seed  h    mbe      n   rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+    A_idw    full common final     loso     0  0 -0.035 175016  5.635 0.774    0.520    0.222    0.611      11198              4.028               5.518              0.000               0.267                    0.815          64       187392     0.934
+A_persist    full common final     loso     0  3 -0.041 174953  7.138 0.638    0.410    0.339    0.519      11188              4.993               7.051             -0.005               0.328                    0.767          64       187392     0.934
+A_persist    full common final     loso     0  6 -0.037 174887  8.697 0.463    0.314    0.457    0.427      11182              6.008               8.603             -0.001               0.393                    0.720          64       187392     0.933
+A_persist    full common final     loso     0 12 -0.031 174761 10.511 0.215    0.221    0.590    0.323      11173              7.264              10.391              0.004               0.474                    0.666          64       187392     0.933
+=== A full val  12-13 16:49:40
+A COMMON: 64 training-held-out sites; one fit per setting/phase; evaluation hides only current target
+completed A/full round 1/1 h=(0, 3, 6, 12) seed=0 val: 10.8s
+    model setting scheme phase scenario  seed  h   mbe      n   rmse    r2  csi_bad  far_bad  pod_bad  n_bad_obs  mae_station_equal  rmse_station_equal  mbe_station_equal  nmae_station_equal  grade_acc_station_equal  n_stations  n_requested  coverage
+    A_idw    full common   val     loso     0  0 0.190 178598  6.256 0.814    0.601    0.197    0.706      17291              4.383               6.117              0.194               0.250                    0.798          64       186880     0.956
+A_persist    full common   val     loso     0  3 0.183 178535  8.301 0.672    0.488    0.299    0.616      17262              5.580               8.199              0.187               0.316                    0.743          64       186880     0.955
+A_persist    full common   val     loso     0  6 0.186 178473 10.329 0.492    0.393    0.398    0.531      17227              6.797              10.214              0.190               0.383                    0.690          64       186880     0.955
+A_persist    full common   val     loso     0 12 0.200 178350 12.562 0.247    0.303    0.506    0.438      17148              8.271              12.398              0.203               0.464                    0.629          64       186880     0.954
+=== all done  12-13 16:50:09

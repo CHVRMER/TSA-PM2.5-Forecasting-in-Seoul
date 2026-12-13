@@ -3,6 +3,7 @@
     python scripts/predict_b_wind_k64.py --phase final            # 2024 (model trained 2021-23)
     python scripts/predict_b_wind_k64.py --phase val              # 2023 (model trained 2021-22)
     python scripts/predict_b_wind_k64.py --phase final --inputs my_rows.parquet --out my_pred.parquet
+    python scripts/predict_b_wind_k64.py --targets 64                # 64-site model (final only)
 
 Reads models/b_wind_k64_common12/<phase>/ (booster_h*.txt, meta.json, inputs.parquet) and writes
 station_key, time_kst, h, y_hat. With the bundled inputs it also checks the result against the
@@ -17,7 +18,8 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1] / "models" / "b_wind_k64_common12"
+MODELS = Path(__file__).resolve().parents[1] / "models"
+ROOT = MODELS / "b_wind_k64_common12"
 
 
 def encode(frame, cols, categories):
@@ -51,9 +53,12 @@ def main():
     ap.add_argument("--phase", choices=["val", "final"], default="final")
     ap.add_argument("--inputs", help="parquet with the same feature columns (default: bundled inputs)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--targets", choices=["12", "64"], default="12", help="12- or 64-site bundle")
     a = ap.parse_args()
+    global ROOT
+    ROOT = MODELS / f"b_wind_k64_common{a.targets}"
     pred, meta = predict(a.phase, a.inputs)
-    out = Path(a.out or f"b_wind_k64_{a.phase}_predictions.parquet")
+    out = Path(a.out or f"b_wind_k64_common{a.targets}_{a.phase}_predictions.parquet")
     pred.to_parquet(out, index=False)
     print(f"{len(pred)} rows -> {out}  (trained {meta['train_years']}, predicting {meta['predict_year']})")
     if a.inputs is None:
@@ -62,6 +67,8 @@ def main():
         # (retrained here with the same rounds/seed; multithreaded LightGBM differs slightly).
         for name, label in [("predictions.parquet", "bundled predictions"),
                             ("reference_predictions.parquet", "original run")]:
+            if not (ROOT / a.phase / name).exists():
+                continue  # 64-site bundle: boosters are the run's own, no separate original run
             r = pd.read_parquet(ROOT / a.phase / name)
             r["station_key"] = r.station_key.astype("string")
             m = pred.merge(r, on=["station_key", "time_kst", "h"], suffixes=("", "_ref"), validate="one_to_one")

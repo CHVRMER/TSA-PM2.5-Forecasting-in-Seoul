@@ -34,6 +34,21 @@ TSA_WORK=work/shared_prepared_inputs python -X utf8 -m service.build stations
 
 `work/shared_prepared_inputs`는 [공유 준비 입력 ZIP](https://github.com/CHVRMER/TSA-PM2.5-Forecasting-in-Seoul/releases/download/lightgbm-handoff-20261210/lightgbm_prepared_inputs_20261210.zip)을 푼 폴더입니다. 저장소 크기는 약 34 MB(model.pkl 30 MB 포함)입니다.
 
+## 실시간 갱신 (2단계, 로컬)
+
+`service/live.py`가 매시 20분에 에어코리아(전국 실시간 1회 호출)와 기상청 ASOS(최근 78시간 1회 호출)를 받아, 최신 시각 하나의 격자 추정·예측을 `service/store/live/latest.npz`에 씁니다. 인증키는 환경변수로만 읽습니다.
+
+```powershell
+$env:AIRKOREA_KEY = "<공공데이터포털 일반 인증키>"; $env:KMA_AUTH_KEY = "<API허브 인증키>"
+$env:TSA_LIVE_SRC = "work/shared_prepared_inputs"     # stations_master·pairs_kr·terrain·panel 키를 복사해 올 폴더
+python -X utf8 -m service.live loop
+```
+
+- 기존 피처 코드(`final/`)를 고치지 않고, 이 프로세스 안에서만 시간축을 최근 72시간으로 바꿔 씁니다.
+- 지연 특징(최대 24시간)이 차려면 하루 동안 수집해야 하므로 발표 전날부터 켜 둡니다. `status.json`의 `lags_complete`로 확인합니다.
+- 강수는 시간별 RN으로 3·6시간 누적을 다시 만듭니다(빈칸 = 강수 없음, 감사 자료와 같은 규칙). 감사 자료의 QC 플래그는 실시간 자료에 없습니다.
+- 오프라인 점검(2024-12-31 21시를 저장 자료로 재현, 10 km 격자): 6 프로세스로 약 3분, 같은 시각 배치 결과와 중앙값 10.5 대 10.6 µg/m³.
+
 ## 실행
 
 ```bash

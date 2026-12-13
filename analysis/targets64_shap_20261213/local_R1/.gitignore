@@ -1,0 +1,12 @@
+/shap_parts/
+*.log
+*.npy
+*.parquet
+*.tmp
+__pycache__/
+# Intermediate horizon partitions with published consolidated tables
+/cases[0-9]*.csv
+/cells[0-9]*.csv
+/ci[0-9]*.csv
+/contrast[0-9]*.csv
+/macro[0-9]*.csv

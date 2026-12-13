@@ -1,0 +1,34 @@
+{
+  "id": "e54f74205ddc09ac64e53e0dd49d5a04746442848ec84b45693242f9a9a2d98e",
+  "status": "summaries_verified",
+  "seed": 11,
+  "threads": 4,
+  "scope": "own_valid census",
+  "precision": "float64",
+  "version": "4.7.0",
+  "phase": "final",
+  "year": 2024,
+  "setting": "wind_k64",
+  "season": "KST verification month, cold Nov-Mar, warm Apr-Oct, DJF MAM JJA SON",
+  "ci": "1970-01-01 KST 7d x 1000 seed 11",
+  "hashes": {
+    "booster_h6.txt": "5b54ab060a125c57ab47c6edd5705afdd505ab5109a34febde331339542c2b7a",
+    "booster_h0.txt": "8596df3129d40fa7685323568516a4d6927e3613e3ffdf45d617db425efefb94",
+    "booster_h3.txt": "97ee244a617eb3c5d9d41be924fa8947b86395e88babbf008ad8219020061489",
+    "booster_h12.txt": "67558f299aedc360729d6cdf21c0baceea69dbe50a251ed4d274fd97c25d7905",
+    "inputs.parquet": "6a5c2188dc08757948b3c23f47163114915a3c10742826efaaa95f9d5f3b5a25",
+    "predictions.parquet": "962e5c0dffd2bdab85f16a7ff0da13ab91fa3cd7710395eea840f5bdf4121a5c",
+    "meta.json": "6739fd123a16b21960b465fffb4037010f4efcc783db8beb6b05360c8085dc91",
+    "selected_targets64.csv": "6acb7f9d8c1dc814b1d8bf67bc8debc908ccb1ca635e2dcd89f6845a65e268aa"
+  },
+  "code": {
+    "audit.py": "fba0e422ea9f3c643945f0e2ebfca7b1d9c7ed73a754900d5b7693d8c0bcfcd4",
+    "baseline.py": "b0dbf4ab5be6093f7a9caa16e86637799ff3158cf6afe637a1e0721c61f42727",
+    "checks.py": "932408517f2f66d40d47ae2858ec81db1bee4d8f91acc2379b5fb27a9c168703",
+    "summary.py": "f75cdd858d8883cdaf08c07f50979159562e3c5ca06510cb27ef5abc61162f3d",
+    "figures.py": "1c409ddbee94b0b52d0b682d7010544d1dac9830a904cfa20d039e414dfb6255",
+    "tables.py": "f79576fcb3bc8f302c58b37aa7c53163669d5816251ebc1d86f6f601a532636f",
+    "insights.py": "e8c738bcd5dc06072d8a64fea848d783c34ba871411ee9a9b61a2504b1d62d0a",
+    "compute.py": "c251f0a4d858ee78381592d6dcdafc24a0e34cb03ebd7f0e280aba6110bf6d72"
+  }
+}

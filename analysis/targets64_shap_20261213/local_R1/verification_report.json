@@ -1,0 +1,50 @@
+{
+  "tests": "passed",
+  "weights": true,
+  "cancellation": true,
+  "boundaries": true,
+  "ci": "shared 7d calendar blocks, 1000, seed 11",
+  "cells": 1536,
+  "empty": 8,
+  "own_valid": 700568,
+  "paired": 699617,
+  "horizons": {
+    "0": {
+      "n": 175253,
+      "base": 18.12909275670919,
+      "max_error": 6.421885245799785e-11,
+      "keys": true,
+      "hashes": true,
+      "seasonal_recombination": true,
+      "empty": 2
+    },
+    "3": {
+      "n": 175189,
+      "base": 18.12974381509762,
+      "max_error": 4.381206508696778e-11,
+      "keys": true,
+      "hashes": true,
+      "seasonal_recombination": true,
+      "empty": 2
+    },
+    "6": {
+      "n": 175126,
+      "base": 18.128321615186206,
+      "max_error": 1.7621459846850485e-12,
+      "keys": true,
+      "hashes": true,
+      "seasonal_recombination": true,
+      "empty": 2
+    },
+    "12": {
+      "n": 175000,
+      "base": 18.124615192396316,
+      "max_error": 1.4583889651476056e-12,
+      "keys": true,
+      "hashes": true,
+      "seasonal_recombination": true,
+      "empty": 2
+    }
+  },
+  "original_raw_and_y_checked": 700568
+}

@@ -1,0 +1,9 @@
+{
+  "n": 175189,
+  "base": 18.12974381509762,
+  "max_error": 4.381206508696778e-11,
+  "keys": true,
+  "hashes": true,
+  "seasonal_recombination": true,
+  "empty": 2
+}

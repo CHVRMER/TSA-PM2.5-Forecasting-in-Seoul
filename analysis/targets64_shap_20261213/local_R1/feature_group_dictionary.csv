@@ -1,0 +1,288 @@
+﻿feature,group,cell,direction,km,lag_hours,unit,ablation,categories,source,derived,description
+doy_sin,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,연중 주기 사인
+doy_cos,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,연중 주기 코사인
+doy2_sin,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,연중 2차 사인
+doy2_cos,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,연중 2차 코사인
+hour_sin,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,시각 사인
+hour_cos,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,시각 코사인
+month,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,월
+weekend,Calendar,,,,,code/indicator or scaled value,,,origin KST,True,주말
+season,Calendar,,,,,code/indicator or scaled value,,"['cold', 'warm']",origin KST,True,원점 계절
+density_tier,Network,,,,,code/indicator or scaled value,,"['dense', 'normal', 'sparse']",KR network,False,밀도
+region_group,Context,,,,,code/indicator or scaled value,,"['Capital', 'Chungcheong', 'Gangwon', 'Honam', 'Jeju', 'Yeongnam']",station,False,권역
+coastal,Context,,,,,code/indicator or scaled value,G6,"['False', 'True']",station,False,해안
+u10,Wind,,,,,m/s,G2,,ASOS,True,동향 성분
+v10,Wind,,,,,m/s,G2,,ASOS,True,북향 성분
+t2m,Weather,,,,,°C,G4,,ASOS,True,기온
+rh2m,Weather,,,,,%,G4,,ASOS,True,상대습도
+psfc,Pressure,,,,,hPa,G3,,ASOS,True,지면기압
+prcp,Weather,,,,,mm,G4,,ASOS,True,3시간 강수
+ws,Wind,,,,,m/s,G2,,ASOS,True,풍속
+wd,Wind,,,,,°,G2,,ASOS,True,풍향
+westerly,Wind,,,,,m/s,G2,,ASOS,True,서풍 성분
+mslp,Pressure,,,,,hPa,G3,,ASOS,True,해면기압
+prcp6h,Weather,,,,,mm,G4,,ASOS,True,6시간 강수
+prcp_strict,Weather,,,,,mm,G4,,ASOS,True,엄격한 3시간 강수
+rain3h_complete,Quality,,,,,code/indicator or scaled value,G4,,ASOS,True,강수 완전성
+rain3h_assumedzero_count,Quality,,,,,count,G4,,ASOS,True,무강수 간주 수
+rain3h_coverage_hours,Quality,,,,,h,G4,,ASOS,True,강수 가용 시간
+weather_donor_count,Quality,,,,,count,,,ASOS,True,기상 제공 수
+d3_t2m,Weather,,,,,°C,G4,,ASOS,True,3시간 기온 변화
+d3_psfc,Pressure,,,,,hPa,G3,,ASOS,True,3시간 지면기압 변화
+d3_mslp,Pressure,,,,,hPa,G3,,ASOS,True,3시간 해면기압 변화
+calm,Wind,,,,,code/indicator or scaled value,G2,,ASOS,True,약풍
+wind_sector,Wind,,,,,code/indicator or scaled value,G2,"['E', 'N', 'S', 'W', 'calm', 'missing']",ASOS,True,풍향 구간
+cell00_l0,Current,0,N,"[0,5)",0,µg/m³,,,KR PM,True,"N [0,5) km 국내 PM 시차별 IDW"
+cell01_l0,Current,1,N,"[5,15)",0,µg/m³,,,KR PM,True,"N [5,15) km 국내 PM 시차별 IDW"
+cell02_l0,Current,2,N,"[15,30)",0,µg/m³,,,KR PM,True,"N [15,30) km 국내 PM 시차별 IDW"
+cell03_l0,Current,3,N,"[30,50]",0,µg/m³,,,KR PM,True,"N [30,50] km 국내 PM 시차별 IDW"
+cell04_l0,Current,4,NE,"[0,5)",0,µg/m³,,,KR PM,True,"NE [0,5) km 국내 PM 시차별 IDW"
+cell05_l0,Current,5,NE,"[5,15)",0,µg/m³,,,KR PM,True,"NE [5,15) km 국내 PM 시차별 IDW"
+cell06_l0,Current,6,NE,"[15,30)",0,µg/m³,,,KR PM,True,"NE [15,30) km 국내 PM 시차별 IDW"
+cell07_l0,Current,7,NE,"[30,50]",0,µg/m³,,,KR PM,True,"NE [30,50] km 국내 PM 시차별 IDW"
+cell08_l0,Current,8,E,"[0,5)",0,µg/m³,,,KR PM,True,"E [0,5) km 국내 PM 시차별 IDW"
+cell09_l0,Current,9,E,"[5,15)",0,µg/m³,,,KR PM,True,"E [5,15) km 국내 PM 시차별 IDW"
+cell10_l0,Current,10,E,"[15,30)",0,µg/m³,,,KR PM,True,"E [15,30) km 국내 PM 시차별 IDW"
+cell11_l0,Current,11,E,"[30,50]",0,µg/m³,,,KR PM,True,"E [30,50] km 국내 PM 시차별 IDW"
+cell12_l0,Current,12,SE,"[0,5)",0,µg/m³,,,KR PM,True,"SE [0,5) km 국내 PM 시차별 IDW"
+cell13_l0,Current,13,SE,"[5,15)",0,µg/m³,,,KR PM,True,"SE [5,15) km 국내 PM 시차별 IDW"
+cell14_l0,Current,14,SE,"[15,30)",0,µg/m³,,,KR PM,True,"SE [15,30) km 국내 PM 시차별 IDW"
+cell15_l0,Current,15,SE,"[30,50]",0,µg/m³,,,KR PM,True,"SE [30,50] km 국내 PM 시차별 IDW"
+cell16_l0,Current,16,S,"[0,5)",0,µg/m³,,,KR PM,True,"S [0,5) km 국내 PM 시차별 IDW"
+cell17_l0,Current,17,S,"[5,15)",0,µg/m³,,,KR PM,True,"S [5,15) km 국내 PM 시차별 IDW"
+cell18_l0,Current,18,S,"[15,30)",0,µg/m³,,,KR PM,True,"S [15,30) km 국내 PM 시차별 IDW"
+cell19_l0,Current,19,S,"[30,50]",0,µg/m³,,,KR PM,True,"S [30,50] km 국내 PM 시차별 IDW"
+cell20_l0,Current,20,SW,"[0,5)",0,µg/m³,,,KR PM,True,"SW [0,5) km 국내 PM 시차별 IDW"
+cell21_l0,Current,21,SW,"[5,15)",0,µg/m³,,,KR PM,True,"SW [5,15) km 국내 PM 시차별 IDW"
+cell22_l0,Current,22,SW,"[15,30)",0,µg/m³,,,KR PM,True,"SW [15,30) km 국내 PM 시차별 IDW"
+cell23_l0,Current,23,SW,"[30,50]",0,µg/m³,,,KR PM,True,"SW [30,50] km 국내 PM 시차별 IDW"
+cell24_l0,Current,24,W,"[0,5)",0,µg/m³,,,KR PM,True,"W [0,5) km 국내 PM 시차별 IDW"
+cell25_l0,Current,25,W,"[5,15)",0,µg/m³,,,KR PM,True,"W [5,15) km 국내 PM 시차별 IDW"
+cell26_l0,Current,26,W,"[15,30)",0,µg/m³,,,KR PM,True,"W [15,30) km 국내 PM 시차별 IDW"
+cell27_l0,Current,27,W,"[30,50]",0,µg/m³,,,KR PM,True,"W [30,50] km 국내 PM 시차별 IDW"
+cell28_l0,Current,28,NW,"[0,5)",0,µg/m³,,,KR PM,True,"NW [0,5) km 국내 PM 시차별 IDW"
+cell29_l0,Current,29,NW,"[5,15)",0,µg/m³,,,KR PM,True,"NW [5,15) km 국내 PM 시차별 IDW"
+cell30_l0,Current,30,NW,"[15,30)",0,µg/m³,,,KR PM,True,"NW [15,30) km 국내 PM 시차별 IDW"
+cell31_l0,Current,31,NW,"[30,50]",0,µg/m³,,,KR PM,True,"NW [30,50] km 국내 PM 시차별 IDW"
+cell00_l1,History,0,N,"[0,5)",1,µg/m³,G1,,KR PM,True,"N [0,5) km 국내 PM 시차별 IDW"
+cell01_l1,History,1,N,"[5,15)",1,µg/m³,G1,,KR PM,True,"N [5,15) km 국내 PM 시차별 IDW"
+cell02_l1,History,2,N,"[15,30)",1,µg/m³,G1,,KR PM,True,"N [15,30) km 국내 PM 시차별 IDW"
+cell03_l1,History,3,N,"[30,50]",1,µg/m³,G1,,KR PM,True,"N [30,50] km 국내 PM 시차별 IDW"
+cell04_l1,History,4,NE,"[0,5)",1,µg/m³,G1,,KR PM,True,"NE [0,5) km 국내 PM 시차별 IDW"
+cell05_l1,History,5,NE,"[5,15)",1,µg/m³,G1,,KR PM,True,"NE [5,15) km 국내 PM 시차별 IDW"
+cell06_l1,History,6,NE,"[15,30)",1,µg/m³,G1,,KR PM,True,"NE [15,30) km 국내 PM 시차별 IDW"
+cell07_l1,History,7,NE,"[30,50]",1,µg/m³,G1,,KR PM,True,"NE [30,50] km 국내 PM 시차별 IDW"
+cell08_l1,History,8,E,"[0,5)",1,µg/m³,G1,,KR PM,True,"E [0,5) km 국내 PM 시차별 IDW"
+cell09_l1,History,9,E,"[5,15)",1,µg/m³,G1,,KR PM,True,"E [5,15) km 국내 PM 시차별 IDW"
+cell10_l1,History,10,E,"[15,30)",1,µg/m³,G1,,KR PM,True,"E [15,30) km 국내 PM 시차별 IDW"
+cell11_l1,History,11,E,"[30,50]",1,µg/m³,G1,,KR PM,True,"E [30,50] km 국내 PM 시차별 IDW"
+cell12_l1,History,12,SE,"[0,5)",1,µg/m³,G1,,KR PM,True,"SE [0,5) km 국내 PM 시차별 IDW"
+cell13_l1,History,13,SE,"[5,15)",1,µg/m³,G1,,KR PM,True,"SE [5,15) km 국내 PM 시차별 IDW"
+cell14_l1,History,14,SE,"[15,30)",1,µg/m³,G1,,KR PM,True,"SE [15,30) km 국내 PM 시차별 IDW"
+cell15_l1,History,15,SE,"[30,50]",1,µg/m³,G1,,KR PM,True,"SE [30,50] km 국내 PM 시차별 IDW"
+cell16_l1,History,16,S,"[0,5)",1,µg/m³,G1,,KR PM,True,"S [0,5) km 국내 PM 시차별 IDW"
+cell17_l1,History,17,S,"[5,15)",1,µg/m³,G1,,KR PM,True,"S [5,15) km 국내 PM 시차별 IDW"
+cell18_l1,History,18,S,"[15,30)",1,µg/m³,G1,,KR PM,True,"S [15,30) km 국내 PM 시차별 IDW"
+cell19_l1,History,19,S,"[30,50]",1,µg/m³,G1,,KR PM,True,"S [30,50] km 국내 PM 시차별 IDW"
+cell20_l1,History,20,SW,"[0,5)",1,µg/m³,G1,,KR PM,True,"SW [0,5) km 국내 PM 시차별 IDW"
+cell21_l1,History,21,SW,"[5,15)",1,µg/m³,G1,,KR PM,True,"SW [5,15) km 국내 PM 시차별 IDW"
+cell22_l1,History,22,SW,"[15,30)",1,µg/m³,G1,,KR PM,True,"SW [15,30) km 국내 PM 시차별 IDW"
+cell23_l1,History,23,SW,"[30,50]",1,µg/m³,G1,,KR PM,True,"SW [30,50] km 국내 PM 시차별 IDW"
+cell24_l1,History,24,W,"[0,5)",1,µg/m³,G1,,KR PM,True,"W [0,5) km 국내 PM 시차별 IDW"
+cell25_l1,History,25,W,"[5,15)",1,µg/m³,G1,,KR PM,True,"W [5,15) km 국내 PM 시차별 IDW"
+cell26_l1,History,26,W,"[15,30)",1,µg/m³,G1,,KR PM,True,"W [15,30) km 국내 PM 시차별 IDW"
+cell27_l1,History,27,W,"[30,50]",1,µg/m³,G1,,KR PM,True,"W [30,50] km 국내 PM 시차별 IDW"
+cell28_l1,History,28,NW,"[0,5)",1,µg/m³,G1,,KR PM,True,"NW [0,5) km 국내 PM 시차별 IDW"
+cell29_l1,History,29,NW,"[5,15)",1,µg/m³,G1,,KR PM,True,"NW [5,15) km 국내 PM 시차별 IDW"
+cell30_l1,History,30,NW,"[15,30)",1,µg/m³,G1,,KR PM,True,"NW [15,30) km 국내 PM 시차별 IDW"
+cell31_l1,History,31,NW,"[30,50]",1,µg/m³,G1,,KR PM,True,"NW [30,50] km 국내 PM 시차별 IDW"
+cell00_l3,History,0,N,"[0,5)",3,µg/m³,G1,,KR PM,True,"N [0,5) km 국내 PM 시차별 IDW"
+cell01_l3,History,1,N,"[5,15)",3,µg/m³,G1,,KR PM,True,"N [5,15) km 국내 PM 시차별 IDW"
+cell02_l3,History,2,N,"[15,30)",3,µg/m³,G1,,KR PM,True,"N [15,30) km 국내 PM 시차별 IDW"
+cell03_l3,History,3,N,"[30,50]",3,µg/m³,G1,,KR PM,True,"N [30,50] km 국내 PM 시차별 IDW"
+cell04_l3,History,4,NE,"[0,5)",3,µg/m³,G1,,KR PM,True,"NE [0,5) km 국내 PM 시차별 IDW"
+cell05_l3,History,5,NE,"[5,15)",3,µg/m³,G1,,KR PM,True,"NE [5,15) km 국내 PM 시차별 IDW"
+cell06_l3,History,6,NE,"[15,30)",3,µg/m³,G1,,KR PM,True,"NE [15,30) km 국내 PM 시차별 IDW"
+cell07_l3,History,7,NE,"[30,50]",3,µg/m³,G1,,KR PM,True,"NE [30,50] km 국내 PM 시차별 IDW"
+cell08_l3,History,8,E,"[0,5)",3,µg/m³,G1,,KR PM,True,"E [0,5) km 국내 PM 시차별 IDW"
+cell09_l3,History,9,E,"[5,15)",3,µg/m³,G1,,KR PM,True,"E [5,15) km 국내 PM 시차별 IDW"
+cell10_l3,History,10,E,"[15,30)",3,µg/m³,G1,,KR PM,True,"E [15,30) km 국내 PM 시차별 IDW"
+cell11_l3,History,11,E,"[30,50]",3,µg/m³,G1,,KR PM,True,"E [30,50] km 국내 PM 시차별 IDW"
+cell12_l3,History,12,SE,"[0,5)",3,µg/m³,G1,,KR PM,True,"SE [0,5) km 국내 PM 시차별 IDW"
+cell13_l3,History,13,SE,"[5,15)",3,µg/m³,G1,,KR PM,True,"SE [5,15) km 국내 PM 시차별 IDW"
+cell14_l3,History,14,SE,"[15,30)",3,µg/m³,G1,,KR PM,True,"SE [15,30) km 국내 PM 시차별 IDW"
+cell15_l3,History,15,SE,"[30,50]",3,µg/m³,G1,,KR PM,True,"SE [30,50] km 국내 PM 시차별 IDW"
+cell16_l3,History,16,S,"[0,5)",3,µg/m³,G1,,KR PM,True,"S [0,5) km 국내 PM 시차별 IDW"
+cell17_l3,History,17,S,"[5,15)",3,µg/m³,G1,,KR PM,True,"S [5,15) km 국내 PM 시차별 IDW"
+cell18_l3,History,18,S,"[15,30)",3,µg/m³,G1,,KR PM,True,"S [15,30) km 국내 PM 시차별 IDW"
+cell19_l3,History,19,S,"[30,50]",3,µg/m³,G1,,KR PM,True,"S [30,50] km 국내 PM 시차별 IDW"
+cell20_l3,History,20,SW,"[0,5)",3,µg/m³,G1,,KR PM,True,"SW [0,5) km 국내 PM 시차별 IDW"
+cell21_l3,History,21,SW,"[5,15)",3,µg/m³,G1,,KR PM,True,"SW [5,15) km 국내 PM 시차별 IDW"
+cell22_l3,History,22,SW,"[15,30)",3,µg/m³,G1,,KR PM,True,"SW [15,30) km 국내 PM 시차별 IDW"
+cell23_l3,History,23,SW,"[30,50]",3,µg/m³,G1,,KR PM,True,"SW [30,50] km 국내 PM 시차별 IDW"
+cell24_l3,History,24,W,"[0,5)",3,µg/m³,G1,,KR PM,True,"W [0,5) km 국내 PM 시차별 IDW"
+cell25_l3,History,25,W,"[5,15)",3,µg/m³,G1,,KR PM,True,"W [5,15) km 국내 PM 시차별 IDW"
+cell26_l3,History,26,W,"[15,30)",3,µg/m³,G1,,KR PM,True,"W [15,30) km 국내 PM 시차별 IDW"
+cell27_l3,History,27,W,"[30,50]",3,µg/m³,G1,,KR PM,True,"W [30,50] km 국내 PM 시차별 IDW"
+cell28_l3,History,28,NW,"[0,5)",3,µg/m³,G1,,KR PM,True,"NW [0,5) km 국내 PM 시차별 IDW"
+cell29_l3,History,29,NW,"[5,15)",3,µg/m³,G1,,KR PM,True,"NW [5,15) km 국내 PM 시차별 IDW"
+cell30_l3,History,30,NW,"[15,30)",3,µg/m³,G1,,KR PM,True,"NW [15,30) km 국내 PM 시차별 IDW"
+cell31_l3,History,31,NW,"[30,50]",3,µg/m³,G1,,KR PM,True,"NW [30,50] km 국내 PM 시차별 IDW"
+cell00_l6,History,0,N,"[0,5)",6,µg/m³,G1,,KR PM,True,"N [0,5) km 국내 PM 시차별 IDW"
+cell01_l6,History,1,N,"[5,15)",6,µg/m³,G1,,KR PM,True,"N [5,15) km 국내 PM 시차별 IDW"
+cell02_l6,History,2,N,"[15,30)",6,µg/m³,G1,,KR PM,True,"N [15,30) km 국내 PM 시차별 IDW"
+cell03_l6,History,3,N,"[30,50]",6,µg/m³,G1,,KR PM,True,"N [30,50] km 국내 PM 시차별 IDW"
+cell04_l6,History,4,NE,"[0,5)",6,µg/m³,G1,,KR PM,True,"NE [0,5) km 국내 PM 시차별 IDW"
+cell05_l6,History,5,NE,"[5,15)",6,µg/m³,G1,,KR PM,True,"NE [5,15) km 국내 PM 시차별 IDW"
+cell06_l6,History,6,NE,"[15,30)",6,µg/m³,G1,,KR PM,True,"NE [15,30) km 국내 PM 시차별 IDW"
+cell07_l6,History,7,NE,"[30,50]",6,µg/m³,G1,,KR PM,True,"NE [30,50] km 국내 PM 시차별 IDW"
+cell08_l6,History,8,E,"[0,5)",6,µg/m³,G1,,KR PM,True,"E [0,5) km 국내 PM 시차별 IDW"
+cell09_l6,History,9,E,"[5,15)",6,µg/m³,G1,,KR PM,True,"E [5,15) km 국내 PM 시차별 IDW"
+cell10_l6,History,10,E,"[15,30)",6,µg/m³,G1,,KR PM,True,"E [15,30) km 국내 PM 시차별 IDW"
+cell11_l6,History,11,E,"[30,50]",6,µg/m³,G1,,KR PM,True,"E [30,50] km 국내 PM 시차별 IDW"
+cell12_l6,History,12,SE,"[0,5)",6,µg/m³,G1,,KR PM,True,"SE [0,5) km 국내 PM 시차별 IDW"
+cell13_l6,History,13,SE,"[5,15)",6,µg/m³,G1,,KR PM,True,"SE [5,15) km 국내 PM 시차별 IDW"
+cell14_l6,History,14,SE,"[15,30)",6,µg/m³,G1,,KR PM,True,"SE [15,30) km 국내 PM 시차별 IDW"
+cell15_l6,History,15,SE,"[30,50]",6,µg/m³,G1,,KR PM,True,"SE [30,50] km 국내 PM 시차별 IDW"
+cell16_l6,History,16,S,"[0,5)",6,µg/m³,G1,,KR PM,True,"S [0,5) km 국내 PM 시차별 IDW"
+cell17_l6,History,17,S,"[5,15)",6,µg/m³,G1,,KR PM,True,"S [5,15) km 국내 PM 시차별 IDW"
+cell18_l6,History,18,S,"[15,30)",6,µg/m³,G1,,KR PM,True,"S [15,30) km 국내 PM 시차별 IDW"
+cell19_l6,History,19,S,"[30,50]",6,µg/m³,G1,,KR PM,True,"S [30,50] km 국내 PM 시차별 IDW"
+cell20_l6,History,20,SW,"[0,5)",6,µg/m³,G1,,KR PM,True,"SW [0,5) km 국내 PM 시차별 IDW"
+cell21_l6,History,21,SW,"[5,15)",6,µg/m³,G1,,KR PM,True,"SW [5,15) km 국내 PM 시차별 IDW"
+cell22_l6,History,22,SW,"[15,30)",6,µg/m³,G1,,KR PM,True,"SW [15,30) km 국내 PM 시차별 IDW"
+cell23_l6,History,23,SW,"[30,50]",6,µg/m³,G1,,KR PM,True,"SW [30,50] km 국내 PM 시차별 IDW"
+cell24_l6,History,24,W,"[0,5)",6,µg/m³,G1,,KR PM,True,"W [0,5) km 국내 PM 시차별 IDW"
+cell25_l6,History,25,W,"[5,15)",6,µg/m³,G1,,KR PM,True,"W [5,15) km 국내 PM 시차별 IDW"
+cell26_l6,History,26,W,"[15,30)",6,µg/m³,G1,,KR PM,True,"W [15,30) km 국내 PM 시차별 IDW"
+cell27_l6,History,27,W,"[30,50]",6,µg/m³,G1,,KR PM,True,"W [30,50] km 국내 PM 시차별 IDW"
+cell28_l6,History,28,NW,"[0,5)",6,µg/m³,G1,,KR PM,True,"NW [0,5) km 국내 PM 시차별 IDW"
+cell29_l6,History,29,NW,"[5,15)",6,µg/m³,G1,,KR PM,True,"NW [5,15) km 국내 PM 시차별 IDW"
+cell30_l6,History,30,NW,"[15,30)",6,µg/m³,G1,,KR PM,True,"NW [15,30) km 국내 PM 시차별 IDW"
+cell31_l6,History,31,NW,"[30,50]",6,µg/m³,G1,,KR PM,True,"NW [30,50] km 국내 PM 시차별 IDW"
+cell00_n,Network,0,N,"[0,5)",,count,,,KR network,True,"N [0,5) km 선택된 현재 유효 관측소 수"
+cell01_n,Network,1,N,"[5,15)",,count,,,KR network,True,"N [5,15) km 선택된 현재 유효 관측소 수"
+cell02_n,Network,2,N,"[15,30)",,count,,,KR network,True,"N [15,30) km 선택된 현재 유효 관측소 수"
+cell03_n,Network,3,N,"[30,50]",,count,,,KR network,True,"N [30,50] km 선택된 현재 유효 관측소 수"
+cell04_n,Network,4,NE,"[0,5)",,count,,,KR network,True,"NE [0,5) km 선택된 현재 유효 관측소 수"
+cell05_n,Network,5,NE,"[5,15)",,count,,,KR network,True,"NE [5,15) km 선택된 현재 유효 관측소 수"
+cell06_n,Network,6,NE,"[15,30)",,count,,,KR network,True,"NE [15,30) km 선택된 현재 유효 관측소 수"
+cell07_n,Network,7,NE,"[30,50]",,count,,,KR network,True,"NE [30,50] km 선택된 현재 유효 관측소 수"
+cell08_n,Network,8,E,"[0,5)",,count,,,KR network,True,"E [0,5) km 선택된 현재 유효 관측소 수"
+cell09_n,Network,9,E,"[5,15)",,count,,,KR network,True,"E [5,15) km 선택된 현재 유효 관측소 수"
+cell10_n,Network,10,E,"[15,30)",,count,,,KR network,True,"E [15,30) km 선택된 현재 유효 관측소 수"
+cell11_n,Network,11,E,"[30,50]",,count,,,KR network,True,"E [30,50] km 선택된 현재 유효 관측소 수"
+cell12_n,Network,12,SE,"[0,5)",,count,,,KR network,True,"SE [0,5) km 선택된 현재 유효 관측소 수"
+cell13_n,Network,13,SE,"[5,15)",,count,,,KR network,True,"SE [5,15) km 선택된 현재 유효 관측소 수"
+cell14_n,Network,14,SE,"[15,30)",,count,,,KR network,True,"SE [15,30) km 선택된 현재 유효 관측소 수"
+cell15_n,Network,15,SE,"[30,50]",,count,,,KR network,True,"SE [30,50] km 선택된 현재 유효 관측소 수"
+cell16_n,Network,16,S,"[0,5)",,count,,,KR network,True,"S [0,5) km 선택된 현재 유효 관측소 수"
+cell17_n,Network,17,S,"[5,15)",,count,,,KR network,True,"S [5,15) km 선택된 현재 유효 관측소 수"
+cell18_n,Network,18,S,"[15,30)",,count,,,KR network,True,"S [15,30) km 선택된 현재 유효 관측소 수"
+cell19_n,Network,19,S,"[30,50]",,count,,,KR network,True,"S [30,50] km 선택된 현재 유효 관측소 수"
+cell20_n,Network,20,SW,"[0,5)",,count,,,KR network,True,"SW [0,5) km 선택된 현재 유효 관측소 수"
+cell21_n,Network,21,SW,"[5,15)",,count,,,KR network,True,"SW [5,15) km 선택된 현재 유효 관측소 수"
+cell22_n,Network,22,SW,"[15,30)",,count,,,KR network,True,"SW [15,30) km 선택된 현재 유효 관측소 수"
+cell23_n,Network,23,SW,"[30,50]",,count,,,KR network,True,"SW [30,50] km 선택된 현재 유효 관측소 수"
+cell24_n,Network,24,W,"[0,5)",,count,,,KR network,True,"W [0,5) km 선택된 현재 유효 관측소 수"
+cell25_n,Network,25,W,"[5,15)",,count,,,KR network,True,"W [5,15) km 선택된 현재 유효 관측소 수"
+cell26_n,Network,26,W,"[15,30)",,count,,,KR network,True,"W [15,30) km 선택된 현재 유효 관측소 수"
+cell27_n,Network,27,W,"[30,50]",,count,,,KR network,True,"W [30,50] km 선택된 현재 유효 관측소 수"
+cell28_n,Network,28,NW,"[0,5)",,count,,,KR network,True,"NW [0,5) km 선택된 현재 유효 관측소 수"
+cell29_n,Network,29,NW,"[5,15)",,count,,,KR network,True,"NW [5,15) km 선택된 현재 유효 관측소 수"
+cell30_n,Network,30,NW,"[15,30)",,count,,,KR network,True,"NW [15,30) km 선택된 현재 유효 관측소 수"
+cell31_n,Network,31,NW,"[30,50]",,count,,,KR network,True,"NW [30,50] km 선택된 현재 유효 관측소 수"
+CN_LIAONING_l0,China,,,,0,µg/m³,G5,,CN regional,True,LIAONING 권역 PM
+CN_LIAONING_l6,China,,,,6,µg/m³,G5,,CN regional,True,LIAONING 권역 PM
+CN_LIAONING_l12,China,,,,12,µg/m³,G5,,CN regional,True,LIAONING 권역 PM
+CN_LIAONING_l24,China,,,,24,µg/m³,G5,,CN regional,True,LIAONING 권역 PM
+CN_LIAONING_n,China,,,,,count,G5,,CN regional,True,LIAONING 유효 수
+CN_LIAONING_km,China,,,,,km,G5,,CN regional,True,LIAONING 거리
+CN_LIAONING_bearing,China,,,,,°,G5,,CN regional,True,LIAONING 방위각
+CN_SHANDONG_l0,China,,,,0,µg/m³,G5,,CN regional,True,SHANDONG 권역 PM
+CN_SHANDONG_l6,China,,,,6,µg/m³,G5,,CN regional,True,SHANDONG 권역 PM
+CN_SHANDONG_l12,China,,,,12,µg/m³,G5,,CN regional,True,SHANDONG 권역 PM
+CN_SHANDONG_l24,China,,,,24,µg/m³,G5,,CN regional,True,SHANDONG 권역 PM
+CN_SHANDONG_n,China,,,,,count,G5,,CN regional,True,SHANDONG 유효 수
+CN_SHANDONG_km,China,,,,,km,G5,,CN regional,True,SHANDONG 거리
+CN_SHANDONG_bearing,China,,,,,°,G5,,CN regional,True,SHANDONG 방위각
+CN_JILIN_l0,China,,,,0,µg/m³,G5,,CN regional,True,JILIN 권역 PM
+CN_JILIN_l6,China,,,,6,µg/m³,G5,,CN regional,True,JILIN 권역 PM
+CN_JILIN_l12,China,,,,12,µg/m³,G5,,CN regional,True,JILIN 권역 PM
+CN_JILIN_l24,China,,,,24,µg/m³,G5,,CN regional,True,JILIN 권역 PM
+CN_JILIN_n,China,,,,,count,G5,,CN regional,True,JILIN 유효 수
+CN_JILIN_km,China,,,,,km,G5,,CN regional,True,JILIN 거리
+CN_JILIN_bearing,China,,,,,°,G5,,CN regional,True,JILIN 방위각
+elev,Terrain,,,,,m,G6,,static,False,표고
+relief_1km,Terrain,,,,,m,G6,,static,False,1km 기복
+relief_5km,Terrain,,,,,m,G6,,static,False,5km 기복
+slope_deg,Terrain,,,,,°,G6,,static,False,경사
+urban_1km,Terrain,,,,,code/indicator or scaled value,G6,,static,False,1km 도시 비율
+green_1km,Terrain,,,,,code/indicator or scaled value,G6,,static,False,1km 녹지 비율
+urban_3km,Terrain,,,,,code/indicator or scaled value,G6,,static,False,3km 도시 비율
+green_3km,Terrain,,,,,code/indicator or scaled value,G6,,static,False,3km 녹지 비율
+coast_km,Terrain,,,,,km,G6,,static,False,해안 거리
+cell00_dz,Terrain,0,N,"[0,5)",,m,G6,,static,True,"N [0,5) km 평균 표고차"
+cell00_barrier,Terrain,0,N,"[0,5)",,m,G6,,static,True,"N [0,5) km 최대 지형 장벽"
+cell01_dz,Terrain,1,N,"[5,15)",,m,G6,,static,True,"N [5,15) km 평균 표고차"
+cell01_barrier,Terrain,1,N,"[5,15)",,m,G6,,static,True,"N [5,15) km 최대 지형 장벽"
+cell02_dz,Terrain,2,N,"[15,30)",,m,G6,,static,True,"N [15,30) km 평균 표고차"
+cell02_barrier,Terrain,2,N,"[15,30)",,m,G6,,static,True,"N [15,30) km 최대 지형 장벽"
+cell03_dz,Terrain,3,N,"[30,50]",,m,G6,,static,True,"N [30,50] km 평균 표고차"
+cell03_barrier,Terrain,3,N,"[30,50]",,m,G6,,static,True,"N [30,50] km 최대 지형 장벽"
+cell04_dz,Terrain,4,NE,"[0,5)",,m,G6,,static,True,"NE [0,5) km 평균 표고차"
+cell04_barrier,Terrain,4,NE,"[0,5)",,m,G6,,static,True,"NE [0,5) km 최대 지형 장벽"
+cell05_dz,Terrain,5,NE,"[5,15)",,m,G6,,static,True,"NE [5,15) km 평균 표고차"
+cell05_barrier,Terrain,5,NE,"[5,15)",,m,G6,,static,True,"NE [5,15) km 최대 지형 장벽"
+cell06_dz,Terrain,6,NE,"[15,30)",,m,G6,,static,True,"NE [15,30) km 평균 표고차"
+cell06_barrier,Terrain,6,NE,"[15,30)",,m,G6,,static,True,"NE [15,30) km 최대 지형 장벽"
+cell07_dz,Terrain,7,NE,"[30,50]",,m,G6,,static,True,"NE [30,50] km 평균 표고차"
+cell07_barrier,Terrain,7,NE,"[30,50]",,m,G6,,static,True,"NE [30,50] km 최대 지형 장벽"
+cell08_dz,Terrain,8,E,"[0,5)",,m,G6,,static,True,"E [0,5) km 평균 표고차"
+cell08_barrier,Terrain,8,E,"[0,5)",,m,G6,,static,True,"E [0,5) km 최대 지형 장벽"
+cell09_dz,Terrain,9,E,"[5,15)",,m,G6,,static,True,"E [5,15) km 평균 표고차"
+cell09_barrier,Terrain,9,E,"[5,15)",,m,G6,,static,True,"E [5,15) km 최대 지형 장벽"
+cell10_dz,Terrain,10,E,"[15,30)",,m,G6,,static,True,"E [15,30) km 평균 표고차"
+cell10_barrier,Terrain,10,E,"[15,30)",,m,G6,,static,True,"E [15,30) km 최대 지형 장벽"
+cell11_dz,Terrain,11,E,"[30,50]",,m,G6,,static,True,"E [30,50] km 평균 표고차"
+cell11_barrier,Terrain,11,E,"[30,50]",,m,G6,,static,True,"E [30,50] km 최대 지형 장벽"
+cell12_dz,Terrain,12,SE,"[0,5)",,m,G6,,static,True,"SE [0,5) km 평균 표고차"
+cell12_barrier,Terrain,12,SE,"[0,5)",,m,G6,,static,True,"SE [0,5) km 최대 지형 장벽"
+cell13_dz,Terrain,13,SE,"[5,15)",,m,G6,,static,True,"SE [5,15) km 평균 표고차"
+cell13_barrier,Terrain,13,SE,"[5,15)",,m,G6,,static,True,"SE [5,15) km 최대 지형 장벽"
+cell14_dz,Terrain,14,SE,"[15,30)",,m,G6,,static,True,"SE [15,30) km 평균 표고차"
+cell14_barrier,Terrain,14,SE,"[15,30)",,m,G6,,static,True,"SE [15,30) km 최대 지형 장벽"
+cell15_dz,Terrain,15,SE,"[30,50]",,m,G6,,static,True,"SE [30,50] km 평균 표고차"
+cell15_barrier,Terrain,15,SE,"[30,50]",,m,G6,,static,True,"SE [30,50] km 최대 지형 장벽"
+cell16_dz,Terrain,16,S,"[0,5)",,m,G6,,static,True,"S [0,5) km 평균 표고차"
+cell16_barrier,Terrain,16,S,"[0,5)",,m,G6,,static,True,"S [0,5) km 최대 지형 장벽"
+cell17_dz,Terrain,17,S,"[5,15)",,m,G6,,static,True,"S [5,15) km 평균 표고차"
+cell17_barrier,Terrain,17,S,"[5,15)",,m,G6,,static,True,"S [5,15) km 최대 지형 장벽"
+cell18_dz,Terrain,18,S,"[15,30)",,m,G6,,static,True,"S [15,30) km 평균 표고차"
+cell18_barrier,Terrain,18,S,"[15,30)",,m,G6,,static,True,"S [15,30) km 최대 지형 장벽"
+cell19_dz,Terrain,19,S,"[30,50]",,m,G6,,static,True,"S [30,50] km 평균 표고차"
+cell19_barrier,Terrain,19,S,"[30,50]",,m,G6,,static,True,"S [30,50] km 최대 지형 장벽"
+cell20_dz,Terrain,20,SW,"[0,5)",,m,G6,,static,True,"SW [0,5) km 평균 표고차"
+cell20_barrier,Terrain,20,SW,"[0,5)",,m,G6,,static,True,"SW [0,5) km 최대 지형 장벽"
+cell21_dz,Terrain,21,SW,"[5,15)",,m,G6,,static,True,"SW [5,15) km 평균 표고차"
+cell21_barrier,Terrain,21,SW,"[5,15)",,m,G6,,static,True,"SW [5,15) km 최대 지형 장벽"
+cell22_dz,Terrain,22,SW,"[15,30)",,m,G6,,static,True,"SW [15,30) km 평균 표고차"
+cell22_barrier,Terrain,22,SW,"[15,30)",,m,G6,,static,True,"SW [15,30) km 최대 지형 장벽"
+cell23_dz,Terrain,23,SW,"[30,50]",,m,G6,,static,True,"SW [30,50] km 평균 표고차"
+cell23_barrier,Terrain,23,SW,"[30,50]",,m,G6,,static,True,"SW [30,50] km 최대 지형 장벽"
+cell24_dz,Terrain,24,W,"[0,5)",,m,G6,,static,True,"W [0,5) km 평균 표고차"
+cell24_barrier,Terrain,24,W,"[0,5)",,m,G6,,static,True,"W [0,5) km 최대 지형 장벽"
+cell25_dz,Terrain,25,W,"[5,15)",,m,G6,,static,True,"W [5,15) km 평균 표고차"
+cell25_barrier,Terrain,25,W,"[5,15)",,m,G6,,static,True,"W [5,15) km 최대 지형 장벽"
+cell26_dz,Terrain,26,W,"[15,30)",,m,G6,,static,True,"W [15,30) km 평균 표고차"
+cell26_barrier,Terrain,26,W,"[15,30)",,m,G6,,static,True,"W [15,30) km 최대 지형 장벽"
+cell27_dz,Terrain,27,W,"[30,50]",,m,G6,,static,True,"W [30,50] km 평균 표고차"
+cell27_barrier,Terrain,27,W,"[30,50]",,m,G6,,static,True,"W [30,50] km 최대 지형 장벽"
+cell28_dz,Terrain,28,NW,"[0,5)",,m,G6,,static,True,"NW [0,5) km 평균 표고차"
+cell28_barrier,Terrain,28,NW,"[0,5)",,m,G6,,static,True,"NW [0,5) km 최대 지형 장벽"
+cell29_dz,Terrain,29,NW,"[5,15)",,m,G6,,static,True,"NW [5,15) km 평균 표고차"
+cell29_barrier,Terrain,29,NW,"[5,15)",,m,G6,,static,True,"NW [5,15) km 최대 지형 장벽"
+cell30_dz,Terrain,30,NW,"[15,30)",,m,G6,,static,True,"NW [15,30) km 평균 표고차"
+cell30_barrier,Terrain,30,NW,"[15,30)",,m,G6,,static,True,"NW [15,30) km 최대 지형 장벽"
+cell31_dz,Terrain,31,NW,"[30,50]",,m,G6,,static,True,"NW [30,50] km 평균 표고차"
+cell31_barrier,Terrain,31,NW,"[30,50]",,m,G6,,static,True,"NW [30,50] km 최대 지형 장벽"

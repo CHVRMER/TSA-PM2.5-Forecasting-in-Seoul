@@ -1,0 +1,17 @@
+{
+  "source": "local reconstructed full via final.features._idw + final.model_a.idw_persist",
+  "truth_rows": 749120,
+  "matched_cells": 1536,
+  "max_ref_mae_diff": 1.7763568394002505e-15,
+  "local": {
+    "panel.npz": "f3f727e1b87a23f080eca5b69a86773c9bd5502f16f14e88b4bcc961acbea438",
+    "pairs_kr.parquet": "788541ebc22fc7ef134ab070501a4f173ce23b04bc3ab846073314df05c5aec1"
+  },
+  "network": {
+    "panel.npz": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+    "stations_master.parquet": "30b86c38277495adeca4465de3cadb553e5a7b02a12c6f43e116b8a4331a8bc4",
+    "terrain_station.parquet": "f0a199212d06deb3a2bca95f7e2497ae07298f87d170c375307af8105ea76bc7",
+    "met_at_station.parquet": "7f55cc3147b6c5cf93ae12680a3f48399417729e3f9ada3c1d10db5cce19217e",
+    "pairs_kr.parquet": "894b661ac864c9725d7a0257a238834728cde7b44ed10c794190bb23f97d2f5e"
+  }
+}

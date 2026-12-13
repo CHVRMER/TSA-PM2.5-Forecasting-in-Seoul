@@ -47,6 +47,16 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.c.get("/api/field", params={"origin": 2, "h": 3}).json()["q50"], [55.0, None])
         self.assertEqual(self.c.get("/api/stations", params={"time": 1735614400}).json()["pm25"], [None, 33.0])
 
+    def test_r1_points(self):
+        d = Path(self.tmp.name)
+        self.assertEqual(self.c.get("/api/r1", params={"origin": 0}).json()["y_hat"], [])       # no file yet
+        A._S.clear()
+        y = np.full((2, 4, 1), np.nan, np.float16)
+        y[1, 2, 0] = 42
+        np.savez(d / "r1_points.npz", y_hat=y, keys=np.array(["KR:1"]), names=np.array(["중구"]),
+                 lon=np.array([127.0]), lat=np.array([37.5]))
+        self.assertEqual(self.c.get("/api/r1", params={"origin": 1, "h": 6}).json()["y_hat"], [42.0])
+
     def test_endpoints(self):
         m = self.c.get("/api/meta").json()
         self.assertEqual(m["now"], 1735610800)

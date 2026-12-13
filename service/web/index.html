@@ -47,7 +47,9 @@ const DATA = {
   field: (i, h, band) => `/api/field?origin=${i}&h=${h}&band=${band}`,
   stations: t => `/api/stations?time=${t}`,
   point: (lon, lat, i) => `/api/point?lon=${lon}&lat=${lat}&origin=${i}`,
+  r1: (i, h) => `/api/r1?origin=${i}&h=${h}`,
 };
+let showR1 = true;
 
 const PM = [[0, [59, 125, 221]], [15, [47, 168, 79]], [35, [240, 160, 32]], [75, [215, 48, 31]], [150, [120, 20, 60]]];
 const SPREAD = [[0, [247, 244, 249]], [10, [188, 189, 220]], [20, [128, 125, 186]], [40, [84, 39, 143]], [80, [40, 0, 80]]];
@@ -154,14 +156,26 @@ async function draw(i = +$("slider").value, t = 0) {
   await render(i, t);
   if (t > 0) return;                       // station dots only at real hours
   dots.clearLayers();
+  let obs = {};
   try {
     const s = await get(DATA.stations(valid));
     s.pm25.forEach((v, j) => {
       if (v == null) return;
+      obs[s.keys[j]] = v;
       L.circleMarker([s.lat[j], s.lon[j]], { radius: 4, weight: 1, color: "#222", fillColor: css(ramp(PM, v)), fillOpacity: 1 })
         .bindTooltip(`${s.keys[j]}: ${v} µg/m³ (실측)`).addTo(dots);
     });
   } catch (e) { /* future hours have no observations */ }
+  if (!showR1) return;
+  const r = await get(DATA.r1(i, h)).catch(() => null);
+  (r ? r.y_hat : []).forEach((v, j) => {        // squares: team model R1 at sites it never trained on
+    if (v == null) return;
+    const o = obs[r.keys[j]];
+    L.marker([r.lat[j], r.lon[j]], { icon: L.divIcon({ className: "", iconSize: [12, 12],
+      html: `<div style="width:10px;height:10px;border:2px solid #000;background:${css(ramp(PM, v))}"></div>` }) })
+      .bindTooltip(`${r.names[j]} (평가 지점, 학습 제외): R1 ${h ? "+" + h + "h 예측" : "추정"} ${v} µg/m³` +
+                   (o != null ? ` · 실측 ${o}` : "")).addTo(dots);
+  });
 }
 
 function legend() {
@@ -173,7 +187,7 @@ function legend() {
             `<br><span style="font-size:11px">80% 구간의 폭. 넓을수록 모델이 확신하지 못함</span><br>`,
     risk: `<b>고농도 가능성</b><br><i class="hatch"></i>10% 이상 확률로 매우나쁨<br><span style="font-size:11px">(q90 ≥ 75 µg/m³ 인 칸에 빗금, 바탕은 중앙값)</span><br>${pm}`,
   }[layer];
-  $("legend").innerHTML = body + `<span style="font-size:11px">색: 모델 추정·예측 · ● 점: 측정소 실측</span>`;
+  $("legend").innerHTML = body + `<span style="font-size:11px">색: 모델 추정·예측 · ● 점: 측정소 실측 · ■ R1 공식 모델(평가 64곳, 학습 제외)</span>`;
 }
 
 function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶"; } }
@@ -210,6 +224,9 @@ map.on("click", async e => {
     pick("button.ly", b, () => { layer = k; legend(); draw(cur.i, cur.t); });
     $("layers").appendChild(b);
   });
+  const r1b = document.createElement("button"); r1b.textContent = "■ R1 평가 64곳"; r1b.className = "on";
+  r1b.onclick = () => { showR1 = !showR1; r1b.classList.toggle("on", showR1); draw(cur.i, cur.t); };
+  $("layers").appendChild(r1b);
   const d = $("date");
   d.min = kstDate(meta.origins[0]); d.max = kstDate(meta.now);
   d.onchange = () => {

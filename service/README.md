@@ -56,6 +56,6 @@ python -m uvicorn service.app:app --port 8000
 # 브라우저에서 http://localhost:8000
 ```
 
-API: `/api/meta`, `/api/field?origin=&h=`, `/api/stations?time=`, `/api/point?lon=&lat=&origin=` (설명은 `service/app.py` 머리말).
+API: `/api/meta`, `/api/field?origin=&h=&band=q10|q50|q90`, `/api/stations?time=`, `/api/point?lon=&lat=&origin=` (설명은 `service/app.py` 머리말).
 
 테스트: `python -m unittest service.test_app` (합성 저장소로 네 요청 확인).

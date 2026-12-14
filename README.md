@@ -1,4 +1,4 @@
-**Common12 전체 모델 비교 보완:** [Modified IDW·시간 지속을 포함한 36행 요약 / 47행 하위 모델 상세 / 분석·검증 기록](analysis/common12_model_comparison_20261214/README.md)을 확인해 주세요. 당시 12곳 모델 선정 결과이며, 현재 64곳 로컬 R1 심층 분석과 구분합니다.
+**Common12 최종 발표용 성능표:** [2024 test 공통 사례의 전체 비교표·MAE·RMSE·MBE·각주와 검증 기록](analysis/common12_model_comparison_20261214/README.md)을 확인해 주세요. 이전 자체 유효 표본 기반 게시표를 교체했으며, 현재 Common64 로컬 R1 심층 분석과 구분합니다.
 
 **SHAP 계절 대비 보정 완료:** [공통 지점 기준 비교·신뢰구간과 재현](analysis/targets64_shap_20261213/local_R1/common_sites/README.md)을 확인해 주세요. 기존 모델·예측·SHAP 원표는 보존하고, 각 계절쌍의 공통 지점을 고정했습니다. 수정 전 표·보고서도 별도 이력으로 제공합니다.
 

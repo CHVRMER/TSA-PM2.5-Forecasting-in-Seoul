@@ -1,0 +1,401 @@
+{
+  "year": 2024,
+  "phase": "final",
+  "seed": {
+    "A_source_metadata": 0,
+    "B_C_D": 11
+  },
+  "targets": [
+    "KR:111274",
+    "KR:131416",
+    "KR:221253",
+    "KR:336491",
+    "KR:339122",
+    "KR:422141",
+    "KR:534463",
+    "KR:632441",
+    "KR:632491",
+    "KR:633463",
+    "KR:735117",
+    "KR:823632"
+  ],
+  "n_systems": 36,
+  "n_submodels": 47,
+  "n_metric_rows": 134,
+  "sample_policy": "per-horizon intersection of truth and ALL completed methods supporting that horizon, including h0 Modified IDW and h>0 diagnostic target persistence",
+  "model_selection_policy": "fixed2023validation average MAE; A Wind64, B Wind64, C Wind32, D Nearest64; no test reselection",
+  "mask_sha256": {
+    "0": "d7dcdbd85859853c865db002565f46d7b3617fbc7f62076d87fccdb1593ba746",
+    "3": "617b5f68df9b87318b8414902ae4b1c858f882a5fd07038ff16433df64fec2a3",
+    "6": "2663eb45ee56de5abbd0b776477203388245a96c4cf1303c068f19bc83708109",
+    "12": "e0fdedc1e4960b85b3cf5353488622224678805672ff5726524276fff72a163d"
+  },
+  "counts": [
+    {
+      "h": 0,
+      "calendar_expected": 35136,
+      "truth_valid": 33757,
+      "representative5_common": 33520,
+      "all_operational_common": 33350,
+      "all_methods_common": 33350,
+      "diagnostic_additional_exclusions": 0,
+      "n_methods_at_h": 35,
+      "n_stations": 12,
+      "coverage_calendar": 0.9491689435336976
+    },
+    {
+      "h": 3,
+      "calendar_expected": 35124,
+      "truth_valid": 33745,
+      "representative5_common": 33509,
+      "all_operational_common": 33335,
+      "all_methods_common": 32819,
+      "diagnostic_additional_exclusions": 516,
+      "n_methods_at_h": 33,
+      "n_stations": 12,
+      "coverage_calendar": 0.934375355882018
+    },
+    {
+      "h": 6,
+      "calendar_expected": 35112,
+      "truth_valid": 33734,
+      "representative5_common": 33495,
+      "all_operational_common": 32893,
+      "all_methods_common": 32320,
+      "diagnostic_additional_exclusions": 573,
+      "n_methods_at_h": 33,
+      "n_stations": 12,
+      "coverage_calendar": 0.9204830257461837
+    },
+    {
+      "h": 12,
+      "calendar_expected": 35088,
+      "truth_valid": 33711,
+      "representative5_common": 33472,
+      "all_operational_common": 27273,
+      "all_methods_common": 26710,
+      "diagnostic_additional_exclusions": 563,
+      "n_methods_at_h": 33,
+      "n_stations": 12,
+      "coverage_calendar": 0.7612289101687186
+    }
+  ],
+  "sources": [
+    {
+      "model": "A_kriging",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "939c807efaa95442505a4dc0ed87ca6c9a0fdbb62adf3e7773fab9f4dedd58a6"
+    },
+    {
+      "model": "A_sarima_idw",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "939c807efaa95442505a4dc0ed87ca6c9a0fdbb62adf3e7773fab9f4dedd58a6"
+    },
+    {
+      "model": "A_kriging",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "0a00dd33e2ea7a1b1569296d7557e5bbae986d1117266e96bbb8bc490e8130a6"
+    },
+    {
+      "model": "A_sarima_idw",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "0a00dd33e2ea7a1b1569296d7557e5bbae986d1117266e96bbb8bc490e8130a6"
+    },
+    {
+      "model": "A_kriging",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "c2d48c94b4aad2ba0f02d42b2b95e2354014671db60352c6dd820a7748a28405"
+    },
+    {
+      "model": "A_sarima_idw",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "c2d48c94b4aad2ba0f02d42b2b95e2354014671db60352c6dd820a7748a28405"
+    },
+    {
+      "model": "A_kriging",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "a77a982c82af24047e6c5689dddcc26c42f7b9f0775f427f1d0d81d86b32698d"
+    },
+    {
+      "model": "A_sarima_idw",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "a77a982c82af24047e6c5689dddcc26c42f7b9f0775f427f1d0d81d86b32698d"
+    },
+    {
+      "model": "A_idw",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "d552a777f0f8f674f5de8b896cebbaa35458e4e9791445eb4b156a61337d7fd2"
+    },
+    {
+      "model": "A_persist",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "d552a777f0f8f674f5de8b896cebbaa35458e4e9791445eb4b156a61337d7fd2"
+    },
+    {
+      "model": "A_idw",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "07fd077fd59b32d39972799aba47d4148beafdf533da562790fb26f7a8a2e069"
+    },
+    {
+      "model": "A_persist",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "07fd077fd59b32d39972799aba47d4148beafdf533da562790fb26f7a8a2e069"
+    },
+    {
+      "model": "A_idw",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "47697c0929a9a2e905a1fafd975da388c28652caddcb533eb085f96a9ee388e8"
+    },
+    {
+      "model": "A_persist",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "47697c0929a9a2e905a1fafd975da388c28652caddcb533eb085f96a9ee388e8"
+    },
+    {
+      "model": "A_idw",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "d2a53c8a92ce169dec3a42ac3643d38f88e3223302b23af3face087109fb5415"
+    },
+    {
+      "model": "A_persist",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "d2a53c8a92ce169dec3a42ac3643d38f88e3223302b23af3face087109fb5415"
+    },
+    {
+      "model": "A_idw",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "1ccb76dbf5ca2948f141609b21e6ca20c4e15ce5178198cdbeb840bd5cf78dcb"
+    },
+    {
+      "model": "A_persist",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "1ccb76dbf5ca2948f141609b21e6ca20c4e15ce5178198cdbeb840bd5cf78dcb"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "52fb403919256356d297557b7d079305e5430f444f1ce215f43a66b1467d3d96"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "914c71bfe96c348ba671101f88141aee77f4db8e4417392b8ef0d6ce9cb1c68e"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "bec2ec79b77524e276baeb43729a74d034f46422f0be2dec7ab1749757f0cc3b"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "5b9c4e78e09a409b52709b4e242db7577b7d765efeb34304c23a3b8494155c66"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "dab65948e330c502638a8e38e9ddc99a78a34eec80a9fffbf53dcf8296722ff7"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "e57ada4260b7ba8034cc0e55cb8e2be83972d500e149b31eac4add67561122af"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "aa70c902f81090f6aaa06ea523d35a53803d7d21c2a825b9e0f5dad431234f18"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "fcea57d2941f39088d4c75853d6bae2a2da890ed2145623fb71b8e9dce5ea568"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "bdf2fb143b52b098e96282b43cf206a282a7e6a7c94e611a0c3726a440d78101"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "35ab5933e2b84d1d945539a3596cead483e09b78c59ec4d5a10ca64192d3c1ab"
+    },
+    {
+      "model": "A_idw",
+      "setting": "optimized_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "b04db6540efea1a5d050b3245e3e5fe1d9f9925d4f1d3902cd6a3d3aed46aa39"
+    },
+    {
+      "model": "A_persist",
+      "setting": "optimized_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "b04db6540efea1a5d050b3245e3e5fe1d9f9925d4f1d3902cd6a3d3aed46aa39"
+    },
+    {
+      "model": "A_idw",
+      "setting": "optimized_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "41b79b15b038ebe3b6091d35740ac7791eb034dfc3d5a9ca8c411ad847451b37"
+    },
+    {
+      "model": "A_persist",
+      "setting": "optimized_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "41b79b15b038ebe3b6091d35740ac7791eb034dfc3d5a9ca8c411ad847451b37"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "optimized_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\B__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "da4e2d06332e75eef7502b4d9a5a68b2f10a6a610a61d96823f8ad0ff147fcab"
+    },
+    {
+      "model": "B_lgbm",
+      "setting": "optimized_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\B__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "5bfc969026cb55421e31c3c2c6fca4ff64ebb69021baf8210f9eafd3cd70c75e"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "optimized_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\C__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "6fa29369f6ff89dc30c6d092ccaa16e59e83c3f9e656adebed6508a45b198d0f"
+    },
+    {
+      "model": "C_gcngru",
+      "setting": "optimized_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\C__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "ba4ba596060774f6bc9dd7a17d93ece29239d011c28c1a4c0cfa11ec7b409f79"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "8401235cd0ac75f7c302c5eb2ef25d2561585098305eb6c95ba18a07660f1f2b"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "nearest_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "68e4882f6a8e0f6fe2532bdc5ff111f7b4d128a216fbc9f646ab0bc31d701fe1"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "7d161e7ab364fd1f7ba4bed8046ef7bd8bc50c66817fbf79c15d5e9b85a0c397"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "wind_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "afe41ea2ce17a165eee43d67285329f0ba3d49500cec55cffb042dc7d0942c71"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "d48de0b123fe6baa23b318d20b2475b56d6c9dbd7439ad1f3b285b4169dd7631"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "optimized_k32",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_D\\D__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "f326dfa004b99a4ab82cc18ea694a54c4f0b324fd82539fd1495d1c29f62d037"
+    },
+    {
+      "model": "D_dcrnn",
+      "setting": "optimized_k64",
+      "file": "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_D\\D__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet",
+      "sha256": "ac99715a0b8885e657e043a7ba19cc85074f4c19e35da860d914d85c74f0e9d5"
+    },
+    {
+      "model": "A_modified_idw",
+      "setting": "full",
+      "file": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Modified_IDW_Comparison_20261211\\41a0ca086c381e51d824\\predictions.parquet",
+      "sha256": "eb6c97cdc69d7c23b75e8eee1943148dc1c2808506862f829055e4d513eaf3fc"
+    },
+    {
+      "model": "A_modified_idw",
+      "setting": "nearest_k64",
+      "file": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Modified_IDW_Comparison_20261211\\41a0ca086c381e51d824\\predictions.parquet",
+      "sha256": "eb6c97cdc69d7c23b75e8eee1943148dc1c2808506862f829055e4d513eaf3fc"
+    },
+    {
+      "model": "A_modified_idw",
+      "setting": "wind_k64",
+      "file": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Modified_IDW_Comparison_20261211\\41a0ca086c381e51d824\\predictions.parquet",
+      "sha256": "eb6c97cdc69d7c23b75e8eee1943148dc1c2808506862f829055e4d513eaf3fc"
+    }
+  ],
+  "source_hashes": {
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\work\\asos_final_v3_20261206\\panel.npz": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+    "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Modified_IDW_Comparison_20261211\\41a0ca086c381e51d824\\predictions.parquet": "eb6c97cdc69d7c23b75e8eee1943148dc1c2808506862f829055e4d513eaf3fc",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\manifest.csv": "b7809ed3d4a9605168dcedf2c8290ebf4c48b7d3fc7e4ffe9a7b0d4690a6875c",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "939c807efaa95442505a4dc0ed87ca6c9a0fdbb62adf3e7773fab9f4dedd58a6",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "0a00dd33e2ea7a1b1569296d7557e5bbae986d1117266e96bbb8bc490e8130a6",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "c2d48c94b4aad2ba0f02d42b2b95e2354014671db60352c6dd820a7748a28405",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\A_extended\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "a77a982c82af24047e6c5689dddcc26c42f7b9f0775f427f1d0d81d86b32698d",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "d552a777f0f8f674f5de8b896cebbaa35458e4e9791445eb4b156a61337d7fd2",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "07fd077fd59b32d39972799aba47d4148beafdf533da562790fb26f7a8a2e069",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "47697c0929a9a2e905a1fafd975da388c28652caddcb533eb085f96a9ee388e8",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "d2a53c8a92ce169dec3a42ac3643d38f88e3223302b23af3face087109fb5415",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\A__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "1ccb76dbf5ca2948f141609b21e6ca20c4e15ce5178198cdbeb840bd5cf78dcb",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "52fb403919256356d297557b7d079305e5430f444f1ce215f43a66b1467d3d96",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "914c71bfe96c348ba671101f88141aee77f4db8e4417392b8ef0d6ce9cb1c68e",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "bec2ec79b77524e276baeb43729a74d034f46422f0be2dec7ab1749757f0cc3b",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "5b9c4e78e09a409b52709b4e242db7577b7d765efeb34304c23a3b8494155c66",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\B__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "dab65948e330c502638a8e38e9ddc99a78a34eec80a9fffbf53dcf8296722ff7",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "e57ada4260b7ba8034cc0e55cb8e2be83972d500e149b31eac4add67561122af",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "aa70c902f81090f6aaa06ea523d35a53803d7d21c2a825b9e0f5dad431234f18",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "fcea57d2941f39088d4c75853d6bae2a2da890ed2145623fb71b8e9dce5ea568",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "bdf2fb143b52b098e96282b43cf206a282a7e6a7c94e611a0c3726a440d78101",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\ABC\\C__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "35ab5933e2b84d1d945539a3596cead483e09b78c59ec4d5a10ca64192d3c1ab",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "b04db6540efea1a5d050b3245e3e5fe1d9f9925d4f1d3902cd6a3d3aed46aa39",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\A__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "41b79b15b038ebe3b6091d35740ac7791eb034dfc3d5a9ca8c411ad847451b37",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\B__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "da4e2d06332e75eef7502b4d9a5a68b2f10a6a610a61d96823f8ad0ff147fcab",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\B__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "5bfc969026cb55421e31c3c2c6fca4ff64ebb69021baf8210f9eafd3cd70c75e",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\C__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "6fa29369f6ff89dc30c6d092ccaa16e59e83c3f9e656adebed6508a45b198d0f",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_ABC\\C__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "ba4ba596060774f6bc9dd7a17d93ece29239d011c28c1a4c0cfa11ec7b409f79",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__full__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "8401235cd0ac75f7c302c5eb2ef25d2561585098305eb6c95ba18a07660f1f2b",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__nearest_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "68e4882f6a8e0f6fe2532bdc5ff111f7b4d128a216fbc9f646ab0bc31d701fe1",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__nearest_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "7d161e7ab364fd1f7ba4bed8046ef7bd8bc50c66817fbf79c15d5e9b85a0c397",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__wind_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "afe41ea2ce17a165eee43d67285329f0ba3d49500cec55cffb042dc7d0942c71",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\D\\D__wind_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "d48de0b123fe6baa23b318d20b2475b56d6c9dbd7439ad1f3b285b4169dd7631",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_D\\D__optimized_k32__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "f326dfa004b99a4ab82cc18ea694a54c4f0b324fd82539fd1495d1c29f62d037",
+    "C:\\Users\\kimjy\\Desktop\\common12_predictions_20261212\\optimized_D\\D__optimized_k64__common__final__loso_h0-3-6-12__targets-f8fc0e24d45f.parquet": "ac99715a0b8885e657e043a7ba19cc85074f4c19e35da860d914d85c74f0e9d5"
+  },
+  "sources_modified": false,
+  "new_fits": 0,
+  "metric_policy": "per-station mean then equal12; RMSE mean of station RMSE; horizon means equal4"
+}

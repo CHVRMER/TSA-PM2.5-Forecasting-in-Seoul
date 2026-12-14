@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "independent_units": 134,
+  "independent_source_sha256": "fa8976e4bfdee867cdb4f471134743394b90bb8f19c50fbbbcaf31f3491ad825",
+  "max_absolute_metric_difference": {
+    "mae": 0.0,
+    "rmse": 0.0,
+    "mbe": 0.0
+  },
+  "source_valid_counts_match_prior_raw_audit": true,
+  "original_sources_unchanged": true,
+  "origin_and_target_year": 2024,
+  "unique_case_keys": 125199,
+  "case_keys_per_h": {
+    "0": 33350,
+    "3": 32819,
+    "6": 32320,
+    "12": 26710
+  },
+  "markdown_links_passed": true,
+  "new_model_fits": 0
+}

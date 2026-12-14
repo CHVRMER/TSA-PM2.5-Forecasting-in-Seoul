@@ -50,7 +50,8 @@
   <div id="note"></div>
 </div>
 <script>
-// All data addresses live here; a static-file mode only needs to swap these four.
+// All data addresses live here. STATIC (set by service.export_static) answers the same calls from files under data/.
+const STATIC = false;
 const DATA = {
   meta: () => "/api/meta",
   field: (i, h, band) => `/api/field?origin=${i}&h=${h}&band=${band}`,
@@ -61,6 +62,52 @@ const DATA = {
   verifySite: (k, h) => `/api/verify/site?key=${encodeURIComponent(k)}&h=${h}`,
   whatif: (i, h, keys) => `/api/whatif?origin=${i}&h=${h}&exclude=${encodeURIComponent(keys.join(","))}`,
 };
+if (STATIC) {                     // Cloudflare Pages copy: same answer shapes as the API, read from static files
+  const fetchOk = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; };
+  const json = async url => (await fetchOk(url)).json();
+  const u16 = async url => new Uint16Array(await (await fetchOk(url)).arrayBuffer());
+  const dec = v => (v === 65535 ? null : v / 10);
+  const memo = new Map(), once = (k, f) => {
+    if (!memo.has(k)) {
+      if (memo.size > 64) memo.delete(memo.keys().next().value);   // keep recent field files only
+      memo.set(k, f().catch(e => { memo.delete(k); throw e; }));
+    }
+    return memo.get(k);
+  };
+  const field = i => once("f" + meta.origins[i], () => u16(`data/field/${meta.origins[i]}.bin`));
+  const qName = a => `q${Math.round(a * 100)}`, nG = () => meta.lon.length, nQ = () => meta.quantiles.length;
+  Object.assign(DATA, {
+    meta: () => json("data/meta.json"),
+    field: async (i, hh, b) => {
+      const a = await field(i), r = meta.horizons.indexOf(hh) * nQ() + meta.quantiles.map(qName).indexOf(b);
+      return { origin: meta.origins[i], h: hh, band: b, [b]: Array.from(a.subarray(r * nG(), (r + 1) * nG()), dec) };
+    },
+    stations: async t => {
+      const k = await once("keys", () => json("data/stations_keys.json")), day = Math.floor(t / 86400);
+      const d = await once("d" + day, () => json(`data/stations/${day}.json`)), j = d.t.indexOf(t);
+      if (j < 0) throw new Error("no station data for that hour");
+      return { time: t, keys: k.keys, lon: k.lon, lat: k.lat, pm25: d.pm[j] };
+    },
+    point: async (lon, lat, i) => {          // nearest grid point, as /api/point
+      const c = Math.cos(lat * Math.PI / 180);
+      let best = 0, bd = Infinity;
+      meta.lon.forEach((x, j) => { const d = Math.hypot((x - lon) * c, meta.lat[j] - lat) * 111; if (d < bd) { bd = d; best = j; } });
+      const a = await field(i), at = r => dec(a[r * nG() + best]);
+      return { grid_km_away: Math.round(bd * 10) / 10, nearest_station_km: at(meta.horizons.length * nQ()), origin: meta.origins[i],
+               horizons: Object.fromEntries(meta.horizons.map((hh, k) =>
+                 [String(hh), Object.fromEntries(meta.quantiles.map((q, j) => [qName(q), at(k * nQ() + j)]))])),
+               too_far: bd > meta.grid_km };
+    },
+    r1: async (i, hh) => {
+      const info = await once("r1", () => json("data/r1.json")), a = await once("r1b", () => u16("data/r1.bin"));
+      if (i >= info.n) return { keys: [], names: [], lon: [], lat: [], y_hat: [] };
+      const S = info.keys.length, o = (i * meta.horizons.length + meta.horizons.indexOf(hh)) * S;
+      return { ...info, y_hat: Array.from(a.subarray(o, o + S), dec) };
+    },
+    verify: hh => json(`data/verify/${hh}.json`).catch(() => ({ ready: false })),
+    verifySite: (k, hh) => json(`data/verify/site/${k.replace(":", "_")}_${hh}.json`),
+  });
+}
 const off = new Set();            // stations switched off for the what-if
 let wf = null, wfBusy = false, wfAgain = false, wfErr = "";
 let showR1 = true;
@@ -84,6 +131,7 @@ const LAYERS = {
   diff:   { name: "차이 (센서 끄기)", bands: ["q50"] },
 };
 const MAX_OFF = 5;
+if (STATIC) delete LAYERS.diff;   // the what-if computes on the server: not in the static copy
 const KST = 9 * 3600;
 const fmt = (t, min) => new Date(t * 1000).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
   day: "2-digit", hour: "2-digit", ...(min ? { minute: "2-digit" } : {}) });
@@ -95,7 +143,8 @@ const dots = L.layerGroup();
 let meta, G, base, hatch, h = 0, layer = "mid", timer = null, cur = { i: 0, t: 0 };
 const $ = id => document.getElementById(id);
 
-async function get(url) { const r = await fetch(url); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
+async function get(url) { if (typeof url !== "string") return url;      // static mode passes answers through
+  const r = await fetch(url); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }
 const cache = new Map();
 function band(i, b) {                      // grid-shaped Float32Array (NaN = no estimate) for origin i, current h, band b
   const key = `${i}/${h}/${b}`;
@@ -248,6 +297,7 @@ const wfNow = () => wf && wf.origin === meta.origins[cur.i] && wf.h === h;
 function sensorPopup(k, v) {
   const el = document.createElement("div");
   el.innerHTML = `<b>${k}</b><br>실측 ${v ?? "–"} µg/m³<br>`;
+  if (STATIC) return el;
   const b = document.createElement("button");
   b.textContent = off.has(k) ? "이 센서 다시 켜기" : "이 센서 끄기";
   b.disabled = !off.has(k) && off.size >= MAX_OFF;

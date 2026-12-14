@@ -1,0 +1,73 @@
+# Hourly live map on Cloudflare Pages (no always-on machine). Setup: service/README.md "Cloudflare Pages 배포".
+# Repository secrets: AIRKOREA_KEY, KMA_AUTH_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+# Repository variables: PAGES_PROJECT (required, the job is skipped without it), SITE_URL (optional), MAP_STORE_TAG (optional)
+name: map-pages
+
+on:
+  schedule:
+    - cron: "25 * * * *"          # every hour at :25 (AirKorea posts the hour at about :15)
+  workflow_dispatch:
+
+concurrency:
+  group: map-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: vars.PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      STORE_TAG: ${{ vars.MAP_STORE_TAG || 'map-store-20261214' }}
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.pages.dev', vars.PAGES_PROJECT) }}
+      TSA_LIVE_SRC: service/store/inputs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements-local.txt fastapi
+
+      - name: Restore map store
+        id: store
+        uses: actions/cache@v4
+        with:
+          path: service/store
+          key: map-store-${{ env.STORE_TAG }}
+
+      - name: Download map store (release asset, first run only)
+        if: steps.store.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$STORE_TAG" -R "$GITHUB_REPOSITORY" -p map_store.zip -D "$RUNNER_TEMP"
+          mkdir -p service/store
+          unzip -q -o "$RUNNER_TEMP/map_store.zip" -d service/store
+
+      - name: Restore exported 2024 replay
+        uses: actions/cache@v4
+        with:
+          path: site
+          key: map-site-${{ env.STORE_TAG }}
+
+      - name: Live hour (AirKorea + KMA)
+        env:
+          AIRKOREA_KEY: ${{ secrets.AIRKOREA_KEY }}
+          KMA_AUTH_KEY: ${{ secrets.KMA_AUTH_KEY }}
+        run: |
+          rm -rf service/store/live && mkdir -p service/store/live
+          # the previous run's 96-hour station history lives on the site itself
+          curl -fsSL "$SITE_URL/live/pm.parquet" -o service/store/live/pm.parquet || rm -f service/store/live/pm.parquet
+          python -X utf8 -m service.live once || echo "::warning::live update failed; deploying without a live hour"
+
+      - name: Export static site
+        run: python -X utf8 -m service.export_static --out site
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy site --project-name "${{ vars.PAGES_PROJECT }}" --branch main --commit-dirty=true

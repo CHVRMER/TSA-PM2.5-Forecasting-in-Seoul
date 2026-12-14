@@ -82,3 +82,23 @@ powershell -ExecutionPolicy Bypass -File service\start_demo.ps1            # 실
 ```
 
 서버(127.0.0.1:8000), 매시 실시간 갱신, `cloudflared` 임시 터널을 함께 켜고 `https://….trycloudflare.com` 주소를 출력합니다. 창을 닫으면 모두 멈추고, 주소는 켤 때마다 바뀝니다. 계정 없는 임시 터널이라 가동 보장이 없고, 429가 나면 스크립트가 기다렸다 다시 시도합니다. 켜 둔 동안 PC 절전을 끄세요. 로그는 `service/store/demo_logs/`.
+
+### Cloudflare Pages 배포 (켜 둘 기계 없이, 매시 실시간)
+
+GitHub Actions가 매시 25분에 실시간 시각 하나를 계산하고(`service.live once`), 지도 전체를 정적 파일로 내보내(`service.export_static`) Cloudflare Pages에 다시 올립니다. 화면 디자인은 서버판과 같고 값도 같은 API 함수에서 나옵니다. 워크플로: [`.github/workflows/map-pages.yml`](../.github/workflows/map-pages.yml).
+
+- **빠지는 기능:** 센서 끄기 비교(서버 계산 필요). 정적판에서는 버튼과 차이 레이어를 숨깁니다.
+- **저장소 자료:** `service/store/`는 커밋하지 않고, 릴리스 `map-store-20261214`의 `map_store.zip`(약 390 MB: `fields.npz`, `stations.npz`, `grid.parquet`, `meta.json`, `model_kr.pkl`, `r1_points.npz`, `inputs/` 실시간용 측정소 표·키)으로 받습니다. 첫 실행에서만 내려받고 이후는 Actions 캐시를 씁니다. 저장소를 다시 만들면 새 태그로 올리고 `MAP_STORE_TAG` 변수를 바꿉니다.
+- **실측 이력(최근 96시간):** 직전 배포본의 `live/pm.parquet`를 내려받아 이어 갑니다. 처음 하루는 지연 특징이 비어 화면에 경고가 뜹니다.
+
+팀원(도메인 소유자) 설정 순서:
+
+1. Cloudflare 대시보드 → Workers & Pages → Pages 프로젝트를 만들거나, 로컬에서 `npx wrangler pages project create <이름> --production-branch main`.
+2. Cloudflare API 토큰 만들기(권한: Account → Cloudflare Pages → Edit)와 Account ID 확인.
+3. GitHub 저장소 Settings → Secrets and variables → Actions
+   - Secrets: `AIRKOREA_KEY`(공공데이터포털 일반 인증키), `KMA_AUTH_KEY`(기상청 API허브), `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+   - Variables: `PAGES_PROJECT`(1의 이름, 없으면 워크플로가 건너뜀), `SITE_URL`(사용자 도메인을 붙였으면 `https://지도.팀도메인`, 기본 `https://<이름>.pages.dev`)
+4. Actions 탭 → map-pages → Run workflow로 첫 배포(지도 2,929장 파일 업로드 포함 약 20–30분). 이후 매시 자동.
+5. Pages 프로젝트 → Custom domains에서 팀 도메인(예: `pm25.팀도메인`)을 연결.
+
+주의: 예약 실행은 정각보다 몇 분–수십 분 늦을 수 있고, 저장소에 60일간 활동이 없으면 GitHub가 예약 실행을 끕니다(Actions 탭에서 다시 켜기). 실시간 계산(5 km 격자 6,538칸)은 Actions 러너에서 15–20분쯤 걸립니다. 키는 Secrets에만 두고 파일·로그에 쓰지 않습니다. 로컬 확인: `python -X utf8 -m service.export_static --out site` 후 `python -m http.server -d site`.

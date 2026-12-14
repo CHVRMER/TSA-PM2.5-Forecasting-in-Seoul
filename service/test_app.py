@@ -95,6 +95,19 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(s["q50"], [12.0])
         self.assertEqual(s["t"], [int((t + pd.Timedelta(hours=3)).timestamp())])
 
+    def test_static_export_matches_api(self):
+        from service.export_static import export
+        out = Path(self.tmp.name) / "site"
+        export(out)
+        self.assertIn("const STATIC = true;", (out / "index.html").read_text(encoding="utf-8"))
+        b = np.frombuffer((out / "data" / "field" / "1735610800.bin").read_bytes(), np.uint16).reshape(13, 2)
+        dec = [[None if v == 65535 else v / 10 for v in row] for row in b]
+        self.assertEqual(dec[1 * 3 + 2], self.c.get("/api/field", params={"origin": 1, "h": 3, "band": "q90"}).json()["q90"])
+        self.assertEqual(dec[12], [3.0, None])                            # last row: nearest-station km
+        day = json.loads((out / "data" / "stations" / f"{1735600000 // 86400}.json").read_text(encoding="utf-8"))
+        self.assertEqual(day, {"t": [1735600000], "pm": [[12.0, None]]})
+        self.assertTrue(json.loads((out / "data" / "meta.json").read_text(encoding="utf-8"))["static"])
+
     def test_endpoints(self):
         m = self.c.get("/api/meta").json()
         self.assertEqual(m["now"], 1735610800)

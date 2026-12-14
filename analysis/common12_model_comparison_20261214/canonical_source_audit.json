@@ -1,0 +1,46 @@
+{
+  "scope": "Historical Common12 model selection, not canonical64 R1 or laterGP models",
+  "sources": [
+    {
+      "path": "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\docs\\common12_tables\\scores_abc.csv",
+      "sha256": "ab7b70805e68f6929134363dafd757ba15c5d21d5d963ea5c0d058c629124892",
+      "matches_20261212_record": true
+    },
+    {
+      "path": "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\results\\dcrnn_common12_20261210\\tables\\overall.csv",
+      "sha256": "ad039a1a44b543ef9c7854722af0eeb85d5cb0757c6e65b138ff58758f67bd6e",
+      "matches_20261212_record": true
+    },
+    {
+      "path": "C:\\Users\\kimjy\\.codex\\worktrees\\modified-idw-h0\\TSA\\docs\\common12_tables\\scores_d_opt.csv",
+      "sha256": "c24ad5d614ee55083b25b17f3c769badf31881c8be58861391bd06f171ceb63c",
+      "matches_20261212_record": true
+    }
+  ],
+  "long_rows": 256,
+  "model_setting_rows": 43,
+  "submodels": {
+    "A_idw": 14,
+    "A_kriging": 8,
+    "A_persist": 42,
+    "A_sarima_idw": 24,
+    "B_lgbm": 56,
+    "C_gcngru": 56,
+    "D_dcrnn": 56
+  },
+  "all_abc_nstations": 12,
+  "duplicate_model_setting_phase_h": 0,
+  "raw_70_original_models": [
+    "A_idw",
+    "A_kriging",
+    "A_persist",
+    "A_sarima_idw",
+    "B_lgbm",
+    "C_gcngru",
+    "D_dcrnn"
+  ],
+  "C_GRU_common12_available": false,
+  "A_combined_rows_explanation": "Original A basic used IDW at h0 and spatial persistence at h>0; A enhanced used kriging at h0 and SARIMA+IDW at h>0. They were combined composites, not identical algorithm across horizons.",
+  "additional_feature_ablation_is_not_new_model_family": true,
+  "source_files_modified": false
+}

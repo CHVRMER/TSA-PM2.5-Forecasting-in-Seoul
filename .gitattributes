@@ -36,3 +36,6 @@
 /analysis/local_r1_common64/** -text -whitespace
 /analysis/local_r1_common64/**/predictions/** linguist-generated=true
 /analysis/local_r1_common64/reproducibility/training_source/** linguist-vendored=true
+
+# Completed Common12 comparison tables and source audits retain exact SHA-256 bytes.
+/analysis/common12_model_comparison_20261214/** -text -whitespace

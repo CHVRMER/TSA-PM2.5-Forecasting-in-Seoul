@@ -1,0 +1,29 @@
+{
+  "source_panel": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\work\\asos_final_v3_20261206\\panel.npz",
+  "source_panel_sha256": "e40f6ee63849b58d8136e6c2cdb47b91c10a8d29812acf4b34f8522055f6a2ca",
+  "modified_source": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\Modified_IDW_Comparison_20261211\\41a0ca086c381e51d824\\predictions.parquet",
+  "modified_source_sha256": "eb6c97cdc69d7c23b75e8eee1943148dc1c2808506862f829055e4d513eaf3fc",
+  "modified_summary_max_abs_difference": {
+    "mae_station_equal": 0.0,
+    "rmse_station_equal": 0.0,
+    "mbe_station_equal": 0.0
+  },
+  "targets": [
+    "KR:111274",
+    "KR:131416",
+    "KR:221253",
+    "KR:336491",
+    "KR:339122",
+    "KR:422141",
+    "KR:534463",
+    "KR:632441",
+    "KR:632491",
+    "KR:633463",
+    "KR:735117",
+    "KR:823632"
+  ],
+  "temporal_definition": "yhat(t+h)=y(t); target observed, diagnostic only; ownfullcalendar validcases differ from B/D pairedcase metrics",
+  "temporal_scope": "KST 3-hourly origins; origin&target same2023or2024; all12 stations equal weight;h0excluded",
+  "source_modified": false,
+  "new_model_fit": false
+}

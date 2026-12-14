@@ -1,0 +1,114 @@
+{
+  "scope": "GitHub compact comparison publication; per-row temporal predictions retained locally",
+  "publication_date_kst": "2026-12-14",
+  "compact_rows": 36,
+  "submodel_rows": 47,
+  "phase_horizon_metric_rows": 268,
+  "files": [
+    {
+      "path": "all_horizons_metrics.csv",
+      "bytes": 66512,
+      "sha256": "d3643f3890e206fd5013c7fdb586bac7e1f312c2b06e310fd3af917fcfece936"
+    },
+    {
+      "path": "baseline_audit.json",
+      "bytes": 1209,
+      "sha256": "216a1f29f4103567723521b6cdb8bb15ab69b0cba380ce960243016a8887738b"
+    },
+    {
+      "path": "baseline_methods_audit.md",
+      "bytes": 4380,
+      "sha256": "31906327243369d78ce34428da3d45c78316ed6a3794de966498033a47661452"
+    },
+    {
+      "path": "build_tables.py",
+      "bytes": 6508,
+      "sha256": "15bffd34ca98ea0e3e8453764977014c3844a8be4d98ca20cdcdc7b6d8bca156"
+    },
+    {
+      "path": "canonical_common12_long.csv",
+      "bytes": 9510,
+      "sha256": "8e2a8489f581dfa23a65d4be6775ab51a820d53725ad426f53d2a010fd233fdc"
+    },
+    {
+      "path": "canonical_common12_per_submodel.csv",
+      "bytes": 4514,
+      "sha256": "d9e8f3dc1ffb03d262c41b40ac2c984ff879614f3ca7be7ea221e82f5ef5ad9b"
+    },
+    {
+      "path": "canonical_complete_per_submodel.csv",
+      "bytes": 5376,
+      "sha256": "fcb6f0727b1ce2952301f29df83cd01c9710b8566d4206167c42df3578db2b98"
+    },
+    {
+      "path": "canonical_source_audit.json",
+      "bytes": 1699,
+      "sha256": "7a4e9436b5f460efe640b1069f1dc74965d7dd36ec2945dc961eee7a170261cc"
+    },
+    {
+      "path": "comparison_compact36.csv",
+      "bytes": 7224,
+      "sha256": "c1fc41d836bd3bfa1a6aca9030b02afde4a2d73cc30b3e3510616df3c09e922c"
+    },
+    {
+      "path": "comparison_detail47.csv",
+      "bytes": 10259,
+      "sha256": "21f85f854e1bfb23dd480c6add7fc658c90ebfe030bb6a67f2dea52173b76153"
+    },
+    {
+      "path": "modified_idw_recomputed_scores.csv",
+      "bytes": 1273,
+      "sha256": "9cd70ec8d860c74c8e6780d7e43ac42019bf189f3a176d10da9779ba347f84c9"
+    },
+    {
+      "path": "PROTOCOL_REVIEW.md",
+      "bytes": 5876,
+      "sha256": "6fc76b89aec2a2430ac1a8dc88f3852aa05a5237657203464bd6037bc97f410b"
+    },
+    {
+      "path": "raw_recompute_audit.json",
+      "bytes": 17038,
+      "sha256": "cab4a71be32536a0cf163a557faac26c82b28fe508d64a7ffb336d6d9d65da5c"
+    },
+    {
+      "path": "raw_recomputed_long.csv",
+      "bytes": 45929,
+      "sha256": "291fd358169abcaf516e832f5785bd0dcea7c20734469e054dd5fbd6963ff5de"
+    },
+    {
+      "path": "raw_vs_canonical.csv",
+      "bytes": 54537,
+      "sha256": "36b60e0a3046b9c626faf7f05d2ab81c4f8096edda7c9b45cc6328b3a5e12e28"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10807,
+      "sha256": "c0c34dc6e5057d419c80fb1c2581a8339a885ec3ce51b7fdbdf98ff20fbada95"
+    },
+    {
+      "path": "SOURCE_ANALYSIS_MANIFEST.json",
+      "bytes": 3802,
+      "sha256": "a416c584c3f96e978e3b24a945ad8828d0147ebcaeff02e97d65d9ff4d9dae68"
+    },
+    {
+      "path": "TABLE_36.md",
+      "bytes": 3160,
+      "sha256": "f9ecdf15b7ba9beea313cdd4fad66ece809e087e1781a77f26f29e1cfbc64206"
+    },
+    {
+      "path": "TABLE_47.md",
+      "bytes": 3632,
+      "sha256": "6588246caa06d9a34e1d7d0ed3c7ab1df5562cfad67112e78185f946eece4858"
+    },
+    {
+      "path": "temporal_persistence_own_scores.csv",
+      "bytes": 1642,
+      "sha256": "eea59a59fb9228a3f020143eb1eb1490d2c1968054048337233797eb5e9de551"
+    },
+    {
+      "path": "validation_selected_representatives.csv",
+      "bytes": 1068,
+      "sha256": "088e78f4f5010dc52a7fe398e75489852e3f5a6b2194fd423488d0cd6a7079fe"
+    }
+  ]
+}

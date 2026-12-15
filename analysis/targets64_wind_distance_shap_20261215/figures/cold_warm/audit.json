@@ -1,0 +1,35 @@
+{
+  "status": "verified",
+  "font": "Arial",
+  "source_preserved": true,
+  "source_sha256": {
+    "profiles.csv": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902",
+    "upwind_downwind_contrasts.csv": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a"
+  },
+  "comparison": "2024 test, 64 held-out sites, site-equal mean absolute net domestic PM cell SHAP",
+  "pm_lags": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "wind_speed_min_ms": 1.5,
+  "wind_direction": "origin meteorological FROM; cell-centre relative bearings",
+  "seasons": {
+    "cold": "Nov-Mar, target timestamp",
+    "warm": "Apr-Oct, target timestamp"
+  },
+  "cold_is_not_winter": true,
+  "point_count": 16,
+  "ci": "Pointwise 95%; 1000 paired calendar-date 7-day block resamples",
+  "same_axis_limits": [
+    0,
+    1.65
+  ],
+  "panel_titles": [
+    "(a) Cold season",
+    "(b) Warm season"
+  ],
+  "overall_title": null,
+  "explanatory_notes_inside_plot": false
+}

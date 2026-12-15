@@ -1,0 +1,28 @@
+{
+  "status": "verified",
+  "font": "Arial",
+  "point_count": 32,
+  "hollow_points": 8,
+  "source_preserved": true,
+  "source_sha256": {
+    "profiles.csv": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902",
+    "upwind_downwind_contrasts.csv": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a"
+  },
+  "shared_axis_limits": [
+    -0.08,
+    0.67
+  ],
+  "headers": [
+    "(a) Cold season",
+    "(b) Warm season"
+  ],
+  "overall_title": null,
+  "explanatory_annotations_inside_plot": false,
+  "scope": "2024 test, 64 held-out sites, site-equal; domestic PM lags 0/1/3/6; origin wind speed >=1.5 m/s",
+  "seasons": {
+    "cold": "Nov-Mar at target time",
+    "warm": "Apr-Oct at target time"
+  },
+  "estimand": "Difference of mean absolute net SHAP: upwind minus downwind, not MAE difference",
+  "ci": "Pointwise 95%, 1000 paired calendar-date 7-day block bootstrap replicates"
+}

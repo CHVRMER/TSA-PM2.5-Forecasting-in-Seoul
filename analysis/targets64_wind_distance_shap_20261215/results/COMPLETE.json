@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "contract_id": "da2eb479cfc8629ff89abee576e37c3cf6e265ccbe11b25fff69075d7bb630d8",
+  "analysis_id": "e54f74205ddc09ac64e53e0dd49d5a04746442848ec84b45693242f9a9a2d98e",
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "n_sites": 64,
+  "rows": 700568,
+  "source_shap_recomputed": false,
+  "training_performed": false,
+  "checkpoints_built": 256,
+  "checkpoints_reused": 0,
+  "n_boot": 1000,
+  "elapsed_seconds": 56.88037529999565,
+  "completed_utc": "2026-12-15T01:46:00.819335+00:00",
+  "outputs": {
+    "cell_group_dictionary.csv": "c9b6dec6a9ce4c632d593ebfcb7248c508000dd147cfd01f4889beed87fc87dd",
+    "coverage.csv": "31ad6427d98c230f31b06a4177dbb1c1eb60b829e328088d6898cb5aaad4709a",
+    "profiles.csv": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902",
+    "season_contrasts_common_sites.csv": "1737cc9d3d18ab11dce5bc6c257c01dfe9d732857e6c5fb1aa2804fa92ab0a04",
+    "site_profiles.parquet": "397a3baffe1870149e942bdfe0eb6c223e12abfb7448cefa5d05a634139415d0",
+    "source_row_audit.csv": "054232a2f65bdf15bef57073d57778ec91f84de9d02ffdf62edbd71fe6a82c5d",
+    "upwind_downwind_contrasts.csv": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a",
+    "wind_relative_four_seasons_h0.svg": "b4576b705fa4cc8fdca447c8a43a4936b73ed5f4703867488a7e6eccf1241175",
+    "wind_relative_four_seasons_h12.svg": "f7efce96d9210e4c61b7109e218afaf34d31f6a11f66b583869a5f232a2b1fd1",
+    "wind_relative_four_seasons_h3.svg": "07b460b25a2b0c67d4de056504751927b787c41da46d59ad18263f7196b25e87",
+    "wind_relative_four_seasons_h6.svg": "1ef20de80416b37c3304ed6dd9ca5b188ef77a64f1fcf782283177f83bcfb922"
+  }
+}

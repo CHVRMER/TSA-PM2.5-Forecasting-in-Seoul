@@ -1,0 +1,514 @@
+[
+  {
+    "station_key": "KR:111274",
+    "station_name_ko": "강동구",
+    "station_name_en": "Gangdong-gu",
+    "province_ko": "서울",
+    "municipality_ko": "서울",
+    "province_municipality_en": "Seoul / Seoul"
+  },
+  {
+    "station_key": "KR:131114",
+    "station_name_ko": "영통동",
+    "station_name_en": "Yeongtong-dong",
+    "province_ko": "경기",
+    "municipality_ko": "수원시",
+    "province_municipality_en": "Gyeonggi / Suwon"
+  },
+  {
+    "station_key": "KR:831153",
+    "station_name_ko": "중2동",
+    "station_name_en": "Jung 2-dong",
+    "province_ko": "경기",
+    "municipality_ko": "부천시",
+    "province_municipality_en": "Gyeonggi / Bucheon"
+  },
+  {
+    "station_key": "KR:131117",
+    "station_name_ko": "고색동",
+    "station_name_en": "Gosaek-dong",
+    "province_ko": "경기",
+    "municipality_ko": "수원시",
+    "province_municipality_en": "Gyeonggi / Suwon"
+  },
+  {
+    "station_key": "KR:131472",
+    "station_name_ko": "고촌읍",
+    "station_name_en": "Gochon-eup",
+    "province_ko": "경기",
+    "municipality_ko": "김포시",
+    "province_municipality_en": "Gyeonggi / Gimpo"
+  },
+  {
+    "station_key": "KR:823632",
+    "station_name_ko": "숭의",
+    "station_name_en": "Sungui",
+    "province_ko": "인천",
+    "municipality_ko": "인천",
+    "province_municipality_en": "Incheon / Incheon"
+  },
+  {
+    "station_key": "KR:131392",
+    "station_name_ko": "경안동",
+    "station_name_en": "Gyeongan-dong",
+    "province_ko": "경기",
+    "municipality_ko": "광주시",
+    "province_municipality_en": "Gyeonggi / Gwangju"
+  },
+  {
+    "station_key": "KR:131416",
+    "station_name_ko": "이동읍",
+    "station_name_en": "Idong-eup",
+    "province_ko": "경기",
+    "municipality_ko": "용인시",
+    "province_municipality_en": "Gyeonggi / Yongin"
+  },
+  {
+    "station_key": "KR:131571",
+    "station_name_ko": "보산동",
+    "station_name_en": "Bosan-dong",
+    "province_ko": "경기",
+    "municipality_ko": "동두천시",
+    "province_municipality_en": "Gyeonggi / Dongducheon"
+  },
+  {
+    "station_key": "KR:131196",
+    "station_name_ko": "대부동",
+    "station_name_en": "Daebu-dong",
+    "province_ko": "경기",
+    "municipality_ko": "안산시",
+    "province_municipality_en": "Gyeonggi / Ansan"
+  },
+  {
+    "station_key": "KR:131341",
+    "station_name_ko": "비전동",
+    "station_name_en": "Bijeon-dong",
+    "province_ko": "경기",
+    "municipality_ko": "평택시",
+    "province_municipality_en": "Gyeonggi / Pyeongtaek"
+  },
+  {
+    "station_key": "KR:131343",
+    "station_name_ko": "평택항",
+    "station_name_en": "Pyeongtaek Port",
+    "province_ko": "경기",
+    "municipality_ko": "평택시",
+    "province_municipality_en": "Gyeonggi / Pyeongtaek"
+  },
+  {
+    "station_key": "KR:131601",
+    "station_name_ko": "연천",
+    "station_name_en": "Yeoncheon",
+    "province_ko": "경기",
+    "municipality_ko": "연천군",
+    "province_municipality_en": "Gyeonggi / Yeoncheon"
+  },
+  {
+    "station_key": "KR:131611",
+    "station_name_ko": "가평",
+    "station_name_en": "Gapyeong",
+    "province_ko": "경기",
+    "municipality_ko": "가평군",
+    "province_municipality_en": "Gyeonggi / Gapyeong"
+  },
+  {
+    "station_key": "KR:131612",
+    "station_name_ko": "설악면",
+    "station_name_en": "Seorak-myeon",
+    "province_ko": "경기",
+    "municipality_ko": "가평군",
+    "province_municipality_en": "Gyeonggi / Gapyeong"
+  },
+  {
+    "station_key": "KR:831481",
+    "station_name_ko": "석모리",
+    "station_name_en": "Seongmo-ri",
+    "province_ko": "인천",
+    "municipality_ko": "강화군",
+    "province_municipality_en": "Incheon / Ganghwa"
+  },
+  {
+    "station_key": "KR:525112",
+    "station_name_ko": "문평동",
+    "station_name_en": "Munpyeong-dong",
+    "province_ko": "대전",
+    "municipality_ko": "대전",
+    "province_municipality_en": "Daejeon / Daejeon"
+  },
+  {
+    "station_key": "KR:525171",
+    "station_name_ko": "정림동",
+    "station_name_en": "Jeongnim-dong",
+    "province_ko": "대전",
+    "municipality_ko": "대전",
+    "province_municipality_en": "Daejeon / Daejeon"
+  },
+  {
+    "station_key": "KR:533114",
+    "station_name_ko": "용담동",
+    "station_name_en": "Yongdam-dong",
+    "province_ko": "충북",
+    "municipality_ko": "청주시",
+    "province_municipality_en": "North Chungcheong / Cheongju"
+  },
+  {
+    "station_key": "KR:633463",
+    "station_name_ko": "소이면",
+    "station_name_en": "Soi-myeon",
+    "province_ko": "충북",
+    "municipality_ko": "음성군",
+    "province_municipality_en": "North Chungcheong / Eumseong"
+  },
+  {
+    "station_key": "KR:534424",
+    "station_name_ko": "성연면",
+    "station_name_en": "Seongyeon-myeon",
+    "province_ko": "충남",
+    "municipality_ko": "서산시",
+    "province_municipality_en": "South Chungcheong / Seosan"
+  },
+  {
+    "station_key": "KR:534433",
+    "station_name_ko": "송산면",
+    "station_name_en": "Songsan-myeon",
+    "province_ko": "충남",
+    "municipality_ko": "당진시",
+    "province_municipality_en": "South Chungcheong / Dangjin"
+  },
+  {
+    "station_key": "KR:534462",
+    "station_name_ko": "이원면",
+    "station_name_en": "Iwon-myeon",
+    "province_ko": "충남",
+    "municipality_ko": "태안군",
+    "province_municipality_en": "South Chungcheong / Taean"
+  },
+  {
+    "station_key": "KR:534491",
+    "station_name_ko": "홍성읍",
+    "station_name_en": "Hongseong-eup",
+    "province_ko": "충남",
+    "municipality_ko": "홍성군",
+    "province_municipality_en": "South Chungcheong / Hongseong"
+  },
+  {
+    "station_key": "KR:534501",
+    "station_name_ko": "금산읍",
+    "station_name_en": "Geumsan-eup",
+    "province_ko": "충남",
+    "municipality_ko": "금산군",
+    "province_municipality_en": "South Chungcheong / Geumsan"
+  },
+  {
+    "station_key": "KR:633131",
+    "station_name_ko": "장락동",
+    "station_name_en": "Jangnak-dong",
+    "province_ko": "충북",
+    "municipality_ko": "제천시",
+    "province_municipality_en": "North Chungcheong / Jecheon"
+  },
+  {
+    "station_key": "KR:534461",
+    "station_name_ko": "파도리",
+    "station_name_en": "Pado-ri",
+    "province_ko": "충남",
+    "municipality_ko": "태안군",
+    "province_municipality_en": "South Chungcheong / Taean"
+  },
+  {
+    "station_key": "KR:534463",
+    "station_name_ko": "태안읍",
+    "station_name_en": "Taean-eup",
+    "province_ko": "충남",
+    "municipality_ko": "태안군",
+    "province_municipality_en": "South Chungcheong / Taean"
+  },
+  {
+    "station_key": "KR:132991",
+    "station_name_ko": "철원(DMZ)",
+    "station_name_en": "Cheorwon (DMZ)",
+    "province_ko": "강원",
+    "municipality_ko": "철원군",
+    "province_municipality_en": "Gangwon / Cheorwon"
+  },
+  {
+    "station_key": "KR:632491",
+    "station_name_ko": "영월읍",
+    "station_name_en": "Yeongwol-eup",
+    "province_ko": "강원",
+    "municipality_ko": "영월군",
+    "province_municipality_en": "Gangwon / Yeongwol"
+  },
+  {
+    "station_key": "KR:632511",
+    "station_name_ko": "황지동",
+    "station_name_en": "Hwangji-dong",
+    "province_ko": "강원",
+    "municipality_ko": "태백시",
+    "province_municipality_en": "Gangwon / Taebaek"
+  },
+  {
+    "station_key": "KR:632132",
+    "station_name_ko": "옥천동",
+    "station_name_en": "Okcheon-dong",
+    "province_ko": "강원",
+    "municipality_ko": "강릉시",
+    "province_municipality_en": "Gangwon / Gangneung"
+  },
+  {
+    "station_key": "KR:632161",
+    "station_name_ko": "남양동",
+    "station_name_en": "Namyang-dong",
+    "province_ko": "강원",
+    "municipality_ko": "삼척시",
+    "province_municipality_en": "Gangwon / Samcheok"
+  },
+  {
+    "station_key": "KR:632441",
+    "station_name_ko": "상리",
+    "station_name_en": "Sang-ri",
+    "province_ko": "강원",
+    "municipality_ko": "고성군",
+    "province_municipality_en": "Gangwon / Goseong"
+  },
+  {
+    "station_key": "KR:324148",
+    "station_name_ko": "평동",
+    "station_name_en": "Pyeong-dong",
+    "province_ko": "광주",
+    "municipality_ko": "광주",
+    "province_municipality_en": "Gwangju / Gwangju"
+  },
+  {
+    "station_key": "KR:336452",
+    "station_name_ko": "화순읍",
+    "station_name_en": "Hwasun-eup",
+    "province_ko": "전남",
+    "municipality_ko": "화순군",
+    "province_municipality_en": "South Jeolla / Hwasun"
+  },
+  {
+    "station_key": "KR:735117",
+    "station_name_ko": "혁신동",
+    "station_name_en": "Hyeoksin-dong",
+    "province_ko": "전북",
+    "municipality_ko": "전주시",
+    "province_municipality_en": "North Jeolla / Jeonju"
+  },
+  {
+    "station_key": "KR:336223",
+    "station_name_ko": "삼일동",
+    "station_name_en": "Samil-dong",
+    "province_ko": "전남",
+    "municipality_ko": "여수시",
+    "province_municipality_en": "South Jeolla / Yeosu"
+  },
+  {
+    "station_key": "KR:735124",
+    "station_name_ko": "옥산면",
+    "station_name_en": "Oksan-myeon",
+    "province_ko": "전북",
+    "municipality_ko": "군산시",
+    "province_municipality_en": "North Jeolla / Gunsan"
+  },
+  {
+    "station_key": "KR:735181",
+    "station_name_ko": "요촌동",
+    "station_name_en": "Yochon-dong",
+    "province_ko": "전북",
+    "municipality_ko": "김제시",
+    "province_municipality_en": "North Jeolla / Gimje"
+  },
+  {
+    "station_key": "KR:336471",
+    "station_name_ko": "장흥읍",
+    "station_name_en": "Jangheung-eup",
+    "province_ko": "전남",
+    "municipality_ko": "장흥군",
+    "province_municipality_en": "South Jeolla / Jangheung"
+  },
+  {
+    "station_key": "KR:735131",
+    "station_name_ko": "삼기면",
+    "station_name_en": "Samgi-myeon",
+    "province_ko": "전북",
+    "municipality_ko": "익산시",
+    "province_municipality_en": "North Jeolla / Iksan"
+  },
+  {
+    "station_key": "KR:735151",
+    "station_name_ko": "죽항동",
+    "station_name_en": "Jukhang-dong",
+    "province_ko": "전북",
+    "municipality_ko": "남원시",
+    "province_municipality_en": "North Jeolla / Namwon"
+  },
+  {
+    "station_key": "KR:336461",
+    "station_name_ko": "영광읍",
+    "station_name_en": "Yeonggwang-eup",
+    "province_ko": "전남",
+    "municipality_ko": "영광군",
+    "province_municipality_en": "South Jeolla / Yeonggwang"
+  },
+  {
+    "station_key": "KR:336481",
+    "station_name_ko": "진도읍",
+    "station_name_en": "Jindo-eup",
+    "province_ko": "전남",
+    "municipality_ko": "진도군",
+    "province_municipality_en": "South Jeolla / Jindo"
+  },
+  {
+    "station_key": "KR:336491",
+    "station_name_ko": "신지면",
+    "station_name_en": "Sinji-myeon",
+    "province_ko": "전남",
+    "municipality_ko": "완도군",
+    "province_municipality_en": "South Jeolla / Wando"
+  },
+  {
+    "station_key": "KR:238182",
+    "station_name_ko": "삼방동",
+    "station_name_en": "Sambang-dong",
+    "province_ko": "경남",
+    "municipality_ko": "김해시",
+    "province_municipality_en": "South Gyeongsang / Gimhae"
+  },
+  {
+    "station_key": "KR:238377",
+    "station_name_ko": "웅촌면",
+    "station_name_en": "Ungchon-myeon",
+    "province_ko": "울산",
+    "municipality_ko": "울산",
+    "province_municipality_en": "Ulsan / Ulsan"
+  },
+  {
+    "station_key": "KR:422141",
+    "station_name_ko": "대명동",
+    "station_name_en": "Daemyeong-dong",
+    "province_ko": "대구",
+    "municipality_ko": "대구",
+    "province_municipality_en": "Daegu / Daegu"
+  },
+  {
+    "station_key": "KR:221212",
+    "station_name_ko": "녹산동",
+    "station_name_en": "Noksan-dong",
+    "province_ko": "부산",
+    "municipality_ko": "부산",
+    "province_municipality_en": "Busan / Busan"
+  },
+  {
+    "station_key": "KR:221253",
+    "station_name_ko": "회동동",
+    "station_name_en": "Hoedong-dong",
+    "province_ko": "부산",
+    "municipality_ko": "부산",
+    "province_municipality_en": "Busan / Busan"
+  },
+  {
+    "station_key": "KR:238124",
+    "station_name_ko": "야음동",
+    "station_name_en": "Yaeum-dong",
+    "province_ko": "울산",
+    "municipality_ko": "울산",
+    "province_municipality_en": "Ulsan / Ulsan"
+  },
+  {
+    "station_key": "KR:238441",
+    "station_name_ko": "가야읍",
+    "station_name_en": "Gaya-eup",
+    "province_ko": "경남",
+    "municipality_ko": "함안군",
+    "province_municipality_en": "South Gyeongsang / Haman"
+  },
+  {
+    "station_key": "KR:437123",
+    "station_name_ko": "보덕동",
+    "station_name_en": "Bodeok-dong",
+    "province_ko": "경북",
+    "municipality_ko": "경주시",
+    "province_municipality_en": "North Gyeongsang / Gyeongju"
+  },
+  {
+    "station_key": "KR:437156",
+    "station_name_ko": "진미동",
+    "station_name_en": "Jinmi-dong",
+    "province_ko": "경북",
+    "municipality_ko": "구미시",
+    "province_municipality_en": "North Gyeongsang / Gumi"
+  },
+  {
+    "station_key": "KR:238120",
+    "station_name_ko": "대송동",
+    "station_name_en": "Daesong-dong",
+    "province_ko": "울산",
+    "municipality_ko": "울산",
+    "province_municipality_en": "Ulsan / Ulsan"
+  },
+  {
+    "station_key": "KR:238142",
+    "station_name_ko": "웅남동",
+    "station_name_en": "Ungnam-dong",
+    "province_ko": "경남",
+    "municipality_ko": "창원시",
+    "province_municipality_en": "South Gyeongsang / Changwon"
+  },
+  {
+    "station_key": "KR:437117",
+    "station_name_ko": "송도동",
+    "station_name_en": "Songdo-dong",
+    "province_ko": "경북",
+    "municipality_ko": "포항시",
+    "province_municipality_en": "North Gyeongsang / Pohang"
+  },
+  {
+    "station_key": "KR:238451",
+    "station_name_ko": "함양읍",
+    "station_name_en": "Hamyang-eup",
+    "province_ko": "경남",
+    "municipality_ko": "함양군",
+    "province_municipality_en": "South Gyeongsang / Hamyang"
+  },
+  {
+    "station_key": "KR:437131",
+    "station_name_ko": "평화남산동",
+    "station_name_en": "Pyeonghwanamsan-dong",
+    "province_ko": "경북",
+    "municipality_ko": "김천시",
+    "province_municipality_en": "North Gyeongsang / Gimcheon"
+  },
+  {
+    "station_key": "KR:437591",
+    "station_name_ko": "화양읍",
+    "station_name_en": "Hwayang-eup",
+    "province_ko": "경북",
+    "municipality_ko": "청도군",
+    "province_municipality_en": "North Gyeongsang / Cheongdo"
+  },
+  {
+    "station_key": "KR:437202",
+    "station_name_ko": "강구면",
+    "station_name_en": "Ganggu-myeon",
+    "province_ko": "경북",
+    "municipality_ko": "영덕군",
+    "province_municipality_en": "North Gyeongsang / Yeongdeok"
+  },
+  {
+    "station_key": "KR:339122",
+    "station_name_ko": "성산읍",
+    "station_name_en": "Seongsan-eup",
+    "province_ko": "제주",
+    "municipality_ko": "서귀포시",
+    "province_municipality_en": "Jeju / Seogwipo"
+  },
+  {
+    "station_key": "KR:339312",
+    "station_name_ko": "고산리",
+    "station_name_en": "Gosan-ri",
+    "province_ko": "제주",
+    "municipality_ko": "제주시",
+    "province_municipality_en": "Jeju / Jeju"
+  }
+]

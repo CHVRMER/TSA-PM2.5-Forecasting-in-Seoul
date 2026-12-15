@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "unit_tests": 6,
+  "real_data_pilot_sites": 4,
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "rows": 39888,
+  "n_boot": 1000,
+  "pilot_seconds": 6.100487900010194,
+  "independent_comparisons": 96,
+  "independent_max_abs_difference": 6.661338147750939e-16,
+  "completed_analysis_reuse": "passed",
+  "interrupted_analysis_resume_reused_chunks": 16,
+  "interrupted_analysis_resume_built_chunks": 0,
+  "svg_xml_parse": "passed",
+  "full_analysis_executed": false,
+  "training_performed": false,
+  "source_files_changed": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "markdown_links_checked": 53,
+  "python_syntax_files": 12,
+  "wind_unit_tests_passed": 6,
+  "wind_unit_test_scope": "synthetic mapping/grouping/bootstrap and season/time boundary checks",
+  "original_complete_output_hashes_verified": 11,
+  "source_inputs_rehashed": 5,
+  "local_service_and_deployment_changes": false,
+  "new_training_or_shap_computation": false,
+  "note": "Original execution manifests retained byte-for-byte; this is a publication check."
+}

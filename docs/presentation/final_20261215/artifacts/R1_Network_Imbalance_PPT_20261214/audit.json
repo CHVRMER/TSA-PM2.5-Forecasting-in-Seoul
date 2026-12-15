@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "source_sha256": {
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\network_imbalance\\tables\\annual_key_findings.csv": "59304cd5573208b040b3b89e248c800d91581c24935d1aa002be1dd3b7694de3",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\network_imbalance\\audits\\annual_contrasts_verified.csv": "bbc82da6dde1aa20aa542da6d1eddc95e25feb8042a33bee8d488958f9cc8681",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\network_imbalance\\audits\\annual_own_scores_verified.csv": "48d45d641e3d01115a043e7ea45ab013c769d154f477de7e384e08b06d0d0e23",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\network_imbalance\\diagnostics\\source_counts_station_mean.csv": "fbe00823453ba56d9d734bffb752a98a6ecfec8df8814d65d2c2f4c2a12fc5c0",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\network_imbalance\\tables\\analysis_manifest.json": "ce9e6790c20570faacae2f9252cad0c0a628a41ea79c9649ff931f9ba8617f35"
+  },
+  "original_files_unchanged": true,
+  "year": 2024,
+  "targets": 64,
+  "seed": 11,
+  "font": "Helvetica",
+  "font_sha256": "47e28fd64523d128dd0b14ea3aaf8d3ecfdf75e05e339ef6752f61c812b3edaa",
+  "summary_h": 6,
+  "summary_n_common": 175126,
+  "input_means": {
+    "R": 32.46868596311475,
+    "S": 23.64426442964481,
+    "P": 14.924879397199454
+  },
+  "interaction_points": 8,
+  "intervals": "paired date-block pointwise 95% CI; 1,000 replicates",
+  "no_chart_titles": true,
+  "no_explanatory_notes_in_images": true,
+  "new_training": false,
+  "palette_rgb": {
+    "Reduced": [
+      68,
+      114,
+      194
+    ],
+    "Pooled": [
+      205,
+      59,
+      59
+    ]
+  },
+  "h6_reduced_with_china_mae_change_pct": 1.313564789157029
+}

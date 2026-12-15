@@ -1,0 +1,38 @@
+{
+  "font": "Arial",
+  "annotation_font_size_pt": 20,
+  "annotation_weight": "bold",
+  "values_checked": 56,
+  "all_shown_values_match_reference": true,
+  "colour_map": "RdBu",
+  "colour_limit": 13.97,
+  "reference_colour_mean_squared_error": 0.4226190476190476,
+  "cold_months": [
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "warm_months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "season_definition": "target time t+h",
+  "title_month_labels_shown": true,
+  "reference_sha256": "a557f206610d6f9a2f5d8ac6ea0fd8d9b891f4434ed376204531ff3a8b47d212",
+  "sources": {
+    "region_season_h_scores.csv": "d5c3b8ae2d41d1bdefc836c00164cc91cdbf61613653f660cf91095d255fded6",
+    "all64_season_h_scores.csv": "d4cabb80fc07ec3da8eae03b2f67dee474d58bf4ee75e7c1efcded7700600f0a"
+  },
+  "font_sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404",
+  "outputs": [
+    "region_season_Arial_20pt.png",
+    "region_season_Arial_20pt.svg"
+  ]
+}

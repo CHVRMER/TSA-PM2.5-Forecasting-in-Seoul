@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="370" viewBox="0 0 1360 370">
+<rect width="1360" height="370" fill="white"/>
+<g font-family="Arial" fill="#20364f">
+<text x="275" y="26" text-anchor="middle" font-size="20">Spring</text>
+<text x="143" y="80" text-anchor="end" font-size="18">Upwind</text>
+<rect x="155" y="45" width="60" height="56" fill="#f3f6fb" stroke="white" stroke-width="2"/>
+<text x="185" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.08</text>
+<rect x="215" y="45" width="60" height="56" fill="#ccd9ef" stroke="white" stroke-width="2"/>
+<text x="245" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="275" y="45" width="60" height="56" fill="#6f93d0" stroke="white" stroke-width="2"/>
+<text x="305" y="80" text-anchor="middle" font-size="20" fill="white">0.95</text>
+<rect x="335" y="45" width="60" height="56" fill="#6187cb" stroke="white" stroke-width="2"/>
+<text x="365" y="80" text-anchor="middle" font-size="20" fill="white">1.05</text>
+<text x="143" y="136" text-anchor="end" font-size="18">Crosswind R</text>
+<rect x="155" y="101" width="60" height="56" fill="#f3f6fb" stroke="white" stroke-width="2"/>
+<text x="185" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.08</text>
+<rect x="215" y="101" width="60" height="56" fill="#ccd9ee" stroke="white" stroke-width="2"/>
+<text x="245" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="275" y="101" width="60" height="56" fill="#6f93d0" stroke="white" stroke-width="2"/>
+<text x="305" y="136" text-anchor="middle" font-size="20" fill="white">0.95</text>
+<rect x="335" y="101" width="60" height="56" fill="#81a0d6" stroke="white" stroke-width="2"/>
+<text x="365" y="136" text-anchor="middle" font-size="20" fill="white">0.83</text>
+<text x="143" y="192" text-anchor="end" font-size="18">Downwind</text>
+<rect x="155" y="157" width="60" height="56" fill="#f5f7fc" stroke="white" stroke-width="2"/>
+<text x="185" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.07</text>
+<rect x="215" y="157" width="60" height="56" fill="#d1ddf0" stroke="white" stroke-width="2"/>
+<text x="245" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.30</text>
+<rect x="275" y="157" width="60" height="56" fill="#91acdb" stroke="white" stroke-width="2"/>
+<text x="305" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.73</text>
+<rect x="335" y="157" width="60" height="56" fill="#96afdd" stroke="white" stroke-width="2"/>
+<text x="365" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.70</text>
+<text x="143" y="248" text-anchor="end" font-size="18">Crosswind L</text>
+<rect x="155" y="213" width="60" height="56" fill="#f6f8fc" stroke="white" stroke-width="2"/>
+<text x="185" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="215" y="213" width="60" height="56" fill="#cad7ee" stroke="white" stroke-width="2"/>
+<text x="245" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.35</text>
+<rect x="275" y="213" width="60" height="56" fill="#7396d1" stroke="white" stroke-width="2"/>
+<text x="305" y="248" text-anchor="middle" font-size="20" fill="white">0.93</text>
+<rect x="335" y="213" width="60" height="56" fill="#87a4d8" stroke="white" stroke-width="2"/>
+<text x="365" y="248" text-anchor="middle" font-size="20" fill="white">0.80</text>
+<text x="185" y="290" text-anchor="middle" font-size="16">0-5</text>
+<text x="245" y="290" text-anchor="middle" font-size="16">5-15</text>
+<text x="305" y="290" text-anchor="middle" font-size="16">15-30</text>
+<text x="365" y="290" text-anchor="middle" font-size="16">30-50</text>
+<text x="275" y="315" text-anchor="middle" font-size="17">Distance (km)</text>
+<text x="565" y="26" text-anchor="middle" font-size="20">Summer</text>
+<rect x="445" y="45" width="60" height="56" fill="#f5f7fc" stroke="white" stroke-width="2"/>
+<text x="475" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.07</text>
+<rect x="505" y="45" width="60" height="56" fill="#cbd8ee" stroke="white" stroke-width="2"/>
+<text x="535" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="565" y="45" width="60" height="56" fill="#7093d0" stroke="white" stroke-width="2"/>
+<text x="595" y="80" text-anchor="middle" font-size="20" fill="white">0.95</text>
+<rect x="625" y="45" width="60" height="56" fill="#6d91cf" stroke="white" stroke-width="2"/>
+<text x="655" y="80" text-anchor="middle" font-size="20" fill="white">0.97</text>
+<rect x="445" y="101" width="60" height="56" fill="#f4f7fb" stroke="white" stroke-width="2"/>
+<text x="475" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.07</text>
+<rect x="505" y="101" width="60" height="56" fill="#ccd9ee" stroke="white" stroke-width="2"/>
+<text x="535" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="565" y="101" width="60" height="56" fill="#5b83c9" stroke="white" stroke-width="2"/>
+<text x="595" y="136" text-anchor="middle" font-size="20" fill="white">1.09</text>
+<rect x="625" y="101" width="60" height="56" fill="#83a2d7" stroke="white" stroke-width="2"/>
+<text x="655" y="136" text-anchor="middle" font-size="20" fill="white">0.82</text>
+<rect x="445" y="157" width="60" height="56" fill="#f6f8fc" stroke="white" stroke-width="2"/>
+<text x="475" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="505" y="157" width="60" height="56" fill="#d2ddf0" stroke="white" stroke-width="2"/>
+<text x="535" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.30</text>
+<rect x="565" y="157" width="60" height="56" fill="#86a4d8" stroke="white" stroke-width="2"/>
+<text x="595" y="192" text-anchor="middle" font-size="20" fill="white">0.80</text>
+<rect x="625" y="157" width="60" height="56" fill="#94aedc" stroke="white" stroke-width="2"/>
+<text x="655" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.71</text>
+<rect x="445" y="213" width="60" height="56" fill="#f7f9fc" stroke="white" stroke-width="2"/>
+<text x="475" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.05</text>
+<rect x="505" y="213" width="60" height="56" fill="#c4d3ec" stroke="white" stroke-width="2"/>
+<text x="535" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.39</text>
+<rect x="565" y="213" width="60" height="56" fill="#799ad3" stroke="white" stroke-width="2"/>
+<text x="595" y="248" text-anchor="middle" font-size="20" fill="white">0.89</text>
+<rect x="625" y="213" width="60" height="56" fill="#93aedc" stroke="white" stroke-width="2"/>
+<text x="655" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.71</text>
+<text x="475" y="290" text-anchor="middle" font-size="16">0-5</text>
+<text x="535" y="290" text-anchor="middle" font-size="16">5-15</text>
+<text x="595" y="290" text-anchor="middle" font-size="16">15-30</text>
+<text x="655" y="290" text-anchor="middle" font-size="16">30-50</text>
+<text x="565" y="315" text-anchor="middle" font-size="17">Distance (km)</text>
+<text x="855" y="26" text-anchor="middle" font-size="20">Autumn</text>
+<rect x="735" y="45" width="60" height="56" fill="#f5f8fc" stroke="white" stroke-width="2"/>
+<text x="765" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="795" y="45" width="60" height="56" fill="#ccd8ee" stroke="white" stroke-width="2"/>
+<text x="825" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="855" y="45" width="60" height="56" fill="#6c90cf" stroke="white" stroke-width="2"/>
+<text x="885" y="80" text-anchor="middle" font-size="20" fill="white">0.98</text>
+<rect x="915" y="45" width="60" height="56" fill="#7194d1" stroke="white" stroke-width="2"/>
+<text x="945" y="80" text-anchor="middle" font-size="20" fill="white">0.94</text>
+<rect x="735" y="101" width="60" height="56" fill="#f6f9fc" stroke="white" stroke-width="2"/>
+<text x="765" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="795" y="101" width="60" height="56" fill="#c7d5ed" stroke="white" stroke-width="2"/>
+<text x="825" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.37</text>
+<rect x="855" y="101" width="60" height="56" fill="#6c90cf" stroke="white" stroke-width="2"/>
+<text x="885" y="136" text-anchor="middle" font-size="20" fill="white">0.97</text>
+<rect x="915" y="101" width="60" height="56" fill="#90acdb" stroke="white" stroke-width="2"/>
+<text x="945" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.73</text>
+<rect x="735" y="157" width="60" height="56" fill="#f6f8fc" stroke="white" stroke-width="2"/>
+<text x="765" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="795" y="157" width="60" height="56" fill="#cfdbef" stroke="white" stroke-width="2"/>
+<text x="825" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.32</text>
+<rect x="855" y="157" width="60" height="56" fill="#81a0d6" stroke="white" stroke-width="2"/>
+<text x="885" y="192" text-anchor="middle" font-size="20" fill="white">0.84</text>
+<rect x="915" y="157" width="60" height="56" fill="#90abdb" stroke="white" stroke-width="2"/>
+<text x="945" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.74</text>
+<rect x="735" y="213" width="60" height="56" fill="#f6f8fc" stroke="white" stroke-width="2"/>
+<text x="765" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.06</text>
+<rect x="795" y="213" width="60" height="56" fill="#cbd8ee" stroke="white" stroke-width="2"/>
+<text x="825" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.34</text>
+<rect x="855" y="213" width="60" height="56" fill="#5881c8" stroke="white" stroke-width="2"/>
+<text x="885" y="248" text-anchor="middle" font-size="20" fill="white">1.11</text>
+<rect x="915" y="213" width="60" height="56" fill="#7e9dd5" stroke="white" stroke-width="2"/>
+<text x="945" y="248" text-anchor="middle" font-size="20" fill="white">0.86</text>
+<text x="765" y="290" text-anchor="middle" font-size="16">0-5</text>
+<text x="825" y="290" text-anchor="middle" font-size="16">5-15</text>
+<text x="885" y="290" text-anchor="middle" font-size="16">15-30</text>
+<text x="945" y="290" text-anchor="middle" font-size="16">30-50</text>
+<text x="855" y="315" text-anchor="middle" font-size="17">Distance (km)</text>
+<text x="1145" y="26" text-anchor="middle" font-size="20">Winter</text>
+<rect x="1025" y="45" width="60" height="56" fill="#f2f5fb" stroke="white" stroke-width="2"/>
+<text x="1055" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.09</text>
+<rect x="1085" y="45" width="60" height="56" fill="#c8d6ed" stroke="white" stroke-width="2"/>
+<text x="1115" y="80" text-anchor="middle" font-size="20" fill="#20364f">0.36</text>
+<rect x="1145" y="45" width="60" height="56" fill="#4a77c4" stroke="white" stroke-width="2"/>
+<text x="1175" y="80" text-anchor="middle" font-size="20" fill="white">1.20</text>
+<rect x="1205" y="45" width="60" height="56" fill="#4472c2" stroke="white" stroke-width="2"/>
+<text x="1235" y="80" text-anchor="middle" font-size="20" fill="white">1.24</text>
+<rect x="1025" y="101" width="60" height="56" fill="#f4f7fb" stroke="white" stroke-width="2"/>
+<text x="1055" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.07</text>
+<rect x="1085" y="101" width="60" height="56" fill="#c8d6ed" stroke="white" stroke-width="2"/>
+<text x="1115" y="136" text-anchor="middle" font-size="20" fill="#20364f">0.36</text>
+<rect x="1145" y="101" width="60" height="56" fill="#688dce" stroke="white" stroke-width="2"/>
+<text x="1175" y="136" text-anchor="middle" font-size="20" fill="white">1.00</text>
+<rect x="1205" y="101" width="60" height="56" fill="#7b9bd4" stroke="white" stroke-width="2"/>
+<text x="1235" y="136" text-anchor="middle" font-size="20" fill="white">0.88</text>
+<rect x="1025" y="157" width="60" height="56" fill="#f5f7fc" stroke="white" stroke-width="2"/>
+<text x="1055" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.07</text>
+<rect x="1085" y="157" width="60" height="56" fill="#cad7ee" stroke="white" stroke-width="2"/>
+<text x="1115" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.35</text>
+<rect x="1145" y="157" width="60" height="56" fill="#88a5d8" stroke="white" stroke-width="2"/>
+<text x="1175" y="192" text-anchor="middle" font-size="20" fill="white">0.79</text>
+<rect x="1205" y="157" width="60" height="56" fill="#91acdb" stroke="white" stroke-width="2"/>
+<text x="1235" y="192" text-anchor="middle" font-size="20" fill="#20364f">0.73</text>
+<rect x="1025" y="213" width="60" height="56" fill="#f4f6fb" stroke="white" stroke-width="2"/>
+<text x="1055" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.08</text>
+<rect x="1085" y="213" width="60" height="56" fill="#c8d5ed" stroke="white" stroke-width="2"/>
+<text x="1115" y="248" text-anchor="middle" font-size="20" fill="#20364f">0.37</text>
+<rect x="1145" y="213" width="60" height="56" fill="#537ec7" stroke="white" stroke-width="2"/>
+<text x="1175" y="248" text-anchor="middle" font-size="20" fill="white">1.14</text>
+<rect x="1205" y="213" width="60" height="56" fill="#6c90cf" stroke="white" stroke-width="2"/>
+<text x="1235" y="248" text-anchor="middle" font-size="20" fill="white">0.97</text>
+<text x="1055" y="290" text-anchor="middle" font-size="16">0-5</text>
+<text x="1115" y="290" text-anchor="middle" font-size="16">5-15</text>
+<text x="1175" y="290" text-anchor="middle" font-size="16">15-30</text>
+<text x="1235" y="290" text-anchor="middle" font-size="16">30-50</text>
+<text x="1145" y="315" text-anchor="middle" font-size="17">Distance (km)</text>
+<rect x="455" y="340" width="4.1" height="12" fill="#ffffff"/>
+<rect x="459" y="340" width="4.1" height="12" fill="#fdfefe"/>
+<rect x="463" y="340" width="4.1" height="12" fill="#fbfcfe"/>
+<rect x="467" y="340" width="4.1" height="12" fill="#f9fbfd"/>
+<rect x="471" y="340" width="4.1" height="12" fill="#f8f9fd"/>
+<rect x="475" y="340" width="4.1" height="12" fill="#f6f8fc"/>
+<rect x="479" y="340" width="4.1" height="12" fill="#f4f7fb"/>
+<rect x="483" y="340" width="4.1" height="12" fill="#f2f5fb"/>
+<rect x="487" y="340" width="4.1" height="12" fill="#f0f4fa"/>
+<rect x="491" y="340" width="4.1" height="12" fill="#eef2fa"/>
+<rect x="495" y="340" width="4.1" height="12" fill="#ecf1f9"/>
+<rect x="499" y="340" width="4.1" height="12" fill="#eaeff8"/>
+<rect x="503" y="340" width="4.1" height="12" fill="#e9eef8"/>
+<rect x="507" y="340" width="4.1" height="12" fill="#e7edf7"/>
+<rect x="511" y="340" width="4.1" height="12" fill="#e5ebf6"/>
+<rect x="515" y="340" width="4.1" height="12" fill="#e3eaf6"/>
+<rect x="519" y="340" width="4.1" height="12" fill="#e1e8f5"/>
+<rect x="523" y="340" width="4.1" height="12" fill="#dfe7f5"/>
+<rect x="527" y="340" width="4.1" height="12" fill="#dde6f4"/>
+<rect x="531" y="340" width="4.1" height="12" fill="#dbe4f3"/>
+<rect x="535" y="340" width="4.1" height="12" fill="#dae3f3"/>
+<rect x="539" y="340" width="4.1" height="12" fill="#d8e1f2"/>
+<rect x="543" y="340" width="4.1" height="12" fill="#d6e0f2"/>
+<rect x="547" y="340" width="4.1" height="12" fill="#d4dff1"/>
+<rect x="551" y="340" width="4.1" height="12" fill="#d2ddf0"/>
+<rect x="555" y="340" width="4.1" height="12" fill="#d0dcf0"/>
+<rect x="559" y="340" width="4.1" height="12" fill="#cedaef"/>
+<rect x="563" y="340" width="4.1" height="12" fill="#cdd9ef"/>
+<rect x="567" y="340" width="4.1" height="12" fill="#cbd8ee"/>
+<rect x="571" y="340" width="4.1" height="12" fill="#c9d6ed"/>
+<rect x="575" y="340" width="4.1" height="12" fill="#c7d5ed"/>
+<rect x="579" y="340" width="4.1" height="12" fill="#c5d3ec"/>
+<rect x="583" y="340" width="4.1" height="12" fill="#c3d2eb"/>
+<rect x="587" y="340" width="4.1" height="12" fill="#c1d0eb"/>
+<rect x="591" y="340" width="4.1" height="12" fill="#bfcfea"/>
+<rect x="595" y="340" width="4.1" height="12" fill="#beceea"/>
+<rect x="599" y="340" width="4.1" height="12" fill="#bccce9"/>
+<rect x="603" y="340" width="4.1" height="12" fill="#bacbe8"/>
+<rect x="607" y="340" width="4.1" height="12" fill="#b8c9e8"/>
+<rect x="611" y="340" width="4.1" height="12" fill="#b6c8e7"/>
+<rect x="615" y="340" width="4.1" height="12" fill="#b4c7e7"/>
+<rect x="619" y="340" width="4.1" height="12" fill="#b2c5e6"/>
+<rect x="623" y="340" width="4.1" height="12" fill="#b0c4e5"/>
+<rect x="627" y="340" width="4.1" height="12" fill="#afc2e5"/>
+<rect x="631" y="340" width="4.1" height="12" fill="#adc1e4"/>
+<rect x="635" y="340" width="4.1" height="12" fill="#abc0e4"/>
+<rect x="639" y="340" width="4.1" height="12" fill="#a9bee3"/>
+<rect x="643" y="340" width="4.1" height="12" fill="#a7bde2"/>
+<rect x="647" y="340" width="4.1" height="12" fill="#a5bbe2"/>
+<rect x="651" y="340" width="4.1" height="12" fill="#a3bae1"/>
+<rect x="655" y="340" width="4.1" height="12" fill="#a2b8e0"/>
+<rect x="659" y="340" width="4.1" height="12" fill="#a0b7e0"/>
+<rect x="663" y="340" width="4.1" height="12" fill="#9eb6df"/>
+<rect x="667" y="340" width="4.1" height="12" fill="#9cb4df"/>
+<rect x="671" y="340" width="4.1" height="12" fill="#9ab3de"/>
+<rect x="675" y="340" width="4.1" height="12" fill="#98b1dd"/>
+<rect x="679" y="340" width="4.1" height="12" fill="#96b0dd"/>
+<rect x="683" y="340" width="4.1" height="12" fill="#94afdc"/>
+<rect x="687" y="340" width="4.1" height="12" fill="#93addc"/>
+<rect x="691" y="340" width="4.1" height="12" fill="#91acdb"/>
+<rect x="695" y="340" width="4.1" height="12" fill="#8faada"/>
+<rect x="699" y="340" width="4.1" height="12" fill="#8da9da"/>
+<rect x="703" y="340" width="4.1" height="12" fill="#8ba8d9"/>
+<rect x="707" y="340" width="4.1" height="12" fill="#89a6d9"/>
+<rect x="711" y="340" width="4.1" height="12" fill="#87a5d8"/>
+<rect x="715" y="340" width="4.1" height="12" fill="#85a3d7"/>
+<rect x="719" y="340" width="4.1" height="12" fill="#84a2d7"/>
+<rect x="723" y="340" width="4.1" height="12" fill="#82a1d6"/>
+<rect x="727" y="340" width="4.1" height="12" fill="#809fd6"/>
+<rect x="731" y="340" width="4.1" height="12" fill="#7e9ed5"/>
+<rect x="735" y="340" width="4.1" height="12" fill="#7c9cd4"/>
+<rect x="739" y="340" width="4.1" height="12" fill="#7a9bd4"/>
+<rect x="743" y="340" width="4.1" height="12" fill="#7899d3"/>
+<rect x="747" y="340" width="4.1" height="12" fill="#7698d2"/>
+<rect x="751" y="340" width="4.1" height="12" fill="#7597d2"/>
+<rect x="755" y="340" width="4.1" height="12" fill="#7395d1"/>
+<rect x="759" y="340" width="4.1" height="12" fill="#7194d1"/>
+<rect x="763" y="340" width="4.1" height="12" fill="#6f92d0"/>
+<rect x="767" y="340" width="4.1" height="12" fill="#6d91cf"/>
+<rect x="771" y="340" width="4.1" height="12" fill="#6b90cf"/>
+<rect x="775" y="340" width="4.1" height="12" fill="#698ece"/>
+<rect x="779" y="340" width="4.1" height="12" fill="#688dce"/>
+<rect x="783" y="340" width="4.1" height="12" fill="#668bcd"/>
+<rect x="787" y="340" width="4.1" height="12" fill="#648acc"/>
+<rect x="791" y="340" width="4.1" height="12" fill="#6289cc"/>
+<rect x="795" y="340" width="4.1" height="12" fill="#6087cb"/>
+<rect x="799" y="340" width="4.1" height="12" fill="#5e86cb"/>
+<rect x="803" y="340" width="4.1" height="12" fill="#5c84ca"/>
+<rect x="807" y="340" width="4.1" height="12" fill="#5a83c9"/>
+<rect x="811" y="340" width="4.1" height="12" fill="#5982c9"/>
+<rect x="815" y="340" width="4.1" height="12" fill="#5780c8"/>
+<rect x="819" y="340" width="4.1" height="12" fill="#557fc7"/>
+<rect x="823" y="340" width="4.1" height="12" fill="#537dc7"/>
+<rect x="827" y="340" width="4.1" height="12" fill="#517cc6"/>
+<rect x="831" y="340" width="4.1" height="12" fill="#4f7ac6"/>
+<rect x="835" y="340" width="4.1" height="12" fill="#4d79c5"/>
+<rect x="839" y="340" width="4.1" height="12" fill="#4b78c4"/>
+<rect x="843" y="340" width="4.1" height="12" fill="#4a76c4"/>
+<rect x="847" y="340" width="4.1" height="12" fill="#4875c3"/>
+<rect x="851" y="340" width="4.1" height="12" fill="#4673c3"/>
+<rect x="855" y="340" width="4.1" height="12" fill="#4472c2"/>
+<text x="445" y="352" text-anchor="end" font-size="15">0</text>
+<text x="868" y="352" font-size="15">1.24 µg/m³</text>
+</g></svg>

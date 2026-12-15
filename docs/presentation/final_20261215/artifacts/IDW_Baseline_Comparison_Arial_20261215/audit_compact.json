@@ -1,0 +1,62 @@
+{
+  "source": "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\common12_model_comparison_20261214\\TEST_COMMON_ALL_METRICS.csv",
+  "source_sha256": "97ac1a03b682851c88420b0eeaf9baabe2f8f6768a2614d5759678ea67323178",
+  "font": "Arial",
+  "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+  "baseline_top": true,
+  "display_order": [
+    "Standard IDW\n(baseline)",
+    "Modified IDW\n(Choi & Chong 2022)",
+    "Kriging",
+    "LightGBM (this study)"
+  ],
+  "values": [
+    {
+      "label": "Standard IDW\n(baseline)",
+      "model": "A_idw",
+      "setting": "full",
+      "mae": 3.7810866460021066,
+      "color": "#8C8C8C",
+      "value_text": "3.781",
+      "expected_pct": "+0.0",
+      "improvement_pct": 0.0
+    },
+    {
+      "label": "Modified IDW\n(Choi & Chong 2022)",
+      "model": "A_modified_idw",
+      "setting": "full",
+      "mae": 3.8530353554634487,
+      "color": "#56B4E9",
+      "value_text": "3.853",
+      "expected_pct": "-1.9",
+      "improvement_pct": -1.9028579928845657
+    },
+    {
+      "label": "Kriging",
+      "model": "A_kriging",
+      "setting": "wind_k64",
+      "mae": 3.641125088090749,
+      "color": "#009E73",
+      "value_text": "3.641",
+      "expected_pct": "+3.7",
+      "improvement_pct": 3.701622602574961
+    },
+    {
+      "label": "LightGBM (this study)",
+      "model": "B_lgbm",
+      "setting": "wind_k64",
+      "mae": 3.5983506561799383,
+      "color": "#D55E00",
+      "value_text": "3.598",
+      "expected_pct": "+4.8",
+      "improvement_pct": 4.832896120362184
+    }
+  ],
+  "png_size": [
+    3673,
+    1914
+  ],
+  "scope": "Common12, 2024 test, h0, 33350 common cases, 12 sites",
+  "compact": true,
+  "source_files_modified": false
+}

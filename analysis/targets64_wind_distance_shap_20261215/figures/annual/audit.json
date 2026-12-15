@@ -1,0 +1,161 @@
+{
+  "status": "verified",
+  "font_family": "Arial",
+  "font_files": [
+    "C:\\Windows\\Fonts\\arial.ttf",
+    "C:\\Windows\\Fonts\\arialbd.ttf"
+  ],
+  "source_preserved": true,
+  "source_sha256": {
+    "profiles.csv": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902",
+    "upwind_downwind_contrasts.csv": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a"
+  },
+  "horizons": [
+    0,
+    3,
+    6,
+    12
+  ],
+  "distance_bands": [
+    "0-5",
+    "5-15",
+    "15-30",
+    "30-50"
+  ],
+  "pm_scope": "Current lag0 + history lag1/3/6; net SHAP sum per group before absolute value",
+  "weighting": "site-equal, annual 2024 test, 64 held-out sites",
+  "wind_population": "Original origin wind speed >=1.5 m/s, finite wind direction",
+  "uncertainty": "Pointwise 95% calendar 7-day block bootstrap, 1000 paired resamples",
+  "forest_markers": [
+    {
+      "h": 0,
+      "band": "0-5",
+      "hollow": false,
+      "estimate": 0.02379724202,
+      "ci_low": 0.01057958038,
+      "ci_high": 0.03603062257
+    },
+    {
+      "h": 0,
+      "band": "5-15",
+      "hollow": true,
+      "estimate": -0.006569232283,
+      "ci_low": -0.0166078252,
+      "ci_high": 0.004720372161
+    },
+    {
+      "h": 0,
+      "band": "15-30",
+      "hollow": false,
+      "estimate": 0.1314200131,
+      "ci_low": 0.08277529682,
+      "ci_high": 0.1793809201
+    },
+    {
+      "h": 0,
+      "band": "30-50",
+      "hollow": false,
+      "estimate": 0.08971671653,
+      "ci_low": 0.06351564197,
+      "ci_high": 0.1142600042
+    },
+    {
+      "h": 3,
+      "band": "0-5",
+      "hollow": false,
+      "estimate": 0.0117357774,
+      "ci_low": 0.006552393255,
+      "ci_high": 0.01677164512
+    },
+    {
+      "h": 3,
+      "band": "5-15",
+      "hollow": false,
+      "estimate": 0.02801748474,
+      "ci_low": 0.01987031841,
+      "ci_high": 0.03597681465
+    },
+    {
+      "h": 3,
+      "band": "15-30",
+      "hollow": false,
+      "estimate": 0.2376561541,
+      "ci_low": 0.1801584593,
+      "ci_high": 0.3011681554
+    },
+    {
+      "h": 3,
+      "band": "30-50",
+      "hollow": false,
+      "estimate": 0.3492665447,
+      "ci_low": 0.281576237,
+      "ci_high": 0.4195069607
+    },
+    {
+      "h": 6,
+      "band": "0-5",
+      "hollow": false,
+      "estimate": 0.002579637904,
+      "ci_low": 0.0008234577396,
+      "ci_high": 0.004342342416
+    },
+    {
+      "h": 6,
+      "band": "5-15",
+      "hollow": true,
+      "estimate": -0.004215415651,
+      "ci_low": -0.01315315494,
+      "ci_high": 0.0048211876
+    },
+    {
+      "h": 6,
+      "band": "15-30",
+      "hollow": false,
+      "estimate": 0.1632845781,
+      "ci_low": 0.1261005323,
+      "ci_high": 0.2021261498
+    },
+    {
+      "h": 6,
+      "band": "30-50",
+      "hollow": false,
+      "estimate": 0.2849829761,
+      "ci_low": 0.2266776831,
+      "ci_high": 0.3441036343
+    },
+    {
+      "h": 12,
+      "band": "0-5",
+      "hollow": false,
+      "estimate": 0.0002234378445,
+      "ci_low": 0.0001270790936,
+      "ci_high": 0.0003356345499
+    },
+    {
+      "h": 12,
+      "band": "5-15",
+      "hollow": false,
+      "estimate": -0.01860741447,
+      "ci_low": -0.028495855,
+      "ci_high": -0.008312315712
+    },
+    {
+      "h": 12,
+      "band": "15-30",
+      "hollow": false,
+      "estimate": 0.06648693283,
+      "ci_low": 0.04674099897,
+      "ci_high": 0.08856455775
+    },
+    {
+      "h": 12,
+      "band": "30-50",
+      "hollow": false,
+      "estimate": 0.1245359849,
+      "ci_low": 0.0944289363,
+      "ci_high": 0.1560218327
+    }
+  ],
+  "titles": false,
+  "explanatory_notes_inside_figures": false
+}

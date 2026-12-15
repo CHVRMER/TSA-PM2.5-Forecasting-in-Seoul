@@ -1,0 +1,1286 @@
+{
+  "prepared_utc": "2026-12-15T05:22:21.525577+00:00",
+  "final_deck": {
+    "filename": "TEAM06 Final sample.pptx",
+    "slides": 44,
+    "sha256": "ff402adadb3c9e00e47e24608b3a5c6c23272ca25504aea2c71db3b38689a8ce"
+  },
+  "verified_wind_outputs": 11,
+  "wind_code_sha256": "71064d34e08fafa58cef8b4dc25c9837bda95e74e5aded556ff1f50802d94dc5",
+  "copied_files": 109,
+  "copied_bytes": 39261068,
+  "excludes": [
+    "local service code",
+    "service store",
+    "deployment settings",
+    "credentials",
+    "parts caches",
+    "pilot runs",
+    "duplicate ZIPs"
+  ],
+  "files": [
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/audit.json",
+      "bytes": 999,
+      "sha256": "eda97b7dc90b49f10862b5fb2a649e4306f8212127e2dd7ce8b9f114ae0f6eb1",
+      "source": "R1_Region_Season_Arial_20pt_20261214/audit.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/make_chart.py",
+      "bytes": 6170,
+      "sha256": "8c4bcd585a642192a07c321cdf42b68ac4bb1e6cf04511656c49eba7bc8c90f7",
+      "source": "R1_Region_Season_Arial_20pt_20261214/make_chart.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.png",
+      "bytes": 399106,
+      "sha256": "76519f0f8c5c1f081f438e0b959bdde0085c4654a964e5736727704b9c018529",
+      "source": "R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.svg",
+      "bytes": 100215,
+      "sha256": "b9d516bbc1b4641dd2c4ad6bd897e4bc1bc14d9bd18d0e9a1e624d4792ed0462",
+      "source": "R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/shown_values.csv",
+      "bytes": 2315,
+      "sha256": "86f110b1426eb349ea7f776d1327ba28bd909273f9c525271eb359e79c676b3d",
+      "source": "R1_Region_Season_Arial_20pt_20261214/shown_values.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/audit_compact.json",
+      "bytes": 1782,
+      "sha256": "d70413fa8f0f3575ce744cd01ce537a57ad2f580be34e010ef6b60b3e26b6c4e",
+      "source": "IDW_Baseline_Comparison_Arial_20261215/audit_compact.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/make_chart.py",
+      "bytes": 5483,
+      "sha256": "00395a6ed224e1b904f109e95c6fabf80379c8c4963433643a4cb6b04a44849d",
+      "source": "IDW_Baseline_Comparison_Arial_20261215/make_chart.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.png",
+      "bytes": 195012,
+      "sha256": "867a29113aab9400bb2cff040450a07f764f75e2a3529469c92e7a4f9f2f13a8",
+      "source": "IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.svg",
+      "bytes": 10325,
+      "sha256": "c448f5e237810af5875b2c8001accaf26ba301f8c48d4be2893e795f28d28f12",
+      "source": "IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/01_capital_EN.png",
+      "bytes": 468680,
+      "sha256": "32567c99f281cf4d9d547222579d5ec9f56ece84ca9e8a3ddbc760c69c13b7aa",
+      "source": "Targets64_English_Regional_Tables_20261215/01_capital_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/01_capital_EN.svg",
+      "bytes": 164569,
+      "sha256": "c6db3959066cca6e361c9317d8e03baa89ff5283580ab1fa2674d01bcf1cc0dd",
+      "source": "Targets64_English_Regional_Tables_20261215/01_capital_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.png",
+      "bytes": 392396,
+      "sha256": "27faf352b6e546e8fa1fe12130ce3c8d9df566c801f951b8748cc538398a0e32",
+      "source": "Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.svg",
+      "bytes": 144969,
+      "sha256": "9c6fa6924fc2a38a1858bfda0934fdaeef33ec63f2fa54aab1734b31746f579c",
+      "source": "Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/03_gangwon_EN.png",
+      "bytes": 201489,
+      "sha256": "ee712b1e36b8fee998a3c8e8375084eff86802cae0edeed668630aeb3a361849",
+      "source": "Targets64_English_Regional_Tables_20261215/03_gangwon_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/03_gangwon_EN.svg",
+      "bytes": 88931,
+      "sha256": "2589358f1f29bd0293657e80ed08606a3b9d148d0dc3eb2128c20a2b114ace78",
+      "source": "Targets64_English_Regional_Tables_20261215/03_gangwon_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/04_honam_EN.png",
+      "bytes": 352241,
+      "sha256": "2c2f768987ea4b8b624b58db135f1201d635efe066f67d1c11ddec719196eba1",
+      "source": "Targets64_English_Regional_Tables_20261215/04_honam_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/04_honam_EN.svg",
+      "bytes": 135356,
+      "sha256": "a038b904c68cd488c9858943c3fea2c94211456609e51f7da478affc5bb1793c",
+      "source": "Targets64_English_Regional_Tables_20261215/04_honam_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.png",
+      "bytes": 503099,
+      "sha256": "77b6597d3f694e3dc65d689d3abc4a543439516bacd4b758b227e7ef979b3188",
+      "source": "Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.svg",
+      "bytes": 171718,
+      "sha256": "838a4c601d85c476456da4e633e7a4eb2073ef6e4c9ac8cfe6777b52b13579d1",
+      "source": "Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/06_jeju_EN.png",
+      "bytes": 80523,
+      "sha256": "5c4785c56846fc7a0edb1a9cb6c1c33ade0eb88d7d8efe03e11d1839875a3d2e",
+      "source": "Targets64_English_Regional_Tables_20261215/06_jeju_EN.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/06_jeju_EN.svg",
+      "bytes": 51733,
+      "sha256": "8d006214ee476d441f7923e3d8cba87f794401898580fb87b844a4d3d01f5141",
+      "source": "Targets64_English_Regional_Tables_20261215/06_jeju_EN.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/audit.json",
+      "bytes": 3226,
+      "sha256": "d621f0fe4e89feea31fbdc7d29e06c289e5a8c216c181a30cf36348459fd2735",
+      "source": "Targets64_English_Regional_Tables_20261215/audit.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/build_tables.py",
+      "bytes": 11415,
+      "sha256": "b45a80d50d2b7822e4a280c2f848ab54a8982099f57d95635b7254eb952e8654",
+      "source": "Targets64_English_Regional_Tables_20261215/build_tables.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/english_label_mapping.json",
+      "bytes": 15564,
+      "sha256": "4e0fd6e554f1df4d93238a18c30cc2a8a35b5ba3fd0c6574a09be5ce7ee6b2f7",
+      "source": "Targets64_English_Regional_Tables_20261215/english_label_mapping.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/README.md",
+      "bytes": 1004,
+      "sha256": "89ed9f3cd1c6fc6f73b9f0eb4d5b69a2579f1c0a24cb6e87421f9a30a1746ad7",
+      "source": "Targets64_English_Regional_Tables_20261215/README.md"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/targets64_regional_EN.html",
+      "bytes": 11236,
+      "sha256": "21399c6a25e56aaba2539062adb507501b9783cf83f0ab3a65d20f194310b782",
+      "source": "Targets64_English_Regional_Tables_20261215/targets64_regional_EN.html"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/targets64_regional_EN.md",
+      "bytes": 7139,
+      "sha256": "7898babf87665730cc54140dce0214195ce8ab1833dfb4545c70b15620acc197",
+      "source": "Targets64_English_Regional_Tables_20261215/targets64_regional_EN.md"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.png",
+      "bytes": 314198,
+      "sha256": "613f79731daafda6bd2bf43992a6f40bd78e87528b302c47f808b539be6977d6",
+      "source": "R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.svg",
+      "bytes": 110296,
+      "sha256": "0b7bf79556aaa126b759d9771e6afd1b1761df6ab809ee4361fe20805555b20a",
+      "source": "R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.png",
+      "bytes": 394274,
+      "sha256": "2d7aad102610d857f7a95c640c855e353322c97a7e3fc22e3569be271d0279c9",
+      "source": "R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.svg",
+      "bytes": 117484,
+      "sha256": "b8cc7148348c11c16d990c6b58d12c4196158a1f7a091d2874bd18539e3a818b",
+      "source": "R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.png",
+      "bytes": 180302,
+      "sha256": "df247378514b421fe3502c90f3d3ce6ce0684ac131b9c46366f32bef18061e94",
+      "source": "R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.svg",
+      "bytes": 46824,
+      "sha256": "0b9dfa19bc00721343ba3b77c7d9d94bd2b3ffb1715b7fca31ce98b51acd6744",
+      "source": "R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.png",
+      "bytes": 188864,
+      "sha256": "a554488b55b7ad73af63b7016b11035f1993227a77f377b0ec9b2df63aa58f58",
+      "source": "R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.svg",
+      "bytes": 57102,
+      "sha256": "59172516c23f4d556b570cceddcdbb44fd30c61b06471de36e9ca50cc1ca52fd",
+      "source": "R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/ablation_capital_winter_h6.csv",
+      "bytes": 3068,
+      "sha256": "0e9fb1b59920bb228ea886a6786b3144d9fe33295f88ca5cfbe25e117be93988",
+      "source": "R1_FourSeason_ThreeCharts_20261214/ablation_capital_winter_h6.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/annual_horizons.csv",
+      "bytes": 1946,
+      "sha256": "82b3dd0f5bbaeaecbc00a50f0a5a68bd41ea4b650144917c5a964de084f1d4ea",
+      "source": "R1_FourSeason_ThreeCharts_20261214/annual_horizons.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/audit.json",
+      "bytes": 3665,
+      "sha256": "dc08e132ebd70d2be064a1bcc9581a6cb3946c176dfeaaf46a36c2d8c7f7d3ac",
+      "source": "R1_FourSeason_ThreeCharts_20261214/audit.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/make_four_season_charts.py",
+      "bytes": 13705,
+      "sha256": "1c760701119d5ccc0cfd09a0ea7d0986cb00ef060e6ec7ae6ed79c4d79562014",
+      "source": "R1_FourSeason_ThreeCharts_20261214/make_four_season_charts.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/README.md",
+      "bytes": 2487,
+      "sha256": "1ff83600366eb99087a528cc26662bf143dfc8be8602736db7d605e380040f19",
+      "source": "R1_FourSeason_ThreeCharts_20261214/README.md"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/region_four_seasons_h6.csv",
+      "bytes": 15431,
+      "sha256": "98761901c49a854a38777c5c1a231f10169802fddc5c0af45b18ae56f576270d",
+      "source": "R1_FourSeason_ThreeCharts_20261214/region_four_seasons_h6.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/shap_capital_winter_h6_all_groups.csv",
+      "bytes": 2969,
+      "sha256": "87a226c4a32d3b491545305d27a3fe6e936fdfe6ddedad98fd6bca77f959d61c",
+      "source": "R1_FourSeason_ThreeCharts_20261214/shap_capital_winter_h6_all_groups.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/01_six_condition_design.png",
+      "bytes": 240021,
+      "sha256": "0b756d7150afc4975ffb0004af9460c4a4fe4ffca0fa29a569de82cec68d6c6c",
+      "source": "R1_Network_Imbalance_PPT_20261214/01_six_condition_design.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/01_six_condition_design.svg",
+      "bytes": 50515,
+      "sha256": "60a04ac647154fb130590a9838165685521c3849ea943baebc12bbbdbe23866f",
+      "source": "R1_Network_Imbalance_PPT_20261214/01_six_condition_design.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.png",
+      "bytes": 154177,
+      "sha256": "ec85ed7b0ce24d7a8c6d5767d3da0939c2835138fd3d7851d0a55594516e4ae4",
+      "source": "R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.svg",
+      "bytes": 47700,
+      "sha256": "28a407925b49b677428259bf9958f9b633befe0885df1300321173f679646b93",
+      "source": "R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.png",
+      "bytes": 93503,
+      "sha256": "8b1ec49275221b280c7cc2c07183e7d5f28570d4258ccbd17163a8e6257ed1a2",
+      "source": "R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.svg",
+      "bytes": 36319,
+      "sha256": "85c5c2508974c8c226128b384508271e8205e2977bcbc44fd0d84a802212c2c6",
+      "source": "R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/audit.json",
+      "bytes": 1966,
+      "sha256": "8203d556e5bb25dccf7884bf28408933f93803f8229a1f3da1d391f0e29a715e",
+      "source": "R1_Network_Imbalance_PPT_20261214/audit.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/h6_table_values.csv",
+      "bytes": 309,
+      "sha256": "481aa6cfbc0e20da9262aad1b0664779d5516f4c9e258f4caf6a2ef71b337c76",
+      "source": "R1_Network_Imbalance_PPT_20261214/h6_table_values.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/interaction_values_and_ci.csv",
+      "bytes": 1102,
+      "sha256": "bcc9de8d4e1fe7c8af811613f78b3e6241f593928c8772b9e86e407b08b09ee4",
+      "source": "R1_Network_Imbalance_PPT_20261214/interaction_values_and_ci.csv"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/make_visuals.py",
+      "bytes": 11887,
+      "sha256": "e96327f17a0587a8a26d2777ea65fb9d42230ab959a914b9a1138e325c20b141",
+      "source": "R1_Network_Imbalance_PPT_20261214/make_visuals.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/README.md",
+      "bytes": 3500,
+      "sha256": "901ca3289ee05615583f7cdfbe2a9652917465c22ae1ff9b603c87de09f4b13b",
+      "source": "R1_Network_Imbalance_PPT_20261214/README.md"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/audit.json",
+      "bytes": 1074,
+      "sha256": "a6635ed80ab8bb432881dc4cac897b8200fc201587e0d27dde47c222118e42f9",
+      "source": "R1_Separate_Heatmaps_20261214/audit.json"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.png",
+      "bytes": 283324,
+      "sha256": "909964e2721e36c5f499cc89c3c965613c1b125d65e92c696341c7b05652319f",
+      "source": "R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.svg",
+      "bytes": 106749,
+      "sha256": "8bf2b69d574a172ad53c12d1ccc98a5030f346e9aa8dbdc2a0b8b84baf236726",
+      "source": "R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.png",
+      "bytes": 286540,
+      "sha256": "4880015f5518d4ae03388a46e2435936a85c5f7992deaae0f39c2d85db02088a",
+      "source": "R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.png"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.svg",
+      "bytes": 107310,
+      "sha256": "3e6fb970c1434d439dc8fed393283da730b3baa25e32bdd6eba6c2ccf753d6a5",
+      "source": "R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/make_heatmaps.py",
+      "bytes": 6944,
+      "sha256": "9f5c05ce7e7e6708749bf2747299fd00c8443bb6b1814b546ad57574b5b854de",
+      "source": "R1_Separate_Heatmaps_20261214/make_heatmaps.py"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/README.md",
+      "bytes": 1226,
+      "sha256": "7053a01520e53fa887dcb1877d294f846e5f4cdfce4279e61040dce4c4e0ae8a",
+      "source": "R1_Separate_Heatmaps_20261214/README.md"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/README.md",
+      "bytes": 8538,
+      "sha256": "2b4165be185fbf5a3a144d1ef19c1c426fabb52f2c53f682dfadbd1f474cbd06",
+      "source": "R1_Wind_Distance_SHAP_20261215/README.md"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/wind_distance_shap.py",
+      "bytes": 27933,
+      "sha256": "71064d34e08fafa58cef8b4dc25c9837bda95e74e5aded556ff1f50802d94dc5",
+      "source": "R1_Wind_Distance_SHAP_20261215/wind_distance_shap.py"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/test_wind_distance_shap.py",
+      "bytes": 2727,
+      "sha256": "466093a550ddcb4ff96ce3d8323f376d32296d600bc1d7f7143f1aa317b9bcc3",
+      "source": "R1_Wind_Distance_SHAP_20261215/test_wind_distance_shap.py"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/run_analysis.sh",
+      "bytes": 309,
+      "sha256": "1cc853d35085f75d43b969c8275afb04c6431a5f039563c16bbd90bb7bc16ffb",
+      "source": "R1_Wind_Distance_SHAP_20261215/run_analysis.sh"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/VALIDATION.json",
+      "bytes": 579,
+      "sha256": "e2f9e70ca0334d39026fd842743df2e642122043c82fb684e14b6bd02b72093e",
+      "source": "R1_Wind_Distance_SHAP_20261215/VALIDATION.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/cell_group_dictionary.csv",
+      "bytes": 4918,
+      "sha256": "c9b6dec6a9ce4c632d593ebfcb7248c508000dd147cfd01f4889beed87fc87dd",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/cell_group_dictionary.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/coverage.csv",
+      "bytes": 55886,
+      "sha256": "31ad6427d98c230f31b06a4177dbb1c1eb60b829e328088d6898cb5aaad4709a",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/coverage.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/profiles.csv",
+      "bytes": 1467845,
+      "sha256": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/profiles.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/season_contrasts_common_sites.csv",
+      "bytes": 976926,
+      "sha256": "1737cc9d3d18ab11dce5bc6c257c01dfe9d732857e6c5fb1aa2804fa92ab0a04",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/season_contrasts_common_sites.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/site_profiles.parquet",
+      "bytes": 24313546,
+      "sha256": "397a3baffe1870149e942bdfe0eb6c223e12abfb7448cefa5d05a634139415d0",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/site_profiles.parquet"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/source_row_audit.csv",
+      "bytes": 11780,
+      "sha256": "054232a2f65bdf15bef57073d57778ec91f84de9d02ffdf62edbd71fe6a82c5d",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/source_row_audit.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/upwind_downwind_contrasts.csv",
+      "bytes": 30809,
+      "sha256": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/upwind_downwind_contrasts.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h0.svg",
+      "bytes": 20371,
+      "sha256": "b4576b705fa4cc8fdca447c8a43a4936b73ed5f4703867488a7e6eccf1241175",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/wind_relative_four_seasons_h0.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h12.svg",
+      "bytes": 20341,
+      "sha256": "f7efce96d9210e4c61b7109e218afaf34d31f6a11f66b583869a5f232a2b1fd1",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/wind_relative_four_seasons_h12.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h3.svg",
+      "bytes": 20355,
+      "sha256": "07b460b25a2b0c67d4de056504751927b787c41da46d59ad18263f7196b25e87",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/wind_relative_four_seasons_h3.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h6.svg",
+      "bytes": 20349,
+      "sha256": "1ef20de80416b37c3304ed6dd9ca5b188ef77a64f1fcf782283177f83bcfb922",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/wind_relative_four_seasons_h6.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/COMPLETE.json",
+      "bytes": 1686,
+      "sha256": "5d9ebf76bca6c6f3a98ab6d1f097d8334c92d76df8ec56c1784355b09b52aeee",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/COMPLETE.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/contract.json",
+      "bytes": 2279,
+      "sha256": "dd229a284626f1f387be8d91c8e366121129fba526aef66bdbbe0156e178ccae",
+      "source": "R1_Wind_Distance_SHAP_20261215/results/contract.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/audit.json",
+      "bytes": 3779,
+      "sha256": "ecb2422114f35f3d45ed7a60f839125efd80b327a59a00932dd98e6486585076",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/audit.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/make_charts.py",
+      "bytes": 8740,
+      "sha256": "e857192f08cce41980f0511ca1ee4f9d3be9ff77442bbe36e3f6e8e87a27192b",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/make_charts.py"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/plot_numbers.csv",
+      "bytes": 1410,
+      "sha256": "795251a3ac8a1d82fd8079128aa8e7d878c95469d78a939d99bd99220321ba62",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/plot_numbers.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/README.md",
+      "bytes": 2564,
+      "sha256": "6986225ed0267aec204d6cb946d34b5d333867d9385cfbb9adc587f17c3b6d01",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/README.md"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.pdf",
+      "bytes": 31719,
+      "sha256": "aa69bd8cc22e7c61e1349e8652fe8c5b1e8135d86b52bd923cd71041c9127a95",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/upwind_downwind_30_50km_SHAP_Arial.pdf"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.png",
+      "bytes": 133116,
+      "sha256": "01eea67dab9c8a8938b3a49fd93e997f6321851dc5a2d9efbd3b6f1258b12bed",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/upwind_downwind_30_50km_SHAP_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.svg",
+      "bytes": 45500,
+      "sha256": "bcbeca24f14857abbe7ecac250ad6246df8d61a4bcb03e714539c43f48114098",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/upwind_downwind_30_50km_SHAP_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.pdf",
+      "bytes": 31569,
+      "sha256": "46b2dbdb5c1f25dc06398f20e4a6c841bb7d44923639f63c7994787d3213dbd9",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/wind_relative_SHAP_difference_all_distances_Arial.pdf"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.png",
+      "bytes": 111006,
+      "sha256": "41e04ec8d973183001c5b8052e3a9673e2de2e95fc5afee0f16ba16f369c09e3",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/wind_relative_SHAP_difference_all_distances_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.svg",
+      "bytes": 50900,
+      "sha256": "4e8507bd8318ed0e678d6952725ab71a2a9add37db77b005827d7208a0ec3994",
+      "source": "R1_Wind_Distance_SHAP_PPT_20261215/wind_relative_SHAP_difference_all_distances_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/audit.json",
+      "bytes": 989,
+      "sha256": "57f765ce9fff8123a2f77f3376b011011682101de3da04890503540d2cfc974f",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/audit.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/make_season_charts.py",
+      "bytes": 6637,
+      "sha256": "27be0d06cad98f9e30f0394a75cb37f45ce22a34fbd483c16bfc433ef8a330d3",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/make_season_charts.py"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/plot_numbers.csv",
+      "bytes": 694,
+      "sha256": "4812025584cb6fb27c26a20b8be69d0d48156a3ba095f2132a421599c8fde9ef",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/plot_numbers.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/README.md",
+      "bytes": 1531,
+      "sha256": "8d4da29962a29495c77a2c9d93d624754ea11bdbaac32227227bde5ad173094e",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/README.md"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_Arial.png",
+      "bytes": 148491,
+      "sha256": "9796116cae512d3266d3e972c9d42e5cdb128ef22195eec47d642481dcd7c8c8",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_cold_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_Arial.svg",
+      "bytes": 49818,
+      "sha256": "7fae1541356354bde67f1eab53aafe0cd8b02a3d421f837f0d60ffa2c48be2ca",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_cold_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_warm_Arial.png",
+      "bytes": 211379,
+      "sha256": "454f2ddd1ef1a2c511885b154b1d38db77f35556ebe5169dcf0bc7a2dd7adf1c",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_cold_warm_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_warm_Arial.svg",
+      "bytes": 68599,
+      "sha256": "1d850547a117a344b065c7ed9a8d2cdab078eecfcd1ee1d2b11e7aaa7ef5c674",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_cold_warm_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_warm_Arial.png",
+      "bytes": 153236,
+      "sha256": "1745d95c81fe21ddf6d6bd464150a5dc93ecccb187b3b5281f5b194f03ef7a58",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_warm_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_warm_Arial.svg",
+      "bytes": 50463,
+      "sha256": "89752414a512b4922c62fdffc2ae5cbabc71b3bc455cba6886c0ee66d2b90d64",
+      "source": "R1_Wind_SHAP_ColdWarm_PPT_20261215/upwind_downwind_30_50km_warm_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/audit.json",
+      "bytes": 937,
+      "sha256": "9298af83e17bb3e133ea811ddf8e969fd6c9a852a25e4fa51718fe269815b541",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/audit.json"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/make_season_distance_charts.py",
+      "bytes": 6586,
+      "sha256": "629c612f0707e250f5de9844639c0c84d100fb7ee3b86e456d016757fdd7328f",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/make_season_distance_charts.py"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/plot_numbers.csv",
+      "bytes": 2894,
+      "sha256": "e241f038aac0651f7a9ed9090d7530b363084975dd782c65ee37c5bfbdf6fb5d",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/plot_numbers.csv"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/README.md",
+      "bytes": 1698,
+      "sha256": "e8c27ad155bf45a7809ca4e5c4412773da35e9d3dc878b2bebb572541d02e18e",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/README.md"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_Arial.png",
+      "bytes": 123752,
+      "sha256": "ab4fe71771981d311abea5747e0d60ba4564dd1a6fa55dd6e62a70c0b66e5a54",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_cold_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_Arial.svg",
+      "bytes": 55119,
+      "sha256": "496ac7085ab30e19f3b40e965214f53e05373c922f239a20fd03cf1d75513635",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_cold_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_warm_Arial.png",
+      "bytes": 156949,
+      "sha256": "780bf7453cb4227256528ab0b3864c57f45a2867d7b153b74020df921bdc0841",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_cold_warm_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_warm_Arial.svg",
+      "bytes": 79269,
+      "sha256": "f5f236cf6cd0b20f3a6659cb0163d32aa010c99b405c9611e6c91f66194f71bd",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_cold_warm_Arial.svg"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_warm_Arial.png",
+      "bytes": 126566,
+      "sha256": "20c884b6f148d49edae1815b8c1616f4cb08e38524c65350f5b2ca0a39b269b2",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_warm_Arial.png"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_warm_Arial.svg",
+      "bytes": 57362,
+      "sha256": "f89c3a9798eba4edd3a2b98c6a614fe864d945d4f4786f8482120a526b680c4a",
+      "source": "R1_Wind_SHAP_Distance_ColdWarm_PPT_20261215/SHAP_difference_distances_warm_Arial.svg"
+    },
+    {
+      "path": "docs/presentation/final_20261215/TEAM06 Final sample.pptx",
+      "bytes": 4137143,
+      "sha256": "ff402adadb3c9e00e47e24608b3a5c6c23272ca25504aea2c71db3b38689a8ce",
+      "source": "TEAM06 Final sample.pptx"
+    }
+  ],
+  "published_files": [
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/.gitignore",
+      "bytes": 86,
+      "sha256": "6642d0f8f0261ab6e4de0094345dc311576c0115f4d4f74feb2ebb91494c974f"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/audit.json",
+      "bytes": 3779,
+      "sha256": "ecb2422114f35f3d45ed7a60f839125efd80b327a59a00932dd98e6486585076"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/make_charts.py",
+      "bytes": 8740,
+      "sha256": "e857192f08cce41980f0511ca1ee4f9d3be9ff77442bbe36e3f6e8e87a27192b"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/plot_numbers.csv",
+      "bytes": 1410,
+      "sha256": "795251a3ac8a1d82fd8079128aa8e7d878c95469d78a939d99bd99220321ba62"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/README.md",
+      "bytes": 2564,
+      "sha256": "6986225ed0267aec204d6cb946d34b5d333867d9385cfbb9adc587f17c3b6d01"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.pdf",
+      "bytes": 31719,
+      "sha256": "aa69bd8cc22e7c61e1349e8652fe8c5b1e8135d86b52bd923cd71041c9127a95"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.png",
+      "bytes": 133116,
+      "sha256": "01eea67dab9c8a8938b3a49fd93e997f6321851dc5a2d9efbd3b6f1258b12bed"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/upwind_downwind_30_50km_SHAP_Arial.svg",
+      "bytes": 45500,
+      "sha256": "bcbeca24f14857abbe7ecac250ad6246df8d61a4bcb03e714539c43f48114098"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.pdf",
+      "bytes": 31569,
+      "sha256": "46b2dbdb5c1f25dc06398f20e4a6c841bb7d44923639f63c7994787d3213dbd9"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.png",
+      "bytes": 111006,
+      "sha256": "41e04ec8d973183001c5b8052e3a9673e2de2e95fc5afee0f16ba16f369c09e3"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/annual/wind_relative_SHAP_difference_all_distances_Arial.svg",
+      "bytes": 50900,
+      "sha256": "4e8507bd8318ed0e678d6952725ab71a2a9add37db77b005827d7208a0ec3994"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/audit.json",
+      "bytes": 989,
+      "sha256": "57f765ce9fff8123a2f77f3376b011011682101de3da04890503540d2cfc974f"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/make_season_charts.py",
+      "bytes": 6637,
+      "sha256": "27be0d06cad98f9e30f0394a75cb37f45ce22a34fbd483c16bfc433ef8a330d3"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/plot_numbers.csv",
+      "bytes": 694,
+      "sha256": "4812025584cb6fb27c26a20b8be69d0d48156a3ba095f2132a421599c8fde9ef"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/README.md",
+      "bytes": 1531,
+      "sha256": "8d4da29962a29495c77a2c9d93d624754ea11bdbaac32227227bde5ad173094e"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_Arial.png",
+      "bytes": 148491,
+      "sha256": "9796116cae512d3266d3e972c9d42e5cdb128ef22195eec47d642481dcd7c8c8"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_Arial.svg",
+      "bytes": 49818,
+      "sha256": "7fae1541356354bde67f1eab53aafe0cd8b02a3d421f837f0d60ffa2c48be2ca"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_warm_Arial.png",
+      "bytes": 211379,
+      "sha256": "454f2ddd1ef1a2c511885b154b1d38db77f35556ebe5169dcf0bc7a2dd7adf1c"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_cold_warm_Arial.svg",
+      "bytes": 68599,
+      "sha256": "1d850547a117a344b065c7ed9a8d2cdab078eecfcd1ee1d2b11e7aaa7ef5c674"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_warm_Arial.png",
+      "bytes": 153236,
+      "sha256": "1745d95c81fe21ddf6d6bd464150a5dc93ecccb187b3b5281f5b194f03ef7a58"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/cold_warm/upwind_downwind_30_50km_warm_Arial.svg",
+      "bytes": 50463,
+      "sha256": "89752414a512b4922c62fdffc2ae5cbabc71b3bc455cba6886c0ee66d2b90d64"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/audit.json",
+      "bytes": 937,
+      "sha256": "9298af83e17bb3e133ea811ddf8e969fd6c9a852a25e4fa51718fe269815b541"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/make_season_distance_charts.py",
+      "bytes": 6586,
+      "sha256": "629c612f0707e250f5de9844639c0c84d100fb7ee3b86e456d016757fdd7328f"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/plot_numbers.csv",
+      "bytes": 2894,
+      "sha256": "e241f038aac0651f7a9ed9090d7530b363084975dd782c65ee37c5bfbdf6fb5d"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/README.md",
+      "bytes": 1698,
+      "sha256": "e8c27ad155bf45a7809ca4e5c4412773da35e9d3dc878b2bebb572541d02e18e"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_Arial.png",
+      "bytes": 123752,
+      "sha256": "ab4fe71771981d311abea5747e0d60ba4564dd1a6fa55dd6e62a70c0b66e5a54"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_Arial.svg",
+      "bytes": 55119,
+      "sha256": "496ac7085ab30e19f3b40e965214f53e05373c922f239a20fd03cf1d75513635"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_warm_Arial.png",
+      "bytes": 156949,
+      "sha256": "780bf7453cb4227256528ab0b3864c57f45a2867d7b153b74020df921bdc0841"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_cold_warm_Arial.svg",
+      "bytes": 79269,
+      "sha256": "f5f236cf6cd0b20f3a6659cb0163d32aa010c99b405c9611e6c91f66194f71bd"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_warm_Arial.png",
+      "bytes": 126566,
+      "sha256": "20c884b6f148d49edae1815b8c1616f4cb08e38524c65350f5b2ca0a39b269b2"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/figures/distance_cold_warm/SHAP_difference_distances_warm_Arial.svg",
+      "bytes": 57362,
+      "sha256": "f89c3a9798eba4edd3a2b98c6a614fe864d945d4f4786f8482120a526b680c4a"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/README.md",
+      "bytes": 11067,
+      "sha256": "5b39dbebc7a958a96ad8525d6682ff5f30bfb686a61c9b455939113ee4f7b411"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/cell_group_dictionary.csv",
+      "bytes": 4918,
+      "sha256": "c9b6dec6a9ce4c632d593ebfcb7248c508000dd147cfd01f4889beed87fc87dd"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/COMPLETE.json",
+      "bytes": 1686,
+      "sha256": "5d9ebf76bca6c6f3a98ab6d1f097d8334c92d76df8ec56c1784355b09b52aeee"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/contract.json",
+      "bytes": 2279,
+      "sha256": "dd229a284626f1f387be8d91c8e366121129fba526aef66bdbbe0156e178ccae"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/coverage.csv",
+      "bytes": 55886,
+      "sha256": "31ad6427d98c230f31b06a4177dbb1c1eb60b829e328088d6898cb5aaad4709a"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/profiles.csv",
+      "bytes": 1467845,
+      "sha256": "28b49a45729ed41cff551653cdb9addbe35c068eec884f23bcf62d3d8a36a902"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/season_contrasts_common_sites.csv",
+      "bytes": 976926,
+      "sha256": "1737cc9d3d18ab11dce5bc6c257c01dfe9d732857e6c5fb1aa2804fa92ab0a04"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/site_profiles.parquet",
+      "bytes": 24313546,
+      "sha256": "397a3baffe1870149e942bdfe0eb6c223e12abfb7448cefa5d05a634139415d0"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/source_row_audit.csv",
+      "bytes": 11780,
+      "sha256": "054232a2f65bdf15bef57073d57778ec91f84de9d02ffdf62edbd71fe6a82c5d"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/upwind_downwind_contrasts.csv",
+      "bytes": 30809,
+      "sha256": "fcaac3429850292e8cdbf41706092b8ada80a88d43eeab02ef9389f80508ba4a"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h0.svg",
+      "bytes": 20371,
+      "sha256": "b4576b705fa4cc8fdca447c8a43a4936b73ed5f4703867488a7e6eccf1241175"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h12.svg",
+      "bytes": 20341,
+      "sha256": "f7efce96d9210e4c61b7109e218afaf34d31f6a11f66b583869a5f232a2b1fd1"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h3.svg",
+      "bytes": 20355,
+      "sha256": "07b460b25a2b0c67d4de056504751927b787c41da46d59ad18263f7196b25e87"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/results/wind_relative_four_seasons_h6.svg",
+      "bytes": 20349,
+      "sha256": "1ef20de80416b37c3304ed6dd9ca5b188ef77a64f1fcf782283177f83bcfb922"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/README.md",
+      "bytes": 8538,
+      "sha256": "2b4165be185fbf5a3a144d1ef19c1c426fabb52f2c53f682dfadbd1f474cbd06"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/run_analysis.sh",
+      "bytes": 309,
+      "sha256": "1cc853d35085f75d43b969c8275afb04c6431a5f039563c16bbd90bb7bc16ffb"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/test_wind_distance_shap.py",
+      "bytes": 2727,
+      "sha256": "466093a550ddcb4ff96ce3d8323f376d32296d600bc1d7f7143f1aa317b9bcc3"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/VALIDATION.json",
+      "bytes": 579,
+      "sha256": "e2f9e70ca0334d39026fd842743df2e642122043c82fb684e14b6bd02b72093e"
+    },
+    {
+      "path": "analysis/targets64_wind_distance_shap_20261215/source/wind_distance_shap.py",
+      "bytes": 27933,
+      "sha256": "71064d34e08fafa58cef8b4dc25c9837bda95e74e5aded556ff1f50802d94dc5"
+    },
+    {
+      "path": "docs/presentation/.gitattributes",
+      "bytes": 37,
+      "sha256": "930cdc54b7d97e45cb6060846069a8a5c1d9bc4e9fc18a479637b2cce95842e5"
+    },
+    {
+      "path": "docs/presentation/final_20261215/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": "docs/presentation/final_20261215/.gitignore",
+      "bytes": 63,
+      "sha256": "b0a21353d7b62a1ebd394b74ec8d78d50ba048b2f236018d016c31dd4387d932"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/audit_compact.json",
+      "bytes": 1782,
+      "sha256": "d70413fa8f0f3575ce744cd01ce537a57ad2f580be34e010ef6b60b3e26b6c4e"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/make_chart.py",
+      "bytes": 5483,
+      "sha256": "00395a6ed224e1b904f109e95c6fabf80379c8c4963433643a4cb6b04a44849d"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.png",
+      "bytes": 195012,
+      "sha256": "867a29113aab9400bb2cff040450a07f764f75e2a3529469c92e7a4f9f2f13a8"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/IDW_Baseline_Comparison_Arial_20261215/modified_idw_comparison_Arial_baseline_top_compact.svg",
+      "bytes": 10325,
+      "sha256": "c448f5e237810af5875b2c8001accaf26ba301f8c48d4be2893e795f28d28f12"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.png",
+      "bytes": 314198,
+      "sha256": "613f79731daafda6bd2bf43992a6f40bd78e87528b302c47f808b539be6977d6"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_heatmap_h6_four_seasons.svg",
+      "bytes": 110296,
+      "sha256": "0b7bf79556aaa126b759d9771e6afd1b1761df6ab809ee4361fe20805555b20a"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.png",
+      "bytes": 394274,
+      "sha256": "2d7aad102610d857f7a95c640c855e353322c97a7e3fc22e3569be271d0279c9"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/01_performance_four_seasons_with_horizons.svg",
+      "bytes": 117484,
+      "sha256": "b8cc7148348c11c16d990c6b58d12c4196158a1f7a091d2874bd18539e3a818b"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.png",
+      "bytes": 180302,
+      "sha256": "df247378514b421fe3502c90f3d3ce6ce0684ac131b9c46366f32bef18061e94"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/02_shap_capital_winter_h6.svg",
+      "bytes": 46824,
+      "sha256": "0b9dfa19bc00721343ba3b77c7d9d94bd2b3ffb1715b7fca31ce98b51acd6744"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.png",
+      "bytes": 188864,
+      "sha256": "a554488b55b7ad73af63b7016b11035f1993227a77f377b0ec9b2df63aa58f58"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/03_ablation_capital_winter_h6.svg",
+      "bytes": 57102,
+      "sha256": "59172516c23f4d556b570cceddcdbb44fd30c61b06471de36e9ca50cc1ca52fd"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/ablation_capital_winter_h6.csv",
+      "bytes": 3068,
+      "sha256": "0e9fb1b59920bb228ea886a6786b3144d9fe33295f88ca5cfbe25e117be93988"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/annual_horizons.csv",
+      "bytes": 1946,
+      "sha256": "82b3dd0f5bbaeaecbc00a50f0a5a68bd41ea4b650144917c5a964de084f1d4ea"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/audit.json",
+      "bytes": 3665,
+      "sha256": "dc08e132ebd70d2be064a1bcc9581a6cb3946c176dfeaaf46a36c2d8c7f7d3ac"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/make_four_season_charts.py",
+      "bytes": 13705,
+      "sha256": "1c760701119d5ccc0cfd09a0ea7d0986cb00ef060e6ec7ae6ed79c4d79562014"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/README.md",
+      "bytes": 2487,
+      "sha256": "1ff83600366eb99087a528cc26662bf143dfc8be8602736db7d605e380040f19"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/region_four_seasons_h6.csv",
+      "bytes": 15431,
+      "sha256": "98761901c49a854a38777c5c1a231f10169802fddc5c0af45b18ae56f576270d"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_FourSeason_ThreeCharts_20261214/shap_capital_winter_h6_all_groups.csv",
+      "bytes": 2969,
+      "sha256": "87a226c4a32d3b491545305d27a3fe6e936fdfe6ddedad98fd6bca77f959d61c"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/01_six_condition_design.png",
+      "bytes": 240021,
+      "sha256": "0b756d7150afc4975ffb0004af9460c4a4fe4ffca0fa29a569de82cec68d6c6c"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/01_six_condition_design.svg",
+      "bytes": 50515,
+      "sha256": "60a04ac647154fb130590a9838165685521c3849ea943baebc12bbbdbe23866f"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.png",
+      "bytes": 154177,
+      "sha256": "ec85ed7b0ce24d7a8c6d5767d3da0939c2835138fd3d7851d0a55594516e4ae4"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/02_china_benefit_change_by_horizon.svg",
+      "bytes": 47700,
+      "sha256": "28a407925b49b677428259bf9958f9b633befe0885df1300321173f679646b93"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.png",
+      "bytes": 93503,
+      "sha256": "8b1ec49275221b280c7cc2c07183e7d5f28570d4258ccbd17163a8e6257ed1a2"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/03_h6_china_benefit_and_final_mae.svg",
+      "bytes": 36319,
+      "sha256": "85c5c2508974c8c226128b384508271e8205e2977bcbc44fd0d84a802212c2c6"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/audit.json",
+      "bytes": 1966,
+      "sha256": "8203d556e5bb25dccf7884bf28408933f93803f8229a1f3da1d391f0e29a715e"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/h6_table_values.csv",
+      "bytes": 309,
+      "sha256": "481aa6cfbc0e20da9262aad1b0664779d5516f4c9e258f4caf6a2ef71b337c76"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/interaction_values_and_ci.csv",
+      "bytes": 1102,
+      "sha256": "bcc9de8d4e1fe7c8af811613f78b3e6241f593928c8772b9e86e407b08b09ee4"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/make_visuals.py",
+      "bytes": 11887,
+      "sha256": "e96327f17a0587a8a26d2777ea65fb9d42230ab959a914b9a1138e325c20b141"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Network_Imbalance_PPT_20261214/README.md",
+      "bytes": 3500,
+      "sha256": "901ca3289ee05615583f7cdfbe2a9652917465c22ae1ff9b603c87de09f4b13b"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/audit.json",
+      "bytes": 999,
+      "sha256": "eda97b7dc90b49f10862b5fb2a649e4306f8212127e2dd7ce8b9f114ae0f6eb1"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/make_chart.py",
+      "bytes": 6170,
+      "sha256": "8c4bcd585a642192a07c321cdf42b68ac4bb1e6cf04511656c49eba7bc8c90f7"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.png",
+      "bytes": 399106,
+      "sha256": "76519f0f8c5c1f081f438e0b959bdde0085c4654a964e5736727704b9c018529"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/region_season_Arial_20pt.svg",
+      "bytes": 100215,
+      "sha256": "b9d516bbc1b4641dd2c4ad6bd897e4bc1bc14d9bd18d0e9a1e624d4792ed0462"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Region_Season_Arial_20pt_20261214/shown_values.csv",
+      "bytes": 2315,
+      "sha256": "86f110b1426eb349ea7f776d1327ba28bd909273f9c525271eb359e79c676b3d"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/audit.json",
+      "bytes": 1074,
+      "sha256": "a6635ed80ab8bb432881dc4cac897b8200fc201587e0d27dde47c222118e42f9"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.png",
+      "bytes": 283324,
+      "sha256": "909964e2721e36c5f499cc89c3c965613c1b125d65e92c696341c7b05652319f"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h0_Helvetica.svg",
+      "bytes": 106749,
+      "sha256": "8bf2b69d574a172ad53c12d1ccc98a5030f346e9aa8dbdc2a0b8b84baf236726"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.png",
+      "bytes": 286540,
+      "sha256": "4880015f5518d4ae03388a46e2435936a85c5f7992deaae0f39c2d85db02088a"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/heatmap_h12_Helvetica.svg",
+      "bytes": 107310,
+      "sha256": "3e6fb970c1434d439dc8fed393283da730b3baa25e32bdd6eba6c2ccf753d6a5"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/make_heatmaps.py",
+      "bytes": 6944,
+      "sha256": "9f5c05ce7e7e6708749bf2747299fd00c8443bb6b1814b546ad57574b5b854de"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/R1_Separate_Heatmaps_20261214/README.md",
+      "bytes": 1226,
+      "sha256": "7053a01520e53fa887dcb1877d294f846e5f4cdfce4279e61040dce4c4e0ae8a"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/01_capital_EN.png",
+      "bytes": 468680,
+      "sha256": "32567c99f281cf4d9d547222579d5ec9f56ece84ca9e8a3ddbc760c69c13b7aa"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/01_capital_EN.svg",
+      "bytes": 164569,
+      "sha256": "c6db3959066cca6e361c9317d8e03baa89ff5283580ab1fa2674d01bcf1cc0dd"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.png",
+      "bytes": 392396,
+      "sha256": "27faf352b6e546e8fa1fe12130ce3c8d9df566c801f951b8748cc538398a0e32"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/02_chungcheong_EN.svg",
+      "bytes": 144969,
+      "sha256": "9c6fa6924fc2a38a1858bfda0934fdaeef33ec63f2fa54aab1734b31746f579c"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/03_gangwon_EN.png",
+      "bytes": 201489,
+      "sha256": "ee712b1e36b8fee998a3c8e8375084eff86802cae0edeed668630aeb3a361849"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/03_gangwon_EN.svg",
+      "bytes": 88931,
+      "sha256": "2589358f1f29bd0293657e80ed08606a3b9d148d0dc3eb2128c20a2b114ace78"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/04_honam_EN.png",
+      "bytes": 352241,
+      "sha256": "2c2f768987ea4b8b624b58db135f1201d635efe066f67d1c11ddec719196eba1"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/04_honam_EN.svg",
+      "bytes": 135356,
+      "sha256": "a038b904c68cd488c9858943c3fea2c94211456609e51f7da478affc5bb1793c"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.png",
+      "bytes": 503099,
+      "sha256": "77b6597d3f694e3dc65d689d3abc4a543439516bacd4b758b227e7ef979b3188"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/05_yeongnam_EN.svg",
+      "bytes": 171718,
+      "sha256": "838a4c601d85c476456da4e633e7a4eb2073ef6e4c9ac8cfe6777b52b13579d1"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/06_jeju_EN.png",
+      "bytes": 80523,
+      "sha256": "5c4785c56846fc7a0edb1a9cb6c1c33ade0eb88d7d8efe03e11d1839875a3d2e"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/06_jeju_EN.svg",
+      "bytes": 51733,
+      "sha256": "8d006214ee476d441f7923e3d8cba87f794401898580fb87b844a4d3d01f5141"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/audit.json",
+      "bytes": 3226,
+      "sha256": "d621f0fe4e89feea31fbdc7d29e06c289e5a8c216c181a30cf36348459fd2735"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/build_tables.py",
+      "bytes": 11415,
+      "sha256": "b45a80d50d2b7822e4a280c2f848ab54a8982099f57d95635b7254eb952e8654"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/english_label_mapping.json",
+      "bytes": 15564,
+      "sha256": "4e0fd6e554f1df4d93238a18c30cc2a8a35b5ba3fd0c6574a09be5ce7ee6b2f7"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/README.md",
+      "bytes": 1004,
+      "sha256": "89ed9f3cd1c6fc6f73b9f0eb4d5b69a2579f1c0a24cb6e87421f9a30a1746ad7"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/targets64_regional_EN.html",
+      "bytes": 11236,
+      "sha256": "21399c6a25e56aaba2539062adb507501b9783cf83f0ab3a65d20f194310b782"
+    },
+    {
+      "path": "docs/presentation/final_20261215/artifacts/Targets64_English_Regional_Tables_20261215/targets64_regional_EN.md",
+      "bytes": 7139,
+      "sha256": "7898babf87665730cc54140dce0214195ce8ab1833dfb4545c70b15620acc197"
+    },
+    {
+      "path": "docs/presentation/final_20261215/PUBLICATION_CHECKS.json",
+      "bytes": 497,
+      "sha256": "a0ae1792520b2a540f81ab6e243bf5fac130c4253d0edba91471edc89063b94b"
+    },
+    {
+      "path": "docs/presentation/final_20261215/README.md",
+      "bytes": 3938,
+      "sha256": "443654628d9c0a57d1ef5954043e3fdc0759eafce1d4ce1acda2036644af7c26"
+    },
+    {
+      "path": "docs/presentation/final_20261215/RESEARCH_INTERPRETATION_KO.md",
+      "bytes": 11399,
+      "sha256": "dbf169bccf813f5de900e764ea6227251e924814ef2d2b68338a7b564e75b0a5"
+    },
+    {
+      "path": "docs/presentation/final_20261215/SPEAKER_NOTES_15_25_EN.md",
+      "bytes": 2450,
+      "sha256": "53e1679d8ec627ed2d251347dfc5cf58cf5ddb4aa03a912ae420f68a6fa9b7cd"
+    },
+    {
+      "path": "docs/presentation/final_20261215/TEAM06 Final sample.pptx",
+      "bytes": 4137143,
+      "sha256": "ff402adadb3c9e00e47e24608b3a5c6c23272ca25504aea2c71db3b38689a8ce"
+    },
+    {
+      "path": "docs/presentation/final_20261215/verify_archive.py",
+      "bytes": 2875,
+      "sha256": "a1f1deb6b659aed8bf8ff767d9de62b81cc1ac6996274d57c7317ddc090b8a66"
+    },
+    {
+      "path": "docs/presentation/README.md",
+      "bytes": 583,
+      "sha256": "a1d3c9b7a3f172f634fef7b97594046a93ffd2e5dde556bda3f7fb2f42e52a0c"
+    }
+  ],
+  "published_file_count_excluding_this_manifest": 121,
+  "published_bytes_excluding_this_manifest": 39294081
+}

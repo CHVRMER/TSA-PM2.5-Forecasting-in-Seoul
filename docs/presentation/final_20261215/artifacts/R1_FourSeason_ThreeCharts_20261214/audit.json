@@ -1,0 +1,139 @@
+{
+  "status": "verified",
+  "source_sha256": {
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\region_season_horizon\\results\\annual_summary_verified.csv": "82b3dd0f5bbaeaecbc00a50f0a5a68bd41ea4b650144917c5a964de084f1d4ea",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\region_season_horizon\\results\\region_season_h_scores.csv": "d5c3b8ae2d41d1bdefc836c00164cc91cdbf61613653f660cf91095d255fded6",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\targets64_shap_20261213\\local_R1\\regional_sido_all64_importance.csv": "ed3cfe8e40ec183e7c8adcc7da4411a7377f36ee4567a3ff1880a001723ce1f8",
+    "C:\\Users\\kimjy\\Desktop\\Time Series Analysis\\Project\\Git_clone\\analysis\\local_r1_common64\\ablation\\seasonal_review_regions.csv": "5b8c3a0652eb0fb3b0e5d356059822d8afb80fa5f3c4cdee124726c4101294e8"
+  },
+  "source_files_unchanged": true,
+  "new_fits": 0,
+  "new_predictions": 0,
+  "new_shap_computations": 0,
+  "case": {
+    "region": "Capital",
+    "season": "Winter (Dec, Jan, Feb)",
+    "h": 6,
+    "sites": 16,
+    "n_common": 10715,
+    "mae_r1": 7.394656453928078,
+    "mae_baseline": 7.984935384495919,
+    "skill_pct": 7.392407103430864
+  },
+  "font": "Helvetica",
+  "font_sha256": "47e28fd64523d128dd0b14ea3aaf8d3ecfdf75e05e339ef6752f61c812b3edaa",
+  "heatmap_cells": 24,
+  "heatmap_color_limits": [
+    -20,
+    20
+  ],
+  "red_rgb": [
+    205,
+    59,
+    59
+  ],
+  "blue_rgb": [
+    68,
+    114,
+    194
+  ],
+  "partial_cells_display_actual_site_counts": false,
+  "heatmap_case_outline": "Capital Winter h6",
+  "shap_display_groups": [
+    "Current",
+    "China",
+    "Calendar",
+    "History",
+    "Wind",
+    "Terrain",
+    "Weather",
+    "Pressure"
+  ],
+  "ablation_display_groups": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6"
+  ],
+  "all_text_inside_canvas": true,
+  "no_main_titles_or_commentary": true,
+  "partial_site_counts_presented_orally": true,
+  "count_label_removal_verification": [
+    {
+      "name": "01_performance_four_seasons_with_horizons",
+      "cell_values": [
+        "+9.86%",
+        "+9.85%",
+        "+6.53%",
+        "+7.39%",
+        "+9.01%",
+        "+6.78%",
+        "+13.11%",
+        "+7.80%",
+        "+12.16%",
+        "+16.22%",
+        "+16.49%",
+        "+8.05%",
+        "+9.17%",
+        "+3.17%",
+        "+8.39%",
+        "+5.59%",
+        "+10.27%",
+        "+5.84%",
+        "+7.69%",
+        "+9.79%",
+        "-9.93%",
+        "-14.02%",
+        "+15.62%",
+        "-4.26%"
+      ],
+      "annual_summary_texts": [
+        "h=0",
+        "-0.78%",
+        "95% CI [-1.63, +0.03]",
+        "h=3",
+        "+6.44%",
+        "95% CI [+5.38, +7.39]",
+        "h=6",
+        "+8.49%",
+        "95% CI [+6.82, +10.17]",
+        "h=12",
+        "+9.68%",
+        "95% CI [+7.14, +12.00]"
+      ]
+    },
+    {
+      "name": "01_heatmap_h6_four_seasons",
+      "cell_values": [
+        "+9.86%",
+        "+9.85%",
+        "+6.53%",
+        "+7.39%",
+        "+9.01%",
+        "+6.78%",
+        "+13.11%",
+        "+7.80%",
+        "+12.16%",
+        "+16.22%",
+        "+16.49%",
+        "+8.05%",
+        "+9.17%",
+        "+3.17%",
+        "+8.39%",
+        "+5.59%",
+        "+10.27%",
+        "+5.84%",
+        "+7.69%",
+        "+9.79%",
+        "-9.93%",
+        "-14.02%",
+        "+15.62%",
+        "-4.26%"
+      ],
+      "annual_summary_texts": []
+    }
+  ],
+  "other_charts_and_data_unchanged": true
+}

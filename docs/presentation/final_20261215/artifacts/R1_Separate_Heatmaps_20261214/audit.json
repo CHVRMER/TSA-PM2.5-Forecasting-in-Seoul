@@ -1,0 +1,40 @@
+{
+  "source": "C:\\Users\\kimjy\\.codex\\.chatgpt-projects\\g-p-6ac1f926d2208191acea97fababe2a07\\output\\R1_Region_Season_Horizon_PPT_20261214\\shown_region_season_numbers.csv",
+  "source_sha256": "212d8eaea6e202db880275b77438709f49cf852a53c740dfd608bf440f73a4ef",
+  "source_unchanged": true,
+  "horizons": [
+    0,
+    12
+  ],
+  "regional_cells_per_image": 24,
+  "font_family_specified": "Helvetica",
+  "actual_font_file": "C:\\Users\\kimjy\\AppData\\Local\\Microsoft\\Windows\\Fonts\\Helvetica.ttf",
+  "actual_font_sha256": "47e28fd64523d128dd0b14ea3aaf8d3ecfdf75e05e339ef6752f61c812b3edaa",
+  "raster_deliverables_use_real_helvetica": true,
+  "svg_requires_font_available_in_viewer": false,
+  "red_rgb": [
+    205,
+    59,
+    59
+  ],
+  "blue_rgb": [
+    68,
+    114,
+    194
+  ],
+  "midpoint_rgb": [
+    255,
+    255,
+    255
+  ],
+  "shared_color_limits_pct": [
+    -25,
+    25
+  ],
+  "files": [
+    "heatmap_h0_Helvetica.png",
+    "heatmap_h0_Helvetica.svg",
+    "heatmap_h12_Helvetica.png",
+    "heatmap_h12_Helvetica.svg"
+  ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.mplconfig/
+.run.lock
+results/parts/
+pilot*/
+verification*/

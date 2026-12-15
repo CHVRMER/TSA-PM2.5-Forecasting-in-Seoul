@@ -1,0 +1,148 @@
+{
+  "status": "verified",
+  "n_sites": 64,
+  "n_regions": 6,
+  "columns": [
+    "Group",
+    "Station ID",
+    "Station name",
+    "Province / municipality",
+    "Region",
+    "Network density",
+    "Coastal / inland"
+  ],
+  "original12": 12,
+  "additional52": 52,
+  "source_ids_and_order_unchanged": true,
+  "source_sha256": {
+    "selected_targets64.csv": "6acb7f9d8c1dc814b1d8bf67bc8debc908ccb1ca635e2dcd89f6845a65e268aa",
+    "TARGETS64_HANDOFF_v3.md": "e04594d520dc73812b30433ecc68d135c9cb5fd4e9628e36d92a6020e1855cd6"
+  },
+  "font": "Arial",
+  "parts": [
+    {
+      "region": "Capital",
+      "n_sites": 16,
+      "stem": "01_capital_EN",
+      "station_keys": [
+        "KR:111274",
+        "KR:131114",
+        "KR:831153",
+        "KR:131117",
+        "KR:131472",
+        "KR:823632",
+        "KR:131392",
+        "KR:131416",
+        "KR:131571",
+        "KR:131196",
+        "KR:131341",
+        "KR:131343",
+        "KR:131601",
+        "KR:131611",
+        "KR:131612",
+        "KR:831481"
+      ]
+    },
+    {
+      "region": "Chungcheong",
+      "n_sites": 12,
+      "stem": "02_chungcheong_EN",
+      "station_keys": [
+        "KR:525112",
+        "KR:525171",
+        "KR:533114",
+        "KR:633463",
+        "KR:534424",
+        "KR:534433",
+        "KR:534462",
+        "KR:534491",
+        "KR:534501",
+        "KR:633131",
+        "KR:534461",
+        "KR:534463"
+      ]
+    },
+    {
+      "region": "Gangwon",
+      "n_sites": 6,
+      "stem": "03_gangwon_EN",
+      "station_keys": [
+        "KR:132991",
+        "KR:632491",
+        "KR:632511",
+        "KR:632132",
+        "KR:632161",
+        "KR:632441"
+      ]
+    },
+    {
+      "region": "Honam",
+      "n_sites": 12,
+      "stem": "04_honam_EN",
+      "station_keys": [
+        "KR:324148",
+        "KR:336452",
+        "KR:735117",
+        "KR:336223",
+        "KR:735124",
+        "KR:735181",
+        "KR:336471",
+        "KR:735131",
+        "KR:735151",
+        "KR:336461",
+        "KR:336481",
+        "KR:336491"
+      ]
+    },
+    {
+      "region": "Yeongnam",
+      "n_sites": 16,
+      "stem": "05_yeongnam_EN",
+      "station_keys": [
+        "KR:238182",
+        "KR:238377",
+        "KR:422141",
+        "KR:221212",
+        "KR:221253",
+        "KR:238124",
+        "KR:238441",
+        "KR:437123",
+        "KR:437156",
+        "KR:238120",
+        "KR:238142",
+        "KR:437117",
+        "KR:238451",
+        "KR:437131",
+        "KR:437591",
+        "KR:437202"
+      ]
+    },
+    {
+      "region": "Jeju",
+      "n_sites": 2,
+      "stem": "06_jeju_EN",
+      "station_keys": [
+        "KR:339122",
+        "KR:339312"
+      ]
+    }
+  ],
+  "files": [
+    "01_capital_EN.png",
+    "01_capital_EN.svg",
+    "02_chungcheong_EN.png",
+    "02_chungcheong_EN.svg",
+    "03_gangwon_EN.png",
+    "03_gangwon_EN.svg",
+    "04_honam_EN.png",
+    "04_honam_EN.svg",
+    "05_yeongnam_EN.png",
+    "05_yeongnam_EN.svg",
+    "06_jeju_EN.png",
+    "06_jeju_EN.svg",
+    "targets64_regional_EN.md",
+    "targets64_regional_EN.html",
+    "english_label_mapping.json",
+    "README.md"
+  ]
+}
